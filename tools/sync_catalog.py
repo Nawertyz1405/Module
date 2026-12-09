@@ -16,6 +16,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -28,7 +29,10 @@ from emoji_icons import emoji_for, make_emoji_icon  # noqa: E402
 from PIL import Image, ImageDraw  # noqa: E402
 from photobooth_themes import DESIGNS as THEME_DESIGNS  # noqa: E402
 
+from custom_frames import load as load_custom_frames  # noqa: E402
+
 DESIGNS.update(THEME_DESIGNS)  # build_frame() looks designs up in this same dict
+DESIGNS.update(load_custom_frames())
 
 FILTERS = ROOT / "assets" / "filters"
 CATALOG = FILTERS / "catalog.json"
@@ -41,6 +45,7 @@ PRESETS = FILTERS / "render-presets.json"
 STATUS = ROOT / "tools" / "filter_status.json"
 # Display names that were third-party brand names in the reference catalog.
 RENAME = {"stk_minecraft": "Khối Pixel 3D"}
+KEEP_ASSETS = os.environ.get("NAWSTORE_KEEP_ASSETS") == "1"
 
 
 def _enabled_library() -> list:
@@ -226,7 +231,8 @@ def _icons_and_groups(cat: dict, presets: dict) -> None:
                 f[k] = url
     seen, groups = set(), []
     for g in cat["groups"]:
-        ids = [x for x in g.get("filter_ids", g.get("filterIds", [])) if x not in seen]
+        known = {f["id"] for f in cat["filters"]}
+        ids = [x for x in g.get("filter_ids", g.get("filterIds", [])) if x not in seen and x in known]
         seen.update(ids)
         if not ids:
             continue
@@ -263,11 +269,19 @@ def main() -> None:
 
     # NawStore Photobooth/frame designs: overlay PNG + render preset + catalog entry.
     presets = json.loads(PRESETS.read_text(encoding="utf-8"))
+    # Owner frames whose PNG was removed from custom_frames/ leave the menu too.
+    gone = {k for k in presets["presets"] if k.startswith("cf_") and k not in DESIGNS}
+    for k in gone:
+        presets["presets"].pop(k)
+    cat["filters"] = [f for f in cat["filters"] if f["id"] not in gone]
+    cat["pickerIds"] = [p for p in cat["pickerIds"] if p not in gone]
     frame_ids = {"photobooth": [], "frame": []}
     for fid, (name, colors, symbol, build) in DESIGNS.items():
         kind, size, slots, img = build_frame(fid)
         fn = hashlib.sha256(("nawstore-frame:" + fid).encode()).hexdigest() + ".png"
-        img.save(FILTERS / fn, format="PNG", optimize=True)
+        # In CI (custom_frames workflow) keep the committed artwork byte-for-byte; only new/owner files are written.
+        if not (KEEP_ASSETS and (FILTERS / fn).exists() and not fid.startswith("cf_")):
+            img.save(FILTERS / fn, format="PNG", optimize=True)
         presets["presets"][fid] = {"kind": kind, "asset": "assets/filters/" + fn,
                                    "size": list(size), "slots": slots}
         tpl = next(f for f in cat["filters"] if f["id"] == ("photobooth_4cut" if kind == "photobooth" else "pb_single_film_nostalgia"))

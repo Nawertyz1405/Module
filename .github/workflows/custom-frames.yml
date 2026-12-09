@@ -1,0 +1,43 @@
+# Adds the PNG frames in custom_frames/ to the Locket menu and render presets.
+# Runs when custom_frames/ changes on main (or by hand from the Actions tab).
+name: custom-frames
+
+on:
+  push:
+    branches: [main]
+    paths: ["custom_frames/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: custom-frames
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fonts and Python packages
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q fonts-dejavu-core fonts-noto-color-emoji
+          pip install -q pillow==11.3.0 numpy opencv-python-headless
+      - name: Sync catalog
+        env:
+          NAWSTORE_KEEP_ASSETS: "1"
+        run: python3 tools/sync_catalog.py
+      - name: Commit
+        run: |
+          git config user.name "custom-frames bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A assets scripts
+          if git diff --cached --quiet; then echo "Nothing to update"; exit 0; fi
+          git commit -m "Add custom frames from custom_frames/"
+          git push

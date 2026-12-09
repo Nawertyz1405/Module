@@ -13,11 +13,12 @@ const statusPath = root + "tools/filter_status.json";
 const status = existsSync(statusPath) ? JSON.parse(readFileSync(statusPath, "utf8")) : {};
 const libSrc = readFileSync(root + "tools/filter_library.py", "utf8");
 const libraryIds = [...libSrc.matchAll(/\("(nws_(?:cam|st|pet|sc|art|look)_[a-z0-9_]+)"/g)].map((m) => m[1]);
+const customFrames = Object.keys(presets.presets).filter((k) => k.startsWith("cf_")).length;
 const passed = libraryIds.filter((id) => status[id] && status[id].status === "PASS");
 
 test("catalog = 284 base entries + only the live-PASS library effects", () => {
   assert.equal(libraryIds.length, 94);
-  assert.equal(catalog.filters.length, 284 + passed.length);
+  assert.equal(catalog.filters.length, 284 + customFrames + passed.length);
   const ids = catalog.filters.map((f) => f.id);
   for (const id of libraryIds) assert.equal(ids.includes(id), passed.includes(id), id);
   for (const hidden of ["stk_shrek_ogre", "stk_superhero_cape"]) {
@@ -62,7 +63,7 @@ test("no leftover reference repo URLs anywhere in catalog", () => {
 
 test("render presets version 1 with 219 entries, each asset present", () => {
   assert.equal(presets.version, 1);
-  assert.equal(Object.keys(presets.presets).length, 219);
+  assert.equal(Object.keys(presets.presets).length, 219 + customFrames);
   for (const [id, p] of Object.entries(presets.presets)) {
     assert.ok(["frame", "photobooth"].includes(p.kind), id);
     const slots = p.slots.length;
