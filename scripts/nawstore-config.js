@@ -103,13 +103,13 @@ if (ua.includes("Locket") || /projects\/locket-4252a\//.test($request.url || "")
             title: "Chào mừng đến Locket Gold của NawStore 💛",
             feature_set: [
                 {
-                    title: "Locket Gold đã kích hoạt ✨",
-                    body: "Kích hoạt ngày 14/05/2026",
+                    title: "Locket Gold by Naw",
+                    body: "Ra mắt 14/05/2026 · Cần hỗ trợ ib zl: 033.789.3954",
                     imageURL: "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/nawstore-intro.png"
                 }
             ],
             primary_button_title: "Xong",
-            campaign: "locket_gold_welcome_v3",
+            campaign: "locketgoldbynaw",
             start_at: "2020-01-01T00:00:00",
             end_at: "2099-12-31T23:59:59",
             use_local_time_zone: true
@@ -6273,17 +6273,10 @@ if (ua.includes("Locket") || /projects\/locket-4252a\//.test($request.url || "")
         trim_max_duration: "60.0",
         gold_max_duration: "60.0",
         goldMaxDuration: "60.0",
-        video_quality_mbps: "0.9",
         video_sound_enabled: "true",
         microphone_enabled: "true",
         camera_microphone_enabled: "true",
-        audio_session_deactivation_enabled: "true",
         zoom_enabled: "true",
-        upload_main: "false",
-        upload_main_image_quality: "1.0",
-        upload_main_image_size: "1440",
-        upload_thumbnail_image_quality: "1.0",
-        upload_thumbnail_image_size: "1020"
     });
 
     // ============================================================
@@ -6428,12 +6421,7 @@ if (ua.includes("Locket") || /projects\/locket-4252a\//.test($request.url || "")
     // 7. HỆ THỐNG, CACHE & STORAGE CDN
     // ============================================================
     Object.assign(obj.entries, {
-        cdn_domain_replacements: JSON.stringify({
-            "firebasestorage.googleapis.com": "cdn.locketcamera.com"
-        }),
-        cdn_domain_replacements_video: "true",
-        storage_bucket: "gs://locket-img",
-        storage_bucket_video: "gs://locket-video",
+
         image_cache_max_age_sec: "157680000",
         image_cache_max_size: "400000000",
         history_cache_age_days: "1000",
