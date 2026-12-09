@@ -10,11 +10,7 @@
 # Force HTTPS processing by blocking QUIC/UDP for the Locket hosts.
 AND,((DOMAIN,firebaseremoteconfig.googleapis.com),(PROTOCOL,UDP)),REJECT
 AND,((DOMAIN,api.revenuecat.com),(PROTOCOL,UDP)),REJECT
-AND,((DOMAIN,api.locketcamera.com),(PROTOCOL,UDP)),REJECT
-AND,((DOMAIN-SUFFIX,locketcamera.com),(PROTOCOL,UDP)),REJECT
-AND,((DOMAIN,us-central1-locket-4252a.cloudfunctions.net),(PROTOCOL,UDP)),REJECT
 # Drop crash/analytics tracking.
-DOMAIN-SUFFIX,sentry.io,REJECT
 
 [Header Rewrite]
 # Clear conditional-cache validators so refreshed config/receipts are not 304-cached.
@@ -52,4 +48,4 @@ nawstore_ai = type=http-request,pattern=^https?:\/\/(?:us-central1-locket-4252a\
 nawstore-locket.invalid = 198.18.0.1
 
 [MITM]
-hostname = %APPEND% api.revenuecat.com, firebaseremoteconfig.googleapis.com, api.locketcamera.com, *.locketcamera.com, us-central1-locket-4252a.cloudfunctions.net
+hostname = %APPEND% api.revenuecat.com, firebaseremoteconfig.googleapis.com, api.locketcamera.com, us-central1-locket-4252a.cloudfunctions.net
