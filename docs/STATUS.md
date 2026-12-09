@@ -198,5 +198,5 @@ Khoá mềm trên máy: script `nawstore-user.js` đọc username của chính t
 |---|---|---|
 | Tết: mái ngói + chữ "tết" đè lên ảnh (1), Chúc Mừng Năm Mới (2), Linh Dê 2027 có ô vát góc (3), mái ngói 4 ô (4) | PASS (test ghép cục bộ) | tools/naw_tet2.py |
 | Hồi Ức Xưa: 1900 hồi đó (vải hoa), Sức khoẻ dồi dào (caro uốn), Oẳn tù xì, Một hai ba zô | PASS (test ghép cục bộ) | tools/naw_tet2.py |
-| Ghép thật trên Render cho 8 khung mới | xem dưới | |
+| Ghép thật trên Render cho 8 khung mới | PASS 8/8 | POST /v1/images/compose 200, đúng kích thước, mỗi ô khớp ảnh nguồn theo thứ tự |
 | Trên iPhone | NOT TESTED | |
