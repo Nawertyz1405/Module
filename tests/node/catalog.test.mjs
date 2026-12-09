@@ -80,3 +80,20 @@ test("module file references only NawStore repo + backend", () => {
   assert.ok(mod.includes("nguyenngan1405/Locket-Gold"));
   assert.ok(mod.includes("naw-locket-photobooth.onrender.com"));
 });
+
+test("Remote Config output stays small enough for Locket (filter list sent once)", () => {
+  const src = readFileSync(root + "scripts/nawstore-config.js", "utf8");
+  let out = null;
+  const env = {
+    $request: { url: "https://firebaseremoteconfig.googleapis.com/v1/projects/locket-4252a/namespaces/firebase:fetch", headers: {} },
+    $response: { body: JSON.stringify({ entries: {}, state: "UPDATE" }) },
+    $httpClient: { get() {} },
+    $persistentStore: { read() { return null; }, write() {} },
+    $done: (o) => { out = o; },
+  };
+  new Function(...Object.keys(env), src)(...Object.values(env));
+  assert.ok(out && out.body.length < 1200000, `output ${out && out.body.length} bytes`);
+  const cfg = JSON.parse(JSON.parse(out.body).entries.camera_filter_config);
+  assert.equal(cfg.remote_filters.length, catalog.filters.length);
+  assert.ok(!("remoteFilters" in cfg) && !("filters" in cfg));
+});

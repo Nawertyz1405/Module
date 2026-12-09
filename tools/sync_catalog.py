@@ -115,7 +115,9 @@ def _entry(template: dict, fid, name, colors, symbol, prompt) -> dict:
 def _replace_array(src: str, name: str, value) -> str:
     start = src.index(f"var {name} = [") + len(f"var {name} = ")
     end = src.index("\n];", start) + 2
-    return src[:start] + json.dumps(value, ensure_ascii=False, indent=4) + src[end:]
+    # One compact entry per line keeps the script small (Shadowrocket downloads it on every launch).
+    body = "[\n" + ",\n".join(json.dumps(v, ensure_ascii=False, separators=(",", ":")) for v in value) + "\n]"
+    return src[:start] + body + src[end:]
 
 
 def _replace_block(src: str, tag: str, body: str) -> str:

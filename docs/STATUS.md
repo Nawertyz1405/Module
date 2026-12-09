@@ -24,6 +24,12 @@ Mẫu: mã | nguyên nhân | file sửa | cách sửa | bằng chứng | trạng
 | CF01–CF15 | Cùng URL cho Config và Modules; nhiều module Locket bật cùng lúc | `module/nawstore-locket.module` | Phiên bản r4 + `?v=` mới để làm mới cache | — | Giới hạn: chỉ dùng **một** nơi (khuyến nghị: Modules) và tắt module Locket khác |
 | 120 filter / 120 Photobooth / NawStore Studio | Mục tiêu mở rộng | — | Xem bản r5 bên dưới | — | Xem r5 |
 
+## Bản 2026.12.09-r9 — mất nút filter sau r8 (lỗi đã gặp 01:38)
+
+| Mã | Nguyên nhân | File | Cách sửa | Bằng chứng | Trạng thái |
+|---|---|---|---|---|---|
+| CF/AI mất nút filter | Remote Config trả về 2,3 MB: danh sách filter bị gửi 3 lần (`remote_filters`, `remoteFilters`, `filters`) và nhóm 4 lần; r5 (≈1,75 MB) còn hiện | `scripts/nawstore-config.js`, `tools/sync_catalog.py` | Chỉ gửi khoá snake_case mà Locket gốc dùng (`remote_filters`, `sheet_filters`, `filter_groups`, `picker_filters`); JSON gọn mỗi dòng 1 mục | Node test: output 834 KB < 1,2 MB, danh sách gửi 1 lần | NOT TESTED (iPhone) |
+
 ## Bản 2026.12.09-r6 — phản hồi từ iPhone (00:15–00:17)
 
 | Mã | Nguyên nhân | File | Cách sửa | Bằng chứng | Trạng thái |
