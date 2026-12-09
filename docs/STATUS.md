@@ -152,5 +152,5 @@ giữ nguyên (Node test so khớp từng mục với catalog.json, giới hạn
 |---|---|---|
 | Chữ ký LOCKETGOLDBYNAW ở chân 192 khung NawStore (thay "NawStore") | PASS (vẽ lại) | tools/nawstore_frames.py, tools/photobooth_themes.py |
 | 4 nhóm mới: BST Noel (6), BST Tết Đinh Mùi (6), Lễ lạt (6), Đọc To Lên (10) | PASS (test ghép cục bộ) | tools/naw_collections.py |
-| Ghép thật trên Render cho khung nws_c_* | xem dưới | |
+| Ghép thật trên Render (deploy dep-dccrnjjbc2fs73cnr72g) — 6 khung mẫu: noel_argyle (2), noel_snow (3), tet_2027 (3), tet_blossom (4), le_birthday (4), quote_1 (1) | PASS 6/6 | POST /v1/images/compose 200, đúng kích thước, mỗi ô khớp đúng ảnh nguồn theo thứ tự; 22 khung còn lại chưa ghép thật |
 | Hiển thị trên iPhone | NOT TESTED | |
