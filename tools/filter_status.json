@@ -1,4 +1,35 @@
 {
+ "nws_art_comic": {
+  "code": "provider_rate_limited",
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 4343,
+  "name": "Truyện Tranh",
+  "status": "QUOTA"
+ },
+ "nws_art_fantasy": {
+  "code": "provider_rate_limited",
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 6176,
+  "name": "Fantasy Phép Thuật",
+  "status": "QUOTA"
+ },
+ "nws_art_flowers": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 7975,
+  "name": "Hoa Nở Quanh Người",
+  "status": "PASS"
+ },
+ "nws_art_pastel_dream": {
+  "code": "provider_rate_limited",
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 4770,
+  "name": "Mộng Pastel",
+  "status": "QUOTA"
+ },
  "nws_cam_bright": {
   "date": "2026-12-09",
   "engine": "local",
@@ -223,6 +254,14 @@
   "name": "Gấu Bông",
   "status": "PASS"
  },
+ "nws_sc_aurora": {
+  "code": "generation_blocked",
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 4105,
+  "name": "Bắc Cực Quang",
+  "status": "BLOCKED"
+ },
  "nws_sc_beach": {
   "date": "2026-12-09",
   "engine": "ai",
@@ -235,6 +274,13 @@
   "engine": "ai",
   "ms": 5910,
   "name": "Đà Lạt Rừng Thông",
+  "status": "PASS"
+ },
+ "nws_sc_desert": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 5635,
+  "name": "Sa Mạc",
   "status": "PASS"
  },
  "nws_sc_halong": {
@@ -258,11 +304,46 @@
   "name": "Chuyên Cơ Riêng",
   "status": "PASS"
  },
+ "nws_sc_lavender": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 9784,
+  "name": "Đồi Oải Hương",
+  "status": "PASS"
+ },
+ "nws_sc_newyork": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 6504,
+  "name": "New York",
+  "status": "PASS"
+ },
  "nws_sc_paris": {
   "date": "2026-12-09",
   "engine": "ai",
   "ms": 6783,
   "name": "Check-in Paris",
+  "status": "PASS"
+ },
+ "nws_sc_saigon": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 6419,
+  "name": "Sài Gòn Về Đêm",
+  "status": "PASS"
+ },
+ "nws_sc_sakura": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 6651,
+  "name": "Hoa Anh Đào Kyoto",
+  "status": "PASS"
+ },
+ "nws_sc_santorini": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 5903,
+  "name": "Santorini",
   "status": "PASS"
  },
  "nws_sc_seoul": {
@@ -279,6 +360,13 @@
   "name": "Núi Tuyết",
   "status": "PASS"
  },
+ "nws_sc_sunflower": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 7960,
+  "name": "Cánh Đồng Hướng Dương",
+  "status": "PASS"
+ },
  "nws_sc_sunset": {
   "date": "2026-12-09",
   "engine": "ai",
@@ -293,11 +381,32 @@
   "name": "Lái Siêu Xe",
   "status": "PASS"
  },
+ "nws_sc_swiss": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 6688,
+  "name": "Thụy Sĩ",
+  "status": "PASS"
+ },
  "nws_sc_tokyo": {
   "date": "2026-12-09",
   "engine": "ai",
   "ms": 10639,
   "name": "Đêm Tokyo",
+  "status": "PASS"
+ },
+ "nws_sc_venice": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 6039,
+  "name": "Venice",
+  "status": "PASS"
+ },
+ "nws_sc_yacht": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 6242,
+  "name": "Du Thuyền",
   "status": "PASS"
  },
  "nws_st_3d_toon": {

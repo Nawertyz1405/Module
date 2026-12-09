@@ -3,7 +3,7 @@
 Không mục nào được ghi PASS nếu chưa kiểm thử thực tế.
 
 ## Kiểm thử tự động
-- **Python** `pytest tests/python` — **38/38 PASS** (gồm 10 bộ lọc miễn phí, Cloudflare + thứ tự dự phòng) (contract backend, ghép ảnh
+- **Python** `pytest tests/python` — **74/74 PASS** (gồm 10 bộ lọc miễn phí, Cloudflare + thứ tự dự phòng) (contract backend, ghép ảnh
   Pillow kiểm pixel từng ô, alias preset, các mã lỗi, chuyển model dự phòng).
 - **Node** `npm test` — **21/21 PASS** (gồm nhận diện bộ lọc miễn phí từ filterId hoặc nguyên văn prompt, config.js khớp catalog) (client AI định tuyến edit/compose, không báo
   thành công khi backend trả lại ảnh gốc, toàn vẹn catalog/presets/module).
@@ -22,7 +22,23 @@ Mẫu: mã | nguyên nhân | file sửa | cách sửa | bằng chứng | trạng
 | PB01/PB02/PB05–PB07/PB12 | Backend chỉ chấp nhận 1/2/4 ô | `app.py`, `backend/composition.py`, client, `tools/nawstore_frames.py`, `tools/sync_catalog.py` | Hỗ trợ 3 ô; 6 khung 3 ảnh tự vẽ; menu chia Khung 1 / Photobooth 2 / 3 / 4 ảnh, bỏ hiệu ứng AI lặp trong nhóm khung; thiếu ảnh bị từ chối (không tự nhân bản) | Live Render: 6/6 khung 3 ảnh, 3 ảnh khác nhau đúng thứ tự; 2 ảnh vào khung 3 ô → `invalid_source_count` | PASS (API) / NOT TESTED (iPhone) |
 | CM01 Camera Disposable | "Chủ đề máy ảnh" là tính năng gốc của Locket Gold, cổng `camera_theme` đã bật | `scripts/nawstore-config.js` | Không tạo cấu hình giả | Ảnh hồ sơ người dùng đã thấy mục "Chủ đề máy ảnh" | NOT TESTED |
 | CF01–CF15 | Cùng URL cho Config và Modules; nhiều module Locket bật cùng lúc | `module/nawstore-locket.module` | Phiên bản r4 + `?v=` mới để làm mới cache | — | Giới hạn: chỉ dùng **một** nơi (khuyến nghị: Modules) và tắt module Locket khác |
-| 120 filter / 120 Photobooth / NawStore Studio | Mục tiêu mở rộng, chưa phải lỗi | — | Chưa làm | — | NOT STARTED |
+| 120 filter / 120 Photobooth / NawStore Studio | Mục tiêu mở rộng | — | Xem bản r5 bên dưới | — | Xem r5 |
+
+## Bản 2026.12.09-r5 — 120 filter, 130 Photobooth, Camera, Studio
+
+| Mã | Nội dung | File | Cách làm | Bằng chứng kiểm thử | Trạng thái |
+|---|---|---|---|---|---|
+| FL Camera Filter (20) | 18 bộ lọc máy ảnh tự viết (Disposable, CCD, Digicam, Film, VHS, Polaroid, ngày giờ cam…) + 2 có sẵn; chạy Pillow, không tốn quota AI | `backend/filters.py`, `tools/filter_library.py` | Bộ lọc cục bộ | Live Render 18/18 ảnh khác ảnh gốc; test pixel | PASS (API) |
+| FL Studio AI (20) | 16 mới + 4 có sẵn | `tools/filter_library.py` | Prompt riêng, ánh xạ `effectId` | Live 16/16 | PASS (API) |
+| FL AI thú cưng (15) | 14 mới + 1 | như trên | | Live 14/14 | PASS (API) |
+| FL AI ghép cảnh Hot (25) | 22 mới + 3 | như trên | | Live 21 PASS; `nws_sc_aurora` bị bộ lọc an toàn chặn → ẩn | 24 PASS / 1 BLOCKED (ẩn) |
+| FL AI nghệ thuật (20) | 14 mới + 6 | như trên | | Live 1 PASS, 3 hết quota, 10 chưa thử | **7/20 hiện**, 13 NOT TESTED (ẩn) |
+| FL AI diện mạo (20) | 10 mới + 10 | như trên + `backend/looks.py` (dịch "kính", "tóc hồng"…) | Tự gõ diện mạo tiếng Việt được bọc thành lệnh sửa ảnh | Live "Kính" 200; 10 mẫu mới chưa thử | **10/20 hiện**, 10 NOT TESTED (ẩn) |
+| Tổng thư viện | 120 mục trong 6 nhóm | `tools/sync_catalog.py` | Chỉ bật mẫu có trạng thái PASS trong `tools/filter_status.json` | Node test so catalog với trạng thái | **96/120 đang hiện**; 24 ẩn chờ thử lại khi quota reset (7:00 VN) |
+| PB 120 Photobooth | 12 chủ đề (Hàn Quốc, Coquette, Matcha, Y2K, thú cưng, tình yêu, bạn thân, sinh nhật, Tết, Giáng sinh, film, Gold) × 7 bố cục = 76 khung mới; tổng 1 ảnh 37 / 2 ảnh 33 / 3 ảnh 30 / 4 ảnh 30 = **130** | `tools/photobooth_themes.py`, `backend/composition.py` | Khung PNG tự vẽ, không nhân vật có bản quyền | Live Render 20 khung (đủ 12 chủ đề, đủ 7 bố cục): kích thước đúng, mỗi ô chứa đúng ảnh theo thứ tự | PASS (API) / NOT TESTED (iPhone) |
+| ST01–ST10 Studio | Trang `/studio` | `backend/studio.py`, `app.py`, `static/studio.html`, `docs/STUDIO.md` | Xem `docs/STUDIO.md` | 9 test tự động; live: trang 200, API trả `studio_disabled` khi chưa đặt mật khẩu | PASS (khoá) / NOT TESTED (đã mở khoá) — cần chủ dự án đặt `STUDIO_ADMIN_TOKEN` |
+| ST02, ST08 | Ghi trực tiếp catalog / đồng bộ GitHub, rollback | — | Không làm: Render free không có ổ đĩa lâu dài; không đặt GitHub token lên server | — | NOT DONE (dùng gói nháp + commit) |
+| CM01 Camera Disposable gốc | — | — | Không tạo cấu hình giả | — | BLOCKED/NOT TESTED (thay thế: 20 Camera Filter) |
 
 ## Kiểm thử trên Render thật — https://naw-locket-photobooth.onrender.com
 Ảnh thử: ảnh công khai trên `storage.googleapis.com` (host được allowlist).
