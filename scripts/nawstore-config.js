@@ -109,7 +109,9 @@ if (ua.includes("Locket") || /projects\/locket-4252a\//.test($request.url || "")
                 }
             ],
             primary_button_title: "Xong",
-            campaign: "locketgoldbynaw_r13",
+            // A new campaign id on every Remote Config fetch, so Locket treats the popup as
+            // unseen and shows it again after the app is closed and reopened.
+            campaign: "locketgoldbynaw_" + Date.now(),
             start_at: "2020-01-01T00:00:00",
             end_at: "2099-12-31T23:59:59",
             use_local_time_zone: true

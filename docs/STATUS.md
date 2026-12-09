@@ -119,3 +119,11 @@ giữ nguyên (Node test so khớp từng mục với catalog.json, giới hạn
 | Locket gửi lại tấm cuối → trả lại khung đã ghép | PASS (test Node) | |
 | Phiên quá 10 phút hoặc đổi khung → bắt đầu lại | PASS (test Node) | |
 | Chạy thật trên iPhone (ảnh tấm trước còn tải được sau khi ấn X) | NOT TESTED | chờ người dùng thử |
+
+## r15 — Lời chào hiện lại mỗi lần mở Locket (2026-12-10)
+
+| Hạng mục | Kết quả | Bằng chứng |
+|---|---|---|
+| Popup "Locket Gold by Naw" dùng mã chiến dịch mới mỗi lần tải Remote Config | PASS (đọc mã + node --check) | scripts/nawstore-config.js |
+| Popup hiện lại sau khi xoá Locket khỏi đa nhiệm và mở lại | NOT TESTED | phụ thuộc Locket có tải lại Remote Config khi mở hay không |
+| 5 mẫu phong cách thẻ/lời chào (tools/naw_styles.py) | Chờ người dùng chọn | |
