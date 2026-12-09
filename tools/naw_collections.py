@@ -9,6 +9,8 @@ import random
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
+from naw_noel2 import NOEL2
+
 SANS = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 SANS_REG = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 SERIF = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
@@ -562,7 +564,7 @@ def quote(i):
 
 
 COLLECTIONS = [
-    ("group_bst_noel", "BST Noel 🎄", "noel", [
+    ("group_bst_noel", "BST Noel 🎄", "noel", NOEL2 + [
         ("argyle", "Thẻ Thông Noel", ["#165E34", "#D61C24"], noel_argyle),
         ("navy", "Đêm Xanh Giáng Sinh", ["#0C3078", "#DCC482"], noel_navy),
         ("candy", "Kẹo Gậy Sọc Đỏ", ["#C81A28", "#F5F0E8"], noel_candy),

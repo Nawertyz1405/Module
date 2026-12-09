@@ -6604,6 +6604,172 @@
           880
         ]
       ]
+    },
+    "nws_c_noel_velvet": {
+      "kind": "photobooth",
+      "asset": "assets/filters/7f473ac7e1079c624fc16570b2b48068c1cae37712f9882face70a65581a7c0f.png",
+      "size": [
+        1000,
+        1000
+      ],
+      "slots": [
+        [
+          205,
+          115,
+          266,
+          268
+        ],
+        [
+          529,
+          115,
+          266,
+          268
+        ],
+        [
+          205,
+          437,
+          266,
+          268
+        ],
+        [
+          529,
+          437,
+          266,
+          268
+        ]
+      ]
+    },
+    "nws_c_noel_felt": {
+      "kind": "photobooth",
+      "asset": "assets/filters/d587ed4a63352463000ad982668292ae596939cdb876ab354bf036b1ea5e7078.png",
+      "size": [
+        1000,
+        1000
+      ],
+      "slots": [
+        [
+          96,
+          380,
+          254,
+          238
+        ],
+        [
+          96,
+          640,
+          254,
+          238
+        ],
+        [
+          430,
+          400,
+          440,
+          440
+        ]
+      ]
+    },
+    "nws_c_noel_stripes": {
+      "kind": "frame",
+      "asset": "assets/filters/60f8275a0e2be0bd53336b166d67c7826ce12123527f42ef331ae64233f51e53.png",
+      "size": [
+        1000,
+        1000
+      ],
+      "slots": [
+        [
+          226,
+          132,
+          548,
+          696
+        ]
+      ]
+    },
+    "nws_c_noel_pine": {
+      "kind": "frame",
+      "asset": "assets/filters/6120c1801964d09cdb680786f77c0d7d73584dbeb3add041f2a308dcfdb5dfe8.png",
+      "size": [
+        1000,
+        1000
+      ],
+      "slots": [
+        [
+          220,
+          150,
+          560,
+          700
+        ]
+      ]
+    },
+    "nws_c_noel_grid2": {
+      "kind": "photobooth",
+      "asset": "assets/filters/0cd5009f7a94a41b424b9ce146be85acd9d245f3a4d6ffdf349fda040e6553a8.png",
+      "size": [
+        1000,
+        1000
+      ],
+      "slots": [
+        [
+          130,
+          410,
+          320,
+          420
+        ],
+        [
+          552,
+          410,
+          316,
+          430
+        ]
+      ]
+    },
+    "nws_c_noel_grid3": {
+      "kind": "photobooth",
+      "asset": "assets/filters/adcb9da2896997932bc063d6ce20d146b62d3bc4a87cc9d482a528ed23d495ae.png",
+      "size": [
+        1000,
+        1000
+      ],
+      "slots": [
+        [
+          130,
+          390,
+          340,
+          270
+        ],
+        [
+          250,
+          690,
+          220,
+          210
+        ],
+        [
+          560,
+          410,
+          310,
+          460
+        ]
+      ]
+    },
+    "nws_c_noel_merry": {
+      "kind": "photobooth",
+      "asset": "assets/filters/394a256599dacb98d78b59e79a2f03303d62627316daae3243c50b3e6b338128.png",
+      "size": [
+        1000,
+        1000
+      ],
+      "slots": [
+        [
+          100,
+          290,
+          410,
+          420
+        ],
+        [
+          530,
+          520,
+          400,
+          430
+        ]
+      ]
     }
   },
   "aliases": {

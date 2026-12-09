@@ -27,7 +27,7 @@ jobs:
       - name: Fonts and Python packages
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q fonts-dejavu-core fonts-noto-color-emoji
+          sudo apt-get install -y -q fonts-dejavu-core fonts-liberation fonts-inter fonts-noto-color-emoji
           pip install -q pillow==11.3.0 numpy opencv-python-headless
       - name: Sync catalog
         env:
