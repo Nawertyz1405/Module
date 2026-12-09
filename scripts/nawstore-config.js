@@ -1007,7 +1007,7 @@ if (ua.includes("Locket") || /projects\/locket-4252a\//.test($request.url || "")
     });
 
     Object.assign(obj.entries, {
-        camera: JSON.stringify({
+        camera: JSON.stringify(Object.assign(parseConfigEntry(obj.entries.camera), {
             gold_max_duration: 60.0,
             goldMaxDuration: 60.0,
             max_duration: 60.0,
@@ -1022,8 +1022,8 @@ if (ua.includes("Locket") || /projects\/locket-4252a\//.test($request.url || "")
             lanczos: true,
             quality_mbps: 0.9,
             qualityMbps: 0.9
-        }),
-        camera_roll: JSON.stringify({
+        })),
+        camera_roll: JSON.stringify(Object.assign(parseConfigEntry(obj.entries.camera_roll), {
             gold_max_duration: 60.0,
             goldMaxDuration: 60.0,
             video_max_duration: 60.0,
@@ -1036,7 +1036,7 @@ if (ua.includes("Locket") || /projects\/locket-4252a\//.test($request.url || "")
             quality_mbps: 0.9,
             qualityMbps: 0.9,
             flash_button: true
-        }),
+        })),
         live_photos: JSON.stringify({
             capture: true,
             viewing: true,
@@ -1058,6 +1058,9 @@ if (ua.includes("Locket") || /projects\/locket-4252a\//.test($request.url || "")
         trim_max_duration: "60.0",
         gold_max_duration: "60.0",
         goldMaxDuration: "60.0",
+        // Match the reference video defaults only when the server has not supplied them.
+        video_quality_mbps: obj.entries.video_quality_mbps ?? "0.9",
+        audio_session_deactivation_enabled: obj.entries.audio_session_deactivation_enabled ?? "true",
         video_sound_enabled: "true",
         microphone_enabled: "true",
         camera_microphone_enabled: "true",
