@@ -110,7 +110,7 @@ giữ nguyên (Node test so khớp từng mục với catalog.json, giới hạn
 - Repo `NawStore/Module` chưa cấp quyền cho Claude, nên module được phục vụ từ
   `nguyenngan1405/Locket-Gold`.
 
-## r11 — Photobooth chụp nhiều tấm (2026-12-09)
+## r14 — Photobooth chụp nhiều tấm (2026-12-10)
 
 | Hạng mục | Kết quả | Bằng chứng |
 |---|---|---|

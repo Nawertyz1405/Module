@@ -54,15 +54,16 @@
         };
         try {
             var status = JSON.parse(read("LOCKET_AI_STATUS"));
-            if (status && messages[status.code]) {
-                return messages[status.code] + " (" + escapeHtml(status.timestamp || "") + ")";
+            if (status && status.code) {
+                return escapeHtml(messages[status.code] || "Mã chẩn đoán") + " [" + escapeHtml(status.stage || "") + "/" + escapeHtml(status.code) + "] (" + escapeHtml(status.timestamp || "") + ")";
             }
         } catch (e) {}
         return "Chưa ghi nhận yêu cầu tạo ảnh. Mở Locket và chọn một hiệu ứng để thử.";
     }
 
     function page() {
-        var catalogOk = read("LOCKET_AI_CATALOG_VERSION") === "nawstore-ai-ptb-v1";
+        var catalogVersion = read("LOCKET_AI_CATALOG_VERSION");
+        var catalogOk = /^r13:\d+:\d+$/.test(catalogVersion);
         var html = '<!doctype html><html lang="vi"><meta charset="utf-8">' +
             '<meta name="viewport" content="width=device-width,initial-scale=1">' +
             '<title>NawStore Locket</title><style>body{font:16px system-ui;margin:0;background:#faf7f0;color:#25241f}' +
@@ -72,7 +73,7 @@
             '<main><h1>NawStore Locket 💛</h1>' +
             '<div class="card"><b>Backend:</b><br><code>' + escapeHtml(BACKEND) + '</code></div>' +
             '<div class="card"><b>Danh mục:</b> ' +
-            (catalogOk ? "Đã áp dụng NawStore (83 mục: 56 hiệu ứng AI + 27 khung/Photobooth)."
+            (catalogOk ? "Đã chạy cấu hình r13 (tổng mục / số frame Huy Hoang): " + escapeHtml(catalogVersion) + ""
                        : "Chưa ghi nhận. Cập nhật module rồi đóng/mở lại Locket.") + '</div>' +
             '<div class="card"><b>Lần xử lý gần nhất:</b><br>' + diagnosticText() + '</div>' +
             '<div class="card">Không cần nhập gì. Backend và app token đã tích hợp sẵn. ' +

@@ -124,13 +124,13 @@ URL_KEYS = ("overlayImageUrl", "overlayImageURL", "imageUrl", "iconUrl")
 ICON_URL_KEYS = ("url", "iconUrl", "remoteImage")
 NAW_DECODER = r"""    function nawX(d) {
         var o = JSON.parse(NAW_TJ), k;
-        for (k in d) if (k !== "u" && k !== "-" && k !== "i") o[k] = d[k];
+        for (k in d) if (k !== "u" && k !== "-" && k !== "i" && k !== "a") o[k] = d[k];
         (d["-"] || []).forEach(function (key) { delete o[key]; });
         var u = NAW_B + d.u + ".png";
         o.uid = o.id;
         o.captureButtonColors = o.colors;
         o.icon = Object.assign({}, d.i || NAW_ICON, { url: u, iconUrl: u, remoteImage: u });
-        ["overlayImageUrl", "overlayImageURL", "imageUrl"].forEach(function (key) { if (key in o) o[key] = u; });
+        ["overlayImageUrl", "overlayImageURL", "imageUrl"].forEach(function (key) { if (key in o) o[key] = d.a && key !== "imageUrl" ? NAW_B + d.a + ".png" : u; });
         o.iconUrl = u;
         return o;
     }"""
@@ -141,12 +141,15 @@ def _strip(f):
     u = f["icon"]["url"]
     assert u.startswith(BASE) and u.endswith(".png"), f["id"]
     assert all(f["icon"].get(k) == u for k in ICON_URL_KEYS), f["id"]
-    assert all(f.get(k, u) == u for k in URL_KEYS) and "iconUrl" in f, f["id"]
+    assert all(f.get(k, u) == u for k in ("imageUrl", "iconUrl")) and "iconUrl" in f, f["id"]
+    overlay = f.get("overlayImageUrl", f.get("overlayImageURL", u))
+    assert overlay.startswith(BASE) and overlay.endswith(".png"), f["id"]
+    assert all(f.get(k, overlay) == overlay for k in ("overlayImageUrl", "overlayImageURL")), f["id"]
     assert f.get("uid") == f["id"] and f.get("captureButtonColors") == f.get("colors"), f["id"]
     icon = {k: v for k, v in f["icon"].items() if k not in ICON_URL_KEYS}
     for k in URL_KEYS + ("uid", "captureButtonColors", "icon"):
         f.pop(k, None)
-    return f, icon, u[len(BASE):-4]
+    return f, icon, u[len(BASE):-4], overlay[len(BASE):-4]
 
 
 def _encode_filters(filters):
@@ -155,7 +158,7 @@ def _encode_filters(filters):
     stripped = [_strip(f) for f in filters]
     from collections import Counter
     votes = Counter()
-    for f, _icon, _u in stripped:
+    for f, _icon, _u, _a in stripped:
         for k, v in f.items():
             votes[(k, json.dumps(v, sort_keys=True, ensure_ascii=False))] += 1
     template = {}
@@ -166,10 +169,10 @@ def _encode_filters(filters):
     template["captureButtonColors"] = []
     for k in ("overlayImageUrl", "overlayImageURL", "imageUrl"):
         template[k] = ""
-    icon_votes = Counter(json.dumps(i, sort_keys=True, ensure_ascii=False) for _f, i, _u in stripped)
+    icon_votes = Counter(json.dumps(i, sort_keys=True, ensure_ascii=False) for _f, i, _u, _a in stripped)
     base_icon = json.loads(icon_votes.most_common(1)[0][0])
     rows = []
-    for orig, (f, icon, u) in zip(filters, stripped):
+    for orig, (f, icon, u, a) in zip(filters, stripped):
         d = {k: v for k, v in f.items() if k not in template or template[k] != v}
         missing = [k for k in template if k not in orig and k != "iconUrl"]
         if missing:
@@ -177,6 +180,8 @@ def _encode_filters(filters):
         if icon != base_icon:
             d["i"] = icon
         d["u"] = u
+        if a != u:
+            d["a"] = a
         rows.append(d)
         assert _decode(d, template, base_icon) == orig, orig["id"]
     return template, base_icon, rows
@@ -184,7 +189,7 @@ def _encode_filters(filters):
 
 def _decode(d, template, base_icon):
     o = copy.deepcopy(template)
-    o.update({k: v for k, v in d.items() if k not in ("u", "-", "i")})
+    o.update({k: v for k, v in d.items() if k not in ("u", "-", "i", "a")})
     for k in d.get("-", []):
         o.pop(k, None)
     u = BASE + d["u"] + ".png"
@@ -193,7 +198,7 @@ def _decode(d, template, base_icon):
     o["icon"] = dict(d.get("i", base_icon), url=u, iconUrl=u, remoteImage=u)
     for k in ("overlayImageUrl", "overlayImageURL", "imageUrl"):
         if k in o:
-            o[k] = u
+            o[k] = BASE + d["a"] + ".png" if "a" in d and k != "imageUrl" else u
     o["iconUrl"] = u
     return o
 
@@ -327,7 +332,7 @@ def _icons_and_groups(cat: dict, presets: dict) -> None:
             f["icon"].update({"url": url, "iconUrl": url, "remoteImage": url})
         for k in ("overlayImageUrl", "overlayImageURL", "imageUrl", "iconUrl"):
             if k in f or k == "iconUrl":
-                f[k] = url
+                f[k] = BASE + Path(preset["asset"]).name if preset and k in ("overlayImageUrl", "overlayImageURL") else url
     seen, groups = set(), []
     for g in cat["groups"]:
         known = {f["id"] for f in cat["filters"]}
@@ -340,6 +345,28 @@ def _icons_and_groups(cat: dict, presets: dict) -> None:
                 g[k] = list(ids)
         groups.append(g)
     cat["groups"] = groups
+
+
+def _prioritize_huyhoang(cat: dict, presets: dict) -> None:
+    members = [f["id"] for f in cat["filters"] if f["id"].startswith("cf_huyhoang_") and f["id"] in presets["presets"]]
+    ids = set(members)
+    template = next((g for g in cat["groups"] if g["id"] == "group_photobooth"), None)
+    if not template or not ids:
+        return
+    groups = [g for g in cat["groups"] if not g["id"].startswith("group_huyhoang_")]
+    for g in groups:
+        for k in ("filterIds", "filter_ids"):
+            if k in g:
+                g[k] = [x for x in g[k] if x not in ids]
+    featured = []
+    for n, title in ((4, "PhotoBooth Huy Hoang · 4 ảnh"), (1, "Khung Huy Hoang · 1 ảnh")):
+        selected = [x for x in members if len(presets["presets"][x]["slots"]) == n]
+        if selected:
+            g = copy.deepcopy(template)
+            g.update({"id": f"group_huyhoang_{n}", "title": {"en": title, "vi": title}, "filterIds": selected, "filter_ids": selected})
+            featured.append(g)
+    cat["groups"] = groups[:1] + featured + groups[1:]
+    cat["pickerIds"] = [x for g in featured for x in g["filterIds"]] + [x for x in cat["pickerIds"] if x not in ids]
 
 
 def main() -> None:
@@ -439,6 +466,7 @@ def main() -> None:
     new = list(dict.fromkeys(new))
     cat["pickerIds"] = new + [p for p in cat["pickerIds"] if p not in new and p not in HIDDEN]
     _icons_and_groups(cat, presets)
+    _prioritize_huyhoang(cat, presets)
     CATALOG.write_text(json.dumps(cat, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
     cfg = CONFIG.read_text(encoding="utf-8")
