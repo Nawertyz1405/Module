@@ -1,7 +1,7 @@
 {
-  "total": 298,
+  "total": 300,
   "counts": {
-    "already_transparent": 297,
+    "already_transparent": 299,
     "repaired": 0,
     "review": 1,
     "error": 0
@@ -2098,6 +2098,24 @@
       ]
     },
     {
+      "id": "nws_c_tet_chuc",
+      "asset": "assets/filters/7fd3f8eb889a2049d7e6e48bd546dccacaebfe7754213248360ea562a28d69b3.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            50,
+            40,
+            590,
+            920
+          ],
+          "status": "already_transparent",
+          "alpha_before": 1.0,
+          "alpha_after": 1.0
+        }
+      ]
+    },
+    {
       "id": "nws_c_tet_dinhmui",
       "asset": "assets/filters/691aedfbb1ad6224dacb515a7b7f2718b9a1239a023cb92f8a79e1eed3a576ea.png",
       "status": "already_transparent",
@@ -2156,6 +2174,24 @@
       ]
     },
     {
+      "id": "nws_c_tet_giausang",
+      "asset": "assets/filters/0ec9534c16a5888381d8f42700792377557c0c76dde7ca5d504ca4ea16a5c18c.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            0,
+            0,
+            1000,
+            1000
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.6316,
+          "alpha_after": 0.6316
+        }
+      ]
+    },
+    {
       "id": "nws_c_tet_goat",
       "asset": "assets/filters/9c055df85659f62e8d44a902de2d8afe7f828fcf8d853c416fce461d65e8ef22.png",
       "status": "already_transparent",
@@ -2192,6 +2228,53 @@
           "status": "already_transparent",
           "alpha_before": 0.8369,
           "alpha_after": 0.8369
+        }
+      ]
+    },
+    {
+      "id": "nws_c_tet_happy",
+      "asset": "assets/filters/3561603b0514e2068fe8a753e6550452c2a7f6a45febdfa89097341560fe9dd0.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            445,
+            0,
+            555,
+            485
+          ],
+          "status": "already_transparent",
+          "alpha_before": 1.0,
+          "alpha_after": 1.0
+        },
+        {
+          "slot": [
+            445,
+            515,
+            555,
+            485
+          ],
+          "status": "already_transparent",
+          "alpha_before": 1.0,
+          "alpha_after": 1.0
+        }
+      ]
+    },
+    {
+      "id": "nws_c_tet_hoiuc",
+      "asset": "assets/filters/811e8a2278373a7e68ab86674f35c02648b55f596e32585b7a09059f2565747a.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            130,
+            230,
+            740,
+            720
+          ],
+          "status": "already_transparent",
+          "alpha_before": 1.0,
+          "alpha_after": 1.0
         }
       ]
     },
@@ -2235,6 +2318,24 @@
             330,
             720,
             760
+          ],
+          "status": "already_transparent",
+          "alpha_before": 1.0,
+          "alpha_after": 1.0
+        }
+      ]
+    },
+    {
+      "id": "nws_c_tet_oantuxi",
+      "asset": "assets/filters/056e83f651eacb8df837dea6c9f5dd89686da5173f7f5b38df6a50e0c52e121d.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            56,
+            110,
+            888,
+            610
           ],
           "status": "already_transparent",
           "alpha_before": 1.0,
@@ -2326,6 +2427,24 @@
           "status": "already_transparent",
           "alpha_before": 0.952,
           "alpha_after": 0.952
+        }
+      ]
+    },
+    {
+      "id": "nws_c_tet_zo",
+      "asset": "assets/filters/23e5609e0b2aecf7b7998a8db6b04552714675a30e886e2cc8e6c33b3659cfbc.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            440,
+            0,
+            560,
+            1000
+          ],
+          "status": "already_transparent",
+          "alpha_before": 1.0,
+          "alpha_after": 1.0
         }
       ]
     },
@@ -2496,78 +2615,6 @@
             990,
             440,
             350
-          ],
-          "status": "already_transparent",
-          "alpha_before": 1.0,
-          "alpha_after": 1.0
-        }
-      ]
-    },
-    {
-      "id": "nws_c_xua_chuc",
-      "asset": "assets/filters/24b1c1f4165ac3b4eac70bce9440991a84a220057f197d2e375f5489a5759434.png",
-      "status": "already_transparent",
-      "slots": [
-        {
-          "slot": [
-            50,
-            40,
-            590,
-            920
-          ],
-          "status": "already_transparent",
-          "alpha_before": 1.0,
-          "alpha_after": 1.0
-        }
-      ]
-    },
-    {
-      "id": "nws_c_xua_hoiuc",
-      "asset": "assets/filters/586f43847d48e8c337bda969b35d7d8b36958b616e9bd12ded427c5be20d1806.png",
-      "status": "already_transparent",
-      "slots": [
-        {
-          "slot": [
-            130,
-            230,
-            740,
-            720
-          ],
-          "status": "already_transparent",
-          "alpha_before": 1.0,
-          "alpha_after": 1.0
-        }
-      ]
-    },
-    {
-      "id": "nws_c_xua_oantuxi",
-      "asset": "assets/filters/3f5fcf880bf289a1c085122d4c88efc1f74f0fceebbc2eaabd5c89fddd9a3ae9.png",
-      "status": "already_transparent",
-      "slots": [
-        {
-          "slot": [
-            56,
-            110,
-            888,
-            610
-          ],
-          "status": "already_transparent",
-          "alpha_before": 1.0,
-          "alpha_after": 1.0
-        }
-      ]
-    },
-    {
-      "id": "nws_c_xua_zo",
-      "asset": "assets/filters/4d3970f25b20ad3fda7290375daf0d2925ca61a3fac57fba5ad330a8d7a427de.png",
-      "status": "already_transparent",
-      "slots": [
-        {
-          "slot": [
-            440,
-            0,
-            560,
-            1000
           ],
           "status": "already_transparent",
           "alpha_before": 1.0,

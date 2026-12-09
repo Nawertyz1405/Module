@@ -200,3 +200,12 @@ Khoá mềm trên máy: script `nawstore-user.js` đọc username của chính t
 | Hồi Ức Xưa: 1900 hồi đó (vải hoa), Sức khoẻ dồi dào (caro uốn), Oẳn tù xì, Một hai ba zô | PASS (test ghép cục bộ) | tools/naw_tet2.py |
 | Ghép thật trên Render cho 8 khung mới | PASS 8/8 | POST /v1/images/compose 200, đúng kích thước, mỗi ô khớp ảnh nguồn theo thứ tự |
 | Trên iPhone | NOT TESTED | |
+
+## r24 — BST Tết Đinh Mùi đủ bộ (16 khung)
+
+| Hạng mục | Kết quả | Bằng chứng |
+|---|---|---|
+| Gộp 4 khung "Hồi Ức Xưa" vào BST Tết (id mới nws_c_tet_*), bỏ nhóm riêng; thêm "Háp pi liu dia" (poster chữ, 2 ảnh) và "Giàu sang sung túc" (phủ toàn ảnh, cỏ + bò thiền) | PASS (test ghép cục bộ) | tools/naw_tet2.py |
+| sync_catalog xoá preset nws_c_* không còn trong code | PASS | tools/sync_catalog.py |
+| Ghép thật trên Render cho 6 khung đổi id/mới | xem dưới | |
+| Trên iPhone | NOT TESTED | |

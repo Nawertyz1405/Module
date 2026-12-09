@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from naw_noel2 import NOEL2, noel_navy as noel_navy2
 from naw_vip import GROUP as VIP_GROUP, VIP
-from naw_tet2 import TET2, XUA, XUA_GROUP
+from naw_tet2 import TET2
 
 SANS = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 SANS_REG = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
@@ -583,7 +583,6 @@ COLLECTIONS = [
         ("lixi", "Lì Xì May Mắn", ["#D21822", "#FAC85A"], tet_lixi),
         ("firecracker", "Pháo Hồng Đón Tết", ["#BE181E", "#FAE8C8"], tet_firecracker),
     ]),
-    (XUA_GROUP[0], XUA_GROUP[1], "xua", XUA),
     ("group_le_lat", "Lễ lạt đó đó 🎉", "le", [
         ("teacher", "Tri Ân Thầy Cô 20/11", ["#224836", "#FAE68C"], le_teacher),
         ("women", "Ngày Của Nàng 8/3", ["#D23C6E", "#FFAAC8"], le_women),

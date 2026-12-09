@@ -57,14 +57,14 @@ def test_every_nawstore_preset_composes_real_pixels():
     pres = json.load(open("assets/filters/render-presets.json"))["presets"]
     ids = [k for k in pres if k.startswith("nws_")]
     assert len([k for k in ids if not k.startswith(("nws_sk_", "nws_c_"))]) == 192  # 27 hand-drawn + 165 theme designs
-    assert len([k for k in ids if k.startswith("nws_c_")]) == 49  # Locket Gold by Naw collections + Ngoại lệ
+    assert len([k for k in ids if k.startswith("nws_c_")]) == 51  # Locket Gold by Naw collections + Ngoại lệ
     for pid in ids:
         out, mime, meta = compose_images([_img((20, 40, 230))], pid)
         assert meta["slotCount"] == len(pres[pid]["slots"]), pid
         with Image.open(io.BytesIO(out)) as im:
             rgb = im.convert("RGB")
             assert rgb.size == tuple(pres[pid]["size"]), pid
-            if pid.startswith("nws_sk_"):
+            if pid.startswith("nws_sk_") or pres[pid]["slots"] == [[0, 0] + pres[pid]["size"]]:
                 # quick sticker: photo fills the canvas, the sticker sits on top of it
                 assert rgb.getpixel((5, 5))[2] > 180 and rgb.getpixel((5, 5))[0] < 80, pid
                 assert any(not (c[2] > 180 and c[0] < 80) for c in rgb.resize((40, 40)).getdata()), pid

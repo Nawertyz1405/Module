@@ -473,3 +473,121 @@ XUA = [
     ("oantuxi", "Oẳn tù xì", ["#922426", "#FAF6EC"], xua_oantuxi),
     ("zo", "Một hai ba zô", ["#E8A050", "#2C6E78"], xua_zo),
 ]
+
+
+# ------------------------------------------------------------- more Tết fun
+def band(img, box, color, seed):
+    b = textured((box[2] - box[0], box[3] - box[1]), color, seed, 0.08, 1.2, 0.6)
+    img.alpha_composite(grunge(b, seed + 1, 0.15), box[:2])
+
+
+def fit_text(d, text, font_path, box, weight=None, max_size=200):
+    """Largest font size whose text fits inside the box."""
+    w, h = box[2] - box[0], box[3] - box[1]
+    size = max_size
+    while size > 10:
+        f = F(font_path, size, weight)
+        l, t, r, b = d.textbbox((0, 0), text, font=f)
+        if r - l <= w and b - t <= h:
+            return f
+        size -= 2
+    return F(font_path, size, weight)
+
+
+def tet_happy():
+    """Retro type poster 'Tết này anh không thèm đốt pháo…' with two photos on the right."""
+    W, H = 1000, 1000
+    img = textured((W, H), (214, 180, 120), 441, 0.1, 2, 1.2)
+    sl = [[445, 0, 555, 485], [445, 515, 555, 485]]
+    rows = [
+        ((40, 200, 410, 300), (90, 160, 160), "TẾT NÀY", ANTON, (236, 184, 100), None),
+        ((40, 300, 410, 390), (130, 80, 50), "ANH KHÔNG THÈM", ANTON, (200, 50, 60), None),
+        ((40, 390, 410, 470), (170, 210, 200), "ĐỐT PHÁO", ANTON, (236, 204, 170), None),
+        ((40, 470, 410, 560), (232, 130, 50), "Vì cái miệng em", PLAYFAIR_IT, (120, 170, 150), None),
+        ((40, 560, 410, 690), (236, 150, 110), "ĐÃ ĐỦ", ANTON, (100, 140, 100), None),
+        ((40, 690, 410, 800), (240, 170, 50), "ỒN ÀO", ANTON, (246, 232, 200), None),
+    ]
+    d = ImageDraw.Draw(img)
+    d.rectangle((26, 186, 424, 814), fill=(226, 196, 140, 255))
+    for i, (box, bg, text, font, fg, _w) in enumerate(rows):
+        band(img, box, bg, 450 + i)
+        d = ImageDraw.Draw(img)
+        pad = (box[0] + 14, box[1] + 8, box[2] - 14, box[3] - 8)
+        fnt = fit_text(d, text, font, pad)
+        cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
+        retro_text(img, (cx, cy), text, fnt, fg, ((70, 40, 30),), 3)
+    d = ImageDraw.Draw(img)
+    d.rectangle((445, 485, 1000, 515), fill=(220, 186, 126, 255))
+    sign(img, (225, 960), (110, 70, 40, 255), 15)
+    window(img, rects(sl))
+    return "photobooth", (W, H), sl, img
+
+
+def meditating_cow(size):
+    """Cartoon cow sitting cross-legged, palms up: drawn from simple shapes."""
+    W, H = 400, 420
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    white, brown, pink, line = (250, 248, 244, 255), (150, 84, 44, 255), (236, 170, 170, 255), (80, 50, 30, 255)
+    d.ellipse((60, 300, 340, 410), fill=white, outline=line, width=4)  # crossed legs
+    d.arc((90, 320, 210, 400), 200, 340, fill=line, width=4)
+    d.arc((190, 320, 310, 400), 200, 340, fill=line, width=4)
+    d.rounded_rectangle((120, 150, 280, 350), 60, fill=white, outline=line, width=4)  # body
+    d.ellipse((130, 170, 190, 240), fill=brown)
+    d.ellipse((220, 250, 270, 300), fill=brown)
+    for s in (-1, 1):  # arms resting on knees, palms up
+        x0 = 200 + s * 80
+        d.line((x0, 190, x0 + s * 70, 300), fill=line, width=26)
+        d.line((x0, 190, x0 + s * 70, 300), fill=white, width=18)
+        d.ellipse((x0 + s * 70 - 18, 292, x0 + s * 70 + 18, 318), fill=white, outline=line, width=4)
+    d.ellipse((140, 30, 260, 170), fill=white, outline=line, width=4)  # head
+    d.ellipse((150, 40, 200, 100), fill=brown)
+    for s in (-1, 1):
+        d.ellipse((200 + s * 85 - 34, 70, 200 + s * 85 + 34, 100), fill=brown, outline=line, width=3)  # ears
+        d.arc((200 + s * 40 - 22, 8, 200 + s * 40 + 22, 52), 180 if s < 0 else 270, 270 if s < 0 else 360, fill=(230, 220, 200, 255), width=8)
+        d.line((200 + s * 22, 98, 200 + s * 38, 98), fill=line, width=4)  # calm closed eyes
+    d.ellipse((165, 120, 235, 165), fill=pink, outline=line, width=3)
+    d.ellipse((185, 135, 193, 145), fill=line)
+    d.ellipse((207, 135, 215, 145), fill=line)
+    return im.resize(size, Image.LANCZOS)
+
+
+def tet_giausang():
+    """'Giàu sang sung túc ập đến với tôi': full-photo overlay with grass hills and a zen cow."""
+    W, H = 1000, 1000
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+    sl = [[0, 0, W, H]]
+    window(img, rects(sl))
+    grass = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(grass)
+    pts = [(x, 790 + 22 * math.sin(x / 160) + 10 * math.sin(x / 47)) for x in range(0, W + 1, 5)]
+    gd.polygon(pts + [(W, H), (0, H)], fill=(110, 190, 40, 255))
+    arr = np.asarray(grass).astype(np.float32)
+    yy = np.mgrid[0:H, 0:W][0].astype(np.float32)
+    shade = 1.15 - 0.35 * np.clip((yy - 780) / 220, 0, 1)
+    arr[..., :3] *= shade[..., None]
+    grass = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
+    img.alpha_composite(grass)
+    paste_shadowed(img, meditating_cow((300, 315)), (350, 600), (0, 8), 10, 0.4)
+    for txt, y, size in (("GIÀU SANG", 150, 140), ("SUNG TÚC", 290, 140)):
+        m = text_layer(img.size, (W / 2, y), txt, F(ANTON, size))
+        drop_shadow(img, m, (0, 4), 8, 0.7)
+        white = Image.new("RGBA", img.size, (250, 250, 250, 255))
+        white.putalpha(m)
+        img.alpha_composite(white)
+    d = ImageDraw.Draw(img)
+    d.text((320, 385), "ập đến với tôi", font=F(PLAYFAIR_IT, 32), fill=(250, 250, 250, 255), anchor="lm",
+           stroke_width=2, stroke_fill=(0, 0, 0, 160))
+    d.text((W / 2, 960), "xin cảm ơn", font=F(PLAYFAIR_IT, 36), fill=(250, 250, 250, 255), anchor="mm")
+    sign(img, (W - 30, H - 16), (240, 250, 230, 230), 13, "rm")
+    return "frame", (W, H), sl, img
+
+
+TET2 = TET2 + [
+    ("chuc", "Xuân Phúc Lộc Đầy Nhà", ["#2864C8", "#6E3C8C"], xua_chuc),
+    ("hoiuc", "Một ngàn chín trăm hồi đó", ["#C81C24", "#E8AA32"], xua_hoiuc),
+    ("oantuxi", "Oẳn tù xì", ["#922426", "#FAF6EC"], xua_oantuxi),
+    ("zo", "Một hai ba zô", ["#E8A050", "#2C6E78"], xua_zo),
+    ("happy", "Háp pi liu dia", ["#D6B478", "#5AA0A0"], tet_happy),
+    ("giausang", "Giàu sang sung túc", ["#6EBE28", "#111111"], tet_giausang),
+]

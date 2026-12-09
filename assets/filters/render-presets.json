@@ -7003,25 +7003,9 @@
         ]
       ]
     },
-    "nws_c_xua_hoiuc": {
+    "nws_c_tet_chuc": {
       "kind": "frame",
-      "asset": "assets/filters/586f43847d48e8c337bda969b35d7d8b36958b616e9bd12ded427c5be20d1806.png",
-      "size": [
-        1000,
-        1000
-      ],
-      "slots": [
-        [
-          130,
-          230,
-          740,
-          720
-        ]
-      ]
-    },
-    "nws_c_xua_chuc": {
-      "kind": "frame",
-      "asset": "assets/filters/24b1c1f4165ac3b4eac70bce9440991a84a220057f197d2e375f5489a5759434.png",
+      "asset": "assets/filters/7fd3f8eb889a2049d7e6e48bd546dccacaebfe7754213248360ea562a28d69b3.png",
       "size": [
         1000,
         1000
@@ -7035,9 +7019,25 @@
         ]
       ]
     },
-    "nws_c_xua_oantuxi": {
+    "nws_c_tet_hoiuc": {
       "kind": "frame",
-      "asset": "assets/filters/3f5fcf880bf289a1c085122d4c88efc1f74f0fceebbc2eaabd5c89fddd9a3ae9.png",
+      "asset": "assets/filters/811e8a2278373a7e68ab86674f35c02648b55f596e32585b7a09059f2565747a.png",
+      "size": [
+        1000,
+        1000
+      ],
+      "slots": [
+        [
+          130,
+          230,
+          740,
+          720
+        ]
+      ]
+    },
+    "nws_c_tet_oantuxi": {
+      "kind": "frame",
+      "asset": "assets/filters/056e83f651eacb8df837dea6c9f5dd89686da5173f7f5b38df6a50e0c52e121d.png",
       "size": [
         1000,
         1000
@@ -7051,9 +7051,9 @@
         ]
       ]
     },
-    "nws_c_xua_zo": {
+    "nws_c_tet_zo": {
       "kind": "frame",
-      "asset": "assets/filters/4d3970f25b20ad3fda7290375daf0d2925ca61a3fac57fba5ad330a8d7a427de.png",
+      "asset": "assets/filters/23e5609e0b2aecf7b7998a8db6b04552714675a30e886e2cc8e6c33b3659cfbc.png",
       "size": [
         1000,
         1000
@@ -7063,6 +7063,44 @@
           440,
           0,
           560,
+          1000
+        ]
+      ]
+    },
+    "nws_c_tet_happy": {
+      "kind": "photobooth",
+      "asset": "assets/filters/3561603b0514e2068fe8a753e6550452c2a7f6a45febdfa89097341560fe9dd0.png",
+      "size": [
+        1000,
+        1000
+      ],
+      "slots": [
+        [
+          445,
+          0,
+          555,
+          485
+        ],
+        [
+          445,
+          515,
+          555,
+          485
+        ]
+      ]
+    },
+    "nws_c_tet_giausang": {
+      "kind": "frame",
+      "asset": "assets/filters/0ec9534c16a5888381d8f42700792377557c0c76dde7ca5d504ca4ea16a5c18c.png",
+      "size": [
+        1000,
+        1000
+      ],
+      "slots": [
+        [
+          0,
+          0,
+          1000,
           1000
         ]
       ]
