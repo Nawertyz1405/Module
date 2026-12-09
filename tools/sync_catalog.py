@@ -485,6 +485,8 @@ def main() -> None:
         else:
             cat["filters"].append(e)
         frame_ids["sticker" if fid in STICKER_DESIGNS else "collection" if fid in COLLECTION_DESIGNS else kind].append(fid)
+    from frame_alpha import normalize_catalog
+    normalize_catalog(ROOT, presets)
     PRESETS.write_text(json.dumps(presets, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     for g in cat["groups"]:
         add = frame_ids["photobooth"] if g["id"] == "group_photobooth" else frame_ids["frame"] if g["id"] == "group_frames" else []
