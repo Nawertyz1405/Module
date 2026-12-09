@@ -6,11 +6,17 @@
 # Scripts and assets are served from https://github.com/nguyenngan1405/Locket-Gold
 # Enable only ONE Locket module at a time and turn on HTTPS Decryption (MITM) with your CA.
 
+[General]
+# Standalone configuration: use system DNS and direct routing.
+dns-server = system
+ipv6 = true
+
 [Rule]
 # Force HTTPS processing by blocking QUIC/UDP for the Locket hosts.
 AND,((DOMAIN,firebaseremoteconfig.googleapis.com),(PROTOCOL,UDP)),REJECT
 AND,((DOMAIN,api.revenuecat.com),(PROTOCOL,UDP)),REJECT
 # Drop crash/analytics tracking.
+FINAL,DIRECT
 
 [Header Rewrite]
 # Clear conditional-cache validators so refreshed config/receipts are not 304-cached.
