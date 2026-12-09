@@ -43,6 +43,7 @@ CANONICAL_PRESET_IDS = frozenset((
     "nws_frame_lace", "nws_frame_y2k", "nws_frame_floral",
     "nws_pb_scrapbook", "nws_pb_starrainbow", "nws_pb_galaxy",
     "nws_pb_birthday", "nws_pb2_kitty",
+    "nws_pb_teddy", "nws_frame_bunny", "nws_pb2_puppy",
 ))
 ASSET_PATH = re.compile(r"assets/filters/[a-f0-9]{64}\.png\Z")
 MIME_FORMAT = {"image/png": "PNG", "image/jpeg": "JPEG", "image/webp": "WEBP"}

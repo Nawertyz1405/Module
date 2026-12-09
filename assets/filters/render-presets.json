@@ -1050,6 +1050,78 @@
           440
         ]
       ]
+    },
+    "nws_pb_teddy": {
+      "kind": "photobooth",
+      "asset": "assets/filters/b5639b029cf19a16d93bb691c051a6950e91c8193c4f07d32fd4bc676f07a730.png",
+      "size": [
+        1000,
+        1400
+      ],
+      "slots": [
+        [
+          65,
+          250,
+          420,
+          480
+        ],
+        [
+          515,
+          250,
+          420,
+          480
+        ],
+        [
+          65,
+          790,
+          420,
+          480
+        ],
+        [
+          515,
+          790,
+          420,
+          480
+        ]
+      ]
+    },
+    "nws_frame_bunny": {
+      "kind": "frame",
+      "asset": "assets/filters/8474e1f7639afb4ead46a2de27625efcb9dc966d7e7b4488f46b3e6bfc385593.png",
+      "size": [
+        1000,
+        1400
+      ],
+      "slots": [
+        [
+          95,
+          300,
+          810,
+          870
+        ]
+      ]
+    },
+    "nws_pb2_puppy": {
+      "kind": "photobooth",
+      "asset": "assets/filters/b3d561afe6f352ff9f686b8f2bd8e682db73ea92e0f7e2688b3f8e6ed487b55c.png",
+      "size": [
+        1000,
+        1400
+      ],
+      "slots": [
+        [
+          75,
+          250,
+          850,
+          440
+        ],
+        [
+          75,
+          760,
+          850,
+          440
+        ]
+      ]
     }
   },
   "aliases": {

@@ -546,6 +546,90 @@ def birthday_4cut():
     return "photobooth", (W, H), slots, img
 
 
+def _bear(d, cx, cy, s, body=(198, 150, 100, 255), line=(120, 85, 50, 255)):
+    for sx in (-1, 1):
+        d.ellipse((cx + sx * s * .7 - s * .35, cy - s * .95, cx + sx * s * .7 + s * .35, cy - s * .25), fill=body, outline=line, width=3)
+        d.ellipse((cx + sx * s * .7 - s * .16, cy - s * .72, cx + sx * s * .7 + s * .16, cy - s * .42), fill=line)
+    d.ellipse((cx - s, cy - s, cx + s, cy + s), fill=body, outline=line, width=3)
+    d.ellipse((cx - s * .55, cy - s * .05, cx + s * .55, cy + s * .7), fill=(245, 225, 200, 255))
+    for sx in (-1, 1):
+        d.ellipse((cx + sx * s * .38 - s * .1, cy - s * .28, cx + sx * s * .38 + s * .1, cy - s * .08), fill=line)
+    d.ellipse((cx - s * .14, cy + s * .08, cx + s * .14, cy + s * .3), fill=line)
+
+
+def _bunny(d, cx, cy, s, body=(255, 250, 252, 255), line=(190, 150, 170, 255), ear=(255, 205, 220, 255)):
+    for sx in (-1, 1):
+        d.ellipse((cx + sx * s * .42 - s * .22, cy - s * 2.0, cx + sx * s * .42 + s * .22, cy - s * .5), fill=body, outline=line, width=3)
+        d.ellipse((cx + sx * s * .42 - s * .1, cy - s * 1.8, cx + sx * s * .42 + s * .1, cy - s * .7), fill=ear)
+    d.ellipse((cx - s, cy - s, cx + s, cy + s), fill=body, outline=line, width=3)
+    for sx in (-1, 1):
+        d.ellipse((cx + sx * s * .4 - s * .1, cy - s * .2, cx + sx * s * .4 + s * .1, cy), fill=line)
+    d.ellipse((cx - s * .12, cy + s * .05, cx + s * .12, cy + s * .22), fill=(255, 150, 175, 255))
+    for sx in (-1, 1):
+        d.ellipse((cx + sx * s * .55 - s * .16, cy + s * .1, cx + sx * s * .55 + s * .16, cy + s * .34), fill=(255, 200, 210, 150))
+
+
+def _puppy(d, cx, cy, s, body=(240, 220, 195, 255), line=(140, 100, 70, 255), ear=(180, 130, 90, 255)):
+    for sx in (-1, 1):
+        d.ellipse((cx + sx * s * .85 - s * .3, cy - s * .55, cx + sx * s * .85 + s * .3, cy + s * .55), fill=ear, outline=line, width=3)
+    d.ellipse((cx - s, cy - s * .85, cx + s, cy + s), fill=body, outline=line, width=3)
+    for sx in (-1, 1):
+        d.ellipse((cx + sx * s * .38 - s * .11, cy - s * .25, cx + sx * s * .38 + s * .11, cy - s * .02), fill=line)
+    d.ellipse((cx - s * .17, cy + s * .12, cx + s * .17, cy + s * .36), fill=line)
+    d.arc((cx - s * .3, cy + s * .2, cx + s * .3, cy + s * .62), 20, 160, fill=line, width=3)
+
+
+def teddy_4cut():
+    W, H = 1000, 1400
+    slots = [[65, 250, 420, 480], [515, 250, 420, 480], [65, 790, 420, 480], [515, 790, 420, 480]]
+    img = _gradient((W, H), (255, 240, 222), (250, 228, 206))
+    d = ImageDraw.Draw(img, "RGBA")
+    _dots(d, (W, H), 58, (255, 255, 255, 110), 5)
+    _punch(img, slots, radius=20, border=(255, 255, 255, 255), pad=10, shadow=True)
+    d = ImageDraw.Draw(img, "RGBA")
+    _bear(d, 120, 225, 62)
+    _bear(d, W - 120, 225, 62, (225, 180, 140, 255))
+    _bear(d, 120, H - 90, 46, (210, 165, 120, 255))
+    _bear(d, W - 120, H - 90, 46)
+    _text(img, (W / 2, 120), "teddy day", 68, (150, 100, 60, 255), serif=True, stroke=4, stroke_fill=(255, 255, 255, 255))
+    _text(img, (W / 2, H - 70), "NawStore Locket", 30, (160, 115, 75, 255))
+    return "photobooth", (W, H), slots, img
+
+
+def bunny_frame():
+    W, H = 1000, 1400
+    slots = [[95, 300, 810, 870]]
+    img = _gradient((W, H), (255, 240, 246), (240, 246, 255))
+    d = ImageDraw.Draw(img, "RGBA")
+    _dots(d, (W, H), 56, (255, 255, 255, 120), 5)
+    _punch(img, slots, radius=20, border=(255, 255, 255, 255), pad=14, shadow=True)
+    d = ImageDraw.Draw(img, "RGBA")
+    _bunny(d, 180, 320, 70)
+    _bunny(d, W - 180, 320, 70, (255, 248, 240, 255), (180, 160, 190, 255), (210, 220, 255, 255))
+    for cx in (150, W - 150):
+        _bow(d, cx, H - 150, 28, (255, 160, 190, 255))
+    _text(img, (W / 2, 150), "hop hop ♡", 70, (236, 120, 160, 255), serif=True, stroke=4, stroke_fill=(255, 255, 255, 255))
+    _text(img, (W / 2, H - 80), "NawStore Locket", 30, (200, 120, 160, 255))
+    return "frame", (W, H), slots, img
+
+
+def puppy_2cut():
+    W, H = 1000, 1400
+    slots = [[75, 250, 850, 440], [75, 760, 850, 440]]
+    img = _gradient((W, H), (255, 246, 230), (250, 238, 220))
+    d = ImageDraw.Draw(img, "RGBA")
+    _dots(d, (W, H), 58, (255, 255, 255, 110), 5)
+    _punch(img, slots, radius=24, border=(255, 255, 255, 255), pad=12, shadow=True)
+    d = ImageDraw.Draw(img, "RGBA")
+    _puppy(d, 120, 225, 60)
+    _puppy(d, W - 120, 225, 60, (225, 200, 170, 255))
+    for cx in (130, W - 130):
+        d.ellipse((cx - 8, 715, cx + 8, 731), fill=(255, 180, 120, 255))
+    _text(img, (W / 2, 120), "woof ♡ day", 62, (180, 120, 70, 255), serif=True, stroke=4, stroke_fill=(255, 255, 255, 255))
+    _text(img, (W / 2, H - 80), "NawStore Locket", 30, (175, 125, 80, 255))
+    return "photobooth", (W, H), slots, img
+
+
 # id -> (catalog name, colors, sfSymbol, builder)
 DESIGNS = {
     "nws_pb_film_strip": ("Film 4 Cut", ["#18181B", "#F5F0E6"], "film.stack", film_strip),
@@ -563,6 +647,9 @@ DESIGNS = {
     "nws_pb_galaxy": ("Galaxy 4 Cut", ["#221240", "#0C0A24"], "moon.stars", galaxy_4cut),
     "nws_pb_birthday": ("Birthday 4 Cut", ["#FFF4E0", "#FFE4F0"], "gift", birthday_4cut),
     "nws_pb2_kitty": ("Kitty 2 Cut", ["#FFECF4", "#FFE0EC"], "pawprint", kitty_pastel_2cut),
+    "nws_pb_teddy": ("Teddy 4 Cut", ["#FFF0DE", "#FAE4CE"], "pawprint", teddy_4cut),
+    "nws_frame_bunny": ("Khung Thỏ Bông", ["#FFF0F6", "#F0F6FF"], "hare", bunny_frame),
+    "nws_pb2_puppy": ("Puppy 2 Cut", ["#FFF6E6", "#FAEEDC"], "pawprint", puppy_2cut),
     "nws_frame_polaroid": ("Khung Polaroid", ["#FDFBF5", "#F4F0E6"], "photo", polaroid_frame),
     "nws_frame_tet": ("Khung Tết", ["#C81622", "#F0BE3C"], "photo", tet_frame),
     "nws_frame_noel": ("Khung Noel", ["#126038", "#FFFFFF"], "photo", noel_frame),
