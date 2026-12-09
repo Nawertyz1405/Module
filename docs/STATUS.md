@@ -170,3 +170,15 @@ giữ nguyên (Node test so khớp từng mục với catalog.json, giới hạn
 | nws_c_noel_navy: nền xanh hoàng gia, viền kem có bóng, MERRY trong ô, CHRISTMAS chữ vàng, lời chúc tiếng Việt | PASS (test ghép cục bộ) | tools/naw_noel2.py |
 | Ghép thật trên Render (bản r20, viền kem đã thấy trong ảnh trả về) | PASS 1/1 | POST /v1/images/compose 200, 1000x1000, ô ảnh khớp ảnh nguồn |
 | Hiển thị trên iPhone | NOT TESTED | |
+
+## r21 — Khung "Ngoại lệ" chỉ cho @nawertyz và @hiimi (2026-12-10)
+
+Khoá mềm trên máy: script `nawstore-user.js` đọc username của chính tài khoản đang đăng nhập từ phản hồi hồ sơ Locket (chỉ đọc, không sửa phản hồi; uid lấy tạm trong bộ nhớ từ token của chính yêu cầu, token không được lưu/gửi đi), lưu username trên máy. Ai sửa được script vẫn có thể gỡ khoá.
+
+| Hạng mục | Kết quả | Bằng chứng |
+|---|---|---|
+| Khung nws_c_vip_ngoaile (đen-vàng, vương miện, "Ngoại lệ") trong nhóm "Ngoại lệ 👑" | PASS (test ghép cục bộ) | tools/naw_vip.py |
+| Catalog: tài khoản khác thấy ảnh mờ + ổ khoá, tên "🔒 Ngoại lệ"; 2 tài khoản được phép thấy khung thật | PASS (test Node) | tests/node/exclusive.test.mjs |
+| Client: tài khoản khác nhận thẻ "Khung độc quyền", không gọi backend | PASS (test Node) | tests/node/exclusive.test.mjs |
+| Ghép thật trên Render | xem dưới | |
+| Nhận đúng username trên iPhone (endpoint/hình dạng dữ liệu Locket thật) | NOT TESTED | xem trang http://nawstore-locket.invalid/ mục "Tài khoản Locket" |

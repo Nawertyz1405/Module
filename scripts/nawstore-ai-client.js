@@ -12,6 +12,10 @@
     // === NawStore configuration (edit only if you self-host the backend) ===
     var BACKEND_ORIGIN = "https://naw-locket-photobooth.onrender.com";
     var BOOTH_CARDS = "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/booth/";
+    // <nawstore-locked>
+    var NAW_LOCKED = {"nws_c_vip_ngoaile": "fae369910202cbf55a50a8c7a6a59958d2449bd531c8236dbe7f454563ca3397"};
+    var NAW_ALLOWED = ["nawertyz", "hiimi"];
+    // </nawstore-locked>
     var APP_TOKEN = "17S2MZRblQU9OKoCNmNQebBdNwKxEozV";
     var endpointPattern = /^https:\/\/(?:api\.locketcamera\.com|us-central1-locket-4252a\.cloudfunctions\.net)\/generateFilteredImage\/?(?:\?[^#]*)?$/i;
     var imageFields = ["imageUrl", "image_url", "inputUrl", "input_url", "url", "downloadUrl", "download_url"];
@@ -710,6 +714,7 @@
         "cf_huyhoang_photobooth_cute": 4,
         "cf_huyhoang_sinh_nh_t_hello_kitty_ho_i_c": 1,
         "cf_huyhoang_sticker_b_nh_lu_n_minh_tu": 1,
+        "nws_c_vip_ngoaile": 1,
         "nws_c_noel_velvet": 4,
         "nws_c_noel_felt": 3,
         "nws_c_noel_stripes": 1,
@@ -958,6 +963,14 @@
         var selected = readPrompt(body);
         if (!selected.prompt && !selected.presetId) return pass("input", selected.code);
         var composing = !!selected.presetId;
+        if (composing && NAW_LOCKED[selected.presetId]) {
+            var nawUser = "";
+            try { nawUser = String($persistentStore.read("nawstore_username") || "").toLowerCase(); } catch (ignoredUser) {}
+            if (NAW_ALLOWED.indexOf(nawUser) === -1) {
+                diagnostic("result", "locked_frame");
+                return finish(nativeResponse(BOOTH_CARDS + "locked.jpg"));
+            }
+        }
         if (!composing && inputs.imageUrls) return pass("input", "composition_required");
         if (composing && inputs.urls.length > selected.slotCount) return pass("input", "image_count_mismatch");
         // Multi-shot Photobooth: a frame with N slots collects N separate photos.

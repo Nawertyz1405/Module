@@ -76,6 +76,9 @@
             (catalogOk ? "Đã chạy cấu hình r13 (tổng mục / số frame Huy Hoang): " + escapeHtml(catalogVersion) + ""
                        : "Chưa ghi nhận. Cập nhật module rồi đóng/mở lại Locket.") + '</div>' +
             '<div class="card"><b>Lần xử lý gần nhất:</b><br>' + diagnosticText() + '</div>' +
+            '<div class="card"><b>Tài khoản Locket (khung Ngoại lệ):</b><br>' +
+            (read("nawstore_username") ? "@" + escapeHtml(read("nawstore_username")) : "Chưa nhận ra username. Mở Locket, vào trang cá nhân rồi quay lại.") +
+            '<br><small>Chẩn đoán: <code>' + escapeHtml(read("nawstore_user_diag") || "chưa có") + '</code> · username chỉ lưu trên máy này.</small></div>' +
             '<div class="card">Không cần nhập gì. Backend và app token đã tích hợp sẵn. ' +
             'Trang này chỉ hiển thị trạng thái, không lưu khóa, token hay ảnh.</div>' +
             '</main></html>';

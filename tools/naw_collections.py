@@ -10,6 +10,7 @@ import random
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from naw_noel2 import NOEL2, noel_navy as noel_navy2
+from naw_vip import GROUP as VIP_GROUP, VIP
 
 SANS = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 SANS_REG = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
@@ -564,6 +565,7 @@ def quote(i):
 
 
 COLLECTIONS = [
+    (VIP_GROUP[0], VIP_GROUP[1], "vip", VIP),
     ("group_bst_noel", "BST Noel 🎄", "noel", NOEL2 + [
         ("argyle", "Thẻ Thông Noel", ["#165E34", "#D61C24"], noel_argyle),
         ("navy", "Đêm Xanh Giáng Sinh", ["#0E3E86", "#E8D08C"], noel_navy2),

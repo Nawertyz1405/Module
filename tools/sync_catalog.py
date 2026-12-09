@@ -36,6 +36,7 @@ DESIGNS.update(load_custom_frames())
 from quick_stickers import DESIGNS as STICKER_DESIGNS, GROUP as STICKER_GROUP, ICON_SOURCE as STICKER_ART, icon as sticker_icon  # noqa: E402
 DESIGNS.update(STICKER_DESIGNS)
 from naw_collections import DESIGNS as COLLECTION_DESIGNS, GROUPS as COLLECTION_GROUPS  # noqa: E402
+import naw_vip  # noqa: E402
 DESIGNS.update(COLLECTION_DESIGNS)
 
 FILTERS = ROOT / "assets" / "filters"
@@ -355,6 +356,29 @@ def _icons_and_groups(cat: dict, presets: dict) -> None:
     cat["groups"] = groups
 
 
+def _locked_tiles(cat: dict) -> dict:
+    """'Ngoại lệ' frames: a blurred padlock tile per frame (shown to accounts that are
+    not allowed) and the card returned if such an account still shoots with it."""
+    locked = {}
+    for f in cat["filters"]:
+        if not f["id"].startswith("nws_c_vip_"):
+            continue
+        thumb = FILTERS / Path(f["iconUrl"]).name
+        fn = hashlib.sha256(b"nawstore-lock:" + thumb.read_bytes()).hexdigest() + ".png"
+        if not (FILTERS / fn).exists():
+            naw_vip.locked_tile(Image.open(thumb)).save(FILTERS / fn, format="PNG", optimize=True)
+        locked[f["id"]] = fn[:-4]
+    card = ROOT / "assets" / "booth" / "locked.jpg"
+    if not card.exists():
+        naw_vip.locked_card().save(card, format="JPEG", quality=90)
+    return locked
+
+
+def _locked_js(locked: dict) -> str:
+    return ("    var NAW_LOCKED = " + json.dumps(locked) + ";\n"
+            "    var NAW_ALLOWED = " + json.dumps(list(naw_vip.ALLOWED)) + ";")
+
+
 def _prioritize_huyhoang(cat: dict, presets: dict) -> None:
     members = [f["id"] for f in cat["filters"] if f["id"].startswith("cf_huyhoang_") and f["id"] in presets["presets"]]
     ids = set(members)
@@ -499,12 +523,14 @@ def main() -> None:
     cat["pickerIds"] = new + [p for p in cat["pickerIds"] if p not in new and p not in HIDDEN]
     _icons_and_groups(cat, presets)
     _prioritize_huyhoang(cat, presets)
+    locked = _locked_tiles(cat)
     CATALOG.write_text(json.dumps(cat, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
     cfg = CONFIG.read_text(encoding="utf-8")
     cfg = _write_filters(cfg, cat["filters"])
     cfg = _replace_array(cfg, "locketAIGroups", cat["groups"])
     cfg = _replace_array(cfg, "locketAIPickerIds", cat["pickerIds"])
+    cfg = _replace_block(cfg, "nawstore-locked", _locked_js(locked))
     CONFIG.write_text(cfg, encoding="utf-8")
 
     client = CLIENT.read_text(encoding="utf-8")
@@ -513,6 +539,7 @@ def main() -> None:
     client = _replace_block(client, "nawstore-extra-prompts", extra_prompts + ",")
     comps = ",\n".join(f"        {json.dumps(fid)}: {len(presets['presets'][fid]['slots'])}" for fid in DESIGNS)
     client = _replace_block(client, "nawstore-compositions", comps + ",")
+    client = _replace_block(client, "nawstore-locked", _locked_js(locked))
     prompts, aliases = _client_tables(client)
     table = {}
     for f in cat["filters"]:

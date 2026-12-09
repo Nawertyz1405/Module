@@ -6770,6 +6770,22 @@
           430
         ]
       ]
+    },
+    "nws_c_vip_ngoaile": {
+      "kind": "frame",
+      "asset": "assets/filters/91aa9375d9d3927ba0dd2df44496b8b0b7ba2a93660b66263b5bb881d90566b9.png",
+      "size": [
+        1000,
+        1250
+      ],
+      "slots": [
+        [
+          110,
+          220,
+          780,
+          770
+        ]
+      ]
     }
   },
   "aliases": {
