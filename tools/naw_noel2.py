@@ -638,6 +638,41 @@ def noel_merry():
     return "photobooth", (W, H), [sl1, sl2], img
 
 
+def noel_navy():
+    """Royal-blue card: wide photo, MERRY in tiles, CHRISTMAS, Vietnamese wish."""
+    W, H = 1000, 1000
+    img = velvet((W, H), (14, 62, 134), (8, 44, 108), 101, (0.5, 0.4))
+    d = ImageDraw.Draw(img)
+    rng = random.Random(12)
+    for _ in range(46):
+        x, y, r = rng.uniform(0, W), rng.uniform(0, H), rng.uniform(3, 7)
+        if 40 < x < 960 and 40 < y < 760:
+            continue
+        d.polygon([(x, y - r), (x + r * 0.25, y - r * 0.25), (x + r, y), (x + r * 0.25, y + r * 0.25),
+                   (x, y + r), (x - r * 0.25, y + r * 0.25), (x - r, y), (x - r * 0.25, y - r * 0.25)],
+                  fill=(90, 140, 220, 255))
+    sl = [[54, 54, 892, 694]]
+    m = Image.new("L", img.size, 0)
+    ImageDraw.Draw(m).rectangle((50, 50, 950, 752), fill=255)
+    drop_shadow(img, m, (0, 18), 14, 0.55)
+    d = ImageDraw.Draw(img)
+    d.rectangle((50, 50, 950, 752), fill=(236, 230, 214, 255))
+    fnt = F(PLAYFAIR, 66)
+    for i, ch in enumerate("MERRY"):
+        x = 500 + (i - 2) * 58
+        d.rectangle((x - 27, 772, x + 27, 840), fill=(10, 52, 120, 255), outline=(20, 72, 150, 255), width=2)
+        gold_text(img, (x, 806), ch, fnt, "mm", glow=False)
+    lay = Image.new("L", img.size, 0)
+    spaced(ImageDraw.Draw(lay), (500, 882), "CHRISTMAS", F(PLAYFAIR, 58), 255, 16)
+    img.alpha_composite(gold_fill(lay))
+    d = ImageDraw.Draw(img)
+    d.text((500, 935), "Chúc một mùa Giáng sinh an lành và hạnh phúc!",
+           font=F(os.path.join(HERE, "PlayfairDisplay-Italic.ttf"), 24), fill=(232, 224, 200, 255), anchor="mm")
+    sign(img, (500, 974), (150, 180, 230, 230), 15)
+    window(img, [[(x, y), (x + w, y), (x + w, y + h), (x, y + h)] for x, y, w, h in sl])
+    return "frame", (W, H), sl, img
+
+
 NOEL2 = [
     ("velvet", "Mừng Đón Giáng Sinh", ["#960E14", "#F0C878"], noel_velvet),
     ("felt", "Cùng Nhau Đón Noel", ["#B01A22", "#1E5C38"], noel_felt),
