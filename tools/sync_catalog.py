@@ -401,6 +401,32 @@ def _prioritize_huyhoang(cat: dict, presets: dict) -> None:
     cat["pickerIds"] = [x for g in featured for x in g["filterIds"]] + [x for x in cat["pickerIds"] if x not in ids]
 
 
+
+def _group_childhood(cat: dict, presets: dict) -> None:
+    """Group only actual imported childhood frames, without duplicate menu entries."""
+    members = [f["id"] for f in cat["filters"]
+               if f["id"].startswith("cf_tuoi_tho_") and f["id"] in presets["presets"]]
+    ids = set(members)
+    template = next((g for g in cat["groups"] if g["id"] == "group_photobooth"), None)
+    if not members or template is None:
+        return
+    groups = [g for g in cat["groups"] if g["id"] != "group_tuoi_tho"]
+    for g in groups:
+        for k in ("filterIds", "filter_ids"):
+            if k in g:
+                g[k] = [x for x in g[k] if x not in ids]
+    title = "Tuổi thơ ùa về 📺"
+    g = copy.deepcopy(template)
+    g.update({"id": "group_tuoi_tho", "title": {"en": title, "vi": title},
+              "filterIds": members, "filter_ids": members})
+    groups = [x for x in groups if x.get("filterIds")]
+    at = next((i + 1 for i, x in enumerate(groups) if x["id"] == "group_le_lat"), len(groups))
+    groups.insert(at, g)
+    cat["groups"] = groups
+    cat["pickerIds"] = [x for x in cat["pickerIds"] if x not in ids]
+    cat["pickerIds"] = members + cat["pickerIds"]
+
+
 def main() -> None:
     cat = json.loads(CATALOG.read_text(encoding="utf-8"))
     template = next(f for f in cat["filters"] if f["id"] == "stk_golden_hour")
@@ -523,6 +549,7 @@ def main() -> None:
     cat["pickerIds"] = new + [p for p in cat["pickerIds"] if p not in new and p not in HIDDEN]
     _icons_and_groups(cat, presets)
     _prioritize_huyhoang(cat, presets)
+    _group_childhood(cat, presets)
     locked = _locked_tiles(cat)
     CATALOG.write_text(json.dumps(cat, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
