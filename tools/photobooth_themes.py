@@ -85,6 +85,10 @@ THEMES = {
              16, "Merry Christmas", "joy  ·  snow  ·  love", "snowflake", "snow"),
     "film": ("Film Cổ Điển", (26, 24, 22), (16, 15, 14), (245, 238, 225), (250, 170, 60), (240, 232, 214),
              4, "NAWSTORE FILM", "ISO 400  ·  35mm", "film", "film"),
+    "fan": ("Fan Idol · Bias Của Tôi", (58, 20, 104), (196, 60, 160), (255, 236, 252), (255, 196, 236), (255, 255, 255),
+            22, "with my bias", "me  ·  my idol  ·  forever fan", "star.fill", "stars"),
+    "concert": ("Concert Night", (14, 10, 40), (60, 24, 110), (255, 255, 255), (190, 170, 255), (210, 190, 255),
+                16, "CONCERT NIGHT", "★ live  ·  fan meeting  ·  2026 ★", "music.mic", "stars"),
     "gold": ("Gold by Naw", (24, 22, 20), (6, 6, 6), (226, 186, 92), (240, 220, 160), (226, 186, 92),
              2, "Locket Gold", "by Naw", "crown", "gold"),
 }
@@ -145,6 +149,8 @@ STICKERS = {
     "noel": "🎄🎅⛄🎁❄️🦌🍪",
     "film": "🎞️📸🎬⭐",
     "gold": "👑✨💎🥂",
+    "fan": "💜🎤🎫💖⭐🪄💌",
+    "concert": "🎤🎶🎫💜✨🎆🪩",
 }
 _sticker_cache = {}
 
@@ -342,7 +348,7 @@ PLAN = {  # which layouts each theme gets
     "1": list(THEMES),
     "2s": list(THEMES),
     "2v": list(THEMES),
-    "2p": ["korea", "coquette", "y2k", "love"],
+    "2p": ["korea", "coquette", "y2k", "love", "fan"],
     "3r": list(THEMES),
     "3s": list(THEMES),
     "4": list(THEMES),

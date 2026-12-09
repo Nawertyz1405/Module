@@ -56,7 +56,7 @@ def test_every_nawstore_preset_composes_real_pixels():
     import json
     pres = json.load(open("assets/filters/render-presets.json"))["presets"]
     ids = [k for k in pres if k.startswith("nws_")]
-    assert len(ids) == 103  # 27 hand-drawn + 76 theme-library designs
+    assert len(ids) == 116  # 27 hand-drawn + 89 theme-library designs
     for pid in ids:
         out, mime, meta = compose_images([_img((20, 40, 230))], pid)
         assert meta["slotCount"] == len(pres[pid]["slots"]), pid
@@ -96,7 +96,7 @@ def test_three_sources_fill_three_slot_photobooth_in_order():
     pres = json.load(open("assets/filters/render-presets.json"))["presets"]
     colours = [(230, 20, 20), (20, 200, 20), (20, 20, 230)]
     three = [pid for pid, p in pres.items() if len(p["slots"]) == 3]
-    assert len(three) == 30
+    assert len(three) == 34
     for pid in three:
         out, _, meta = compose_images([_img(c) for c in colours], pid)
         assert meta == {"sourceImageCount": 3, "slotCount": 3}, pid

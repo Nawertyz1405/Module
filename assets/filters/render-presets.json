@@ -3178,6 +3178,328 @@
           520
         ]
       ]
+    },
+    "nws_t_fan_1": {
+      "kind": "frame",
+      "asset": "assets/filters/0b96973d3cdb272d4f1f51a0612b089c55be01963d06f2bd51e07edba0005dcc.png",
+      "size": [
+        1000,
+        1300
+      ],
+      "slots": [
+        [
+          80,
+          200,
+          840,
+          960
+        ]
+      ]
+    },
+    "nws_t_concert_1": {
+      "kind": "frame",
+      "asset": "assets/filters/2f27dc5b096d38a43e749e5ed0bf9faac22ef30ecd2f9300729c1017693ffd89.png",
+      "size": [
+        1000,
+        1300
+      ],
+      "slots": [
+        [
+          80,
+          200,
+          840,
+          960
+        ]
+      ]
+    },
+    "nws_t_fan_2s": {
+      "kind": "photobooth",
+      "asset": "assets/filters/4790204c4c51c8ba6758bce9620aefb68a2b4dd2c02bba33870fd50679b74b80.png",
+      "size": [
+        1000,
+        1250
+      ],
+      "slots": [
+        [
+          60,
+          230,
+          425,
+          800
+        ],
+        [
+          515,
+          230,
+          425,
+          800
+        ]
+      ]
+    },
+    "nws_t_concert_2s": {
+      "kind": "photobooth",
+      "asset": "assets/filters/ef9372d462e84568e680be80752ccf53adbe304c0ab708798539429a189ae182.png",
+      "size": [
+        1000,
+        1250
+      ],
+      "slots": [
+        [
+          60,
+          230,
+          425,
+          800
+        ],
+        [
+          515,
+          230,
+          425,
+          800
+        ]
+      ]
+    },
+    "nws_t_fan_2v": {
+      "kind": "photobooth",
+      "asset": "assets/filters/4574fc6b7e4dbd719932c13c5963a1b5eaa36d6beefaad2d69b7be65c8bdf165.png",
+      "size": [
+        1000,
+        1400
+      ],
+      "slots": [
+        [
+          90,
+          215,
+          820,
+          520
+        ],
+        [
+          90,
+          775,
+          820,
+          520
+        ]
+      ]
+    },
+    "nws_t_concert_2v": {
+      "kind": "photobooth",
+      "asset": "assets/filters/a119fa99e86ce894bedffc2007f7bda37910ba7bca9c9f99c8b69e06cfad78d5.png",
+      "size": [
+        1000,
+        1400
+      ],
+      "slots": [
+        [
+          90,
+          215,
+          820,
+          520
+        ],
+        [
+          90,
+          775,
+          820,
+          520
+        ]
+      ]
+    },
+    "nws_t_fan_2p": {
+      "kind": "photobooth",
+      "asset": "assets/filters/4d2f12de04af25228b22b5b2901f2a5f4375aa17d0884bae26313899cb62f099.png",
+      "size": [
+        1000,
+        1400
+      ],
+      "slots": [
+        [
+          90,
+          230,
+          390,
+          500
+        ],
+        [
+          520,
+          560,
+          390,
+          500
+        ]
+      ]
+    },
+    "nws_t_fan_3r": {
+      "kind": "photobooth",
+      "asset": "assets/filters/4950218c9fea37b64718a7f40af66ef2ecd2a14b50f0319e24bb2c3ea444ae3e.png",
+      "size": [
+        1000,
+        1500
+      ],
+      "slots": [
+        [
+          90,
+          210,
+          820,
+          370
+        ],
+        [
+          90,
+          620,
+          820,
+          370
+        ],
+        [
+          90,
+          1030,
+          820,
+          370
+        ]
+      ]
+    },
+    "nws_t_concert_3r": {
+      "kind": "photobooth",
+      "asset": "assets/filters/a3db88190c7e2dc7e20813cc9be672739ca6a100c87b24700f206b2c388f04ab.png",
+      "size": [
+        1000,
+        1500
+      ],
+      "slots": [
+        [
+          90,
+          210,
+          820,
+          370
+        ],
+        [
+          90,
+          620,
+          820,
+          370
+        ],
+        [
+          90,
+          1030,
+          820,
+          370
+        ]
+      ]
+    },
+    "nws_t_fan_3s": {
+      "kind": "photobooth",
+      "asset": "assets/filters/9c205a0ece2358bf13306f525dab30e67ed5359576625135f5956941a042573c.png",
+      "size": [
+        600,
+        1600
+      ],
+      "slots": [
+        [
+          70,
+          150,
+          460,
+          410
+        ],
+        [
+          70,
+          600,
+          460,
+          410
+        ],
+        [
+          70,
+          1050,
+          460,
+          410
+        ]
+      ]
+    },
+    "nws_t_concert_3s": {
+      "kind": "photobooth",
+      "asset": "assets/filters/08e1318967855b341518e8b877f2840dcc3531ef3c07405c6f57e7239eb3630d.png",
+      "size": [
+        600,
+        1600
+      ],
+      "slots": [
+        [
+          70,
+          150,
+          460,
+          410
+        ],
+        [
+          70,
+          600,
+          460,
+          410
+        ],
+        [
+          70,
+          1050,
+          460,
+          410
+        ]
+      ]
+    },
+    "nws_t_fan_4": {
+      "kind": "photobooth",
+      "asset": "assets/filters/07a9434a9b705d797d36c4baf198e0353bf14385b2b7b4ea653d6d08217639ab.png",
+      "size": [
+        1000,
+        1400
+      ],
+      "slots": [
+        [
+          60,
+          230,
+          425,
+          520
+        ],
+        [
+          515,
+          230,
+          425,
+          520
+        ],
+        [
+          60,
+          790,
+          425,
+          520
+        ],
+        [
+          515,
+          790,
+          425,
+          520
+        ]
+      ]
+    },
+    "nws_t_concert_4": {
+      "kind": "photobooth",
+      "asset": "assets/filters/49df498eb581e671065e6c4656a034f65fb979a9ba1af7e6a6ecb0f6da2cf8b0.png",
+      "size": [
+        1000,
+        1400
+      ],
+      "slots": [
+        [
+          60,
+          230,
+          425,
+          520
+        ],
+        [
+          515,
+          230,
+          425,
+          520
+        ],
+        [
+          60,
+          790,
+          425,
+          520
+        ],
+        [
+          515,
+          790,
+          425,
+          520
+        ]
+      ]
     }
   },
   "aliases": {
