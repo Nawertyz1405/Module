@@ -13,7 +13,7 @@
     var BACKEND_ORIGIN = "https://naw-locket-photobooth.onrender.com";
     var BOOTH_CARDS = "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/booth/";
     // <nawstore-locked>
-    var NAW_LOCKED = {"nws_c_vip_ngoaile": "fae369910202cbf55a50a8c7a6a59958d2449bd531c8236dbe7f454563ca3397"};
+    var NAW_LOCKED = {"nws_c_vip_ngoaile": "fae369910202cbf55a50a8c7a6a59958d2449bd531c8236dbe7f454563ca3397", "nws_c_vip_duo": "5dcafccd917f165cdd2ff785eb158b376063ee5fe40e4a3992b84a3789325ffc", "nws_c_vip_trio": "0254a53a0f1b832cb247b85d6e312c8e955e0bb46602fbd46b80395cff14e744", "nws_c_vip_quad": "0b53ee6358c523b482f740dab31e926aee92a817596ff67ec05305228f02dc12", "nws_c_vip_pearl": "1325d6379a97d019214fed23b30a5cf5b18adca8a92f37ae528e416e5c7e22d0", "nws_c_vip_heart": "d22997a6bf1907807dc3880d129347fd3c410619b0cddf8ddba04e63ecfc9dc8"};
     var NAW_ALLOWED = ["nawertyz", "hiimi"];
     // </nawstore-locked>
     var APP_TOKEN = "17S2MZRblQU9OKoCNmNQebBdNwKxEozV";
@@ -715,6 +715,11 @@
         "cf_huyhoang_sinh_nh_t_hello_kitty_ho_i_c": 1,
         "cf_huyhoang_sticker_b_nh_lu_n_minh_tu": 1,
         "nws_c_vip_ngoaile": 1,
+        "nws_c_vip_duo": 2,
+        "nws_c_vip_trio": 3,
+        "nws_c_vip_quad": 4,
+        "nws_c_vip_pearl": 1,
+        "nws_c_vip_heart": 1,
         "nws_c_noel_velvet": 4,
         "nws_c_noel_felt": 3,
         "nws_c_noel_stripes": 1,

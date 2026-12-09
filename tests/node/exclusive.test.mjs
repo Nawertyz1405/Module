@@ -23,10 +23,14 @@ function config(username) {
   return cfg.remote_filters.find((f) => f.id === ID);
 }
 
-test("catalog: one 'Ngoại lệ' frame in its own group", () => {
+test("catalog: 'BST Ngoại lệ' holds the six exclusive frames, all locked for others", () => {
   const g = catalog.groups.find((x) => x.id === "group_ngoai_le");
   assert.ok(g);
-  assert.deepEqual(g.filter_ids || g.filterIds, [ID]);
+  const ids = g.filter_ids || g.filterIds;
+  assert.equal(ids.length, 6);
+  assert.ok(ids.every((x) => x.startsWith("nws_c_vip_")));
+  const cfg = read("scripts/nawstore-config.js");
+  for (const x of ids) assert.ok(cfg.includes(`"${x}": "`), x + " has a padlock tile");
   assert.equal(catalog.filters.find((f) => f.id === ID).name, "Ngoại lệ");
 });
 

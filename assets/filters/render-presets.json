@@ -6786,6 +6786,122 @@
           770
         ]
       ]
+    },
+    "nws_c_vip_duo": {
+      "kind": "photobooth",
+      "asset": "assets/filters/4429a3c06e4b8812d8692d2400fcf3e5e04e5b07848a438dda3e236a994b039a.png",
+      "size": [
+        1000,
+        1000
+      ],
+      "slots": [
+        [
+          80,
+          200,
+          400,
+          560
+        ],
+        [
+          520,
+          200,
+          400,
+          560
+        ]
+      ]
+    },
+    "nws_c_vip_trio": {
+      "kind": "photobooth",
+      "asset": "assets/filters/ece0f9c7416883358f702abb8285d5f8282baf8a2f5d220d7836474c0bace57a.png",
+      "size": [
+        600,
+        1600
+      ],
+      "slots": [
+        [
+          80,
+          190,
+          440,
+          350
+        ],
+        [
+          80,
+          590,
+          440,
+          350
+        ],
+        [
+          80,
+          990,
+          440,
+          350
+        ]
+      ]
+    },
+    "nws_c_vip_quad": {
+      "kind": "photobooth",
+      "asset": "assets/filters/438e7b08a7e602795cb8d308d45e79311aa8428d668f603c6839eb684b76b755.png",
+      "size": [
+        1000,
+        1250
+      ],
+      "slots": [
+        [
+          110,
+          200,
+          380,
+          380
+        ],
+        [
+          510,
+          200,
+          380,
+          380
+        ],
+        [
+          110,
+          610,
+          380,
+          380
+        ],
+        [
+          510,
+          610,
+          380,
+          380
+        ]
+      ]
+    },
+    "nws_c_vip_pearl": {
+      "kind": "frame",
+      "asset": "assets/filters/745fbf5718919496763d3de4aca468efaa85534908696201a135c776ab872d43.png",
+      "size": [
+        1000,
+        1250
+      ],
+      "slots": [
+        [
+          170,
+          230,
+          660,
+          770
+        ]
+      ]
+    },
+    "nws_c_vip_heart": {
+      "kind": "frame",
+      "asset": "assets/filters/2be942759d635eb7c056d5d22a9a5b9c7fe6256cf141b5e80f0d8c7b5059d2a0.png",
+      "size": [
+        1000,
+        1100
+      ],
+      "slots": [
+        [
+          150,
+          190,
+          700,
+          640
+        ]
+      ]
     }
   },
   "aliases": {

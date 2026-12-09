@@ -57,7 +57,7 @@ def test_every_nawstore_preset_composes_real_pixels():
     pres = json.load(open("assets/filters/render-presets.json"))["presets"]
     ids = [k for k in pres if k.startswith("nws_")]
     assert len([k for k in ids if not k.startswith(("nws_sk_", "nws_c_"))]) == 192  # 27 hand-drawn + 165 theme designs
-    assert len([k for k in ids if k.startswith("nws_c_")]) == 36  # Locket Gold by Naw collections + Ngoại lệ
+    assert len([k for k in ids if k.startswith("nws_c_")]) == 41  # Locket Gold by Naw collections + Ngoại lệ
     for pid in ids:
         out, mime, meta = compose_images([_img((20, 40, 230))], pid)
         assert meta["slotCount"] == len(pres[pid]["slots"]), pid
@@ -102,7 +102,7 @@ def test_three_sources_fill_three_slot_photobooth_in_order():
     pres = json.load(open("assets/filters/render-presets.json"))["presets"]
     colours = [(230, 20, 20), (20, 200, 20), (20, 20, 230)]
     three = [pid for pid, p in pres.items() if len(p["slots"]) == 3]
-    assert len(three) == 63  # 58 + 5 collection designs
+    assert len(three) == 64  # 58 + 6 collection designs
     for pid in three:
         out, _, meta = compose_images([_img(c) for c in colours], pid)
         assert meta == {"sourceImageCount": 3, "slotCount": 3}, pid

@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw, ImageFilter
 from naw_noel2 import F, PLAYFAIR, VIBES, drop_shadow, gold_fill, gold_text, sign, spaced, text_layer, velvet, window
 
 ALLOWED = ("nawertyz", "hiimi")
-GROUP = ("group_ngoai_le", "Ngoại lệ 👑")
+GROUP = ("group_ngoai_le", "BST Ngoại lệ 👑")
 
 
 def crown(d, cx, cy, s, fill):
@@ -66,7 +66,152 @@ def vip_ngoaile():
     return "frame", (W, H), sl, img
 
 
-VIP = [("ngoaile", "Ngoại lệ", ["#0A0A0A", "#D6A650"], vip_ngoaile)]
+# ---------------------------------------------------------------- shared pieces
+def black_bg(size, seed):
+    img = velvet(size, (34, 30, 26), (6, 6, 6), seed, (0.35, 0.25))
+    rng = random.Random(seed)
+    d = ImageDraw.Draw(img)
+    for _ in range(int(size[0] * size[1] / 14000)):
+        x, y, r = rng.uniform(0, size[0]), rng.uniform(0, size[1]), rng.uniform(1, 3)
+        d.ellipse((x - r, y - r, x + r, y + r), fill=(230, 190, 110, rng.randrange(90, 220)))
+    return img
+
+
+def gold_border(img, box, outer=22, gap=6, inner=5):
+    """Double gold rule around a rectangle, with a soft shadow."""
+    x0, y0, x1, y1 = box
+    m = Image.new("L", img.size, 0)
+    d = ImageDraw.Draw(m)
+    d.rectangle((x0 - outer, y0 - outer, x1 + outer, y1 + outer), fill=255)
+    d.rectangle((x0 - outer + inner + 4, y0 - outer + inner + 4, x1 + outer - inner - 4, y1 + outer - inner - 4), fill=0)
+    d.rectangle((x0 - gap - inner, y0 - gap - inner, x1 + gap + inner, y1 + gap + inner), fill=255)
+    d.rectangle((x0 - 2, y0 - 2, x1 + 2, y1 + 2), fill=0)
+    drop_shadow(img, m, (0, 8), 10, 0.55)
+    img.alpha_composite(gold_fill(m, (255, 240, 190), (214, 166, 80), (140, 92, 36)))
+
+
+def header(img, y, size=44):
+    W = img.size[0]
+    ts = 24 if W >= 900 else 17
+    km = Image.new("L", img.size, 0)
+    crown(ImageDraw.Draw(km), W / 2, y, size, 255)
+    img.alpha_composite(gold_fill(km))
+    lay = Image.new("L", img.size, 0)
+    spaced(ImageDraw.Draw(lay), (W / 2, y + size * 1.6), "LOCKET GOLD BY NAW", F(PLAYFAIR, ts), 255, ts * 0.38)
+    img.alpha_composite(gold_fill(lay))
+
+
+def footer(img, y, title_size=130):
+    W = img.size[0]
+    gold_text(img, (W / 2, y), "Ngoại lệ", F(VIBES, title_size))
+    d = ImageDraw.Draw(img)
+    yy = y + title_size * 0.62
+    off, half = (250, 90) if W >= 900 else (190, 60)
+    for sx in (W / 2 - off, W / 2 + off):
+        d.line((sx - half, yy, sx + half, yy), fill=(200, 156, 80, 255), width=2)
+    spaced(d, (W / 2, yy), "EXCLUSIVE", F(PLAYFAIR, 20), (226, 190, 120, 255), 8)
+    sign(img, (W / 2, yy + 38), (200, 160, 96, 230), 15)
+
+
+def rects(slots):
+    return [[(x, y), (x + w, y), (x + w, y + h), (x, y + h)] for x, y, w, h in slots]
+
+
+# ---------------------------------------------------------------- more frames
+def vip_duo():
+    W, H = 1000, 1000
+    img = black_bg((W, H), 701)
+    header(img, 70)
+    sl = [[80, 200, 400, 560], [520, 200, 400, 560]]
+    for x, y, w, h in sl:
+        gold_border(img, (x, y, x + w, y + h), 16, 5, 4)
+    footer(img, 860, 110)
+    window(img, rects(sl))
+    return "photobooth", (W, H), sl, img
+
+
+def vip_trio():
+    W, H = 600, 1600
+    img = black_bg((W, H), 702)
+    header(img, 56, 30)
+    sl = [[80, 190, 440, 350], [80, 590, 440, 350], [80, 990, 440, 350]]
+    for x, y, w, h in sl:
+        gold_border(img, (x, y, x + w, y + h), 14, 5, 3)
+    footer(img, 1450, 96)
+    window(img, rects(sl))
+    return "photobooth", (W, H), sl, img
+
+
+def vip_quad():
+    W, H = 1000, 1250
+    img = black_bg((W, H), 703)
+    header(img, 70)
+    sl = [[110, 200, 380, 380], [510, 200, 380, 380], [110, 610, 380, 380], [510, 610, 380, 380]]
+    gold_border(img, (90, 180, 910, 1010), 18, 5, 4)
+    d = ImageDraw.Draw(img)
+    for x, y, w, h in sl:
+        d.rectangle((x - 3, y - 3, x + w + 3, y + h + 3), outline=(214, 166, 80, 255), width=3)
+    footer(img, 1105, 100)
+    window(img, rects(sl))
+    return "photobooth", (W, H), sl, img
+
+
+def vip_pearl():
+    """Ivory satin with an arched window and gold lettering."""
+    W, H = 1000, 1250
+    img = velvet((W, H), (250, 244, 232), (214, 200, 176), 704, (0.4, 0.3))
+    sl = [[170, 230, 660, 770]]
+    x, y, w, h = sl[0]
+    arch = [(x, y + w / 2)] + [(x + w / 2 - w / 2 * math.cos(t), y + w / 2 - w / 2 * math.sin(t))
+                               for t in [i * math.pi / 60 for i in range(61)]] + [(x + w, y + h), (x, y + h)]
+    m = Image.new("L", img.size, 0)
+    md = ImageDraw.Draw(m)
+    big = [(px + (px - (x + w / 2)) * 0.05, py - 30 if py < y + w / 2 else py + 30 if py >= y + h else py) for px, py in arch]
+    md.polygon([(px + (12 if px > x + w / 2 else -12), py) for px, py in big], fill=255)
+    md.polygon(arch, fill=0)
+    drop_shadow(img, m, (0, 10), 14, 0.35)
+    img.alpha_composite(gold_fill(m, (255, 236, 170), (214, 166, 80), (150, 100, 40)))
+    header(img, 62, 38)
+    gold_text(img, (W / 2, 1120), "Ngoại lệ", F(VIBES, 120), glow=False)
+    sign(img, (W / 2, 1210), (150, 110, 50, 255), 15)
+    window(img, [arch])
+    return "frame", (W, H), sl, img
+
+
+def vip_heart():
+    """Black satin with a heart-shaped window."""
+    W, H = 1000, 1100
+    img = black_bg((W, H), 705)
+    header(img, 70)
+    sl = [[150, 190, 700, 640]]
+    x, y, w, h = sl[0]
+    cx, top = x + w / 2, y + h * 0.28
+    def heart(scale):
+        pts = []
+        for i in range(120):
+            t = i * 2 * math.pi / 120
+            hx = 16 * math.sin(t) ** 3
+            hy = 13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t)
+            pts.append((cx + hx * w / 34 * scale, y + h * 0.40 - hy * h / 34 * scale))
+        return pts
+    m = Image.new("L", img.size, 0)
+    ImageDraw.Draw(m).polygon(heart(1.04), fill=255)
+    ImageDraw.Draw(m).polygon(heart(0.97), fill=0)
+    drop_shadow(img, m, (0, 8), 10, 0.6)
+    img.alpha_composite(gold_fill(m))
+    footer(img, 930, 110)
+    window(img, [heart(0.97)])
+    return "frame", (W, H), sl, img
+
+
+VIP = [
+    ("ngoaile", "Ngoại lệ", ["#0A0A0A", "#D6A650"], vip_ngoaile),
+    ("duo", "Ngoại lệ · Đôi", ["#0A0A0A", "#D6A650"], vip_duo),
+    ("trio", "Ngoại lệ · 3 Tấm", ["#0A0A0A", "#D6A650"], vip_trio),
+    ("quad", "Ngoại lệ · 4 Tấm", ["#0A0A0A", "#D6A650"], vip_quad),
+    ("pearl", "Ngoại lệ · Ngọc Trai", ["#F8F2E6", "#C89A4A"], vip_pearl),
+    ("heart", "Ngoại lệ · Trái Tim", ["#0A0A0A", "#D6A650"], vip_heart),
+]
 
 
 def locked_tile(thumb: Image.Image) -> Image.Image:
