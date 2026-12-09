@@ -1,0 +1,29 @@
+# Render Blueprint for the NawStore Locket backend (free tier).
+# The live service `naw-locket-photobooth` already exists; this documents its
+# configuration. Set GEMINI_API_KEY and APP_ACCESS_TOKEN as secret env vars in
+# the Render dashboard (sync: false keeps them out of git).
+services:
+  - type: web
+    name: naw-locket-photobooth
+    runtime: python
+    region: singapore
+    plan: free
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: APP_ACCESS_TOKEN
+        sync: false
+      - key: GEMINI_IMAGE_MODEL
+        value: gemini-2.5-flash-image
+      - key: PUBLIC_BASE_URL
+        value: https://naw-locket-photobooth.onrender.com
+      - key: IMAGE_TTL_SECONDS
+        value: "900"
+      - key: RATE_LIMIT_PER_MINUTE
+        value: "6"
+      - key: MAX_CONCURRENT
+        value: "2"

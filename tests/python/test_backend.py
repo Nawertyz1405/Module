@@ -1,0 +1,175 @@
+"""Backend contract tests for NawStore Locket.
+
+Network and the Gemini provider are mocked so no key is used and no real
+request is made. These assert the HTTP contract the Shadowrocket client relies
+on: status codes, error codes, output URL shape, and real pixel output.
+"""
+import importlib
+import io
+import os
+
+import pytest
+from fastapi.testclient import TestClient
+from PIL import Image
+
+os.environ.setdefault("GEMINI_API_KEY", "test-key")
+os.environ.setdefault("APP_ACCESS_TOKEN", "test-token-abcdefghijklmnop")
+os.environ.setdefault("DATA_DIR", "/tmp/nawstore-test-generated")
+
+import app as appmod  # noqa: E402
+from backend import net, gemini  # noqa: E402
+
+AUTH = {"Authorization": "Bearer " + os.environ["APP_ACCESS_TOKEN"]}
+IMG = "https://firebasestorage.googleapis.com/v0/b/x/o/photo.jpg?alt=media"
+
+
+def _png_bytes(color=(200, 120, 80), size=(512, 512)):
+    buf = io.BytesIO()
+    Image.new("RGB", size, color).save(buf, format="PNG")
+    return buf.getvalue()
+
+
+def _jpeg_bytes(color=(80, 160, 200), size=(600, 800)):
+    buf = io.BytesIO()
+    Image.new("RGB", size, color).save(buf, format="JPEG")
+    return buf.getvalue()
+
+
+@pytest.fixture
+def client(monkeypatch):
+    def fake_validate(url, hosts, timeout=3):
+        return net.validate_input_url.__wrapped__ if False else _FakeUrl(url)
+
+    class _FakeUrl:
+        def __init__(self, url):
+            self.url, self.host, self.path, self.query, self.addresses = url, "firebasestorage.googleapis.com", "/", "", ("1.1.1.1",)
+
+    monkeypatch.setattr(net, "validate_input_url", lambda url, hosts, timeout=3: _FakeUrl(url))
+    monkeypatch.setattr(net, "download_image", lambda url, **k: (_jpeg_bytes(), "image/jpeg"))
+    monkeypatch.setattr(gemini, "edit_image", lambda *a, **k: (_png_bytes((10, 220, 90)), "image/png"))
+    # Reset shared rate-limit / concurrency state so tests are independent.
+    appmod._times.clear()
+    appmod._in_flight = 0
+    return TestClient(appmod.app)
+
+
+def test_health(client):
+    r = client.get("/health")
+    assert r.status_code == 200
+    body = r.json()
+    assert body["ok"] and body["compositionConfigured"] and body["configured"]
+
+
+def test_edit_happy_path(client):
+    r = client.post("/v1/images/edit", headers=AUTH, json={"imageUrl": IMG, "prompt": "make it a watercolor"})
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert body["expiresInSeconds"] > 0
+    import re
+    m = re.search(r"/images/([A-Za-z0-9_-]{24,128}\.png)$", body["outputUrl"])
+    assert m, body["outputUrl"]
+    # the generated image is served and is a real PNG
+    got = client.get("/images/" + m.group(1))
+    assert got.status_code == 200 and got.headers["content-type"] == "image/png"
+    with Image.open(io.BytesIO(got.content)) as im:
+        assert im.format == "PNG" and im.size[0] > 0
+
+
+def test_edit_requires_auth(monkeypatch, client):
+    r = client.post("/v1/images/edit", json={"imageUrl": IMG, "prompt": "x"})
+    assert r.status_code == 401
+    assert r.json()["error"]["code"] == "unauthorized"
+
+
+def test_edit_invalid_input(client):
+    r = client.post("/v1/images/edit", headers=AUTH, json={"imageUrl": IMG})
+    assert r.status_code == 400 and r.json()["error"]["code"] == "invalid_input"
+
+
+def test_edit_invalid_content_type(client):
+    r = client.post("/v1/images/edit", headers={**AUTH, "Content-Type": "text/plain"}, data="hello")
+    assert r.status_code == 415 and r.json()["error"]["code"] == "invalid_content_type"
+
+
+def test_edit_invalid_json(client):
+    r = client.post("/v1/images/edit", headers={**AUTH, "Content-Type": "application/json"}, data="{bad")
+    assert r.status_code == 400 and r.json()["error"]["code"] == "invalid_json"
+
+
+def test_edit_provider_blocked(client, monkeypatch):
+    def blocked(*a, **k):
+        raise gemini.ProviderError("generation_blocked", "nope")
+    monkeypatch.setattr(gemini, "edit_image", blocked)
+    r = client.post("/v1/images/edit", headers=AUTH, json={"imageUrl": IMG, "prompt": "x"})
+    assert r.status_code == 422 and r.json()["error"]["code"] == "generation_blocked"
+
+
+def test_edit_provider_rate_limited(client, monkeypatch):
+    def limited(*a, **k):
+        raise gemini.ProviderError("provider_rate_limited", "429")
+    monkeypatch.setattr(gemini, "edit_image", limited)
+    r = client.post("/v1/images/edit", headers=AUTH, json={"imageUrl": IMG, "prompt": "x"})
+    assert r.status_code == 429 and r.json()["error"]["code"] == "provider_rate_limited"
+
+
+def test_edit_download_failed(client, monkeypatch):
+    def fail(url, **k):
+        raise net.DownloadError("image_download_failed", "boom")
+    monkeypatch.setattr(net, "download_image", fail)
+    r = client.post("/v1/images/edit", headers=AUTH, json={"imageUrl": IMG, "prompt": "x"})
+    assert r.status_code == 502 and r.json()["error"]["code"] == "image_download_failed"
+
+
+def test_compose_single_source_four_slots(client):
+    r = client.post("/v1/images/compose", headers=AUTH, json={"presetId": "photobooth_4cut", "imageUrl": IMG})
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert body["sourceImageCount"] == 1 and body["slotCount"] == 4
+    import re
+    assert re.search(r"/images/[A-Za-z0-9_-]{24,128}\.png$", body["outputUrl"])
+
+
+def test_compose_four_sources(client):
+    r = client.post("/v1/images/compose", headers=AUTH,
+                    json={"presetId": "photobooth_4cut", "imageUrls": [IMG, IMG, IMG, IMG]})
+    assert r.status_code == 200, r.text
+    assert r.json()["sourceImageCount"] == 4 and r.json()["slotCount"] == 4
+
+
+def test_compose_single_frame(client):
+    r = client.post("/v1/images/compose", headers=AUTH, json={"presetId": "frame_classic_pb", "imageUrl": IMG})
+    assert r.status_code == 200, r.text
+    assert r.json()["slotCount"] == 1
+
+
+def test_compose_alias(client):
+    r = client.post("/v1/images/compose", headers=AUTH, json={"presetId": "pb_strawberry", "imageUrl": IMG})
+    assert r.status_code == 200, r.text
+    assert r.json()["slotCount"] == 4
+
+
+def test_compose_unknown_preset(client):
+    r = client.post("/v1/images/compose", headers=AUTH, json={"presetId": "does_not_exist", "imageUrl": IMG})
+    assert r.status_code == 400 and r.json()["error"]["code"] in ("unknown_preset", "invalid_composition")
+
+
+def test_compose_bad_count(client):
+    r = client.post("/v1/images/compose", headers=AUTH,
+                    json={"presetId": "photobooth_4cut", "imageUrls": [IMG, IMG]})
+    assert r.status_code == 400 and r.json()["error"]["code"] == "invalid_input"
+
+
+def test_compose_both_fields(client):
+    r = client.post("/v1/images/compose", headers=AUTH,
+                    json={"presetId": "photobooth_4cut", "imageUrl": IMG, "imageUrls": [IMG]})
+    assert r.status_code == 400 and r.json()["error"]["code"] == "invalid_input"
+
+
+def test_image_not_found(client):
+    r = client.get("/images/" + "a" * 48 + ".png")
+    assert r.status_code == 404 and r.json()["error"]["code"] == "image_not_found"
+
+
+def test_method_not_allowed(client):
+    r = client.get("/v1/images/edit")
+    assert r.status_code == 405

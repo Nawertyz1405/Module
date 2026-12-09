@@ -1,141 +1,323 @@
-from fastapi import FastAPI, UploadFile, File, HTTPException
-from fastapi.responses import Response, HTMLResponse
-from PIL import Image, ImageOps
+"""NawStore Locket — AI effects, frames and Photobooth backend.
+
+A single FastAPI app (Render start: ``uvicorn app:app``). It implements the
+contract the Shadowrocket client scripts expect:
+
+* ``GET  /health``                  configuration status
+* ``POST /v1/images/edit``          {imageUrl, prompt}  -> Gemini edit
+* ``POST /v1/images/compose``       {presetId, imageUrl|imageUrls} -> Pillow frame/Photobooth
+* ``GET  /images/{name}``           short-lived generated image
+* ``GET  /v1/diagnostics/models``   (auth) list Gemini models the key can use
+
+Secrets come only from the environment. Generated images are random-named and
+expire. Source photos are never written to disk.
+"""
+from __future__ import annotations
+
+import hmac
+import json
+import os
+import re
+import threading
+import time
+from collections import deque
 from io import BytesIO
 
-app = FastAPI(title="Naw PhotoBooth")
-Image.MAX_IMAGE_PIXELS = 16000000
-
-@app.get("/health")
-def health():
-    return {"status":"ok"}
-
-@app.get("/", response_class=HTMLResponse)
-def home():
-    return """<h1>Naw PhotoBooth</h1><p>Choose four images to create a photo grid.</p><form action="/api/photobooth" method="post" enctype="multipart/form-data"><input type="file" name="photos" accept="image/*" multiple required><button>Create</button></form>"""
-
-@app.post("/api/photobooth")
-async def booth(photos: list[UploadFile] = File(...)):
-    if len(photos) != 4:
-        raise HTTPException(400, "Exactly four images required")
-    canvas = Image.new("RGB", (1040,1040), "white")
-    for i, photo in enumerate(photos):
-        data = await photo.read(8000001)
-        if len(data)>8000000:
-            raise HTTPException(413, "Image too large")
-        try:
-            with Image.open(BytesIO(data)) as im:
-                if im.width*im.height>16000000:
-                    raise ValueError("Image too large")
-                tile=ImageOps.fit(ImageOps.exif_transpose(im).convert("RGB"),(490,490))
-                canvas.paste(tile,(20+(i%2)*510,20+(i//2)*510))
-        except Exception:
-            raise HTTPException(400,"Invalid image")
-        finally:
-            await photo.close()
-    out=BytesIO()
-    canvas.save(out,format="JPEG",quality=90)
-    return Response(out.getvalue(),media_type="image/jpeg",headers={"Cache-Control":"no-store"})
-
-
-import os
-import base64
-import json
-import urllib.request
-import urllib.error
-from fastapi import Form
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse, Response, HTMLResponse, PlainTextResponse
+from PIL import Image, ImageOps
 from starlette.concurrency import run_in_threadpool
 
-@app.get("/api/capabilities")
-def capabilities():
-    return {"photobooth": True, "local_filters": ["warm", "mono", "vivid", "soft"], "gemini_configured": bool(os.getenv("GEMINI_API_KEY")), "ai_model_configured": bool(os.getenv("GEMINI_IMAGE_MODEL")), "ai_access_configured": bool(os.getenv("AI_ACCESS_TOKEN")), "ai_ready_for_testing": all(bool(os.getenv(k)) for k in ("GEMINI_API_KEY", "GEMINI_IMAGE_MODEL", "AI_ACCESS_TOKEN")), "locket_integration_verified": False}
+from backend import gemini, net
+from backend.composition import CompositionError, compose_images, validate_composition_request
+from backend.storage import FileImageStore, image_type
 
-@app.post("/api/filter")
-async def filter_image(photo: UploadFile = File(...), preset: str = Form("warm")):
-    from PIL import ImageEnhance, ImageFilter
-    data = await photo.read(8000001)
-    await photo.close()
-    if len(data) > 8000000:
-        raise HTTPException(413, "Image too large")
+MIB = 1024 * 1024
+MAX_PIXELS = 25_000_000
+
+# ----------------------------------------------------------------------- config
+def _int_env(name, default, lo, hi):
+    v = os.getenv(name, "")
+    if not v:
+        return default
     try:
-        with Image.open(BytesIO(data)) as source:
-            if source.width * source.height > 16000000:
-                raise ValueError("Image too large")
-            im = ImageOps.exif_transpose(source).convert("RGB")
-    except Exception:
-        raise HTTPException(400, "Invalid image")
-    if preset == "warm":
-        r,g,b = im.split()
-        im = Image.merge("RGB",(r.point(lambda x:min(255,int(x*1.08))),g,b.point(lambda x:int(x*.92))))
-    elif preset == "mono":
-        im = ImageOps.grayscale(im).convert("RGB")
-    elif preset == "vivid":
-        im = ImageEnhance.Color(im).enhance(1.5)
-    elif preset == "soft":
-        im = im.filter(ImageFilter.SMOOTH_MORE)
-    else:
-        raise HTTPException(400, "Unknown preset")
-    out = BytesIO()
-    im.save(out,format="JPEG",quality=90)
-    return Response(out.getvalue(),media_type="image/jpeg",headers={"Cache-Control":"no-store"})
+        n = int(v)
+    except ValueError:
+        return default
+    return max(lo, min(hi, n))
 
 
-import secrets
-from fastapi import Header
+API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
+IMAGE_MODEL = os.getenv("GEMINI_IMAGE_MODEL", "gemini-2.5-flash-image").strip()
+ACCESS_TOKEN = os.getenv("APP_ACCESS_TOKEN", "").strip()
+PUBLIC_BASE_URL = os.getenv("PUBLIC_BASE_URL", "").strip().rstrip("/")
+ALLOWED_HOSTS = tuple(h.strip().lower() for h in os.getenv(
+    "INPUT_IMAGE_HOSTS", ",".join(net.DEFAULT_HOSTS)).split(",") if h.strip()) or net.DEFAULT_HOSTS
+DATA_DIR = os.getenv("DATA_DIR", "/tmp/nawstore-generated")
+IMAGE_TTL = _int_env("IMAGE_TTL_SECONDS", 900, 60, 86400)
+RATE_LIMIT = _int_env("RATE_LIMIT_PER_MINUTE", 6, 1, 120)
+MAX_CONCURRENT = _int_env("MAX_CONCURRENT", 2, 1, 8)
+MAX_BODY_BYTES = 32 * 1024
+MAX_IMAGE_BYTES = 10 * MIB
+PROVIDER_TIMEOUT = _int_env("PROVIDER_TIMEOUT_MS", 90000, 1000, 110000) / 1000
+DOWNLOAD_TIMEOUT = _int_env("DOWNLOAD_TIMEOUT_MS", 8000, 1000, 15000) / 1000
 
-@app.post("/api/ai/filter")
-async def ai_filter(photo: UploadFile = File(...), preset: str = Form("illustration"), x_access_token: str = Header("")):
-    token = os.getenv("AI_ACCESS_TOKEN", "")
-    if not token or not secrets.compare_digest(token, x_access_token):
-        raise HTTPException(403, "Access denied")
-    key = os.getenv("GEMINI_API_KEY")
-    model = os.getenv("GEMINI_IMAGE_MODEL")
-    if not key or not model:
-        raise HTTPException(503, "Image provider not configured")
-    prompts = {"illustration":"Transform into a colorful digital illustration", "watercolor":"Transform into a watercolor painting", "sketch":"Transform into a pencil sketch"}
-    if preset not in prompts:
-        raise HTTPException(400, "Unknown preset")
-    data = await photo.read(8000001)
-    await photo.close()
-    if len(data)>8000000:
-        raise HTTPException(413, "Image too large")
-    try:
-        with Image.open(BytesIO(data)) as im:
-            if im.width*im.height>16000000:
-                raise ValueError()
-            im = ImageOps.exif_transpose(im).convert("RGB")
-            im.thumbnail((1536,1536))
-            out = BytesIO()
-            im.save(out,format="JPEG",quality=90)
-    except Exception:
-        raise HTTPException(400,"Invalid image")
-    payload = {"contents":[{"parts":[{"text":prompts[preset]},{"inlineData":{"mimeType":"image/jpeg","data":base64.b64encode(out.getvalue()).decode()}}]}],"generationConfig":{"responseModalities":["TEXT","IMAGE"]}}
-    def request_image():
-        import re
-        if not re.fullmatch(r"[A-Za-z0-9._-]+",model):
-            raise HTTPException(503,"Invalid model configuration")
-        req = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent",data=json.dumps(payload).encode(),headers={"Content-Type":"application/json","x-goog-api-key":key},method="POST")
+store = FileImageStore(DATA_DIR, IMAGE_TTL)
+_state_lock = threading.Lock()
+_times: deque[float] = deque()
+_in_flight = 0
+_last_cleanup = 0.0
+
+app = FastAPI(title="NawStore Locket Backend", docs_url=None, redoc_url=None)
+
+
+class ApiError(Exception):
+    def __init__(self, status, code, message):
+        self.status, self.code, self.message = status, code, message
+
+
+def _err(status, code, message, extra=None):
+    body = {"error": {"code": code, "message": message}}
+    if extra:
+        body.update(extra)
+    return JSONResponse(body, status_code=status,
+                        headers={"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"})
+
+
+def _origin(request: Request) -> str:
+    if PUBLIC_BASE_URL:
+        return PUBLIC_BASE_URL
+    proto = request.headers.get("x-forwarded-proto", request.url.scheme or "https").split(",")[0].strip()
+    host = request.headers.get("x-forwarded-host") or request.headers.get("host") or request.url.netloc
+    host = host.split(",")[0].strip()
+    return f"{proto}://{host}"
+
+
+def _check_auth(request: Request):
+    if not ACCESS_TOKEN:
+        return
+    header = request.headers.get("authorization", "")
+    expected = "Bearer " + ACCESS_TOKEN
+    if not hmac.compare_digest(header, expected):
+        raise ApiError(401, "unauthorized", "A valid access token is required.")
+
+
+def _rate_gate():
+    global _in_flight
+    with _state_lock:
+        if _in_flight >= MAX_CONCURRENT:
+            raise ApiError(429, "backend_busy", "Another image is being processed. Try again shortly.")
+        now = time.time()
+        while _times and now - _times[0] >= 60:
+            _times.popleft()
+        if len(_times) >= RATE_LIMIT:
+            raise ApiError(429, "backend_rate_limited", "The per-minute request limit was reached.")
+        _times.append(now)
+        _in_flight += 1
+
+
+def _release():
+    global _in_flight
+    with _state_lock:
+        _in_flight = max(0, _in_flight - 1)
+
+
+def _maybe_cleanup():
+    global _last_cleanup
+    now = time.monotonic()
+    if now - _last_cleanup >= 60:
+        _last_cleanup = now
         try:
-            with urllib.request.urlopen(req,timeout=90) as res:
-                result=json.loads(res.read(24000001))
-        except urllib.error.HTTPError as exc:
-            raise HTTPException(429 if exc.code==429 else 502,"Image provider request failed")
-        except Exception:
-            raise HTTPException(502,"Image provider unavailable")
-        for candidate in result.get("candidates",[]):
-            for part in candidate.get("content",{}).get("parts",[]):
-                inline=part.get("inlineData",part.get("inline_data",{}))
-                if inline.get("data"):
-                    try:
-                        raw=base64.b64decode(inline["data"],validate=True)
-                        with Image.open(BytesIO(raw)) as image:
-                            if image.width*image.height>16000000:
-                                raise ValueError()
-                            output=BytesIO()
-                            image.convert("RGB").save(output,format="JPEG",quality=90)
-                        return output.getvalue()
-                    except Exception:
-                        raise HTTPException(502,"Invalid provider image")
-        raise HTTPException(502,"Provider returned no image")
-    result=await run_in_threadpool(request_image)
-    return Response(result,media_type="image/jpeg",headers={"Cache-Control":"no-store"})
+            store.cleanup()
+        except OSError:
+            pass
+
+
+def _normalize_png(raw: bytes) -> bytes:
+    """Decode provider/compose bytes, cap pixels, re-encode as clean PNG (no EXIF/GPS)."""
+    try:
+        with Image.open(BytesIO(raw)) as im:
+            if im.width * im.height > MAX_PIXELS or im.width < 1 or im.height < 1:
+                raise ValueError("pixel bound")
+            out = BytesIO()
+            ImageOps.exif_transpose(im).convert("RGBA").save(out, format="PNG")
+    except Exception:
+        raise ApiError(502, "invalid_generated_image", "The generated image was not valid.")
+    data = out.getvalue()
+    if len(data) > MAX_IMAGE_BYTES:
+        raise ApiError(502, "invalid_generated_image", "The generated image is too large.")
+    return data
+
+
+async def _read_json(request: Request) -> dict:
+    ctype = request.headers.get("content-type", "")
+    if not re.match(r"application/json(?:\s*;|$)", ctype, re.I):
+        raise ApiError(415, "invalid_content_type", "Use application/json.")
+    raw = await request.body()
+    if len(raw) > MAX_BODY_BYTES:
+        raise ApiError(413, "request_too_large", "The request is too large.")
+    try:
+        body = json.loads(raw)
+    except Exception:
+        raise ApiError(400, "invalid_json", "The request body must be valid JSON.")
+    if not isinstance(body, dict):
+        raise ApiError(400, "invalid_input", "A JSON object is required.")
+    return body
+
+
+# ----------------------------------------------------------------------- routes
+@app.get("/health")
+async def health():
+    return JSONResponse({
+        "ok": True,
+        "service": "nawstore-locket",
+        "configured": bool(API_KEY and IMAGE_MODEL),
+        "compositionConfigured": True,
+        "model": IMAGE_MODEL if API_KEY else None,
+        "authRequired": bool(ACCESS_TOKEN),
+    }, headers={"Cache-Control": "no-store"})
+
+
+@app.get("/", response_class=HTMLResponse)
+async def home():
+    return (
+        "<!doctype html><meta charset=utf-8><title>NawStore Locket Backend</title>"
+        "<style>body{font:16px system-ui;max-width:640px;margin:48px auto;padding:0 20px;"
+        "background:#faf7f0;color:#25241f}code{background:#efe9db;padding:2px 6px;border-radius:6px}</style>"
+        "<h1>NawStore Locket Backend</h1>"
+        "<p>AI effects, frames and Photobooth composition for the NawStore Locket module.</p>"
+        "<ul><li><code>GET /health</code></li><li><code>POST /v1/images/edit</code></li>"
+        "<li><code>POST /v1/images/compose</code></li><li><code>GET /images/{name}</code></li></ul>"
+        "<p>No photos or personal data are stored beyond short-lived generated results.</p>")
+
+
+@app.get("/images/{name}")
+async def get_image(name: str):
+    _maybe_cleanup()
+    result = store.read(name)
+    if result is None:
+        return _err(404, "image_not_found", "The image does not exist or has expired.")
+    data, mime = result
+    return Response(data, media_type=mime, headers={
+        "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"})
+
+
+@app.get("/v1/diagnostics/models")
+async def diag_models(request: Request):
+    try:
+        _check_auth(request)
+        if not API_KEY:
+            raise ApiError(503, "not_configured", "GEMINI_API_KEY is not configured.")
+        models = await run_in_threadpool(gemini.list_models, API_KEY)
+    except ApiError as e:
+        return _err(e.status, e.code, e.message)
+    except gemini.ProviderError as e:
+        return _err(502, e.code, str(e))
+    image_models = [m for m in models if any("image" in n.lower() for n in [m["name"]] + m["methods"])
+                    or "image" in m["name"].lower()]
+    return JSONResponse({"configuredModel": IMAGE_MODEL, "count": len(models),
+                         "imageCapableGuess": [m["name"] for m in image_models],
+                         "models": models}, headers={"Cache-Control": "no-store"})
+
+
+@app.post("/v1/images/edit")
+async def images_edit(request: Request):
+    try:
+        _check_auth(request)
+        if not (API_KEY and IMAGE_MODEL):
+            raise ApiError(503, "not_configured", "The backend needs GEMINI_API_KEY and a model.")
+        body = await _read_json(request)
+        image_url = body.get("imageUrl")
+        prompt = body.get("prompt")
+        if (not isinstance(image_url, str) or not image_url or len(image_url) > 4096
+                or not isinstance(prompt, str) or not prompt.strip() or len(prompt) > 4096):
+            raise ApiError(400, "invalid_input", "Provide imageUrl and a non-empty prompt (<=4096 chars).")
+        _rate_gate()
+        try:
+            out = await run_in_threadpool(_do_edit, image_url, prompt.strip())
+        finally:
+            _release()
+        filename = store.save(out, "image/png")
+        return JSONResponse({"outputUrl": f"{_origin(request)}/images/{filename}",
+                             "expiresInSeconds": IMAGE_TTL},
+                            headers={"Cache-Control": "no-store"})
+    except ApiError as e:
+        return _err(e.status, e.code, e.message)
+    except Exception:
+        return _err(500, "internal_error", "The image request failed.")
+
+
+def _do_edit(image_url: str, prompt: str) -> bytes:
+    try:
+        url = net.validate_input_url(image_url, ALLOWED_HOSTS, timeout=min(3, DOWNLOAD_TIMEOUT))
+        data, mime = net.download_image(url, max_bytes=MAX_IMAGE_BYTES, timeout=DOWNLOAD_TIMEOUT)
+    except net.DownloadError as e:
+        raise ApiError(502 if e.code == "image_download_failed" else 400, e.code, str(e))
+    if image_type(data) != mime:
+        raise ApiError(415, "invalid_image", "The downloaded bytes are not a supported image.")
+    try:
+        raw, _ = gemini.edit_image(API_KEY, IMAGE_MODEL, (data, mime), prompt, timeout=PROVIDER_TIMEOUT,
+                                   max_output_bytes=MAX_IMAGE_BYTES + 2 * MIB)
+    except gemini.ProviderError as e:
+        status = {"provider_rate_limited": 429, "generation_blocked": 422}.get(e.code, 502)
+        raise ApiError(status, e.code, str(e))
+    return _normalize_png(raw)
+
+
+@app.post("/v1/images/compose")
+async def images_compose(request: Request):
+    try:
+        _check_auth(request)
+        body = await _read_json(request)
+        extra = set(body) - {"imageUrl", "imageUrls", "presetId"}
+        preset_id = body.get("presetId")
+        if (extra or not isinstance(preset_id, str) or not preset_id or len(preset_id) > 100
+                or ("imageUrl" in body) == ("imageUrls" in body)):
+            raise ApiError(400, "invalid_input", "Provide presetId and either imageUrl or imageUrls.")
+        source_urls = [body["imageUrl"]] if "imageUrl" in body else body["imageUrls"]
+        if (not isinstance(source_urls, list) or len(source_urls) not in (1, 4)
+                or any(not isinstance(u, str) or not u or len(u) > 4096 for u in source_urls)):
+            raise ApiError(400, "invalid_input", "Provide one source photo, or four photos for a four-slot preset.")
+        try:
+            validate_composition_request(preset_id, len(source_urls))
+        except CompositionError as e:
+            raise ApiError(e.status, e.code if e.code in _COMPOSE_CODES else "invalid_composition", e.message)
+        _rate_gate()
+        try:
+            out, meta = await run_in_threadpool(_do_compose, source_urls, preset_id)
+        finally:
+            _release()
+        filename = store.save(out, "image/png")
+        return JSONResponse({"outputUrl": f"{_origin(request)}/images/{filename}",
+                             "expiresInSeconds": IMAGE_TTL,
+                             "sourceImageCount": meta["sourceImageCount"],
+                             "slotCount": meta["slotCount"]},
+                            headers={"Cache-Control": "no-store"})
+    except ApiError as e:
+        return _err(e.status, e.code, e.message)
+    except Exception:
+        return _err(500, "internal_error", "The composition request failed.")
+
+
+_COMPOSE_CODES = {"unknown_preset", "invalid_source_count", "composition_unavailable", "invalid_image"}
+
+
+def _do_compose(source_urls, preset_id):
+    images = []
+    for u in source_urls:
+        try:
+            url = net.validate_input_url(u, ALLOWED_HOSTS, timeout=min(3, DOWNLOAD_TIMEOUT))
+            data, mime = net.download_image(url, max_bytes=MAX_IMAGE_BYTES, timeout=DOWNLOAD_TIMEOUT)
+        except net.DownloadError as e:
+            raise ApiError(502 if e.code == "image_download_failed" else 400, e.code, str(e))
+        if image_type(data) != mime:
+            raise ApiError(415, "invalid_image", "A source image is not a supported format.")
+        images.append((data, mime))
+    try:
+        generated, mime, meta = compose_images(images, preset_id)
+    except CompositionError as e:
+        code = e.code if e.code in _COMPOSE_CODES else "invalid_composition"
+        raise ApiError(e.status, code, e.message)
+    if mime != "image/png":
+        raise ApiError(502, "invalid_generated_image", "Composer returned an unexpected format.")
+    return _normalize_png(generated), meta
