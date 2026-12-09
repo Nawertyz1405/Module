@@ -208,7 +208,7 @@ def compose_images(images, preset_id, *, manifest_path=None, asset_root=None):
                     # Bias the crop toward the top so faces/heads are kept when a
                     # tall selfie is fitted into a wide slot.
                     fitted = ImageOps.fit(source, (width, height), method=Image.Resampling.LANCZOS,
-                                          centering=(0.5, 0.32))
+                                          centering=(0.5, 0.22))
                     try:
                         canvas.alpha_composite(fitted, (x, y))
                     finally:

@@ -309,7 +309,7 @@ def film_2cut():
 
 def sky_2cut():
     W, H = 1000, 1400
-    slots = [[80, 210, 840, 520], [80, 790, 840, 520]]
+    slots = [[115, 250, 770, 500], [115, 800, 770, 500]]
     img = _gradient((W, H), (186, 224, 255), (232, 222, 255))
     d = ImageDraw.Draw(img, "RGBA")
     rng = random.Random(4)
@@ -325,8 +325,8 @@ def sky_2cut():
         _star(d, x, y, rng.uniform(8, 16), (255, 236, 140, 255))
     _punch(img, slots, radius=26, border=(255, 255, 255, 255), pad=12, shadow=True)
     _text(img, (W / 2, 105), "sky diary", 80, (95, 120, 210, 255), serif=True, stroke=4, stroke_fill=(255, 255, 255, 255))
-    _text(img, (W / 2, 762), "☁  today was a good day  ☁", 26, (110, 120, 190, 255))
-    _text(img, (W / 2, H - 50), "NawStore Locket", 28, (100, 110, 180, 255))
+    _text(img, (W / 2, 775), "☁  today was a good day  ☁", 26, (110, 120, 190, 255))
+    _text(img, (W / 2, H - 45), "NawStore Locket", 28, (100, 110, 180, 255))
     return "photobooth", (W, H), slots, img
 
 
@@ -465,18 +465,19 @@ def star_rainbow_4cut():
 
 def kitty_pastel_2cut():
     W, H = 1000, 1400
-    slots = [[95, 320, 810, 480], [95, 820, 810, 480]]
+    # two tall portrait slots side by side so faces are never cropped
+    slots = [[70, 330, 405, 790], [525, 330, 405, 790]]
     img = _gradient((W, H), (255, 236, 244), (255, 224, 236))
     d = ImageDraw.Draw(img, "RGBA")
     _dots(d, (W, H), 58, (255, 255, 255, 120), 5)
     _punch(img, slots, radius=24, border=(255, 255, 255, 255), pad=12, shadow=True)
     d = ImageDraw.Draw(img, "RGBA")
     # kittens sit in the top margin, fully clear of the photo slots
-    _kitten(d, 185, 258, 50)
-    _kitten(d, W - 185, 258, 50, (255, 235, 220, 255))
-    for cx in (150, W - 150):
-        _bow(d, cx, 805, 24, (255, 150, 185, 255))
-    _text(img, (W / 2, 135), "meow ♡ day", 64, (236, 100, 150, 255), serif=True, stroke=4, stroke_fill=(255, 255, 255, 255))
+    _kitten(d, 150, 268, 50)
+    _kitten(d, W - 150, 268, 50, (255, 235, 220, 255))
+    for cx in (W / 2 - 40, W / 2 + 40):
+        _bow(d, cx, 285, 22, (255, 150, 185, 255))
+    _text(img, (W / 2, 150), "meow ♡ day", 64, (236, 100, 150, 255), serif=True, stroke=4, stroke_fill=(255, 255, 255, 255))
     _text(img, (W / 2, H - 80), "NawStore Locket", 30, (210, 110, 155, 255))
     return "photobooth", (W, H), slots, img
 
@@ -617,18 +618,19 @@ def bunny_frame():
 
 def puppy_2cut():
     W, H = 1000, 1400
-    slots = [[95, 320, 810, 480], [95, 820, 810, 480]]
+    # two tall portrait slots side by side so faces are never cropped
+    slots = [[70, 330, 405, 790], [525, 330, 405, 790]]
     img = _gradient((W, H), (255, 246, 230), (250, 238, 220))
     d = ImageDraw.Draw(img, "RGBA")
     _dots(d, (W, H), 58, (255, 255, 255, 110), 5)
     _punch(img, slots, radius=24, border=(255, 255, 255, 255), pad=12, shadow=True)
     d = ImageDraw.Draw(img, "RGBA")
     # puppies sit in the top margin, fully clear of the photo slots
-    _puppy(d, 185, 256, 48)
-    _puppy(d, W - 185, 256, 48, (225, 200, 170, 255))
-    for cx in (150, W - 150):
-        d.ellipse((cx - 8, 803, cx + 8, 819), fill=(255, 180, 120, 255))
-    _text(img, (W / 2, 135), "woof ♡ day", 62, (180, 120, 70, 255), serif=True, stroke=4, stroke_fill=(255, 255, 255, 255))
+    _puppy(d, 150, 266, 48)
+    _puppy(d, W - 150, 266, 48, (225, 200, 170, 255))
+    for cx in (W / 2 - 40, W / 2 + 40):
+        d.ellipse((cx - 8, 278, cx + 8, 294), fill=(255, 180, 120, 255))
+    _text(img, (W / 2, 150), "woof ♡ day", 62, (180, 120, 70, 255), serif=True, stroke=4, stroke_fill=(255, 255, 255, 255))
     _text(img, (W / 2, H - 80), "NawStore Locket", 30, (175, 125, 80, 255))
     return "photobooth", (W, H), slots, img
 
