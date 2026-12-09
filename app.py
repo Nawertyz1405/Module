@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import hmac
 import json
+import logging
 import os
 import re
 import threading
@@ -86,7 +87,29 @@ class ApiError(Exception):
         self.status, self.code, self.message = status, code, message
 
 
+log = logging.getLogger("nawstore")
+if not log.handlers:
+    _h = logging.StreamHandler()
+    _h.setFormatter(logging.Formatter("NAWSTORE %(message)s"))
+    log.addHandler(_h)
+    log.setLevel(logging.INFO)
+    log.propagate = False
+
+
+def _url_error(value, e):
+    """Log only the error code and the image host (never the URL, query or token)."""
+    try:
+        from urllib.parse import urlsplit
+        host = (urlsplit(value).hostname or "?") if isinstance(value, str) else type(value).__name__
+    except Exception:
+        host = "?"
+    log.info("image_url_rejected code=%s host=%s", e.code, host[:80])
+    return ApiError(502 if e.code == "image_download_failed" else 400, e.code, str(e))
+
+
 def _err(status, code, message, extra=None):
+    if status >= 400:
+        log.info("error status=%s code=%s", status, code)
     body = {"error": {"code": code, "message": message}}
     if extra:
         body.update(extra)
@@ -246,8 +269,9 @@ async def images_edit(request: Request):
         prompt = body.get("prompt")
         effect_id = body.get("effectId")
         if (not isinstance(image_url, str) or not image_url or len(image_url) > 4096
-                or not isinstance(prompt, str) or not prompt.strip() or len(prompt) > 4096):
-            raise ApiError(400, "invalid_input", "Provide imageUrl and a non-empty prompt (<=4096 chars).")
+                or not isinstance(prompt, str) or not prompt.strip() or len(prompt) > 16384):
+            raise ApiError(400, "invalid_input", "Provide imageUrl and a non-empty prompt (<=16384 chars).")
+        prompt = prompt.strip()[:4000]  # Locket's own templates can be long; providers get a bounded prompt
         if effect_id is not None and (not isinstance(effect_id, str) or not EFFECT_ID_RE.fullmatch(effect_id)):
             raise ApiError(400, "invalid_input", "effectId must be a lowercase identifier.")
         local = effect_id in filters.LOCAL_FILTERS
@@ -292,7 +316,7 @@ def _download(image_url: str) -> tuple[bytes, str]:
         url = net.validate_input_url(image_url, ALLOWED_HOSTS, timeout=min(3, DOWNLOAD_TIMEOUT))
         data, mime = net.download_image(url, max_bytes=MAX_IMAGE_BYTES, timeout=DOWNLOAD_TIMEOUT)
     except net.DownloadError as e:
-        raise ApiError(502 if e.code == "image_download_failed" else 400, e.code, str(e))
+        raise _url_error(image_url, e)
     if image_type(data) != mime:
         raise ApiError(415, "invalid_image", "The downloaded bytes are not a supported image.")
     return data, mime
@@ -396,7 +420,7 @@ def _do_compose(source_urls, preset_id):
             url = net.validate_input_url(u, ALLOWED_HOSTS, timeout=min(3, DOWNLOAD_TIMEOUT))
             data, mime = net.download_image(url, max_bytes=MAX_IMAGE_BYTES, timeout=DOWNLOAD_TIMEOUT)
         except net.DownloadError as e:
-            raise ApiError(502 if e.code == "image_download_failed" else 400, e.code, str(e))
+            raise _url_error(u, e)
         if image_type(data) != mime:
             raise ApiError(415, "invalid_image", "A source image is not a supported format.")
         images.append((data, mime))

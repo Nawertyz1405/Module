@@ -18,7 +18,24 @@ DEFAULT_HOSTS = (
     "firebasestorage.googleapis.com",
     "storage.googleapis.com",
     "cdn.locketcamera.com",
+    # Entries starting with "." also allow every subdomain (Locket / Firebase storage
+    # can hand out bucket-style hosts such as <bucket>.storage.googleapis.com).
+    ".storage.googleapis.com",
+    ".firebasestorage.app",
+    ".appspot.com",
+    ".googleusercontent.com",
+    ".locketcamera.com",
 )
+
+
+def host_allowed(host: str, allowed_hosts) -> bool:
+    for entry in allowed_hosts:
+        if entry.startswith("."):
+            if host.endswith(entry) and len(host) > len(entry):
+                return True
+        elif host == entry:
+            return True
+    return False
 MIB = 1024 * 1024
 
 
@@ -52,9 +69,9 @@ def validate_input_url(value: str, allowed_hosts, timeout: float = 3) -> Validat
         raise DownloadError("unsafe_image_url", "Invalid image URL")
     parts = urlsplit(value)
     host = (parts.hostname or "").lower()
-    if parts.scheme != "https" or not host or "@" in parts.netloc or parts.port is not None:
+    if parts.scheme != "https" or not host or "@" in parts.netloc or parts.port not in (None, 443):
         raise DownloadError("unsafe_image_url", "The image URL must use an approved HTTPS host.")
-    if host not in allowed_hosts:
+    if not host_allowed(host, allowed_hosts):
         raise DownloadError("unsafe_image_url", "The image URL must use an approved HTTPS image host.")
     try:
         infos = socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM)

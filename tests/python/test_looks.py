@@ -54,3 +54,14 @@ def test_camera_filter_changes_pixels(effect):
 
 def test_eighteen_camera_filters():
     assert len([k for k in filters.LOCAL_FILTERS if k.startswith("nws_cam_")]) == 18
+
+
+def test_image_host_allowlist_suffixes():
+    from backend import net
+    ok = ["firebasestorage.googleapis.com", "locket-img.storage.googleapis.com",
+          "locket-4252a.firebasestorage.app", "x.locketcamera.com"]
+    bad = ["evil.com", "storage.googleapis.com.evil.com", "googleapis.com", "firebasestorage.app"]
+    for h in ok:
+        assert net.host_allowed(h, net.DEFAULT_HOSTS), h
+    for h in bad:
+        assert not net.host_allowed(h, net.DEFAULT_HOSTS), h
