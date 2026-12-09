@@ -14,11 +14,12 @@ const status = existsSync(statusPath) ? JSON.parse(readFileSync(statusPath, "utf
 const libSrc = readFileSync(root + "tools/filter_library.py", "utf8");
 const libraryIds = [...libSrc.matchAll(/\("(nws_(?:cam|st|pet|sc|art|look)_[a-z0-9_]+)"/g)].map((m) => m[1]);
 const customFrames = Object.keys(presets.presets).filter((k) => k.startsWith("cf_")).length;
+const quickStickers = Object.keys(presets.presets).filter((k) => k.startsWith("nws_sk_")).length;
 const passed = libraryIds.filter((id) => status[id] && status[id].status === "PASS");
 
 test("catalog = 284 base entries + only the live-PASS library effects", () => {
   assert.equal(libraryIds.length, 94);
-  assert.equal(catalog.filters.length, 284 + customFrames + passed.length);
+  assert.equal(catalog.filters.length, 284 + customFrames + quickStickers + passed.length);
   const ids = catalog.filters.map((f) => f.id);
   for (const id of libraryIds) assert.equal(ids.includes(id), passed.includes(id), id);
   for (const hidden of ["stk_shrek_ogre", "stk_superhero_cape"]) {
@@ -62,7 +63,7 @@ test("no leftover reference repo URLs anywhere in catalog", () => {
 
 test("render presets version 1 with 219 entries, each asset present", () => {
   assert.equal(presets.version, 1);
-  assert.equal(Object.keys(presets.presets).length, 219 + customFrames);
+  assert.equal(Object.keys(presets.presets).length, 219 + customFrames + quickStickers);
   for (const [id, p] of Object.entries(presets.presets)) {
     assert.ok(["frame", "photobooth"].includes(p.kind), id);
     const slots = p.slots.length;
@@ -96,4 +97,14 @@ test("Remote Config output stays small enough for Locket (filter list sent once)
   assert.deepEqual(cfg.remote_filters, catalog.filters);
   assert.ok(src.length < 400000, `script ${src.length} bytes`);
   assert.ok(!("remoteFilters" in cfg) && !("filters" in cfg));
+});
+
+test("quick stickers: single-slot full-canvas overlays in their own group", () => {
+  for (const [id, p] of Object.entries(presets.presets).filter(([k]) => k.startsWith("nws_sk_"))) {
+    assert.equal(p.kind, "frame", id);
+    assert.deepEqual(p.slots, [[0, 0, 1080, 1080]], id);
+  }
+  const g = catalog.groups.find((x) => x.id === "group_quick_stickers");
+  if (quickStickers === 0) assert.equal(g, undefined);
+  else assert.equal((g.filter_ids || g.filterIds).length, quickStickers);
 });

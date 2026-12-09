@@ -5,7 +5,7 @@ name: custom-frames
 on:
   push:
     branches: [main]
-    paths: ["custom_frames/**"]
+    paths: ["custom_frames/**", "custom_stickers/**"]
   workflow_dispatch:
 
 permissions:

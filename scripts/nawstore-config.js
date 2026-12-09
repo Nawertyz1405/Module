@@ -105,7 +105,7 @@ if (ua.includes("Locket") || /projects\/locket-4252a\//.test($request.url || "")
                 {
                     title: "Locket Gold by Naw",
                     body: "Ra mắt 14 thg 5, 2026\nCần hỗ trợ ib zl: 033.789.3954",
-                    imageURL: "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/nawstore-intro.png?v=20261209r4"
+                    imageURL: "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/nawstore-intro.jpg?v=20261210naw"
                 }
             ],
             primary_button_title: "Xong",

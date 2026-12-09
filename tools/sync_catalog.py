@@ -33,6 +33,8 @@ from custom_frames import load as load_custom_frames  # noqa: E402
 
 DESIGNS.update(THEME_DESIGNS)  # build_frame() looks designs up in this same dict
 DESIGNS.update(load_custom_frames())
+from quick_stickers import DESIGNS as STICKER_DESIGNS, GROUP as STICKER_GROUP, ICON_SOURCE as STICKER_ART, icon as sticker_icon  # noqa: E402
+DESIGNS.update(STICKER_DESIGNS)
 
 FILTERS = ROOT / "assets" / "filters"
 CATALOG = FILTERS / "catalog.json"
@@ -318,7 +320,11 @@ def _icons_and_groups(cat: dict, presets: dict) -> None:
     (Locket shows a filter only in the first group that lists it)."""
     for f in cat["filters"]:
         preset = presets["presets"].get(f["id"])
-        if preset:
+        if preset and f["id"] in STICKER_DESIGNS:
+            fn = hashlib.sha256(b"nawstore-sticker-icon:" + (ROOT / preset["asset"]).read_bytes()).hexdigest() + ".png"
+            if not (FILTERS / fn).exists():
+                sticker_icon(STICKER_ART[f["id"]]).save(FILTERS / fn, format="PNG", optimize=True)
+        elif preset:
             fn = hashlib.sha256(b"nawstore-thumb:" + (ROOT / preset["asset"]).read_bytes()).hexdigest() + ".png"
             if not (FILTERS / fn).exists():
                 _thumbnail(ROOT / preset["asset"], preset["slots"], FILTERS / fn)
@@ -396,17 +402,17 @@ def main() -> None:
     # NawStore Photobooth/frame designs: overlay PNG + render preset + catalog entry.
     presets = json.loads(PRESETS.read_text(encoding="utf-8"))
     # Owner frames whose PNG was removed from custom_frames/ leave the menu too.
-    gone = {k for k in presets["presets"] if k.startswith("cf_") and k not in DESIGNS}
+    gone = {k for k in presets["presets"] if k.startswith(("cf_", "nws_sk_")) and k not in DESIGNS}
     for k in gone:
         presets["presets"].pop(k)
     cat["filters"] = [f for f in cat["filters"] if f["id"] not in gone]
     cat["pickerIds"] = [p for p in cat["pickerIds"] if p not in gone]
-    frame_ids = {"photobooth": [], "frame": []}
+    frame_ids = {"photobooth": [], "frame": [], "sticker": []}
     for fid, (name, colors, symbol, build) in DESIGNS.items():
         kind, size, slots, img = build_frame(fid)
         fn = hashlib.sha256(("nawstore-frame:" + fid).encode()).hexdigest() + ".png"
         # In CI (custom_frames workflow) keep the committed artwork byte-for-byte; only new/owner files are written.
-        if not (KEEP_ASSETS and (FILTERS / fn).exists() and not fid.startswith("cf_")):
+        if not (KEEP_ASSETS and (FILTERS / fn).exists() and not fid.startswith(("cf_", "nws_sk_"))):
             img.save(FILTERS / fn, format="PNG", optimize=True)
         presets["presets"][fid] = {"kind": kind, "asset": "assets/filters/" + fn,
                                    "size": list(size), "slots": slots}
@@ -426,7 +432,7 @@ def main() -> None:
             cat["filters"][by_id[fid]] = e
         else:
             cat["filters"].append(e)
-        frame_ids[kind].append(fid)
+        frame_ids["sticker" if fid in STICKER_DESIGNS else kind].append(fid)
     PRESETS.write_text(json.dumps(presets, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     for g in cat["groups"]:
         add = frame_ids["photobooth"] if g["id"] == "group_photobooth" else frame_ids["frame"] if g["id"] == "group_frames" else []
@@ -462,7 +468,18 @@ def main() -> None:
         if chosen:
             lib_groups.append(g)
     cat["groups"] = lib_groups + [g for g in cat["groups"] if g["id"] not in library_group_ids]
-    new = [x for _, _, m in LIB.GROUPS for x in m if x in by_id] + ids + frame_ids["photobooth"] + frame_ids["frame"]
+    # Quick stickers (no AI): their own group, first in the menu.
+    sg = copy.deepcopy(gtemplate)
+    sg["id"] = STICKER_GROUP[0]
+    for k, v in list(sg.items()):
+        if k in ("title", "name"):
+            sg[k] = {"en": STICKER_GROUP[1], "vi": STICKER_GROUP[1]} if isinstance(v, dict) else STICKER_GROUP[1]
+        elif isinstance(v, list) and all(isinstance(x, str) for x in v):
+            sg[k] = list(frame_ids["sticker"])
+    rest = [g for g in cat["groups"] if g["id"] != STICKER_GROUP[0]]
+    at = 1 if rest and rest[0]["id"] == "group_studio_ai" else 0  # right after "Tạo diện mạo" Studio
+    cat["groups"] = rest[:at] + [sg] + rest[at:]
+    new = frame_ids["sticker"] + [x for _, _, m in LIB.GROUPS for x in m if x in by_id] + ids + frame_ids["photobooth"] + frame_ids["frame"]
     new = list(dict.fromkeys(new))
     cat["pickerIds"] = new + [p for p in cat["pickerIds"] if p not in new and p not in HIDDEN]
     _icons_and_groups(cat, presets)

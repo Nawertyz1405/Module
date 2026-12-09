@@ -165,7 +165,53 @@ def bg_film(rng):
     return img
 
 
+def bg_gold(rng):
+    """Black satin with glowing gold ribbons, sparkles and bokeh (matches the welcome art)."""
+    img = Image.new("RGB", (S, S), (6, 5, 4))
+    # satin folds: broad soft diagonal sheens
+    sheen = Image.new("L", (S, S), 0)
+    sd = ImageDraw.Draw(sheen)
+    for k in range(-3, 6):
+        off = k * 210
+        pts = [(x, 0.55 * x + off + 70 * math.sin(x / 170.0 + k)) for x in range(-40, S + 41, 20)]
+        sd.line(pts, fill=46 + 10 * (k % 3), width=120)
+    img.paste(Image.new("RGB", (S, S), (58, 44, 26)), (0, 0), sheen.filter(ImageFilter.GaussianBlur(60)))
+    # gold ribbons (thin bright line + wide glow), top-left and bottom-right
+    for base, amp, phase, y0 in ((-0.42, 90, 0.0, 260), (-0.38, 70, 1.7, 180), (-0.40, 80, 3.1, 1060), (-0.36, 60, 4.2, 1150)):
+        pts = [(x, y0 + base * x + amp * math.sin(x / 210.0 + phase)) for x in range(-60, S + 61, 6)]
+        glow = Image.new("L", (S, S), 0)
+        ImageDraw.Draw(glow).line(pts, fill=200, width=26)
+        img.paste(Image.new("RGB", (S, S), (210, 150, 40)), (0, 0), glow.filter(ImageFilter.GaussianBlur(22)))
+        line = Image.new("L", (S, S), 0)
+        ImageDraw.Draw(line).line(pts, fill=255, width=4)
+        img.paste(Image.new("RGB", (S, S), (255, 226, 140)), (0, 0), line.filter(ImageFilter.GaussianBlur(1)))
+    # golden oval ring behind the wordmark
+    ring = Image.new("L", (S, S), 0)
+    ImageDraw.Draw(ring).ellipse((70, 520, S - 70, 860), outline=255, width=3)
+    img.paste(Image.new("RGB", (S, S), (230, 180, 70)), (0, 0), ring.filter(ImageFilter.GaussianBlur(6)))
+    img.paste(Image.new("RGB", (S, S), (255, 224, 140)), (0, 0), ring)
+    # bokeh and sparkles
+    bok = Image.new("L", (S, S), 0)
+    bd = ImageDraw.Draw(bok)
+    for _ in range(26):
+        x, y, r = rng.uniform(0, S), rng.uniform(0, S), rng.uniform(4, 16)
+        bd.ellipse((x - r, y - r, x + r, y + r), fill=rng.randint(60, 140))
+    img.paste(Image.new("RGB", (S, S), (240, 190, 90)), (0, 0), bok.filter(ImageFilter.GaussianBlur(5)))
+    d = ImageDraw.Draw(img)
+    for _ in range(70):
+        x, y, r = rng.uniform(0, S), rng.uniform(0, S), rng.uniform(0.7, 2.0)
+        d.ellipse((x - r, y - r, x + r, y + r), fill=(255, 220, 140))
+    for cx, cy, r in ((170, 560, 34), (930, 520, 42), (880, 880, 24), (220, 860, 22), (840, 180, 20)):
+        glowd = Image.new("L", (S, S), 0)
+        ImageDraw.Draw(glowd).ellipse((cx - r, cy - r, cx + r, cy + r), fill=170)
+        img.paste(Image.new("RGB", (S, S), (255, 210, 110)), (0, 0), glowd.filter(ImageFilter.GaussianBlur(r)))
+        sparkle(ImageDraw.Draw(img), cx, cy, r, (255, 240, 190))
+    return img
+
+
 STYLES = {
+    "gold": ("Lụa đen vàng", bg_gold, (255, 226, 150), (220, 190, 120),
+             [(255, 246, 200), (246, 200, 90), (196, 132, 30)], (250, 214, 120), (246, 200, 90), (150, 120, 60), (240, 170, 50)),
     # name: (label, background, main text, hint text, wordmark metal stops, byline, dot on, dot off, glow)
     "night": ("Trời sao", bg_night, (240, 244, 255), (170, 180, 210),
               [(255, 236, 170), (226, 180, 80), (150, 104, 30)], (232, 222, 200), (226, 186, 92), (200, 205, 225), (230, 180, 70)),
