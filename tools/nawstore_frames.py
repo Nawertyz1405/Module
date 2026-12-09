@@ -1,0 +1,282 @@
+"""NawStore-original Photobooth and frame overlays, drawn entirely in code.
+
+Each design returns (kind, size, slots, RGBA overlay). Photo slots are fully
+transparent; decorations drawn afterwards may overlap slot corners like stickers.
+"""
+from __future__ import annotations
+
+import math
+import random
+
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+FONT_SERIF = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
+
+
+def _font(size, serif=False):
+    try:
+        return ImageFont.truetype(FONT_SERIF if serif else FONT, size)
+    except OSError:
+        return ImageFont.load_default()
+
+
+def _gradient(size, top, bottom):
+    w, h = size
+    col = Image.new("RGBA", (1, h))
+    for y in range(h):
+        t = y / max(1, h - 1)
+        col.putpixel((0, y), tuple(round(top[i] + (bottom[i] - top[i]) * t) for i in range(3)) + (255,))
+    return col.resize((w, h))
+
+
+def _punch(img, slots, radius=18, border=None, border_w=0, pad=0, shadow=False):
+    d = ImageDraw.Draw(img)
+    if shadow:
+        sh = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        sd = ImageDraw.Draw(sh)
+        for x, y, w, h in slots:
+            sd.rounded_rectangle((x - pad + 6, y - pad + 10, x + w + pad + 6, y + h + pad + 10), radius + pad, fill=(0, 0, 0, 70))
+        img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10)))
+        d = ImageDraw.Draw(img)
+    for x, y, w, h in slots:
+        if border:
+            d.rounded_rectangle((x - pad, y - pad, x + w + pad, y + h + pad), radius + pad, fill=border)
+    mask = Image.new("L", img.size, 255)
+    md = ImageDraw.Draw(mask)
+    for x, y, w, h in slots:
+        md.rounded_rectangle((x, y, x + w - 1, y + h - 1), radius, fill=0)
+    img.putalpha(Image.composite(img.getchannel("A"), Image.new("L", img.size, 0), mask))
+
+
+def _text(img, xy, text, size, fill, serif=False, stroke=0, stroke_fill=None, anchor="mm"):
+    d = ImageDraw.Draw(img)
+    d.text(xy, text, font=_font(size, serif), fill=fill, anchor=anchor,
+           stroke_width=stroke, stroke_fill=stroke_fill)
+
+
+def _heart(d, cx, cy, s, fill):
+    pts = []
+    for k in range(60):
+        t = k / 60 * 2 * math.pi
+        x = 16 * math.sin(t) ** 3
+        y = 13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t)
+        pts.append((cx + x * s / 32, cy - y * s / 32))
+    d.polygon(pts, fill=fill)
+
+
+def _star(d, cx, cy, r, fill, points=5, inner=0.45, rot=-90):
+    pts = []
+    for k in range(points * 2):
+        rr = r if k % 2 == 0 else r * inner
+        a = math.radians(rot + k * 180 / points)
+        pts.append((cx + rr * math.cos(a), cy + rr * math.sin(a)))
+    d.polygon(pts, fill=fill)
+
+
+def _snowflake(d, cx, cy, r, fill, w=3):
+    for k in range(6):
+        a = math.radians(k * 60)
+        x1, y1 = cx + r * math.cos(a), cy + r * math.sin(a)
+        d.line((cx, cy, x1, y1), fill=fill, width=w)
+        for f in (0.55,):
+            bx, by = cx + r * f * math.cos(a), cy + r * f * math.sin(a)
+            for s in (-1, 1):
+                b = a + s * math.radians(40)
+                d.line((bx, by, bx + r * .3 * math.cos(b), by + r * .3 * math.sin(b)), fill=fill, width=w)
+
+
+def _blossom(d, cx, cy, r, petal, centre=(200, 60, 20, 255)):
+    for k in range(5):
+        a = math.radians(k * 72 - 90)
+        px, py = cx + r * .55 * math.cos(a), cy + r * .55 * math.sin(a)
+        d.ellipse((px - r * .5, py - r * .5, px + r * .5, py + r * .5), fill=petal)
+    d.ellipse((cx - r * .22, cy - r * .22, cx + r * .22, cy + r * .22), fill=centre)
+
+
+def _branch(d, x0, y0, x1, y1, rng, flowers=7, r=26):
+    d.line((x0, y0, x1, y1), fill=(92, 52, 30, 255), width=9)
+    for k in range(flowers):
+        t = (k + .5) / flowers
+        bx, by = x0 + (x1 - x0) * t, y0 + (y1 - y0) * t
+        off = rng.uniform(-38, 38)
+        fx, fy = bx + off * .6, by + off
+        d.line((bx, by, fx, fy), fill=(92, 52, 30, 255), width=4)
+        _blossom(d, fx, fy, r * rng.uniform(.75, 1.1), (255, 205, 40, 255))
+
+
+def _lantern(d, cx, top, w=70, h=90):
+    d.line((cx, 0, cx, top), fill=(210, 160, 40, 255), width=3)
+    d.rounded_rectangle((cx - w * .35, top - 6, cx + w * .35, top + 6), 4, fill=(220, 170, 40, 255))
+    d.ellipse((cx - w / 2, top, cx + w / 2, top + h), fill=(214, 30, 40, 255))
+    for k in (-.25, 0, .25):
+        d.arc((cx - w * abs(k) * 2 - 4, top, cx + w * abs(k) * 2 + 4, top + h), 270, 90, fill=(255, 120, 90, 180), width=2)
+    d.rounded_rectangle((cx - w * .35, top + h - 6, cx + w * .35, top + h + 6), 4, fill=(220, 170, 40, 255))
+    for k in range(5):
+        x = cx - 12 + k * 6
+        d.line((x, top + h + 6, x, top + h + 40), fill=(240, 190, 50, 255), width=2)
+
+
+# ------------------------------------------------------------------ designs
+def film_strip():
+    W, H = 600, 1800
+    slots = [[70, 60 + i * 420, 460, 380] for i in range(4)]
+    img = Image.new("RGBA", (W, H), (18, 18, 20, 255))
+    d = ImageDraw.Draw(img)
+    for y in range(20, H - 10, 56):
+        for x in (14, W - 40):
+            d.rounded_rectangle((x, y, x + 26, y + 32), 6, fill=(235, 230, 220, 255))
+    _punch(img, slots, radius=6)
+    _text(img, (W / 2, 1745), "NawStore  •  4 CUT", 34, (245, 240, 230, 255))
+    d = ImageDraw.Draw(img)
+    for i, x in enumerate((60, 540)):
+        d.text((x, 1745), "★", font=_font(30), fill=(250, 200, 60, 255), anchor="mm")
+    return "photobooth", (W, H), slots, img
+
+
+def tet_4cut():
+    W, H = 1000, 1400
+    slots = [[60, 230, 425, 500], [515, 230, 425, 500], [60, 770, 425, 500], [515, 770, 425, 500]]
+    img = _gradient((W, H), (196, 20, 32), (130, 8, 20))
+    d = ImageDraw.Draw(img)
+    d.rectangle((18, 18, W - 18, H - 18), outline=(240, 190, 60, 255), width=6)
+    d.rectangle((32, 32, W - 32, H - 32), outline=(240, 190, 60, 160), width=2)
+    _punch(img, slots, radius=14, border=(250, 215, 120, 255), pad=8)
+    d = ImageDraw.Draw(img)
+    for cx in (75, W - 75):
+        _lantern(d, cx, 60, 52, 66)
+    _text(img, (W / 2, 105), "Chúc Mừng Năm Mới", 60, (255, 214, 90, 255), serif=True, stroke=3, stroke_fill=(110, 10, 10, 255))
+    _text(img, (W / 2, 180), "An Khang  •  Thịnh Vượng", 34, (255, 235, 180, 255))
+    rng = random.Random(7)
+    _branch(d, -10, H - 20, 230, H - 220, rng)
+    _branch(d, W + 10, H - 20, W - 230, H - 220, rng)
+    _text(img, (W / 2, H - 70), "NawStore Locket", 34, (255, 220, 120, 255))
+    return "photobooth", (W, H), slots, img
+
+
+def noel_4cut():
+    W, H = 1000, 1400
+    slots = [[60, 210, 425, 510], [515, 210, 425, 510], [60, 760, 425, 510], [515, 760, 425, 510]]
+    img = _gradient((W, H), (16, 92, 52), (8, 52, 30))
+    d = ImageDraw.Draw(img)
+    for k in range(0, 2 * (W + H), 40):  # candy-cane border
+        col = (220, 30, 40, 255) if (k // 40) % 2 else (255, 255, 255, 255)
+        if k < W:
+            d.rectangle((k, 0, k + 40, 16), fill=col); d.rectangle((k, H - 16, k + 40, H), fill=col)
+        elif k < W + H:
+            y = k - W
+            d.rectangle((0, y, 16, y + 40), fill=col); d.rectangle((W - 16, y, W, y + 40), fill=col)
+    _punch(img, slots, radius=16, border=(255, 255, 255, 255), pad=8)
+    d = ImageDraw.Draw(img)
+    rng = random.Random(12)
+    for _ in range(70):
+        x, y = rng.uniform(20, W - 20), rng.uniform(20, H - 20)
+        if any(sx - 4 < x < sx + sw + 4 and sy - 4 < y < sy + sh + 4 for sx, sy, sw, sh in slots):
+            continue
+        if (y < 200 or y > H - 110) and 150 < x < W - 150:  # keep titles clean
+            continue
+        _snowflake(d, x, y, rng.uniform(7, 16), (255, 255, 255, int(rng.uniform(150, 255))), 2)
+    _star(d, 90, 95, 40, (255, 210, 60, 255))
+    _star(d, W - 90, 95, 40, (255, 210, 60, 255))
+    _text(img, (W / 2, 95), "Merry Christmas", 64, (255, 255, 255, 255), serif=True, stroke=3, stroke_fill=(150, 20, 30, 255))
+    _text(img, (W / 2, 160), "& Happy New Year", 34, (255, 225, 150, 255))
+    _text(img, (W / 2, H - 60), "NawStore Locket", 34, (255, 255, 255, 255))
+    return "photobooth", (W, H), slots, img
+
+
+def pastel_hearts_4cut():
+    W, H = 1000, 1400
+    slots = [[75, 170, 400, 470], [525, 170, 400, 470], [75, 760, 400, 470], [525, 760, 400, 470]]
+    img = _gradient((W, H), (255, 214, 231), (226, 214, 255))
+    d = ImageDraw.Draw(img)
+    for x in range(0, W, 50):  # soft polka dots
+        for y in range(0, H, 50):
+            if (x // 50 + y // 50) % 2 == 0:
+                d.ellipse((x + 20, y + 20, x + 28, y + 28), fill=(255, 255, 255, 120))
+    sh = [[x - 20, y - 20, w + 40, h + 90] for x, y, w, h in slots]
+    for x, y, w, h in sh:  # polaroid cards with shadow
+        shadow = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        ImageDraw.Draw(shadow).rounded_rectangle((x + 8, y + 12, x + w + 8, y + h + 12), 10, fill=(120, 60, 120, 60))
+        img.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(8)))
+        ImageDraw.Draw(img).rounded_rectangle((x, y, x + w, y + h), 10, fill=(255, 255, 255, 255))
+    _punch(img, slots, radius=6)
+    d = ImageDraw.Draw(img)
+    for (x, y, w, h), cap in zip(slots, ("you", "me", "us", "forever")):
+        d.text((x + w / 2, y + h + 38), cap + " ♡", font=_font(30), fill=(236, 100, 150, 255), anchor="mm")
+    rng = random.Random(3)
+    for _ in range(16):
+        x, y = rng.choice([rng.uniform(10, 70), rng.uniform(930, 990)]), rng.uniform(150, H - 60)
+        _heart(d, x, y, rng.uniform(22, 40), (255, rng.randint(90, 150), rng.randint(150, 200), 230))
+    _text(img, (W / 2, 85), "best friends", 70, (236, 72, 153, 255), serif=True, stroke=4, stroke_fill=(255, 255, 255, 255))
+    _heart(d, 230, 85, 44, (255, 110, 160, 255))
+    _heart(d, 770, 85, 44, (255, 110, 160, 255))
+    _text(img, (W / 2, H - 50), "NawStore Locket", 30, (170, 90, 200, 255))
+    return "photobooth", (W, H), slots, img
+
+
+def polaroid_frame():
+    W, H = 1000, 1400
+    slots = [[70, 70, 860, 1040]]
+    img = _gradient((W, H), (253, 251, 245), (244, 240, 230))
+    _punch(img, slots, radius=4)
+    _text(img, (W / 2, 1220), "NawStore ♡", 64, (60, 60, 70, 255), serif=True)
+    _text(img, (W / 2, 1300), "a little moment • 2026", 30, (140, 135, 125, 255))
+    d = ImageDraw.Draw(img)
+    d.polygon([(410, 20), (590, 20), (600, 110), (400, 110)], fill=(250, 230, 150, 190))  # washi tape
+    return "frame", (W, H), slots, img
+
+
+def tet_frame():
+    W, H = 1000, 1400
+    slots = [[70, 200, 860, 1000]]
+    img = _gradient((W, H), (200, 22, 34), (140, 10, 22))
+    d = ImageDraw.Draw(img)
+    d.rectangle((20, 20, W - 20, H - 20), outline=(240, 190, 60, 255), width=6)
+    _punch(img, slots, radius=12, border=(250, 215, 120, 255), pad=10)
+    d = ImageDraw.Draw(img)
+    _text(img, (W / 2, 95), "Chúc Mừng Năm Mới", 60, (255, 214, 90, 255), serif=True, stroke=3, stroke_fill=(110, 10, 10, 255))
+    _text(img, (W / 2, 160), "Vạn Sự Như Ý", 36, (255, 235, 180, 255))
+    rng = random.Random(21)
+    _branch(d, -10, 330, 260, 170, rng, 6, 30)
+    _branch(d, W + 10, H - 330, W - 260, H - 150, rng, 6, 30)
+    _lantern(d, W - 75, 50, 52, 66)
+    _lantern(d, 75, 50, 52, 66)
+    _text(img, (W / 2, H - 95), "NawStore Locket", 36, (255, 220, 120, 255))
+    return "frame", (W, H), slots, img
+
+
+def noel_frame():
+    W, H = 1000, 1400
+    slots = [[70, 190, 860, 1020]]
+    img = _gradient((W, H), (18, 96, 56), (8, 54, 32))
+    _punch(img, slots, radius=16, border=(255, 255, 255, 255), pad=10)
+    d = ImageDraw.Draw(img)
+    rng = random.Random(5)
+    for _ in range(60):
+        x, y = rng.uniform(15, W - 15), rng.uniform(15, H - 15)
+        if 55 < x < 945 and 175 < y < 1225:
+            continue
+        if (y < 175 or y > H - 140) and 160 < x < W - 160:
+            continue
+        _snowflake(d, x, y, rng.uniform(8, 18), (255, 255, 255, int(rng.uniform(160, 255))), 2)
+    for k, x in enumerate(range(110, 900, 130)):  # string of lights over the photo edge
+        col = [(255, 80, 80, 255), (255, 215, 60, 255), (90, 200, 255, 255)][k % 3]
+        d.ellipse((x - 14, 175, x + 14, 205), fill=col)
+    d.line((60, 182, 940, 182), fill=(30, 30, 30, 255), width=3)
+    _text(img, (W / 2, 95), "Merry Christmas", 64, (255, 255, 255, 255), serif=True, stroke=3, stroke_fill=(150, 20, 30, 255))
+    _star(d, 110, 95, 38, (255, 210, 60, 255))
+    _star(d, W - 110, 95, 38, (255, 210, 60, 255))
+    _text(img, (W / 2, H - 90), "NawStore Locket", 36, (255, 255, 255, 255))
+    return "frame", (W, H), slots, img
+
+
+# id -> (catalog name, colors, sfSymbol, builder)
+DESIGNS = {
+    "nws_pb_film_strip": ("Film 4 Cut", ["#18181B", "#F5F0E6"], "film.stack", film_strip),
+    "nws_pb_tet": ("Photobooth Tết", ["#C41420", "#F0BE3C"], "square.grid.2x2", tet_4cut),
+    "nws_pb_noel": ("Photobooth Noel", ["#105C34", "#DC1E28"], "square.grid.2x2", noel_4cut),
+    "nws_pb_bestie": ("Best Friends 4 Cut", ["#FFD6E7", "#E2D6FF"], "heart.square", pastel_hearts_4cut),
+    "nws_frame_polaroid": ("Khung Polaroid", ["#FDFBF5", "#F4F0E6"], "photo", polaroid_frame),
+    "nws_frame_tet": ("Khung Tết", ["#C81622", "#F0BE3C"], "photo", tet_frame),
+    "nws_frame_noel": ("Khung Noel", ["#126038", "#FFFFFF"], "photo", noel_frame),
+}

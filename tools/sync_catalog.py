@@ -23,6 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from generate_assets import make_icon  # noqa: E402
+from nawstore_frames import DESIGNS  # noqa: E402
 
 FILTERS = ROOT / "assets" / "filters"
 CATALOG = FILTERS / "catalog.json"
@@ -31,6 +32,9 @@ CLIENT = ROOT / "scripts" / "nawstore-ai-client.js"
 BASE = "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/"
 GROUP_ID = "group_nawstore"
 GROUP_TITLE = "NawStore Mới ✨"
+PRESETS = FILTERS / "render-presets.json"
+# Removed from the menu: the free provider's moderation blocks them (copyrighted characters).
+HIDDEN = {"stk_shrek_ogre", "stk_superhero_cape"}
 
 KEEP = ("Keep the person's face, identity, expression, pose, framing and background unchanged. "
         "Do not add new people. If no person is present, return the image unaltered.")
@@ -128,6 +132,41 @@ def main() -> None:
         ids.append(fid)
         make_icon(FILTERS / e["iconUrl"].split("/")[-1], name, colors)
 
+    # NawStore Photobooth/frame designs: overlay PNG + render preset + catalog entry.
+    presets = json.loads(PRESETS.read_text(encoding="utf-8"))
+    frame_ids = {"photobooth": [], "frame": []}
+    for fid, (name, colors, symbol, build) in DESIGNS.items():
+        kind, size, slots, img = build()
+        fn = hashlib.sha256(("nawstore-frame:" + fid).encode()).hexdigest() + ".png"
+        img.save(FILTERS / fn, format="PNG", optimize=True)
+        presets["presets"][fid] = {"kind": kind, "asset": "assets/filters/" + fn,
+                                   "size": list(size), "slots": slots}
+        tpl = next(f for f in cat["filters"] if f["id"] == ("photobooth_4cut" if kind == "photobooth" else "pb_single_film_nostalgia"))
+        e = copy.deepcopy(tpl)
+        url = BASE + fn
+        e.update({"uid": fid, "id": fid, "name": name, "prompt": fid, "ptbFrameId": fid,
+                  "captureCountHint": len(slots), "colors": colors, "captureButtonColors": colors,
+                  "tintColor": colors[0]})
+        e["icon"].update({"url": url, "iconUrl": url, "remoteImage": url, "sfSymbol": symbol})
+        if "symbol" in e["icon"]:
+            e["icon"]["symbol"] = symbol
+        for k in ("overlayImageUrl", "overlayImageURL", "imageUrl", "iconUrl"):
+            e[k] = url
+        by_id = {f["id"]: i for i, f in enumerate(cat["filters"])}
+        if fid in by_id:
+            cat["filters"][by_id[fid]] = e
+        else:
+            cat["filters"].append(e)
+        frame_ids[kind].append(fid)
+    PRESETS.write_text(json.dumps(presets, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    for g in cat["groups"]:
+        add = frame_ids["photobooth"] if g["id"] == "group_photobooth" else frame_ids["frame"] if g["id"] == "group_frames" else []
+        for k, v in g.items():
+            if isinstance(v, list) and v and all(isinstance(x, str) for x in v):
+                g[k] = add + [x for x in v if x not in add and x not in HIDDEN]
+    cat["filters"] = [f for f in cat["filters"] if f["id"] not in HIDDEN]
+    by_id = {f["id"]: i for i, f in enumerate(cat["filters"])}
+
     gtemplate = copy.deepcopy(next(g for g in cat["groups"] if g["id"] == "group_hot_ai_3d"))
     group = gtemplate
     group["id"] = GROUP_ID
@@ -139,7 +178,8 @@ def main() -> None:
         elif isinstance(v, list) and v and all(isinstance(x, str) and x in by_id or x in ids for x in v):
             group[k] = list(ids)
     cat["groups"] = [group] + [g for g in cat["groups"] if g["id"] != GROUP_ID]
-    cat["pickerIds"] = ids + [p for p in cat["pickerIds"] if p not in ids]
+    new = ids + frame_ids["photobooth"] + frame_ids["frame"]
+    cat["pickerIds"] = new + [p for p in cat["pickerIds"] if p not in new and p not in HIDDEN]
     CATALOG.write_text(json.dumps(cat, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
     cfg = CONFIG.read_text(encoding="utf-8")
@@ -152,6 +192,8 @@ def main() -> None:
     extra_prompts = ",\n".join(f"        {json.dumps(fid)}: {json.dumps(p, ensure_ascii=False)}"
                                for fid, _, _, _, p in EXTRAS)
     client = _replace_block(client, "nawstore-extra-prompts", extra_prompts + ",")
+    comps = ",\n".join(f"        {json.dumps(fid)}: {len(presets['presets'][fid]['slots'])}" for fid in DESIGNS)
+    client = _replace_block(client, "nawstore-compositions", comps + ",")
     prompts, aliases = _client_tables(client)
     table = {}
     for f in cat["filters"]:

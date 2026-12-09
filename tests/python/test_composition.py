@@ -50,3 +50,22 @@ def test_unknown_preset_rejected():
         assert e.code == "unknown_preset"
     else:
         raise AssertionError("expected CompositionError")
+
+
+def test_every_nawstore_preset_composes_real_pixels():
+    import json
+    pres = json.load(open("assets/filters/render-presets.json"))["presets"]
+    ids = [k for k in pres if k.startswith("nws_")]
+    assert len(ids) == 7
+    for pid in ids:
+        out, mime, meta = compose_images([_img((20, 40, 230))], pid)
+        assert meta["slotCount"] == len(pres[pid]["slots"]), pid
+        with Image.open(io.BytesIO(out)) as im:
+            rgb = im.convert("RGB")
+            assert rgb.size == tuple(pres[pid]["size"]), pid
+            for (x, y, w, h) in pres[pid]["slots"]:
+                r, g, b = rgb.getpixel((x + w // 2, y + h // 2))
+                assert b > 180 and r < 80, (pid, (r, g, b))
+            # the decorated border is not the source colour
+            r, g, b = rgb.getpixel((5, pres[pid]["size"][1] // 2))
+            assert not (b > 180 and r < 80), pid

@@ -297,7 +297,16 @@
         "sinh_nh_t_hello_kitty_ho_i_c": 1,
         "pb_single_y2k_silver_holo": 1,
         "pb_single_denim_ripped": 1,
-        "pb_single_film_nostalgia": 1
+        "pb_single_film_nostalgia": 1,
+        // <nawstore-compositions>
+        "nws_pb_film_strip": 4,
+        "nws_pb_tet": 4,
+        "nws_pb_noel": 4,
+        "nws_pb_bestie": 4,
+        "nws_frame_polaroid": 1,
+        "nws_frame_tet": 1,
+        "nws_frame_noel": 1,
+    // </nawstore-compositions>
     };
     var compositionAliases = {
         "pb_strawberry": "frame_berry_days",

@@ -9,9 +9,15 @@ const catalog = JSON.parse(readFileSync(root + "assets/filters/catalog.json", "u
 const presets = JSON.parse(readFileSync(root + "assets/filters/render-presets.json", "utf8"));
 const BASE = "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/";
 
-test("catalog has 94 filters (56 AI + 27 frames + 11 NawStore originals)", () => {
-  assert.equal(catalog.filters.length, 94);
-  const nws = catalog.filters.filter((f) => f.id.startsWith("nws_"));
+test("catalog has 99 filters (54 AI + 27 frames + 11 NawStore effects + 7 NawStore frames)", () => {
+  assert.equal(catalog.filters.length, 99);
+  const ids = catalog.filters.map((f) => f.id);
+  for (const hidden of ["stk_shrek_ogre", "stk_superhero_cape"]) {
+    assert.ok(!ids.includes(hidden), hidden);
+    assert.ok(!JSON.stringify(catalog.groups).includes(hidden), hidden);
+    assert.ok(!catalog.pickerIds.includes(hidden), hidden);
+  }
+  const nws = catalog.filters.filter((f) => f.id.startsWith("nws_") && !f.ptbFrameId);
   assert.equal(nws.length, 11);
   assert.equal(catalog.groups[0].id, "group_nawstore");
   assert.deepEqual(catalog.groups[0].filterIds, nws.map((f) => f.id));
@@ -41,9 +47,9 @@ test("no leftover reference repo URLs anywhere in catalog", () => {
   assert.ok(!JSON.stringify(catalog).includes("nghhoag05-art"));
 });
 
-test("render presets version 1 with 27 entries, each asset present", () => {
+test("render presets version 1 with 34 entries, each asset present", () => {
   assert.equal(presets.version, 1);
-  assert.equal(Object.keys(presets.presets).length, 27);
+  assert.equal(Object.keys(presets.presets).length, 34);
   for (const [id, p] of Object.entries(presets.presets)) {
     assert.ok(["frame", "photobooth"].includes(p.kind), id);
     const slots = p.slots.length;

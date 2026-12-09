@@ -36,6 +36,9 @@ CANONICAL_PRESET_IDS = frozenset((
     "khung_nh_shin_chan_vi_n_m_nh", "khung_anh_o_kitty_v_sao",
     "khung_xanh_v_tay_sao_v_ng", "sinh_nh_t_hello_kitty_ho_i_c",
     "pb_single_y2k_silver_holo", "pb_single_denim_ripped", "pb_single_film_nostalgia",
+    # NawStore originals (tools/nawstore_frames.py)
+    "nws_pb_film_strip", "nws_pb_tet", "nws_pb_noel", "nws_pb_bestie",
+    "nws_frame_polaroid", "nws_frame_tet", "nws_frame_noel",
 ))
 ASSET_PATH = re.compile(r"assets/filters/[a-f0-9]{64}\.png\Z")
 MIME_FORMAT = {"image/png": "PNG", "image/jpeg": "JPEG", "image/webp": "WEBP"}
