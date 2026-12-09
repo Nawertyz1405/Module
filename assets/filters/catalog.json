@@ -887,7 +887,7 @@
   {
    "uid": "frame_berry_days",
    "id": "frame_berry_days",
-   "name": "Photobooth Hoàng 01",
+   "name": "Photobooth NawStore 01",
    "category": "Photobooth",
    "prompt": "pb_strawberry",
    "style": "cutout",
@@ -937,7 +937,7 @@
   {
    "uid": "frame_happy_snap",
    "id": "frame_happy_snap",
-   "name": "Photobooth Hoàng 02",
+   "name": "Photobooth NawStore 02",
    "category": "Photobooth",
    "prompt": "pb_vintage",
    "style": "cutout",
@@ -987,7 +987,7 @@
   {
    "uid": "frame_sky_diary",
    "id": "frame_sky_diary",
-   "name": "Photobooth Hoàng 03",
+   "name": "Photobooth NawStore 03",
    "category": "Photobooth",
    "prompt": "pb_galaxy",
    "style": "cutout",
@@ -1037,7 +1037,7 @@
   {
    "uid": "photobooth_4cut",
    "id": "photobooth_4cut",
-   "name": "Photobooth Hoàng 04",
+   "name": "Photobooth NawStore 04",
    "category": "Photobooth",
    "prompt": "photobooth_4cut",
    "style": "cutout",
@@ -1087,7 +1087,7 @@
   {
    "uid": "photobooth_cute",
    "id": "photobooth_cute",
-   "name": "Photobooth Hoàng 05",
+   "name": "Photobooth NawStore 05",
    "category": "Photobooth",
    "prompt": "photobooth_cute",
    "style": "cutout",
@@ -1137,7 +1137,7 @@
   {
    "uid": "pb_holo_4cut",
    "id": "pb_holo_4cut",
-   "name": "Photobooth Hoàng 06",
+   "name": "Photobooth NawStore 06",
    "category": "Photobooth",
    "prompt": "pb_holo_4cut",
    "style": "cutout",
@@ -1187,7 +1187,7 @@
   {
    "uid": "pb_scrapbook_ripped_4cut",
    "id": "pb_scrapbook_ripped_4cut",
-   "name": "Photobooth Hoàng 07",
+   "name": "Photobooth NawStore 07",
    "category": "Photobooth",
    "prompt": "pb_scrapbook_ripped_4cut",
    "style": "cutout",
@@ -1237,7 +1237,7 @@
   {
    "uid": "pb_ripped_paper_4cut",
    "id": "pb_ripped_paper_4cut",
-   "name": "Photobooth Hoàng 08",
+   "name": "Photobooth NawStore 08",
    "category": "Photobooth",
    "prompt": "pb_ripped_paper_4cut",
    "style": "cutout",
@@ -1287,7 +1287,7 @@
   {
    "uid": "pb_denim_ripped_2x2",
    "id": "pb_denim_ripped_2x2",
-   "name": "Photobooth Hoàng 09",
+   "name": "Photobooth NawStore 09",
    "category": "Photobooth",
    "prompt": "pb_denim_ripped_2x2",
    "style": "cutout",
@@ -1337,7 +1337,7 @@
   {
    "uid": "frame_classic_pb",
    "id": "frame_classic_pb",
-   "name": "Khung Hoàng 01",
+   "name": "Khung NawStore 01",
    "category": "Photobooth",
    "prompt": "photoboot",
    "style": "cutout",
@@ -1387,7 +1387,7 @@
   {
    "uid": "sticker_b_nh_lu_n_minh_tu",
    "id": "sticker_b_nh_lu_n_minh_tu",
-   "name": "Khung Hoàng 02",
+   "name": "Khung NawStore 02",
    "category": "Frames",
    "prompt": "sticker_b_nh_lu_n_minh_tu",
    "style": "cutout",
@@ -1437,7 +1437,7 @@
   {
    "uid": "cmt_locket",
    "id": "cmt_locket",
-   "name": "Khung Hoàng 03",
+   "name": "Khung NawStore 03",
    "category": "Frames",
    "prompt": "cmt_locket",
    "style": "cutout",
@@ -1487,7 +1487,7 @@
   {
    "uid": "khung_hello_kitty_pastel_ng_t_ng_o",
    "id": "khung_hello_kitty_pastel_ng_t_ng_o",
-   "name": "Khung Hoàng 04",
+   "name": "Khung NawStore 04",
    "category": "Frames",
    "prompt": "khung_hello_kitty_pastel_ng_t_ng_o",
    "style": "cutout",
@@ -1537,7 +1537,7 @@
   {
    "uid": "khung_hello_kitty_h_ng_pastel",
    "id": "khung_hello_kitty_h_ng_pastel",
-   "name": "Khung Hoàng 05",
+   "name": "Khung NawStore 05",
    "category": "Frames",
    "prompt": "khung_hello_kitty_h_ng_pastel",
    "style": "cutout",
@@ -1587,7 +1587,7 @@
   {
    "uid": "khung_nh_n_pastel_vi_n_ren",
    "id": "khung_nh_n_pastel_vi_n_ren",
-   "name": "Khung Hoàng 06",
+   "name": "Khung NawStore 06",
    "category": "Frames",
    "prompt": "khung_nh_n_pastel_vi_n_ren",
    "style": "cutout",
@@ -1637,7 +1637,7 @@
   {
    "uid": "khung_nh_hoa_pastel_vi_n_xanh_m_nh",
    "id": "khung_nh_hoa_pastel_vi_n_xanh_m_nh",
-   "name": "Khung Hoàng 07",
+   "name": "Khung NawStore 07",
    "category": "Frames",
    "prompt": "khung_nh_hoa_pastel_vi_n_xanh_m_nh",
    "style": "cutout",
@@ -1687,7 +1687,7 @@
   {
    "uid": "khung_nh_vu_ng_m_ng_nh_n_b_c",
    "id": "khung_nh_vu_ng_m_ng_nh_n_b_c",
-   "name": "Khung Hoàng 08",
+   "name": "Khung NawStore 08",
    "category": "Frames",
    "prompt": "khung_nh_vu_ng_m_ng_nh_n_b_c",
    "style": "cutout",
@@ -1737,7 +1737,7 @@
   {
    "uid": "khung_kh_ng_gian_xanh_pastel",
    "id": "khung_kh_ng_gian_xanh_pastel",
-   "name": "Khung Hoàng 09",
+   "name": "Khung NawStore 09",
    "category": "Frames",
    "prompt": "khung_kh_ng_gian_xanh_pastel",
    "style": "cutout",
@@ -1787,7 +1787,7 @@
   {
    "uid": "khung_vu_ng_ng_i_sao_h_ng_pastel",
    "id": "khung_vu_ng_ng_i_sao_h_ng_pastel",
-   "name": "Khung Hoàng 10",
+   "name": "Khung NawStore 10",
    "category": "Frames",
    "prompt": "khung_vu_ng_ng_i_sao_h_ng_pastel",
    "style": "cutout",
@@ -1837,7 +1837,7 @@
   {
    "uid": "khung_nh_pastel_vi_n_s_h_i_c_u",
    "id": "khung_nh_pastel_vi_n_s_h_i_c_u",
-   "name": "Khung Hoàng 11",
+   "name": "Khung NawStore 11",
    "category": "Frames",
    "prompt": "khung_nh_pastel_vi_n_s_h_i_c_u",
    "style": "cutout",
@@ -1887,7 +1887,7 @@
   {
    "uid": "khung_nh_shin_chan_vi_n_m_nh",
    "id": "khung_nh_shin_chan_vi_n_m_nh",
-   "name": "Khung Hoàng 12",
+   "name": "Khung NawStore 12",
    "category": "Frames",
    "prompt": "khung_nh_shin_chan_vi_n_m_nh",
    "style": "cutout",
@@ -1937,7 +1937,7 @@
   {
    "uid": "khung_anh_o_kitty_v_sao",
    "id": "khung_anh_o_kitty_v_sao",
-   "name": "Khung Hoàng 13",
+   "name": "Khung NawStore 13",
    "category": "Frames",
    "prompt": "khung_anh_o_kitty_v_sao",
    "style": "cutout",
@@ -1987,7 +1987,7 @@
   {
    "uid": "khung_xanh_v_tay_sao_v_ng",
    "id": "khung_xanh_v_tay_sao_v_ng",
-   "name": "Khung Hoàng 14",
+   "name": "Khung NawStore 14",
    "category": "Frames",
    "prompt": "khung_xanh_v_tay_sao_v_ng",
    "style": "cutout",
@@ -2037,7 +2037,7 @@
   {
    "uid": "sinh_nh_t_hello_kitty_ho_i_c",
    "id": "sinh_nh_t_hello_kitty_ho_i_c",
-   "name": "Khung Hoàng 15",
+   "name": "Khung NawStore 15",
    "category": "Frames",
    "prompt": "sinh_nh_t_hello_kitty_ho_i_c",
    "style": "cutout",
@@ -2087,7 +2087,7 @@
   {
    "uid": "pb_single_y2k_silver_holo",
    "id": "pb_single_y2k_silver_holo",
-   "name": "Khung Hoàng 16",
+   "name": "Khung NawStore 16",
    "category": "Frames",
    "prompt": "pb_single_y2k_silver_holo",
    "style": "cutout",
@@ -2137,7 +2137,7 @@
   {
    "uid": "pb_single_denim_ripped",
    "id": "pb_single_denim_ripped",
-   "name": "Khung Hoàng 17",
+   "name": "Khung NawStore 17",
    "category": "Frames",
    "prompt": "pb_single_denim_ripped",
    "style": "cutout",
@@ -2187,7 +2187,7 @@
   {
    "uid": "pb_single_film_nostalgia",
    "id": "pb_single_film_nostalgia",
-   "name": "Khung Hoàng 18",
+   "name": "Khung NawStore 18",
    "category": "Frames",
    "prompt": "pb_single_film_nostalgia",
    "style": "cutout",
@@ -3882,8 +3882,8 @@
   {
    "id": "group_photobooth",
    "title": {
-    "en": "Photobooth Hoàng 📸",
-    "vi": "Photobooth Hoàng 📸"
+    "en": "Photobooth NawStore 📸",
+    "vi": "Photobooth NawStore 📸"
    },
    "filterIds": [
     "stk_rose_flower",
@@ -3947,8 +3947,8 @@
   {
    "id": "group_frames",
    "title": {
-    "en": "Khung ảnh Hoàng 🖼️",
-    "vi": "Khung ảnh Hoàng 🖼️"
+    "en": "Khung ảnh NawStore 🖼️",
+    "vi": "Khung ảnh NawStore 🖼️"
    },
    "filterIds": [
     "stk_rose_flower",
