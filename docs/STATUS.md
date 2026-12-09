@@ -3,10 +3,26 @@
 Không mục nào được ghi PASS nếu chưa kiểm thử thực tế.
 
 ## Kiểm thử tự động
-- **Python** `pytest tests/python` — **35/35 PASS** (gồm 10 bộ lọc miễn phí, Cloudflare + thứ tự dự phòng) (contract backend, ghép ảnh
+- **Python** `pytest tests/python` — **38/38 PASS** (gồm 10 bộ lọc miễn phí, Cloudflare + thứ tự dự phòng) (contract backend, ghép ảnh
   Pillow kiểm pixel từng ô, alias preset, các mã lỗi, chuyển model dự phòng).
-- **Node** `npm test` — **19/19 PASS** (gồm nhận diện bộ lọc miễn phí từ filterId hoặc nguyên văn prompt, config.js khớp catalog) (client AI định tuyến edit/compose, không báo
+- **Node** `npm test` — **21/21 PASS** (gồm nhận diện bộ lọc miễn phí từ filterId hoặc nguyên văn prompt, config.js khớp catalog) (client AI định tuyến edit/compose, không báo
   thành công khi backend trả lại ảnh gốc, toàn vẹn catalog/presets/module).
+
+## Bản 2026.12.09-r4 (commit 75717e4) — theo tài liệu "Lỗi và hướng sửa"
+
+Mẫu: mã | nguyên nhân | file sửa | cách sửa | bằng chứng | trạng thái.
+"Lỗi đã gặp" = người dùng báo; "nghi vấn" = suy ra từ code, chưa thử trên iPhone.
+
+| Mã | Nguyên nhân | File | Cách sửa | Bằng chứng | Trạng thái |
+|---|---|---|---|---|---|
+| UP01/UP02 (lỗi đã gặp: đăng ảnh/video "Thử lại") | Nghi vấn mạnh: module **Katem Nguyen (anhtu4n)** đang bật cùng lúc ghi đè `storage_bucket=gs://locket-img`, `storage_bucket_video=gs://locket-video`, `upload_main=false`. NawStore không ghi đè các khoá này. | — (module bên ngoài) | Tắt mọi module Locket khác, chỉ giữ NawStore | Đọc `locketfix.js` của anhtu4n; `grep` NawStore: không có khoá upload/storage | NOT TESTED trên iPhone |
+| Thương hiệu (lỗi đã gặp: "Locketgoldbyanhtu4n", "NHỚ BẬT DNS NHA", "từ 10 thg 7, 2026") | Các chuỗi này nằm trong `locketfix.js` / `revenuecat.js` của anhtu4n, ghi đè NawStore khi bật chung | `scripts/nawstore-config.js`, `tools/make_intro.py`, `assets/nawstore-intro.png` | Chip `locketgoldbynaw`, tiêu đề "Welcome Locket Gold", "Ra mắt 14 thg 5, 2026 / Cần hỗ trợ ib zl: 033.789.3954", ảnh đen-vàng mới, đổi campaign, chống cache ảnh; bỏ mục caption "HuyHoang" | Ảnh mới render; node kiểm cú pháp | NOT TESTED trên iPhone |
+| AI01/AI02/AI05/BE05 (lỗi đã gặp: "Không thể tạo/áp dụng bộ lọc") | Client chờ 45s nhưng backend cho mỗi provider 90s × 5 lượt; Render free ngủ đông ~50s | `app.py`, `scripts/nawstore-ai-client.js`, `scripts/nawstore-config.js` | Hạn chót tổng 40s cho chuỗi provider; client chờ 56s; mở Locket là ping `/health` để đánh thức backend | Test `test_edit_chain_respects_deadline`; live: prompt "Kính" 200 trong 30,8s, prompt mô tả rõ 200 trong 7,4s | PASS (API) / NOT TESTED (iPhone) |
+| AI11/CF05 | Gửi lại cùng ảnh + cùng hiệu ứng tốn quota lần nữa | `scripts/nawstore-ai-client.js` | Trong 5 phút dùng lại kết quả cũ (chỉ lưu dấu vân tay + URL tạm, không lưu ảnh/token) | Node test "Identical repeat request…" | PASS (unit) |
+| PB01/PB02/PB05–PB07/PB12 | Backend chỉ chấp nhận 1/2/4 ô | `app.py`, `backend/composition.py`, client, `tools/nawstore_frames.py`, `tools/sync_catalog.py` | Hỗ trợ 3 ô; 6 khung 3 ảnh tự vẽ; menu chia Khung 1 / Photobooth 2 / 3 / 4 ảnh, bỏ hiệu ứng AI lặp trong nhóm khung; thiếu ảnh bị từ chối (không tự nhân bản) | Live Render: 6/6 khung 3 ảnh, 3 ảnh khác nhau đúng thứ tự; 2 ảnh vào khung 3 ô → `invalid_source_count` | PASS (API) / NOT TESTED (iPhone) |
+| CM01 Camera Disposable | "Chủ đề máy ảnh" là tính năng gốc của Locket Gold, cổng `camera_theme` đã bật | `scripts/nawstore-config.js` | Không tạo cấu hình giả | Ảnh hồ sơ người dùng đã thấy mục "Chủ đề máy ảnh" | NOT TESTED |
+| CF01–CF15 | Cùng URL cho Config và Modules; nhiều module Locket bật cùng lúc | `module/nawstore-locket.module` | Phiên bản r4 + `?v=` mới để làm mới cache | — | Giới hạn: chỉ dùng **một** nơi (khuyến nghị: Modules) và tắt module Locket khác |
+| 120 filter / 120 Photobooth / NawStore Studio | Mục tiêu mở rộng, chưa phải lỗi | — | Chưa làm | — | NOT STARTED |
 
 ## Kiểm thử trên Render thật — https://naw-locket-photobooth.onrender.com
 Ảnh thử: ảnh công khai trên `storage.googleapis.com` (host được allowlist).
