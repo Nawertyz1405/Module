@@ -3,9 +3,9 @@
 Không mục nào được ghi PASS nếu chưa kiểm thử thực tế.
 
 ## Kiểm thử tự động
-- **Python** `pytest tests/python` — **32/32 PASS** (gồm 10 bộ lọc miễn phí, Cloudflare + thứ tự dự phòng) (contract backend, ghép ảnh
+- **Python** `pytest tests/python` — **35/35 PASS** (gồm 10 bộ lọc miễn phí, Cloudflare + thứ tự dự phòng) (contract backend, ghép ảnh
   Pillow kiểm pixel từng ô, alias preset, các mã lỗi, chuyển model dự phòng).
-- **Node** `npm test` — **18/18 PASS** (gồm nhận diện bộ lọc miễn phí từ filterId hoặc nguyên văn prompt, config.js khớp catalog) (client AI định tuyến edit/compose, không báo
+- **Node** `npm test` — **19/19 PASS** (gồm nhận diện bộ lọc miễn phí từ filterId hoặc nguyên văn prompt, config.js khớp catalog) (client AI định tuyến edit/compose, không báo
   thành công khi backend trả lại ảnh gốc, toàn vẹn catalog/presets/module).
 
 ## Kiểm thử trên Render thật — https://naw-locket-photobooth.onrender.com
@@ -33,11 +33,14 @@ Không mục nào được ghi PASS nếu chưa kiểm thử thực tế.
 | Hiệu ứng ra ảnh nhưng thay đổi yếu/lệch | `stk_dio_elf`, `stk_dio_toothless`, `stk_dio_pm2`, `stk_dio_braces`, `stk_dio_bowling_ball`: thay đổi nhỏ. `stk_rain_storm`: đổi trang phục thay vì thêm mưa. Model đôi khi thêm kính vì ảnh thử cầm kính. |
 | Ảnh người nổi tiếng | FLUX có thể chặn biến đổi ảnh người nổi tiếng (thử với ảnh Grace Hopper bị chặn). |
 | **11 hiệu ứng NawStore mới** (nhóm "NawStore Mới ✨") | PASS 11/11 — 5 bộ lọc miễn phí (Film Cổ Điển, Đen Trắng Điện Ảnh, Ký Họa Bút Chì, Viền Neon, Tuyết Rơi: `processing:"filter"`, 3,6–5 s) + 6 AI (Áo Dài, Nón Lá, Tết Lì Xì, Áo Len Noel, Mèo Cưng, Anime: `processing:"ai"`, 6–8 s). Đã xem từng ảnh. Anime có thể làm gương mặt khác đi (đặc trưng phong cách vẽ). |
+| **10 mẫu Photobooth/khung NawStore mới** (Film 4 Cut, Photobooth Tết, Photobooth Noel, Best Friends 4 Cut, Couple 2 Cut, Film 2 Cut, Sky Diary 2 Cut, Khung Polaroid, Khung Tết, Khung Noel) | PASS 12/12 trên Render: mỗi mẫu ghép từ 1 ảnh, thêm 2 lần ghép 2 ảnh khác nhau (Couple, Sky Diary) đúng thứ tự ô; 5,7–7,4 s. Đã xem từng ảnh. |
+| Ẩn hiệu ứng bị kiểm duyệt | `stk_shrek_ogre`, `stk_superhero_cape` đã gỡ khỏi menu, nhóm và picker (test tự động). |
 | Link raw module + 6 scripts + 82 ảnh + catalog trên GitHub | PASS — tất cả 200 |
 
 ## Chưa kiểm thử (cần iPhone thật)
 - Danh mục 83 mục hiển thị trong Locket sau khi cài module.
 - Chọn khung/Photobooth trong Locket → ảnh ghép hiển thị và gửi được.
+- Locket có gửi riêng 2 hoặc 4 ảnh cho Photobooth hay không (`captureCountHint` chỉ là gợi ý). Nếu chỉ gửi 1 ảnh, ảnh đó lặp lại ở mọi ô.
 - Locket Gold hiển thị.
 - Video 60 giây: người nhận xem được và **nghe được âm thanh**.
 - Tương thích phiên bản iOS/Locket cụ thể.
