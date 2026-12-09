@@ -13,6 +13,10 @@ services:
     startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
     envVars:
+      - key: CF_ACCOUNT_ID
+        sync: false
+      - key: CF_API_TOKEN
+        sync: false
       - key: GEMINI_API_KEY
         sync: false
       - key: APP_ACCESS_TOKEN
