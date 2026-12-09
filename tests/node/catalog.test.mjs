@@ -9,8 +9,23 @@ const catalog = JSON.parse(readFileSync(root + "assets/filters/catalog.json", "u
 const presets = JSON.parse(readFileSync(root + "assets/filters/render-presets.json", "utf8"));
 const BASE = "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/";
 
-test("catalog has 83 filters (56 AI + 27 frames)", () => {
-  assert.equal(catalog.filters.length, 83);
+test("catalog has 94 filters (56 AI + 27 frames + 11 NawStore originals)", () => {
+  assert.equal(catalog.filters.length, 94);
+  const nws = catalog.filters.filter((f) => f.id.startsWith("nws_"));
+  assert.equal(nws.length, 11);
+  assert.equal(catalog.groups[0].id, "group_nawstore");
+  assert.deepEqual(catalog.groups[0].filterIds, nws.map((f) => f.id));
+});
+
+test("config.js embeds exactly the catalog arrays", () => {
+  const cfg = readFileSync(root + "scripts/nawstore-config.js", "utf8");
+  const arr = (name) => {
+    const i = cfg.indexOf(`var ${name} = [`) + `var ${name} = `.length;
+    return JSON.parse(cfg.slice(i, cfg.indexOf("\n];", i) + 2));
+  };
+  assert.deepEqual(arr("locketAIFilters"), catalog.filters);
+  assert.deepEqual(arr("locketAIGroups"), catalog.groups);
+  assert.deepEqual(arr("locketAIPickerIds"), catalog.pickerIds);
 });
 
 test("every catalog asset URL points to the NawStore repo and exists on disk", () => {

@@ -1,0 +1,171 @@
+#!/usr/bin/env python3
+"""Add NawStore's own effects and keep every copy of the catalog in sync.
+
+* Ensures the NawStore-original effects below exist in assets/filters/catalog.json
+  (new group "NawStore Mới", listed first in the picker) and draws their icons.
+* Writes the catalog arrays into scripts/nawstore-config.js (Remote Config).
+* Regenerates two generated blocks in scripts/nawstore-ai-client.js:
+  - prompts for the NawStore effects;
+  - a prompt-hash -> effect key table, so the backend still gets ``effectId``
+    (free local filter) when Locket sends the catalog prompt text instead of an id.
+
+Run:  python3 -I tools/sync_catalog.py      (idempotent)
+"""
+from __future__ import annotations
+
+import copy
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+from generate_assets import make_icon  # noqa: E402
+
+FILTERS = ROOT / "assets" / "filters"
+CATALOG = FILTERS / "catalog.json"
+CONFIG = ROOT / "scripts" / "nawstore-config.js"
+CLIENT = ROOT / "scripts" / "nawstore-ai-client.js"
+BASE = "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/"
+GROUP_ID = "group_nawstore"
+GROUP_TITLE = "NawStore Mới ✨"
+
+KEEP = ("Keep the person's face, identity, expression, pose, framing and background unchanged. "
+        "Do not add new people. If no person is present, return the image unaltered.")
+
+# id, name, colors, sfSymbol, prompt.  ids starting nws_ and listed in
+# backend/filters.py LOCAL_FILTERS run as free local filters.
+EXTRAS = [
+    ("nws_film_vintage", "Film Cổ Điển", ["#B45309", "#FCD34D"], "film",
+     "Give the photo a faded vintage 35mm film look with warm highlights, lifted blacks, soft grain and a light leak."),
+    ("nws_bw_noir", "Đen Trắng Điện Ảnh", ["#111827", "#6B7280"], "camera.filters",
+     "Turn the photo into a high-contrast cinematic black and white image with deep shadows and film grain."),
+    ("nws_pencil_sketch", "Ký Họa Bút Chì", ["#78716C", "#D6D3D1"], "pencil",
+     "Redraw the photo as a detailed graphite pencil sketch on warm paper."),
+    ("nws_neon_glow", "Viền Neon", ["#EC4899", "#22D3EE"], "sparkles",
+     "Outline the people and objects in glowing pink-to-cyan neon lines over a darkened photo."),
+    ("nws_snow_fall", "Tuyết Rơi", ["#38BDF8", "#E0F2FE"], "snowflake",
+     "Add gently falling snowflakes and a cool winter color grade to the photo."),
+    ("nws_ao_dai", "Áo Dài", ["#DC2626", "#FBBF24"], "tshirt",
+     "Dress the person in an elegant traditional Vietnamese ao dai: a long silk tunic with a high collar "
+     "and side slits over loose trousers, in a rich color with subtle embroidered patterns. " + KEEP),
+    ("nws_non_la", "Nón Lá", ["#A16207", "#FDE68A"], "sun.max",
+     "Put a traditional Vietnamese conical palm-leaf hat (non la) on the person's head, worn naturally "
+     "with a thin chin strap and realistic woven texture and shadows. " + KEEP),
+    ("nws_tet_lixi", "Tết Lì Xì", ["#B91C1C", "#F59E0B"], "gift",
+     "Make it a Vietnamese Lunar New Year photo: the person holds a red lucky-money envelope with gold "
+     "patterns, with yellow apricot blossom branches and a few red lanterns around the edges of the frame. " + KEEP),
+    ("nws_christmas_sweater", "Áo Len Noel", ["#15803D", "#DC2626"], "snowflake.circle",
+     "Dress the person in a cozy knitted Christmas sweater with a red, green and white reindeer and "
+     "snowflake pattern. " + KEEP),
+    ("nws_cat_buddy", "Mèo Cưng", ["#F97316", "#FED7AA"], "pawprint",
+     "Add one small fluffy orange kitten sitting on the person's shoulder, looking at the camera, with "
+     "realistic fur, lighting and shadows that match the photo. " + KEEP),
+    ("nws_anime_style", "Anime", ["#8B5CF6", "#F472B6"], "wand.and.stars",
+     "Redraw the photo in a polished Japanese anime illustration style with clean line art, cel shading "
+     "and vivid colors, keeping the same people, pose, clothing, composition and background."),
+]
+
+
+def djb2(text: str) -> str:
+    """Same hash as the client's JS (UTF-16 code units)."""
+    h = 5381
+    raw = text.strip().encode("utf-16-le")
+    for i in range(0, len(raw), 2):
+        h = ((h << 5) + h + (raw[i] | raw[i + 1] << 8)) & 0xFFFFFFFF
+    return format(h, "08x")
+
+
+def _entry(template: dict, fid, name, colors, symbol, prompt) -> dict:
+    e = copy.deepcopy(template)
+    url = BASE + hashlib.sha256(("nawstore:" + fid).encode()).hexdigest() + ".png"
+    e.update({"uid": fid, "id": fid, "name": name, "prompt": prompt,
+              "colors": colors, "captureButtonColors": colors})
+    e["icon"].update({"url": url, "iconUrl": url, "remoteImage": url, "sfSymbol": symbol, "emoji": ""})
+    for k in ("overlayImageUrl", "overlayImageURL", "imageUrl", "iconUrl"):
+        e[k] = url
+    return e
+
+
+def _replace_array(src: str, name: str, value) -> str:
+    start = src.index(f"var {name} = [") + len(f"var {name} = ")
+    end = src.index("\n];", start) + 2
+    return src[:start] + json.dumps(value, ensure_ascii=False, indent=4) + src[end:]
+
+
+def _replace_block(src: str, tag: str, body: str) -> str:
+    begin, end = f"// <{tag}>", f"// </{tag}>"
+    pat = re.compile(re.escape(begin) + r".*?" + re.escape(end), re.S)
+    if not pat.search(src):
+        raise SystemExit(f"marker {tag} missing in client")
+    return pat.sub(lambda _: begin + "\n" + body + "\n    " + end, src)
+
+
+def _client_tables(src: str) -> tuple[dict, dict]:
+    def obj(var, stop):
+        i = src.index(f"var {var} = ") + len(f"var {var} = ")
+        j = src.index(stop, i)
+        text = src[i:j].strip().rstrip(";")
+        text = re.sub(r"(?m)^\s*//[^\n]*$", "", text)
+        text = re.sub(r",(\s*})", r"\1", text)
+        return json.loads(text)
+    return obj("prompts", "// Generated by tools/sync_catalog.py"), obj("promptAliases", "// Number of transparent")
+
+
+def main() -> None:
+    cat = json.loads(CATALOG.read_text(encoding="utf-8"))
+    template = next(f for f in cat["filters"] if f["id"] == "stk_golden_hour")
+    by_id = {f["id"]: i for i, f in enumerate(cat["filters"])}
+    ids = []
+    for fid, name, colors, symbol, prompt in EXTRAS:
+        e = _entry(template, fid, name, colors, symbol, prompt)
+        if fid in by_id:
+            cat["filters"][by_id[fid]] = e
+        else:
+            cat["filters"].append(e)
+        ids.append(fid)
+        make_icon(FILTERS / e["iconUrl"].split("/")[-1], name, colors)
+
+    gtemplate = copy.deepcopy(next(g for g in cat["groups"] if g["id"] == "group_hot_ai_3d"))
+    group = gtemplate
+    group["id"] = GROUP_ID
+    for k, v in list(group.items()):
+        if k in ("title", "name") and isinstance(v, dict):
+            group[k] = {"en": GROUP_TITLE, "vi": GROUP_TITLE}
+        elif k in ("title", "name"):
+            group[k] = GROUP_TITLE
+        elif isinstance(v, list) and v and all(isinstance(x, str) and x in by_id or x in ids for x in v):
+            group[k] = list(ids)
+    cat["groups"] = [group] + [g for g in cat["groups"] if g["id"] != GROUP_ID]
+    cat["pickerIds"] = ids + [p for p in cat["pickerIds"] if p not in ids]
+    CATALOG.write_text(json.dumps(cat, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+    cfg = CONFIG.read_text(encoding="utf-8")
+    cfg = _replace_array(cfg, "locketAIFilters", cat["filters"])
+    cfg = _replace_array(cfg, "locketAIGroups", cat["groups"])
+    cfg = _replace_array(cfg, "locketAIPickerIds", cat["pickerIds"])
+    CONFIG.write_text(cfg, encoding="utf-8")
+
+    client = CLIENT.read_text(encoding="utf-8")
+    extra_prompts = ",\n".join(f"        {json.dumps(fid)}: {json.dumps(p, ensure_ascii=False)}"
+                               for fid, _, _, _, p in EXTRAS)
+    client = _replace_block(client, "nawstore-extra-prompts", extra_prompts + ",")
+    prompts, aliases = _client_tables(client)
+    table = {}
+    for f in cat["filters"]:
+        key = f["id"] if f["id"] in prompts else aliases.get(f["id"])
+        if f.get("prompt") and key:
+            table[djb2(f["prompt"])] = key
+    for key, p in prompts.items():
+        table.setdefault(djb2(p), key)
+    rows = ",\n".join(f'        "{h}": {json.dumps(k)}' for h, k in sorted(table.items()))
+    client = _replace_block(client, "nawstore-prompt-hashes", rows)
+    CLIENT.write_text(client, encoding="utf-8")
+    print(f"catalog: {len(cat['filters'])} filters, {len(cat['groups'])} groups; "
+          f"{len(EXTRAS)} NawStore effects; {len(table)} prompt hashes")
+
+
+if __name__ == "__main__":
+    main()

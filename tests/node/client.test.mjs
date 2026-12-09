@@ -100,3 +100,36 @@ test("Compositions do not send effectId", () => {
   const { posted } = run({ imageUrl: PHOTO, filterId: "photobooth_4cut" });
   assert.equal(JSON.parse(posted.body).effectId, undefined);
 });
+
+const CATALOG = JSON.parse(readFileSync(new URL("../../assets/filters/catalog.json", import.meta.url), "utf8"));
+const promptOf = (id) => CATALOG.filters.find((f) => f.id === id).prompt;
+
+test("catalog prompt text alone still yields the free-filter effectId (all 10 + NawStore)", () => {
+  const expected = {
+    stk_watercolor_art: "watercolor_art", stk_golden_hour: "golden_hour", stk_minecraft: "minecraft",
+    stk_fortnite_llama: "fortnite_llama", disco_lights: "disco_lights", stk_ocean_underwater: "ocean_underwater",
+    stk_fireworks: "fireworks", stk_dio_cutesy: "cutesy", stk_dio_sweat_hearts: "sweet_hearts",
+    stk_dio_love_bug: "love_bug", nws_pencil_sketch: "nws_pencil_sketch",
+  };
+  for (const [id, effect] of Object.entries(expected)) {
+    const body = JSON.parse(run({ imageUrl: PHOTO, prompt: promptOf(id) }).posted.body);
+    assert.equal(body.effectId, effect, id);
+  }
+});
+
+test("free-form prompt plus filterId carries the filter's effectId", () => {
+  const { posted } = run({ imageUrl: PHOTO, prompt: "make it lovely", filterId: "stk_watercolor_art" });
+  assert.equal(JSON.parse(posted.body).effectId, "watercolor_art");
+});
+
+test("unknown free-form prompt sends no effectId", () => {
+  const { posted } = run({ imageUrl: PHOTO, prompt: "add a small red balloon" });
+  assert.equal(JSON.parse(posted.body).effectId, undefined);
+});
+
+test("NawStore effects resolve by id and by catalog prompt", () => {
+  for (const id of ["nws_film_vintage", "nws_ao_dai"]) {
+    assert.equal(JSON.parse(run({ imageUrl: PHOTO, filterId: id }).posted.body).effectId, id);
+    assert.equal(JSON.parse(run({ imageUrl: PHOTO, prompt: promptOf(id) }).posted.body).effectId, id);
+  }
+});

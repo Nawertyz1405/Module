@@ -29,6 +29,12 @@ LOCAL_FILTERS = {
     "cutesy": "cutesy",
     "sweet_hearts": "sweet_hearts",
     "love_bug": "love_bug",
+    # NawStore originals (free, unlimited)
+    "nws_film_vintage": "film_vintage",
+    "nws_bw_noir": "bw_noir",
+    "nws_pencil_sketch": "pencil_sketch",
+    "nws_neon_glow": "neon_glow",
+    "nws_snow_fall": "snow_fall",
 }
 
 
@@ -297,6 +303,88 @@ def love_bug(img):
     _hearts(warm, rng, 10, [(60, 40, 230), (90, 70, 255), (120, 100, 255)], 0.05, 0.1, 0.9)
     _hearts(warm, rng, 20, [(170, 150, 255)], 0.015, 0.03, 0.75)
     return _vignette(warm, 0.25)
+
+
+def film_vintage(img):
+    """Faded 35mm film: lifted blacks, warm highlights, grain, light leak."""
+    f = img.astype(np.float32) / 255
+    f = 0.08 + f * 0.86  # lifted blacks, softened whites
+    b, g, r = cv2.split(f)
+    r = np.clip(r * 1.06 + 0.02, 0, 1)
+    b = np.clip(b * 0.9 + 0.04, 0, 1)  # teal shadows / warm highlights
+    out = cv2.merge([b, g, r]) * 255
+    h, w = img.shape[:2]
+    y, x = np.ogrid[:h, :w]
+    leak = np.exp(-(((x - w * 0.02) / (w * 0.35)) ** 2 + ((y - h * 0.15) / (h * 0.5)) ** 2))
+    out += leak[..., None] * np.array([10, 60, 150], np.float32)
+    rng = _rng(img, "film")
+    grain = cv2.GaussianBlur(rng.normal(0, 1, (h, w)).astype(np.float32), (0, 0), 0.7)
+    out += grain[..., None] * 9
+    return _vignette(np.clip(out, 0, 255).astype(np.uint8), 0.45)
+
+
+def bw_noir(img):
+    """High-contrast cinematic black & white."""
+    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    clahe = cv2.createCLAHE(clipLimit=2.4, tileGridSize=(8, 8))
+    g = clahe.apply(gray).astype(np.float32) / 255
+    g = 1 / (1 + np.exp(-(g - 0.5) * 7))  # S-curve
+    g = (g - g.min()) / max(1e-6, g.max() - g.min())
+    rng = _rng(img, "noir")
+    g = g * 255 + cv2.GaussianBlur(rng.normal(0, 1, g.shape).astype(np.float32), (0, 0), 0.6) * 6
+    out = cv2.cvtColor(np.clip(g, 0, 255).astype(np.uint8), cv2.COLOR_GRAY2BGR)
+    return _vignette(out, 0.8)
+
+
+def pencil_sketch(img):
+    """Graphite pencil drawing on paper."""
+    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    inv = 255 - gray
+    blur = cv2.GaussianBlur(inv, (0, 0), max(2, min(img.shape[:2]) / 120))
+    sketch = cv2.divide(gray, 255 - blur, scale=256)
+    sketch = cv2.normalize(sketch, None, 0, 255, cv2.NORM_MINMAX).astype(np.float32)
+    sketch = 255 - (255 - sketch) * 1.35  # darker strokes
+    rng = _rng(img, "paper")
+    paper = cv2.GaussianBlur(rng.normal(0, 1, sketch.shape).astype(np.float32), (0, 0), 1.0) * 5
+    out = np.clip(sketch + paper, 0, 255).astype(np.uint8)
+    out = cv2.cvtColor(out, cv2.COLOR_GRAY2BGR).astype(np.float32)
+    out = out * np.array([0.93, 0.97, 1.0], np.float32)  # warm paper tone
+    return np.clip(out, 0, 255).astype(np.uint8)
+
+
+def neon_glow(img):
+    """Glowing neon outlines over a darkened photo."""
+    h, w = img.shape[:2]
+    gray = cv2.GaussianBlur(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY), (5, 5), 0)
+    edges = cv2.Canny(gray, 50, 130)
+    edges = cv2.dilate(edges, np.ones((2, 2), np.uint8)).astype(np.float32) / 255
+    yy, xx = np.mgrid[:h, :w].astype(np.float32)
+    t = (xx / w + yy / h) / 2  # pink -> cyan gradient across the frame
+    color = np.stack([255 * t + 200 * (1 - t), 230 * t + 40 * (1 - t), 40 * t + 255 * (1 - t)], -1)
+    lines = (color * edges[..., None]).astype(np.uint8)
+    glow = cv2.GaussianBlur(lines, (0, 0), min(h, w) / 120)
+    base = (img.astype(np.float32) * 0.22).astype(np.uint8)
+    return _screen(_screen(base, cv2.convertScaleAbs(glow, alpha=2.2)), lines)
+
+
+def snow_fall(img):
+    """Cool winter grade with falling snowflakes."""
+    f = img.astype(np.float32)
+    b, g, r = cv2.split(f)
+    out = np.clip(cv2.merge([b * 1.05 + 14, g * 1.0 + 6, r * 0.93]), 0, 255).astype(np.uint8)
+    h, w = img.shape[:2]
+    rng = _rng(img, "snow")
+    layer = np.zeros((h, w), np.float32)
+    short = min(h, w)
+    for _ in range(int(380 * (h * w) / 1_000_000) + 120):
+        r = max(1, int(short * rng.uniform(0.002, 0.009)))
+        cv2.circle(layer, (int(rng.uniform(0, w)), int(rng.uniform(0, h))), r, float(rng.uniform(0.5, 1.0)), -1, cv2.LINE_AA)
+    blur = cv2.GaussianBlur(layer, (0, 0), 1.2)
+    out = out.astype(np.float32)
+    out = out * (1 - blur[..., None]) + 250 * blur[..., None]
+    haze = np.clip(1 - np.arange(h, dtype=np.float32)[:, None] / h, 0, 1) * 0.08
+    out = out * (1 - haze[..., None]) + 235 * haze[..., None]
+    return np.clip(out, 0, 255).astype(np.uint8)
 
 
 def apply(effect_id: str, data: bytes) -> bytes:
