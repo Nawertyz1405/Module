@@ -1,0 +1,33 @@
+# Huy Hoang frame collection
+
+Source: https://github.com/nghhoag05-art/Locket-60s-AI/tree/main/assets/filters
+
+27 PNGs copied byte-for-byte; upstream and destination Git blob SHA matched. Upstream SOURCES.md describes the frames as generated, not original Hakaiz artwork. No upstream backend imported. Redistribution rights have not been independently verified.
+
+- huyhoang_frame_berry_days.png: 4 photo slots; upstream assets/filters/cd35a1977b986b371b67af9f69631632e5f680b71c48edf96af84ca5698f92b5.png; blob 705df401b1f52fcd8e0b182a6fa6ca84e57ab55b
+- huyhoang_frame_happy_snap.png: 4 photo slots; upstream assets/filters/eacdce6ee2b8aebfbaf9486a4b0e84088de64fdc6580450f957d8e833d7e721e.png; blob bda9db993040266123bf33b856e18de777b5c179
+- huyhoang_frame_sky_diary.png: 4 photo slots; upstream assets/filters/90d5beb335191edee5c3162681e0ddcf36abcb27685f67264ded099046c19b88.png; blob 2fda0a03663bcb58889353c928c28120cba6330b
+- huyhoang_photobooth_4cut.png: 4 photo slots; upstream assets/filters/dcbc0b8035c8693b6094d296c9d4ef9cb6f75eb04ea64b204c7596d5fa9909b5.png; blob f0edf93bec490fc476048cfaf83e6585f009baed
+- huyhoang_photobooth_cute.png: 4 photo slots; upstream assets/filters/464b56b75637dd958e7eff1835af9c9f8027023296c0db28fb2f7c91793ffb8d.png; blob a0b3ac2d67b99c736e419d6f90f86ad480b81949
+- huyhoang_pb_holo_4cut.png: 4 photo slots; upstream assets/filters/64d3450e6c0dcb0b01616bd316f25b46202955ec72f6c94fb76d54916ebf572f.png; blob 9da9c5217d1c0bd6ffc1ee1508c94d785c6b3b7a
+- huyhoang_pb_scrapbook_ripped_4cut.png: 4 photo slots; upstream assets/filters/66fecdd3c67fa475755cb3728d3e8090b0cf7958893c9ce34e82f204534c0c00.png; blob f511926c1b30d41c12b030719f0bed09731eea00
+- huyhoang_pb_ripped_paper_4cut.png: 4 photo slots; upstream assets/filters/94e7c6532e2777c9921da5c937bc6232f680862c172805b664076fd76a56e2cc.png; blob e5363bd673b1324ab2b5330ab50abda2676daa07
+- huyhoang_pb_denim_ripped_2x2.png: 4 photo slots; upstream assets/filters/4da8fe19b21802d0996156d78b0f8df936f1e8ff7b8663a082c9b699900d0276.png; blob f1f3e1e81d7212f27e6178626cd0cb34447c39a9
+- huyhoang_frame_classic_pb.png: 1 photo slots; upstream assets/filters/464bc95bca85801235b873c9b8e84407921e78ff94cd83bf1feebaabb4eb0a4f.png; blob 46e61af2fc0771a048b11c0d6475633b4f2b9847
+- huyhoang_sticker_b_nh_lu_n_minh_tu.png: 1 photo slots; upstream assets/filters/55b5963b4187d1ec679660353d39484155be023dde7f07db5e2c4c5869158030.png; blob b1bd5b43c611c2fd09abd9a45e922a14cb6a747e
+- huyhoang_cmt_locket.png: 1 photo slots; upstream assets/filters/1c93dc1231c3e0fdf22d3f95f00070d3ecde8fcd63ba16750e50efd6dbef1d69.png; blob 28f0a21a25d3a9123904cd3771666701cdf79d4f
+- huyhoang_khung_hello_kitty_pastel_ng_t_ng_o.png: 1 photo slots; upstream assets/filters/f41d53c8d3ed927bd6f2e802fe71d2cd58d1f3c777b4ba4ef3964d6d456053c3.png; blob 8580e326ba5e5ef40166b77800c3f3749fe04785
+- huyhoang_khung_hello_kitty_h_ng_pastel.png: 1 photo slots; upstream assets/filters/2b59154490ce923d19205745a79f2579071673f865ec75786119508c84e087b2.png; blob dc31d874bcc9cdd200cae956cd55c377c5182d53
+- huyhoang_khung_nh_n_pastel_vi_n_ren.png: 1 photo slots; upstream assets/filters/351234a29b21e9f340bc426fed99c2e2c6b5a720a3dc4dd8f471019b7e9f356a.png; blob dfab4c5187e49b34e24648b67c4053ae6e3e5110
+- huyhoang_khung_nh_hoa_pastel_vi_n_xanh_m_nh.png: 1 photo slots; upstream assets/filters/74a24c35482ac6da93f9d2a287357ecf02bde0fb2b4e597f358ff3873eb4fa4a.png; blob 4107250960df23f768555eaa3a91a6ff601634a2
+- huyhoang_khung_nh_vu_ng_m_ng_nh_n_b_c.png: 1 photo slots; upstream assets/filters/fc9915ad7b47259f91484905e439cdd8bfe34776f16037112d31e47d5c451e22.png; blob 15c758a94aee9bd5ab2bc284b3a8dd9337442a51
+- huyhoang_khung_kh_ng_gian_xanh_pastel.png: 1 photo slots; upstream assets/filters/374e1a31011190edd7adaf743c78ae2900a952e70e7b1888c0809399c94f750c.png; blob ea5764d01623fb1e936ef88eb42389c6545d2c86
+- huyhoang_khung_vu_ng_ng_i_sao_h_ng_pastel.png: 1 photo slots; upstream assets/filters/b097f4d1f0a869ae259c528d91e59e261923f3d7e1f5acb6d3a8d32242e9e10e.png; blob 2131827b6c4af611b3a0e7c31a9d9b3f49ccb142
+- huyhoang_khung_nh_pastel_vi_n_s_h_i_c_u.png: 1 photo slots; upstream assets/filters/ddef19128cbc24e57f1d39be53d017d5f06688780bb2424d2e94f6ff5975744a.png; blob aeb02d31e8fbabddb6de3edc148842262747f202
+- huyhoang_khung_nh_shin_chan_vi_n_m_nh.png: 1 photo slots; upstream assets/filters/37523542cc73d50f01cb03f69871df5f7d7bd1e84dd2ed84fdf2fffb604c5a42.png; blob 278e55e7a1dd7ac14433435758a4578465d34506
+- huyhoang_khung_anh_o_kitty_v_sao.png: 1 photo slots; upstream assets/filters/b50cc37ebc26f57fec904a9ed0672753bb2d905eb70be7893e1e92517f228dee.png; blob 0a7216c9935127b5f2321c29c56a77d1a3574996
+- huyhoang_khung_xanh_v_tay_sao_v_ng.png: 1 photo slots; upstream assets/filters/39e2cc4557ad5429e15357281589877f7a7f9e44759e18a79dacc60ec441d15f.png; blob f967f1c0741128b1399c31ca6f14a9c1e79d379e
+- huyhoang_sinh_nh_t_hello_kitty_ho_i_c.png: 1 photo slots; upstream assets/filters/cc37ce7f66882869026e1f04f3276376b304daa9cd0a6259f248922b6c617c41.png; blob 48be0d8898dbbf2827bfb72371644e4455c1dc97
+- huyhoang_pb_single_y2k_silver_holo.png: 1 photo slots; upstream assets/filters/96936d7d22411a1dedabd7ab7e7bfa538692b10cddf437e5af734f1e4f925765.png; blob 49046c664758895469f91927142f0e015be3c318
+- huyhoang_pb_single_denim_ripped.png: 1 photo slots; upstream assets/filters/7e22460ac03071fc3b520e5a14acf4b4c7a4a5dfc99e205681a438b7d70c4a43.png; blob ffdbba46e9dbc688ea62ff462dfd19faca86c755
+- huyhoang_pb_single_film_nostalgia.png: 1 photo slots; upstream assets/filters/496a159f2c2b20195705c58146fae9621a4663c4753e7267cf05fb5c781cefb9.png; blob 5f1f10cc6351b614d504ac4cdf670eed82342387
