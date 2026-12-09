@@ -89,6 +89,30 @@ THEMES = {
             22, "with my bias", "me  ·  my idol  ·  forever fan", "star.fill", "stars"),
     "concert": ("Concert Night", (14, 10, 40), (60, 24, 110), (255, 255, 255), (190, 170, 255), (210, 190, 255),
                 16, "CONCERT NIGHT", "★ live  ·  fan meeting  ·  2026 ★", "music.mic", "stars"),
+    "beach": ("Biển Hè", (180, 230, 250), (255, 230, 190), (0, 110, 160), (40, 140, 180), (255, 255, 255),
+              22, "summer vibes", "sun  ·  sea  ·  us", "sun.max", "korea"),
+    "sakura": ("Hoa Anh Đào", (255, 236, 242), (250, 214, 230), (200, 80, 120), (220, 120, 150), (255, 255, 255),
+               24, "sakura days", "spring  ·  bloom  ·  you", "leaf", "korea"),
+    "galaxy": ("Dải Ngân Hà", (20, 16, 60), (70, 30, 120), (255, 255, 255), (200, 180, 255), (220, 210, 255),
+               20, "lost in space", "stars  ·  moon  ·  dreams", "moon.stars", "stars"),
+    "news": ("Báo Cũ Retro", (240, 232, 214), (226, 214, 190), (40, 34, 28), (110, 96, 80), (255, 252, 244),
+             4, "THE DAILY US", "special edition  ·  vol. 26", "newspaper", "korea"),
+    "strawberry": ("Sữa Dâu", (255, 240, 244), (255, 214, 226), (230, 70, 110), (240, 120, 150), (255, 255, 255),
+                   26, "strawberry milk", "sweet  ·  pink  ·  yummy", "heart", "bows"),
+    "cafe": ("Cà Phê Chiều", (246, 236, 222), (226, 204, 178), (110, 72, 44), (150, 110, 80), (255, 250, 240),
+             16, "coffee date", "slow afternoon  ·  latte", "cup.and.saucer", "korea"),
+    "school": ("Kỷ Yếu", (236, 244, 255), (214, 228, 250), (40, 70, 140), (80, 110, 170), (255, 255, 255),
+               12, "class of 2026", "friends  ·  memories  ·  youth", "graduationcap", "bestie"),
+    "halloween": ("Halloween", (40, 20, 50), (90, 40, 20), (255, 150, 40), (255, 200, 120), (255, 170, 60),
+                  14, "spooky night", "trick or treat", "moon", "stars"),
+    "valentine": ("Valentine", (255, 210, 220), (220, 40, 80), (255, 255, 255), (255, 230, 236), (255, 255, 255),
+                  24, "be my valentine", "14 · 02  ·  love", "heart.fill", "hearts"),
+    "travel": ("Du Lịch", (220, 240, 250), (250, 240, 220), (30, 90, 130), (90, 130, 150), (255, 255, 255),
+               18, "travel diary", "boarding pass  ·  2026", "airplane", "korea"),
+    "ocean": ("Đại Dương", (150, 220, 240), (40, 110, 180), (255, 255, 255), (220, 245, 255), (255, 255, 255),
+              22, "under the sea", "blue  ·  bubbles  ·  calm", "drop", "korea"),
+    "bear": ("Gấu Pastel", (240, 230, 255), (255, 236, 244), (150, 110, 200), (180, 140, 210), (255, 255, 255),
+             28, "beary cute", "soft  ·  cozy  ·  cute", "teddybear", "bestie"),
     "gold": ("Gold by Naw", (24, 22, 20), (6, 6, 6), (226, 186, 92), (240, 220, 160), (226, 186, 92),
              2, "Locket Gold", "by Naw", "crown", "gold"),
 }
@@ -149,6 +173,18 @@ STICKERS = {
     "noel": "🎄🎅⛄🎁❄️🦌🍪",
     "film": "🎞️📸🎬⭐",
     "gold": "👑✨💎🥂",
+    "beach": "🏖️🌊🐚🍉🕶️🌴🍹",
+    "sakura": "🌸🌷🍡🎐🦋💮🍓",
+    "galaxy": "🌙🪐⭐🚀🌌☄️👽",
+    "news": "📰☕✂️📌🖋️⭐📎",
+    "strawberry": "🍓🥛🍰🎀💗🧁🍒",
+    "cafe": "☕🥐🍰🍪📖🧇🌿",
+    "school": "🎓📚✏️🏫🎒📏⭐",
+    "halloween": "🎃👻🦇🕸️🍬🌙🧙",
+    "valentine": "💘🌹🍫💌💝🧸💋",
+    "travel": "✈️🧳🗺️📍🏝️📸🎫",
+    "ocean": "🐠🐳🐚🫧🐙🪸🌊",
+    "bear": "🧸🍼🌈☁️🍭💜🎀",
     "fan": "💜🎤🎫💖⭐🪄💌",
     "concert": "🎤🎶🎫💜✨🎆🪩",
 }
@@ -193,7 +229,12 @@ def _pattern(img, key, size, zones=(), backing=None):
             d.rounded_rectangle((x, y, x + zw, y + zh), 28, fill=backing)
 
 
+PATTERN_ALIAS = {"beach": "bestie", "sakura": "love", "news": "korea", "strawberry": "coquette", "cafe": "pet",
+                 "school": "korea", "valentine": "love", "travel": "korea", "ocean": "bestie", "bear": "y2k"}
+
+
 def _pattern_on(img, key, size):
+    key = PATTERN_ALIAS.get(key, key)
     d = ImageDraw.Draw(img)
     w, h = size
     if key in ("coquette", "matcha"):  # gingham
@@ -315,7 +356,8 @@ def _builder(key, layout):
 
     def build():
         img = _gradient(size, top, bottom)
-        _pattern(img, key, size, text_zones, (top + (235,)) if key in ("coquette", "matcha", "y2k", "korea", "love", "bestie", "birthday", "pet") else None)
+        _pattern(img, key, size, text_zones, (top + (235,)) if PATTERN_ALIAS.get(key, key) in ("coquette", "matcha", "y2k", "korea", "love", "bestie", "birthday", "pet")
+                 and sum(tcol) < 560 else None)
         _decorate(img, decor, size, slots + text_zones, zlib.crc32(f"{key}:{layout}".encode()))
         if decor == "gold":
             d = ImageDraw.Draw(img, "RGBA")
@@ -348,7 +390,7 @@ PLAN = {  # which layouts each theme gets
     "1": list(THEMES),
     "2s": list(THEMES),
     "2v": list(THEMES),
-    "2p": ["korea", "coquette", "y2k", "love", "fan"],
+    "2p": ["korea", "coquette", "y2k", "love", "fan", "beach", "travel", "cafe", "sakura"],
     "3r": list(THEMES),
     "3s": list(THEMES),
     "4": list(THEMES),

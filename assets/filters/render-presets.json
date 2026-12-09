@@ -3500,6 +3500,1894 @@
           520
         ]
       ]
+    },
+    "nws_t_beach_1": {
+      "kind": "frame",
+      "asset": "assets/filters/727d47d6025b31087c37734537979005948c89baca7a54908b0dedd14b603cbe.png",
+      "size": [
+        1000,
+        1300
+      ],
+      "slots": [
+        [
+          80,
+          200,
+          840,
+          960
+        ]
+      ]
+    },
+    "nws_t_sakura_1": {
+      "kind": "frame",
+      "asset": "assets/filters/a2ee7ba259ce0c6a3d72d8a2b369c37a39116f6fdc4d9c868363e93599f4a371.png",
+      "size": [
+        1000,
+        1300
+      ],
+      "slots": [
+        [
+          80,
+          200,
+          840,
+          960
+        ]
+      ]
+    },
+    "nws_t_galaxy_1": {
+      "kind": "frame",
+      "asset": "assets/filters/1b35f3509f585dd1d47c90b46c892f75b12a8057fb1ca43732cf25db71fb9291.png",
+      "size": [
+        1000,
+        1300
+      ],
+      "slots": [
+        [
+          80,
+          200,
+          840,
+          960
+        ]
+      ]
+    },
+    "nws_t_news_1": {
+      "kind": "frame",
+      "asset": "assets/filters/193338e42198b57d0cb3fb1f895c9748fd77fe586966af9ce8598e324dcac5cc.png",
+      "size": [
+        1000,
+        1300
+      ],
+      "slots": [
+        [
+          80,
+          200,
+          840,
+          960
+        ]
+      ]
+    },
+    "nws_t_strawberry_1": {
+      "kind": "frame",
+      "asset": "assets/filters/c729002cddb3853d00f632b884fd569505d8ef31735080374dad00eae2d51ff3.png",
+      "size": [
+        1000,
+        1300
+      ],
+      "slots": [
+        [
+          80,
+          200,
+          840,
+          960
+        ]
+      ]
+    },
+    "nws_t_cafe_1": {
+      "kind": "frame",
+      "asset": "assets/filters/aa10dcb6764f0c447cf96cebfbfa97bf7a4fdfc815da9228abe386f48d1ca744.png",
+      "size": [
+        1000,
+        1300
+      ],
+      "slots": [
+        [
+          80,
+          200,
+          840,
+          960
+        ]
+      ]
+    },
+    "nws_t_school_1": {
+      "kind": "frame",
+      "asset": "assets/filters/1fb794bb8cab2f162a6353850f80854d0f7d51fe6a5c5ea37059c8eeb9a137ac.png",
+      "size": [
+        1000,
+        1300
+      ],
+      "slots": [
+        [
+          80,
+          200,
+          840,
+          960
+        ]
+      ]
+    },
+    "nws_t_halloween_1": {
+      "kind": "frame",
+      "asset": "assets/filters/a7d7d496030b687512d11c0402bc6434c94d9b94d4b3129316e647d70a63e591.png",
+      "size": [
+        1000,
+        1300
+      ],
+      "slots": [
+        [
+          80,
+          200,
+          840,
+          960
+        ]
+      ]
+    },
+    "nws_t_valentine_1": {
+      "kind": "frame",
+      "asset": "assets/filters/899b24c55cc1a640275a731b2d8541873aa3398b61fd71779927dab2eaf619a9.png",
+      "size": [
+        1000,
+        1300
+      ],
+      "slots": [
+        [
+          80,
+          200,
+          840,
+          960
+        ]
+      ]
+    },
+    "nws_t_travel_1": {
+      "kind": "frame",
+      "asset": "assets/filters/907feca7ad546eae59625b536f07d360dfc858b19c853a183eae275bbde7916c.png",
+      "size": [
+        1000,
+        1300
+      ],
+      "slots": [
+        [
+          80,
+          200,
+          840,
+          960
+        ]
+      ]
+    },
+    "nws_t_ocean_1": {
+      "kind": "frame",
+      "asset": "assets/filters/396cb97e4b4324201e53cb8063b57b64caef399c92026da865ea88f8cfdde54d.png",
+      "size": [
+        1000,
+        1300
+      ],
+      "slots": [
+        [
+          80,
+          200,
+          840,
+          960
+        ]
+      ]
+    },
+    "nws_t_bear_1": {
+      "kind": "frame",
+      "asset": "assets/filters/bb94654fc603796e5111392b5c9f1094eb7661fe461a3c5c2b696009a246a595.png",
+      "size": [
+        1000,
+        1300
+      ],
+      "slots": [
+        [
+          80,
+          200,
+          840,
+          960
+        ]
+      ]
+    },
+    "nws_t_beach_2s": {
+      "kind": "photobooth",
+      "asset": "assets/filters/2b68caaec0e1f0e0eb142607ff6fe9eb90feb448ea4e03845e7be24eda2c8e7e.png",
+      "size": [
+        1000,
+        1250
+      ],
+      "slots": [
+        [
+          60,
+          230,
+          425,
+          800
+        ],
+        [
+          515,
+          230,
+          425,
+          800
+        ]
+      ]
+    },
+    "nws_t_sakura_2s": {
+      "kind": "photobooth",
+      "asset": "assets/filters/99f4e1f1c656750ddf64f3d53866c2834c2a4acdadfa92cf9705463134ed62eb.png",
+      "size": [
+        1000,
+        1250
+      ],
+      "slots": [
+        [
+          60,
+          230,
+          425,
+          800
+        ],
+        [
+          515,
+          230,
+          425,
+          800
+        ]
+      ]
+    },
+    "nws_t_galaxy_2s": {
+      "kind": "photobooth",
+      "asset": "assets/filters/b534b90e946d253ccdf8295dce3036918a943ca7aad8e326cda3520c80cfe1b5.png",
+      "size": [
+        1000,
+        1250
+      ],
+      "slots": [
+        [
+          60,
+          230,
+          425,
+          800
+        ],
+        [
+          515,
+          230,
+          425,
+          800
+        ]
+      ]
+    },
+    "nws_t_news_2s": {
+      "kind": "photobooth",
+      "asset": "assets/filters/7008145fc585c3842b4fe96ba30d1639f84e4168d058e4d3217e22680b6631bd.png",
+      "size": [
+        1000,
+        1250
+      ],
+      "slots": [
+        [
+          60,
+          230,
+          425,
+          800
+        ],
+        [
+          515,
+          230,
+          425,
+          800
+        ]
+      ]
+    },
+    "nws_t_strawberry_2s": {
+      "kind": "photobooth",
+      "asset": "assets/filters/62246d119fc8e156c1fd3c8ebeecd303834262ecfa306e28b511bea97584ba86.png",
+      "size": [
+        1000,
+        1250
+      ],
+      "slots": [
+        [
+          60,
+          230,
+          425,
+          800
+        ],
+        [
+          515,
+          230,
+          425,
+          800
+        ]
+      ]
+    },
+    "nws_t_cafe_2s": {
+      "kind": "photobooth",
+      "asset": "assets/filters/2c9b9d8f5fbe81f63d69790c76647028f22a3944dce96fe1c683e6fb1c71a76a.png",
+      "size": [
+        1000,
+        1250
+      ],
+      "slots": [
+        [
+          60,
+          230,
+          425,
+          800
+        ],
+        [
+          515,
+          230,
+          425,
+          800
+        ]
+      ]
+    },
+    "nws_t_school_2s": {
+      "kind": "photobooth",
+      "asset": "assets/filters/0bff58281368eab23ae1d57922937439edee4da4569e82ad7c44f5e190d0d555.png",
+      "size": [
+        1000,
+        1250
+      ],
+      "slots": [
+        [
+          60,
+          230,
+          425,
+          800
+        ],
+        [
+          515,
+          230,
+          425,
+          800
+        ]
+      ]
+    },
+    "nws_t_halloween_2s": {
+      "kind": "photobooth",
+      "asset": "assets/filters/acda13db35008c392a3b65ddae6fd0a206b98aaebff81986641165bfd1c1f605.png",
+      "size": [
+        1000,
+        1250
+      ],
+      "slots": [
+        [
+          60,
+          230,
+          425,
+          800
+        ],
+        [
+          515,
+          230,
+          425,
+          800
+        ]
+      ]
+    },
+    "nws_t_valentine_2s": {
+      "kind": "photobooth",
+      "asset": "assets/filters/d764829541159d3add5032bcf553d270ac6066eb17feaffc8f5667f413601997.png",
+      "size": [
+        1000,
+        1250
+      ],
+      "slots": [
+        [
+          60,
+          230,
+          425,
+          800
+        ],
+        [
+          515,
+          230,
+          425,
+          800
+        ]
+      ]
+    },
+    "nws_t_travel_2s": {
+      "kind": "photobooth",
+      "asset": "assets/filters/2ec49f6c63a55677b83719e4aff593ebe663f8fc87c939c01a5c09aefc12229b.png",
+      "size": [
+        1000,
+        1250
+      ],
+      "slots": [
+        [
+          60,
+          230,
+          425,
+          800
+        ],
+        [
+          515,
+          230,
+          425,
+          800
+        ]
+      ]
+    },
+    "nws_t_ocean_2s": {
+      "kind": "photobooth",
+      "asset": "assets/filters/2d7e9486fb0222f93477caf58a6c67e506bd8abe0778673cb2056601116bad97.png",
+      "size": [
+        1000,
+        1250
+      ],
+      "slots": [
+        [
+          60,
+          230,
+          425,
+          800
+        ],
+        [
+          515,
+          230,
+          425,
+          800
+        ]
+      ]
+    },
+    "nws_t_bear_2s": {
+      "kind": "photobooth",
+      "asset": "assets/filters/6e27f900e3f767e54345669a125976983654d620c2507c2ac07d98b3bd8f286f.png",
+      "size": [
+        1000,
+        1250
+      ],
+      "slots": [
+        [
+          60,
+          230,
+          425,
+          800
+        ],
+        [
+          515,
+          230,
+          425,
+          800
+        ]
+      ]
+    },
+    "nws_t_beach_2v": {
+      "kind": "photobooth",
+      "asset": "assets/filters/4a9bd7db7ffb132624f4fa6d2d1dfcf32c6ae64330cdb96393bab6803b7c0a93.png",
+      "size": [
+        1000,
+        1400
+      ],
+      "slots": [
+        [
+          90,
+          215,
+          820,
+          520
+        ],
+        [
+          90,
+          775,
+          820,
+          520
+        ]
+      ]
+    },
+    "nws_t_sakura_2v": {
+      "kind": "photobooth",
+      "asset": "assets/filters/1f68056ff0f87360d1c609e388640a0019977a829a07f764941951f083840171.png",
+      "size": [
+        1000,
+        1400
+      ],
+      "slots": [
+        [
+          90,
+          215,
+          820,
+          520
+        ],
+        [
+          90,
+          775,
+          820,
+          520
+        ]
+      ]
+    },
+    "nws_t_galaxy_2v": {
+      "kind": "photobooth",
+      "asset": "assets/filters/1d45f86923530497f0ee97558a6a447835879af5b6ac7085fb74bbbb5a6033a6.png",
+      "size": [
+        1000,
+        1400
+      ],
+      "slots": [
+        [
+          90,
+          215,
+          820,
+          520
+        ],
+        [
+          90,
+          775,
+          820,
+          520
+        ]
+      ]
+    },
+    "nws_t_news_2v": {
+      "kind": "photobooth",
+      "asset": "assets/filters/27d82e75f83da9eada5acf893253407bdeb1bb29ad7e64517e45cb7a4a1faf8d.png",
+      "size": [
+        1000,
+        1400
+      ],
+      "slots": [
+        [
+          90,
+          215,
+          820,
+          520
+        ],
+        [
+          90,
+          775,
+          820,
+          520
+        ]
+      ]
+    },
+    "nws_t_strawberry_2v": {
+      "kind": "photobooth",
+      "asset": "assets/filters/95c7c3300b9a5a6719b51c8637edc7a2d39552c59da7a114b180c933f5fdf056.png",
+      "size": [
+        1000,
+        1400
+      ],
+      "slots": [
+        [
+          90,
+          215,
+          820,
+          520
+        ],
+        [
+          90,
+          775,
+          820,
+          520
+        ]
+      ]
+    },
+    "nws_t_cafe_2v": {
+      "kind": "photobooth",
+      "asset": "assets/filters/82ed2755ffee6a7df78b5cdaf4e0ed5c5b2b581f6568b509ed54a1047f174e9f.png",
+      "size": [
+        1000,
+        1400
+      ],
+      "slots": [
+        [
+          90,
+          215,
+          820,
+          520
+        ],
+        [
+          90,
+          775,
+          820,
+          520
+        ]
+      ]
+    },
+    "nws_t_school_2v": {
+      "kind": "photobooth",
+      "asset": "assets/filters/44bd124dd320165ea0f85e745882e9213cbf0455b9870ff251318da88543f146.png",
+      "size": [
+        1000,
+        1400
+      ],
+      "slots": [
+        [
+          90,
+          215,
+          820,
+          520
+        ],
+        [
+          90,
+          775,
+          820,
+          520
+        ]
+      ]
+    },
+    "nws_t_halloween_2v": {
+      "kind": "photobooth",
+      "asset": "assets/filters/7add8fc0084df7ef3bf192fdfba7fd3481beb5bea9d0cc2defc779d53d0206cb.png",
+      "size": [
+        1000,
+        1400
+      ],
+      "slots": [
+        [
+          90,
+          215,
+          820,
+          520
+        ],
+        [
+          90,
+          775,
+          820,
+          520
+        ]
+      ]
+    },
+    "nws_t_valentine_2v": {
+      "kind": "photobooth",
+      "asset": "assets/filters/7bc704fe715bff2a1d1ad2939f3ed5a528d1d9f5fdde5ff37490f70608670d85.png",
+      "size": [
+        1000,
+        1400
+      ],
+      "slots": [
+        [
+          90,
+          215,
+          820,
+          520
+        ],
+        [
+          90,
+          775,
+          820,
+          520
+        ]
+      ]
+    },
+    "nws_t_travel_2v": {
+      "kind": "photobooth",
+      "asset": "assets/filters/a1c96caf70095080fc316feafb493b36a0a4a78b0d0147f5c126d0aca4a1d8c6.png",
+      "size": [
+        1000,
+        1400
+      ],
+      "slots": [
+        [
+          90,
+          215,
+          820,
+          520
+        ],
+        [
+          90,
+          775,
+          820,
+          520
+        ]
+      ]
+    },
+    "nws_t_ocean_2v": {
+      "kind": "photobooth",
+      "asset": "assets/filters/03263ec2870c4fad59749ee18de1826b868ff0cf86d83992e6b10ae103f66832.png",
+      "size": [
+        1000,
+        1400
+      ],
+      "slots": [
+        [
+          90,
+          215,
+          820,
+          520
+        ],
+        [
+          90,
+          775,
+          820,
+          520
+        ]
+      ]
+    },
+    "nws_t_bear_2v": {
+      "kind": "photobooth",
+      "asset": "assets/filters/3c5c910ddb892a9fe8640c1f9f0db878c4e290d2ecca89d66736a2522907147d.png",
+      "size": [
+        1000,
+        1400
+      ],
+      "slots": [
+        [
+          90,
+          215,
+          820,
+          520
+        ],
+        [
+          90,
+          775,
+          820,
+          520
+        ]
+      ]
+    },
+    "nws_t_beach_2p": {
+      "kind": "photobooth",
+      "asset": "assets/filters/2a51d2357eb20d1e191640012d61589ab2cbdff0fa4def1ad73addcef0b648fd.png",
+      "size": [
+        1000,
+        1400
+      ],
+      "slots": [
+        [
+          90,
+          230,
+          390,
+          500
+        ],
+        [
+          520,
+          560,
+          390,
+          500
+        ]
+      ]
+    },
+    "nws_t_travel_2p": {
+      "kind": "photobooth",
+      "asset": "assets/filters/660fd24edcff4daad6d314536073880599ecc98cfd1aac2163f2f73251ae8e34.png",
+      "size": [
+        1000,
+        1400
+      ],
+      "slots": [
+        [
+          90,
+          230,
+          390,
+          500
+        ],
+        [
+          520,
+          560,
+          390,
+          500
+        ]
+      ]
+    },
+    "nws_t_cafe_2p": {
+      "kind": "photobooth",
+      "asset": "assets/filters/7e9bd46116daebce76b8433319cf50e66d90e220919fd416455e95d0a16ba8e0.png",
+      "size": [
+        1000,
+        1400
+      ],
+      "slots": [
+        [
+          90,
+          230,
+          390,
+          500
+        ],
+        [
+          520,
+          560,
+          390,
+          500
+        ]
+      ]
+    },
+    "nws_t_sakura_2p": {
+      "kind": "photobooth",
+      "asset": "assets/filters/29ec7536a986c034c2b0276e5554161deb82e3ccc55d7f40e68b9df3379327c3.png",
+      "size": [
+        1000,
+        1400
+      ],
+      "slots": [
+        [
+          90,
+          230,
+          390,
+          500
+        ],
+        [
+          520,
+          560,
+          390,
+          500
+        ]
+      ]
+    },
+    "nws_t_beach_3r": {
+      "kind": "photobooth",
+      "asset": "assets/filters/28605abb1920108c803a8d7364b4947a945772252b6d83ea3858703179459ecc.png",
+      "size": [
+        1000,
+        1500
+      ],
+      "slots": [
+        [
+          90,
+          210,
+          820,
+          370
+        ],
+        [
+          90,
+          620,
+          820,
+          370
+        ],
+        [
+          90,
+          1030,
+          820,
+          370
+        ]
+      ]
+    },
+    "nws_t_sakura_3r": {
+      "kind": "photobooth",
+      "asset": "assets/filters/aec1b84f22696bca4fce986ed86498af3310bae73a5d4a0b8d26065e6cf88e11.png",
+      "size": [
+        1000,
+        1500
+      ],
+      "slots": [
+        [
+          90,
+          210,
+          820,
+          370
+        ],
+        [
+          90,
+          620,
+          820,
+          370
+        ],
+        [
+          90,
+          1030,
+          820,
+          370
+        ]
+      ]
+    },
+    "nws_t_galaxy_3r": {
+      "kind": "photobooth",
+      "asset": "assets/filters/9b29b477998de4dc4224c2b89649c1925039fcbde0ac0a3c4977f820ef456e68.png",
+      "size": [
+        1000,
+        1500
+      ],
+      "slots": [
+        [
+          90,
+          210,
+          820,
+          370
+        ],
+        [
+          90,
+          620,
+          820,
+          370
+        ],
+        [
+          90,
+          1030,
+          820,
+          370
+        ]
+      ]
+    },
+    "nws_t_news_3r": {
+      "kind": "photobooth",
+      "asset": "assets/filters/ca8085d09aa77bc558ce98858d4774ba95eed01b786ecb0643f0f90d68a37174.png",
+      "size": [
+        1000,
+        1500
+      ],
+      "slots": [
+        [
+          90,
+          210,
+          820,
+          370
+        ],
+        [
+          90,
+          620,
+          820,
+          370
+        ],
+        [
+          90,
+          1030,
+          820,
+          370
+        ]
+      ]
+    },
+    "nws_t_strawberry_3r": {
+      "kind": "photobooth",
+      "asset": "assets/filters/0faeb69feafb0168aa57623d1061d4b973d3167142228e24968921bf2ab78c83.png",
+      "size": [
+        1000,
+        1500
+      ],
+      "slots": [
+        [
+          90,
+          210,
+          820,
+          370
+        ],
+        [
+          90,
+          620,
+          820,
+          370
+        ],
+        [
+          90,
+          1030,
+          820,
+          370
+        ]
+      ]
+    },
+    "nws_t_cafe_3r": {
+      "kind": "photobooth",
+      "asset": "assets/filters/ce9d6d9f54a21c2e9428a39be2fe27cde4dce7f965f727b2e95fd97a2ee0be04.png",
+      "size": [
+        1000,
+        1500
+      ],
+      "slots": [
+        [
+          90,
+          210,
+          820,
+          370
+        ],
+        [
+          90,
+          620,
+          820,
+          370
+        ],
+        [
+          90,
+          1030,
+          820,
+          370
+        ]
+      ]
+    },
+    "nws_t_school_3r": {
+      "kind": "photobooth",
+      "asset": "assets/filters/d65dc08aa564e0ee010461bee814a79f1f66e1b3f6fd30d6f6119affb4c58797.png",
+      "size": [
+        1000,
+        1500
+      ],
+      "slots": [
+        [
+          90,
+          210,
+          820,
+          370
+        ],
+        [
+          90,
+          620,
+          820,
+          370
+        ],
+        [
+          90,
+          1030,
+          820,
+          370
+        ]
+      ]
+    },
+    "nws_t_halloween_3r": {
+      "kind": "photobooth",
+      "asset": "assets/filters/91b5336ac62994945e4581321c86ded3d12a6bf27d7b4ca644def04ca47cfa38.png",
+      "size": [
+        1000,
+        1500
+      ],
+      "slots": [
+        [
+          90,
+          210,
+          820,
+          370
+        ],
+        [
+          90,
+          620,
+          820,
+          370
+        ],
+        [
+          90,
+          1030,
+          820,
+          370
+        ]
+      ]
+    },
+    "nws_t_valentine_3r": {
+      "kind": "photobooth",
+      "asset": "assets/filters/ad67051e00088efb92721ac96f0e02b0329f40096036c059d50584a929e11cd9.png",
+      "size": [
+        1000,
+        1500
+      ],
+      "slots": [
+        [
+          90,
+          210,
+          820,
+          370
+        ],
+        [
+          90,
+          620,
+          820,
+          370
+        ],
+        [
+          90,
+          1030,
+          820,
+          370
+        ]
+      ]
+    },
+    "nws_t_travel_3r": {
+      "kind": "photobooth",
+      "asset": "assets/filters/2696393a3f11e70b61a537f70143759e305e79edfef1c8b5d6f24b714876f981.png",
+      "size": [
+        1000,
+        1500
+      ],
+      "slots": [
+        [
+          90,
+          210,
+          820,
+          370
+        ],
+        [
+          90,
+          620,
+          820,
+          370
+        ],
+        [
+          90,
+          1030,
+          820,
+          370
+        ]
+      ]
+    },
+    "nws_t_ocean_3r": {
+      "kind": "photobooth",
+      "asset": "assets/filters/46507c4d7b6f12c09645a1764153c3b20dcccb39adfedf725ab642c36a1bdba8.png",
+      "size": [
+        1000,
+        1500
+      ],
+      "slots": [
+        [
+          90,
+          210,
+          820,
+          370
+        ],
+        [
+          90,
+          620,
+          820,
+          370
+        ],
+        [
+          90,
+          1030,
+          820,
+          370
+        ]
+      ]
+    },
+    "nws_t_bear_3r": {
+      "kind": "photobooth",
+      "asset": "assets/filters/544629103e60ee545db38d2b73f4d624c00f2812976b4095e498734c2e7d0c63.png",
+      "size": [
+        1000,
+        1500
+      ],
+      "slots": [
+        [
+          90,
+          210,
+          820,
+          370
+        ],
+        [
+          90,
+          620,
+          820,
+          370
+        ],
+        [
+          90,
+          1030,
+          820,
+          370
+        ]
+      ]
+    },
+    "nws_t_beach_3s": {
+      "kind": "photobooth",
+      "asset": "assets/filters/07d1592d4cade72477d31e55a203aa8f46503e2e2836b7f4a4fed0409996edd6.png",
+      "size": [
+        600,
+        1600
+      ],
+      "slots": [
+        [
+          70,
+          150,
+          460,
+          410
+        ],
+        [
+          70,
+          600,
+          460,
+          410
+        ],
+        [
+          70,
+          1050,
+          460,
+          410
+        ]
+      ]
+    },
+    "nws_t_sakura_3s": {
+      "kind": "photobooth",
+      "asset": "assets/filters/638158787fd9850011b1a8f7b74ea3b121fc1adb2cf59352d203790fa9ad9816.png",
+      "size": [
+        600,
+        1600
+      ],
+      "slots": [
+        [
+          70,
+          150,
+          460,
+          410
+        ],
+        [
+          70,
+          600,
+          460,
+          410
+        ],
+        [
+          70,
+          1050,
+          460,
+          410
+        ]
+      ]
+    },
+    "nws_t_galaxy_3s": {
+      "kind": "photobooth",
+      "asset": "assets/filters/ae99049c6a6e71a70a59fa042fbfddabf018b10188a5501fd627cb494bd84065.png",
+      "size": [
+        600,
+        1600
+      ],
+      "slots": [
+        [
+          70,
+          150,
+          460,
+          410
+        ],
+        [
+          70,
+          600,
+          460,
+          410
+        ],
+        [
+          70,
+          1050,
+          460,
+          410
+        ]
+      ]
+    },
+    "nws_t_news_3s": {
+      "kind": "photobooth",
+      "asset": "assets/filters/17160e8ffc266302442b017de198b9f04adaeb666a1bf07d2223f5ad1681e870.png",
+      "size": [
+        600,
+        1600
+      ],
+      "slots": [
+        [
+          70,
+          150,
+          460,
+          410
+        ],
+        [
+          70,
+          600,
+          460,
+          410
+        ],
+        [
+          70,
+          1050,
+          460,
+          410
+        ]
+      ]
+    },
+    "nws_t_strawberry_3s": {
+      "kind": "photobooth",
+      "asset": "assets/filters/1bfceb703451769a072c3e21413a1a7b9e2a59fb496bfec283ca819c1d6a6bd9.png",
+      "size": [
+        600,
+        1600
+      ],
+      "slots": [
+        [
+          70,
+          150,
+          460,
+          410
+        ],
+        [
+          70,
+          600,
+          460,
+          410
+        ],
+        [
+          70,
+          1050,
+          460,
+          410
+        ]
+      ]
+    },
+    "nws_t_cafe_3s": {
+      "kind": "photobooth",
+      "asset": "assets/filters/e348aec05f0d75cfb18cbe38231325730938f42eb731f3974a916455715423cc.png",
+      "size": [
+        600,
+        1600
+      ],
+      "slots": [
+        [
+          70,
+          150,
+          460,
+          410
+        ],
+        [
+          70,
+          600,
+          460,
+          410
+        ],
+        [
+          70,
+          1050,
+          460,
+          410
+        ]
+      ]
+    },
+    "nws_t_school_3s": {
+      "kind": "photobooth",
+      "asset": "assets/filters/4796453634169b2e1ba8c026fb159cdadc5de29eac3ec023f34d2a2481c3a5d4.png",
+      "size": [
+        600,
+        1600
+      ],
+      "slots": [
+        [
+          70,
+          150,
+          460,
+          410
+        ],
+        [
+          70,
+          600,
+          460,
+          410
+        ],
+        [
+          70,
+          1050,
+          460,
+          410
+        ]
+      ]
+    },
+    "nws_t_halloween_3s": {
+      "kind": "photobooth",
+      "asset": "assets/filters/34f63e57186d956c59ad0dd7e5b06895170a096398a702858b19024025a2837a.png",
+      "size": [
+        600,
+        1600
+      ],
+      "slots": [
+        [
+          70,
+          150,
+          460,
+          410
+        ],
+        [
+          70,
+          600,
+          460,
+          410
+        ],
+        [
+          70,
+          1050,
+          460,
+          410
+        ]
+      ]
+    },
+    "nws_t_valentine_3s": {
+      "kind": "photobooth",
+      "asset": "assets/filters/c30e500bdb21d52a98f1ade122d2862fcd4d944c3f7cfac2aeff85d27d68dd47.png",
+      "size": [
+        600,
+        1600
+      ],
+      "slots": [
+        [
+          70,
+          150,
+          460,
+          410
+        ],
+        [
+          70,
+          600,
+          460,
+          410
+        ],
+        [
+          70,
+          1050,
+          460,
+          410
+        ]
+      ]
+    },
+    "nws_t_travel_3s": {
+      "kind": "photobooth",
+      "asset": "assets/filters/93d502c0d546cf1b53b1b44cac9d6d03a0c73e7ceef0acbc496c86a1b146c19b.png",
+      "size": [
+        600,
+        1600
+      ],
+      "slots": [
+        [
+          70,
+          150,
+          460,
+          410
+        ],
+        [
+          70,
+          600,
+          460,
+          410
+        ],
+        [
+          70,
+          1050,
+          460,
+          410
+        ]
+      ]
+    },
+    "nws_t_ocean_3s": {
+      "kind": "photobooth",
+      "asset": "assets/filters/4b3048eb2b46539fcb2f27347a0b3b5594ba73ab3389e9c5663cdb4fa2de4018.png",
+      "size": [
+        600,
+        1600
+      ],
+      "slots": [
+        [
+          70,
+          150,
+          460,
+          410
+        ],
+        [
+          70,
+          600,
+          460,
+          410
+        ],
+        [
+          70,
+          1050,
+          460,
+          410
+        ]
+      ]
+    },
+    "nws_t_bear_3s": {
+      "kind": "photobooth",
+      "asset": "assets/filters/c647146eadab876a28b1f7f896acf5c316a21f742d76919a2bbe0a80fb84c7f4.png",
+      "size": [
+        600,
+        1600
+      ],
+      "slots": [
+        [
+          70,
+          150,
+          460,
+          410
+        ],
+        [
+          70,
+          600,
+          460,
+          410
+        ],
+        [
+          70,
+          1050,
+          460,
+          410
+        ]
+      ]
+    },
+    "nws_t_beach_4": {
+      "kind": "photobooth",
+      "asset": "assets/filters/923d4aba6cec3156b347286e2c3a70bec3d6329b35882bf0fac229efd4c0557e.png",
+      "size": [
+        1000,
+        1400
+      ],
+      "slots": [
+        [
+          60,
+          230,
+          425,
+          520
+        ],
+        [
+          515,
+          230,
+          425,
+          520
+        ],
+        [
+          60,
+          790,
+          425,
+          520
+        ],
+        [
+          515,
+          790,
+          425,
+          520
+        ]
+      ]
+    },
+    "nws_t_sakura_4": {
+      "kind": "photobooth",
+      "asset": "assets/filters/d6d3d6c80128221e1868af57dd9014e5c6c3065f9e5d775e35fb35b72f6ccd23.png",
+      "size": [
+        1000,
+        1400
+      ],
+      "slots": [
+        [
+          60,
+          230,
+          425,
+          520
+        ],
+        [
+          515,
+          230,
+          425,
+          520
+        ],
+        [
+          60,
+          790,
+          425,
+          520
+        ],
+        [
+          515,
+          790,
+          425,
+          520
+        ]
+      ]
+    },
+    "nws_t_galaxy_4": {
+      "kind": "photobooth",
+      "asset": "assets/filters/b18be009f43265311d156cda69a71844788f6582b52924475c8120527960f6eb.png",
+      "size": [
+        1000,
+        1400
+      ],
+      "slots": [
+        [
+          60,
+          230,
+          425,
+          520
+        ],
+        [
+          515,
+          230,
+          425,
+          520
+        ],
+        [
+          60,
+          790,
+          425,
+          520
+        ],
+        [
+          515,
+          790,
+          425,
+          520
+        ]
+      ]
+    },
+    "nws_t_news_4": {
+      "kind": "photobooth",
+      "asset": "assets/filters/eb1e21d3e4d7b1bd20f3b491bf35bf963242e72b8951098f12bb2de73812cb44.png",
+      "size": [
+        1000,
+        1400
+      ],
+      "slots": [
+        [
+          60,
+          230,
+          425,
+          520
+        ],
+        [
+          515,
+          230,
+          425,
+          520
+        ],
+        [
+          60,
+          790,
+          425,
+          520
+        ],
+        [
+          515,
+          790,
+          425,
+          520
+        ]
+      ]
+    },
+    "nws_t_strawberry_4": {
+      "kind": "photobooth",
+      "asset": "assets/filters/19e90ac7076d43a3d878cdc6a64cb9d40a85ab07138f09ecc354106f00ecd393.png",
+      "size": [
+        1000,
+        1400
+      ],
+      "slots": [
+        [
+          60,
+          230,
+          425,
+          520
+        ],
+        [
+          515,
+          230,
+          425,
+          520
+        ],
+        [
+          60,
+          790,
+          425,
+          520
+        ],
+        [
+          515,
+          790,
+          425,
+          520
+        ]
+      ]
+    },
+    "nws_t_cafe_4": {
+      "kind": "photobooth",
+      "asset": "assets/filters/b62fa52c5d2ab56cfe47dc62ab82267a5cf8455093642ee422190646b4b24124.png",
+      "size": [
+        1000,
+        1400
+      ],
+      "slots": [
+        [
+          60,
+          230,
+          425,
+          520
+        ],
+        [
+          515,
+          230,
+          425,
+          520
+        ],
+        [
+          60,
+          790,
+          425,
+          520
+        ],
+        [
+          515,
+          790,
+          425,
+          520
+        ]
+      ]
+    },
+    "nws_t_school_4": {
+      "kind": "photobooth",
+      "asset": "assets/filters/eebbff0b46e8e70d1276762e92d76e631fff02e9bac4c8a6793e25a9fc0cda90.png",
+      "size": [
+        1000,
+        1400
+      ],
+      "slots": [
+        [
+          60,
+          230,
+          425,
+          520
+        ],
+        [
+          515,
+          230,
+          425,
+          520
+        ],
+        [
+          60,
+          790,
+          425,
+          520
+        ],
+        [
+          515,
+          790,
+          425,
+          520
+        ]
+      ]
+    },
+    "nws_t_halloween_4": {
+      "kind": "photobooth",
+      "asset": "assets/filters/6c20a1408f7333bb8b39ec0059bda2756df92399568a8f6064061bed4029acdb.png",
+      "size": [
+        1000,
+        1400
+      ],
+      "slots": [
+        [
+          60,
+          230,
+          425,
+          520
+        ],
+        [
+          515,
+          230,
+          425,
+          520
+        ],
+        [
+          60,
+          790,
+          425,
+          520
+        ],
+        [
+          515,
+          790,
+          425,
+          520
+        ]
+      ]
+    },
+    "nws_t_valentine_4": {
+      "kind": "photobooth",
+      "asset": "assets/filters/12adfe7a750428661969b222db75de6d7dcd1c0e70c5e239a31993deb8be0128.png",
+      "size": [
+        1000,
+        1400
+      ],
+      "slots": [
+        [
+          60,
+          230,
+          425,
+          520
+        ],
+        [
+          515,
+          230,
+          425,
+          520
+        ],
+        [
+          60,
+          790,
+          425,
+          520
+        ],
+        [
+          515,
+          790,
+          425,
+          520
+        ]
+      ]
+    },
+    "nws_t_travel_4": {
+      "kind": "photobooth",
+      "asset": "assets/filters/b021040e4fee63d44d084a4930d907a696d6d632b6153796efbe1eef06bef4e7.png",
+      "size": [
+        1000,
+        1400
+      ],
+      "slots": [
+        [
+          60,
+          230,
+          425,
+          520
+        ],
+        [
+          515,
+          230,
+          425,
+          520
+        ],
+        [
+          60,
+          790,
+          425,
+          520
+        ],
+        [
+          515,
+          790,
+          425,
+          520
+        ]
+      ]
+    },
+    "nws_t_ocean_4": {
+      "kind": "photobooth",
+      "asset": "assets/filters/77c109a5488facaa909ae48d7c813d5315d040d78f429456a718e2654d87e7d5.png",
+      "size": [
+        1000,
+        1400
+      ],
+      "slots": [
+        [
+          60,
+          230,
+          425,
+          520
+        ],
+        [
+          515,
+          230,
+          425,
+          520
+        ],
+        [
+          60,
+          790,
+          425,
+          520
+        ],
+        [
+          515,
+          790,
+          425,
+          520
+        ]
+      ]
+    },
+    "nws_t_bear_4": {
+      "kind": "photobooth",
+      "asset": "assets/filters/312ab8c18b55574df9179b7c0767bf430325a62798331adf7520e6a1395a3832.png",
+      "size": [
+        1000,
+        1400
+      ],
+      "slots": [
+        [
+          60,
+          230,
+          425,
+          520
+        ],
+        [
+          515,
+          230,
+          425,
+          520
+        ],
+        [
+          60,
+          790,
+          425,
+          520
+        ],
+        [
+          515,
+          790,
+          425,
+          520
+        ]
+      ]
     }
   },
   "aliases": {
