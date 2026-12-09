@@ -109,3 +109,13 @@ giữ nguyên (Node test so khớp từng mục với catalog.json, giới hạn
   `GEMINI_IMAGE_MODEL`.
 - Repo `NawStore/Module` chưa cấp quyền cho Claude, nên module được phục vụ từ
   `nguyenngan1405/Locket-Gold`.
+
+## r11 — Photobooth chụp nhiều tấm (2026-12-09)
+
+| Hạng mục | Kết quả | Bằng chứng |
+|---|---|---|
+| Khung N ô: tấm 1..N-1 trả thẻ "Đã chụp K/N – ấn X để chụp tiếp" (Locket Gold by Naw) | PASS (test Node) | tests/node/client.test.mjs |
+| Tấm cuối ghép đủ N ảnh khác nhau vào khung | PASS (test Node) | imageUrls = 4 ảnh theo thứ tự |
+| Locket gửi lại tấm cuối → trả lại khung đã ghép | PASS (test Node) | |
+| Phiên quá 10 phút hoặc đổi khung → bắt đầu lại | PASS (test Node) | |
+| Chạy thật trên iPhone (ảnh tấm trước còn tải được sau khi ấn X) | NOT TESTED | chờ người dùng thử |

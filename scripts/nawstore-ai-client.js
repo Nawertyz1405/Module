@@ -11,6 +11,7 @@
     var watchdog;
     // === NawStore configuration (edit only if you self-host the backend) ===
     var BACKEND_ORIGIN = "https://naw-locket-photobooth.onrender.com";
+    var BOOTH_CARDS = "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/booth/";
     var APP_TOKEN = "17S2MZRblQU9OKoCNmNQebBdNwKxEozV";
     var endpointPattern = /^https:\/\/(?:api\.locketcamera\.com|us-central1-locket-4252a\.cloudfunctions\.net)\/generateFilteredImage\/?(?:\?[^#]*)?$/i;
     var imageFields = ["imageUrl", "image_url", "inputUrl", "input_url", "url", "downloadUrl", "download_url"];
@@ -924,6 +925,38 @@
         var composing = !!selected.presetId;
         if (!composing && inputs.imageUrls) return pass("input", "composition_required");
         if (composing && inputs.urls.length > selected.slotCount) return pass("input", "image_count_mismatch");
+        // Multi-shot Photobooth: a frame with N slots collects N separate photos.
+        // Shots 1..N-1 answer with a progress card ("Đã chụp K/N - ấn X để chụp tiếp");
+        // the last shot composes all of them. Only the photo URLs Locket itself created
+        // are kept, on this phone, for at most 10 minutes. No image data is stored.
+        var boothShot = null;
+        if (composing && selected.slotCount > 1 && inputs.urls.length === 1) {
+            var shotUrl = inputs.urls[0], now = Date.now(), shots = [];
+            try {
+                var done = JSON.parse($persistentStore.read("nawstore_ai_last") || "null");
+                // Locket retried the final shot: give back the finished frame.
+                if (done && done.s === shotUrl && done.p === selected.presetId && now - done.t < 300000 &&
+                    typeof done.u === "string" && httpsUrl(done.u, false)) {
+                    diagnostic("result", "duplicate_reused");
+                    return finish(nativeResponse(done.u));
+                }
+            } catch (ignoredDone) {}
+            try {
+                var session = JSON.parse($persistentStore.read("nawstore_pb_session") || "null");
+                if (session && session.p === selected.presetId && Array.isArray(session.u) && now - session.t < 600000) {
+                    shots = session.u.filter(function (u) { return typeof u === "string" && !!httpsUrl(u, true); }).slice(0, selected.slotCount - 1);
+                }
+            } catch (ignoredSession) {}
+            if (shots.indexOf(shotUrl) === -1) shots.push(shotUrl);
+            if (shots.length < selected.slotCount) {
+                try { $persistentStore.write(JSON.stringify({ p: selected.presetId, u: shots, t: now }), "nawstore_pb_session"); } catch (ignoredSave) {}
+                diagnostic("result", "booth_shot_" + shots.length + "_of_" + selected.slotCount);
+                return finish(nativeResponse(BOOTH_CARDS + "shot_" + shots.length + "_of_" + selected.slotCount + ".png"));
+            }
+            try { $persistentStore.write("", "nawstore_pb_session"); } catch (ignoredClear) {}
+            boothShot = shotUrl;
+            inputs = { imageUrls: shots, urls: shots };
+        }
         var backendBody = composing ? { presetId: selected.presetId } : { prompt: selected.prompt };
         if (!composing && selected.effectId) backendBody.effectId = selected.effectId;
         if (inputs.imageUrls) backendBody.imageUrls = inputs.imageUrls;
@@ -985,7 +1018,7 @@
                         result.expiresInSeconds % 1 !== 0) return pass("backend", "invalid_response");
                     diagnostic("result", result.sourceImageCount === 1 && result.slotCount > 1 ? "composition_single_source" : "composition_success");
                 } else diagnostic("result", result.processing === "filter" ? "filter_success" : "success");
-                try { $persistentStore.write(JSON.stringify({ k: fingerprint, u: outputUrl, t: Date.now() }), "nawstore_ai_last"); } catch (ignoredWrite) {}
+                try { $persistentStore.write(JSON.stringify({ k: fingerprint, u: outputUrl, t: Date.now(), s: boothShot, p: selected.presetId || null }), "nawstore_ai_last"); } catch (ignoredWrite) {}
                 return finish(nativeResponse(outputUrl));
             } catch (error) {
                 return pass("backend", "invalid_response");

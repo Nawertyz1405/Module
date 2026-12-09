@@ -48,18 +48,52 @@ test("AI effect by filterId routes to /v1/images/edit with prompt+imageUrl", () 
   assert.equal(posted.headers.Authorization.startsWith("Bearer "), true);
 });
 
-test("Composition preset routes to /v1/images/compose", () => {
-  const { posted } = run({ imageUrl: PHOTO, filterId: "photobooth_4cut" });
+const PHOTOS = [1, 2, 3, 4].map((n) => PHOTO.replace("p.jpg", "p" + n + ".jpg"));
+const composeOk = (n, slots) => ({ status: 200, body: JSON.stringify({ outputUrl: BACKEND + "/images/" + "b".repeat(48) + ".png", expiresInSeconds: 900, sourceImageCount: n, slotCount: slots }) });
+
+test("Multi-shot Photobooth: shots 1..3 return progress cards, shot 4 composes all four", () => {
+  const store = {};
+  for (let k = 1; k <= 3; k++) {
+    const { posted, doneValue } = run({ imageUrl: PHOTOS[k - 1], filterId: "photobooth_4cut" }, { store });
+    assert.equal(posted, null, "no backend call before the last shot");
+    const out = JSON.parse(doneValue.response.body).result.outputUrl;
+    assert.ok(out.endsWith("/assets/booth/shot_" + k + "_of_4.png"), out);
+  }
+  const { posted, doneValue } = run({ imageUrl: PHOTOS[3], filterId: "photobooth_4cut" }, { store, backendResponse: composeOk(4, 4) });
   assert.ok(posted.url.endsWith("/v1/images/compose"), posted.url);
   const body = JSON.parse(posted.body);
   assert.equal(body.presetId, "photobooth_4cut");
-  assert.equal(body.imageUrl, PHOTO);
+  assert.deepEqual(body.imageUrls, PHOTOS);
+  assert.equal(body.effectId, undefined);
+  assert.ok(JSON.parse(doneValue.response.body).result.outputUrl.includes("/images/"));
+  assert.equal(store.nawstore_pb_session, "", "session cleared after composing");
+  // Locket retrying the final shot gets the finished frame back, not a new session.
+  const again = run({ imageUrl: PHOTOS[3], filterId: "photobooth_4cut" }, { store });
+  assert.equal(again.posted, null);
+  assert.ok(JSON.parse(again.doneValue.response.body).result.outputUrl.includes("/images/"));
 });
 
-test("Composition alias is resolved", () => {
-  const { posted } = run({ imageUrl: PHOTO, filterId: "pb_strawberry" });
-  const body = JSON.parse(posted.body);
-  assert.equal(body.presetId, "frame_berry_days");
+test("Multi-shot: the same photo sent twice counts once; another frame starts over", () => {
+  const store = {};
+  run({ imageUrl: PHOTOS[0], filterId: "photobooth_4cut" }, { store });
+  const dup = run({ imageUrl: PHOTOS[0], filterId: "photobooth_4cut" }, { store });
+  assert.ok(JSON.parse(dup.doneValue.response.body).result.outputUrl.endsWith("shot_1_of_4.png"));
+  const other = run({ imageUrl: PHOTOS[1], filterId: "pb_strawberry" }, { store });
+  assert.ok(JSON.parse(other.doneValue.response.body).result.outputUrl.endsWith("shot_1_of_4.png"));
+  assert.equal(JSON.parse(store.nawstore_pb_session).p, "frame_berry_days", "alias resolved");
+});
+
+test("Multi-shot: an expired session (over 10 minutes) starts over", () => {
+  const store = { nawstore_pb_session: JSON.stringify({ p: "photobooth_4cut", u: PHOTOS.slice(0, 3), t: Date.now() - 700000 }) };
+  const { posted, doneValue } = run({ imageUrl: PHOTOS[3], filterId: "photobooth_4cut" }, { store });
+  assert.equal(posted, null);
+  assert.ok(JSON.parse(doneValue.response.body).result.outputUrl.endsWith("shot_1_of_4.png"));
+});
+
+test("Single-slot frame composes immediately", () => {
+  const { posted } = run({ imageUrl: PHOTO, filterId: "frame_classic_pb" }, { backendResponse: composeOk(1, 1) });
+  assert.ok(posted.url.endsWith("/v1/images/compose"), posted.url);
+  assert.equal(JSON.parse(posted.body).imageUrl, PHOTO);
 });
 
 test("Successful backend response is rewritten to a native Locket result", () => {
@@ -95,11 +129,6 @@ test("AI effect sends its canonical effectId (alias resolved)", () => {
   assert.equal(JSON.parse(posted.body).effectId, "watercolor_art");
   const alias = run({ imageUrl: PHOTO, filterId: "stk_dio_disco" });
   assert.equal(JSON.parse(alias.posted.body).effectId, "disco_lights");
-});
-
-test("Compositions do not send effectId", () => {
-  const { posted } = run({ imageUrl: PHOTO, filterId: "photobooth_4cut" });
-  assert.equal(JSON.parse(posted.body).effectId, undefined);
 });
 
 const CATALOG = JSON.parse(readFileSync(new URL("../../assets/filters/catalog.json", import.meta.url), "utf8"));
