@@ -28,7 +28,7 @@ from fastapi.responses import JSONResponse, Response, HTMLResponse, PlainTextRes
 from PIL import Image, ImageOps
 from starlette.concurrency import run_in_threadpool
 
-from backend import filters, gemini, net
+from backend import cloudflare, filters, gemini, net
 from backend.composition import CompositionError, compose_images, validate_composition_request
 from backend.storage import FileImageStore, image_type
 
@@ -51,6 +51,10 @@ API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
 IMAGE_MODELS = [m.strip() for m in os.getenv(
     "GEMINI_IMAGE_MODEL", "gemini-2.5-flash-image").split(",") if m.strip()]
 IMAGE_MODEL = ",".join(IMAGE_MODELS)
+CF_ACCOUNT_ID = os.getenv("CF_ACCOUNT_ID", "").strip().lower()
+CF_API_TOKEN = os.getenv("CF_API_TOKEN", "").strip()
+CF_IMAGE_MODEL = os.getenv("CF_IMAGE_MODEL", "@cf/black-forest-labs/flux-2-klein-4b").strip()
+CF_IMAGE_FIELD = os.getenv("CF_IMAGE_FIELD", "input_image_0").strip() or "input_image_0"
 ACCESS_TOKEN = os.getenv("APP_ACCESS_TOKEN", "").strip()
 PUBLIC_BASE_URL = os.getenv("PUBLIC_BASE_URL", "").strip().rstrip("/")
 ALLOWED_HOSTS = tuple(h.strip().lower() for h in os.getenv(
@@ -173,7 +177,8 @@ async def health():
     return JSONResponse({
         "ok": True,
         "service": "nawstore-locket",
-        "configured": bool(API_KEY and IMAGE_MODEL),
+        "configured": generative_available(),
+        "providers": providers(),
         "localFilters": sorted(filters.LOCAL_FILTERS),
         "compositionConfigured": True,
         "model": IMAGE_MODEL if API_KEY else None,
@@ -261,8 +266,18 @@ async def images_edit(request: Request):
         return _err(500, "internal_error", "The image request failed.")
 
 
+def providers() -> list[str]:
+    """Generative providers in the order they are tried (free first)."""
+    out = []
+    if CF_ACCOUNT_ID and CF_API_TOKEN and CF_IMAGE_MODEL:
+        out.append("cloudflare")
+    if API_KEY and IMAGE_MODELS:
+        out.append("gemini")
+    return out
+
+
 def generative_available() -> bool:
-    return bool(API_KEY and IMAGE_MODELS)
+    return bool(providers())
 
 
 def _download(image_url: str) -> tuple[bytes, str]:
@@ -283,18 +298,31 @@ def _do_edit(image_url: str, prompt: str, local_effect: str | None) -> tuple[byt
             return filters.apply(local_effect, data), "filter"
         except filters.FilterError:
             raise ApiError(415, "invalid_image", "The source photo could not be processed.")
-    # GEMINI_IMAGE_MODEL may list several models; try them in order when one is
-    # out of quota or unavailable. A safety block is final (no fallback).
+    # Free Cloudflare first, then each GEMINI_IMAGE_MODEL in order, moving on
+    # when one is out of quota or unavailable. A safety block is final.
+    attempts = []
+    if "cloudflare" in providers():
+        attempts.append(lambda: cloudflare.edit_image(
+            CF_ACCOUNT_ID, CF_API_TOKEN, CF_IMAGE_MODEL, (data, mime), prompt, image_field=CF_IMAGE_FIELD,
+            timeout=PROVIDER_TIMEOUT, max_output_bytes=MAX_IMAGE_BYTES + 2 * MIB))
+    if "gemini" in providers():
+        for model in IMAGE_MODELS:
+            attempts.append(lambda model=model: gemini.edit_image(
+                API_KEY, model, (data, mime), prompt, timeout=PROVIDER_TIMEOUT,
+                max_output_bytes=MAX_IMAGE_BYTES + 2 * MIB))
     last = None
-    for model in IMAGE_MODELS:
+    errors = []
+    for attempt in attempts:
         try:
-            raw, _ = gemini.edit_image(API_KEY, model, (data, mime), prompt, timeout=PROVIDER_TIMEOUT,
-                                       max_output_bytes=MAX_IMAGE_BYTES + 2 * MIB)
+            raw, _ = attempt()
             return _normalize_png(raw), "ai"
         except gemini.ProviderError as e:
             last = e
+            errors.append(str(e))
             if e.code == "generation_blocked":
                 break
+    if last is not None and last.code != "generation_blocked" and len(errors) > 1:
+        last = gemini.ProviderError(last.code, " | ".join(errors)[:900])
     status = {"provider_rate_limited": 429, "generation_blocked": 422}.get(last.code, 502)
     raise ApiError(status, last.code, str(last))
 

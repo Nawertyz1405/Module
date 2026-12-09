@@ -234,3 +234,79 @@ def test_invalid_effect_id_rejected(client):
     r = client.post("/v1/images/edit", headers=AUTH,
                     json={"imageUrl": IMG, "prompt": "x", "effectId": "../etc"})
     assert r.status_code == 400 and r.json()["error"]["code"] == "invalid_input"
+
+
+# ---------------------------------------------------------------- Cloudflare
+from backend import cloudflare  # noqa: E402
+
+CF_ACC = "0123456789abcdef0123456789abcdef"
+
+
+def _enable_cf(monkeypatch):
+    monkeypatch.setattr(appmod, "CF_ACCOUNT_ID", CF_ACC)
+    monkeypatch.setattr(appmod, "CF_API_TOKEN", "cf-test-token")
+
+
+def test_cloudflare_is_tried_first(client, monkeypatch):
+    _enable_cf(monkeypatch)
+    calls = []
+    monkeypatch.setattr(cloudflare, "edit_image", lambda *a, **k: calls.append("cf") or (_png_bytes((1, 2, 3)), "image/png"))
+    monkeypatch.setattr(gemini, "edit_image", lambda *a, **k: calls.append("gemini") or (_png_bytes(), "image/png"))
+    r = client.post("/v1/images/edit", headers=AUTH, json={"imageUrl": IMG, "prompt": "add a hat", "effectId": "stk_hat"})
+    assert r.status_code == 200 and r.json()["processing"] == "ai"
+    assert calls == ["cf"]
+    assert client.get("/health").json()["providers"][0] == "cloudflare"
+
+
+def test_cloudflare_quota_falls_back_to_gemini(client, monkeypatch):
+    _enable_cf(monkeypatch)
+    calls = []
+
+    def cf_limited(*a, **k):
+        calls.append("cf")
+        raise gemini.ProviderError("provider_rate_limited", "daily allocation")
+    monkeypatch.setattr(cloudflare, "edit_image", cf_limited)
+    monkeypatch.setattr(gemini, "edit_image", lambda *a, **k: calls.append("gemini") or (_png_bytes(), "image/png"))
+    r = client.post("/v1/images/edit", headers=AUTH, json={"imageUrl": IMG, "prompt": "add a hat"})
+    assert r.status_code == 200 and calls[:2] == ["cf", "gemini"]
+
+
+def test_all_providers_exhausted_reports_429(client, monkeypatch):
+    _enable_cf(monkeypatch)
+
+    def limited(*a, **k):
+        raise gemini.ProviderError("provider_rate_limited", "quota")
+    monkeypatch.setattr(cloudflare, "edit_image", limited)
+    monkeypatch.setattr(gemini, "edit_image", limited)
+    r = client.post("/v1/images/edit", headers=AUTH, json={"imageUrl": IMG, "prompt": "add a hat"})
+    assert r.status_code == 429 and r.json()["error"]["code"] == "provider_rate_limited"
+
+
+def test_cloudflare_adapter_builds_multipart_and_decodes(monkeypatch):
+    import base64 as b64
+    seen = {}
+
+    class _Res:
+        headers = {"Content-Type": "application/json"}
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def read(self, n): return ('{"success":true,"result":{"image":"%s"}}' % b64.b64encode(_png_bytes()).decode()).encode()
+
+    class _Opener:
+        def open(self, req, timeout):
+            seen["url"], seen["body"], seen["ctype"] = req.full_url, req.data, req.headers["Content-type"]
+            seen["auth"] = req.headers["Authorization"]
+            return _Res()
+    monkeypatch.setattr(cloudflare, "_no_redirect_opener", lambda: _Opener())
+    out, mime = cloudflare.edit_image(CF_ACC, "tok", "@cf/black-forest-labs/flux-2-klein-4b",
+                                      (_jpeg_bytes(size=(1200, 1600)), "image/jpeg"), "add a hat")
+    assert Image.open(io.BytesIO(out)).format == "PNG"
+    assert seen["url"].endswith(f"/accounts/{CF_ACC}/ai/run/@cf/black-forest-labs/flux-2-klein-4b")
+    assert seen["auth"] == "Bearer tok" and seen["ctype"].startswith("multipart/form-data; boundary=")
+    assert b'name="input_image_0"; filename="input.jpg"' in seen["body"]
+    assert b'name="width"\r\n\r\n576' in seen["body"] and b'name="height"\r\n\r\n768' in seen["body"]
+
+
+def test_cloudflare_adapter_rejects_bad_account():
+    with pytest.raises(gemini.ProviderError):
+        cloudflare.edit_image("not-an-id", "tok", "@cf/x/y", (_jpeg_bytes(), "image/jpeg"), "p")
