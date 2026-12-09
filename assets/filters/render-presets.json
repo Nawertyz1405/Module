@@ -5982,6 +5982,54 @@
           1165
         ]
       ]
+    },
+    "cf_cuios_widget_aura": {
+      "kind": "frame",
+      "asset": "assets/filters/769558ce2729f6852c9490040225ffcb310ca00d7a3edfef4d1be9b0f5f3cd0f.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "slots": [
+        [
+          74,
+          74,
+          876,
+          876
+        ]
+      ]
+    },
+    "cf_cuios_widget_gold": {
+      "kind": "frame",
+      "asset": "assets/filters/c854a67b1ed6a73f818ad0872091a375c8e899e469357809878aa940ec8c30c6.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "slots": [
+        [
+          74,
+          74,
+          876,
+          876
+        ]
+      ]
+    },
+    "cf_cuios_widget_rose": {
+      "kind": "frame",
+      "asset": "assets/filters/1ea229aff39a239ab91dd5016088d9af3b1fd623ba83c27aa0007843f474b4d7.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "slots": [
+        [
+          74,
+          74,
+          876,
+          876
+        ]
+      ]
     }
   },
   "aliases": {
