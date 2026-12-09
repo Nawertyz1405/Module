@@ -109,7 +109,7 @@ if (ua.includes("Locket") || /projects\/locket-4252a\//.test($request.url || "")
                 }
             ],
             primary_button_title: "Xong",
-            campaign: "locketgoldbynaw_r4",
+            campaign: "locketgoldbynaw_r13",
             start_at: "2020-01-01T00:00:00",
             end_at: "2099-12-31T23:59:59",
             use_local_time_zone: true
@@ -1022,8 +1022,8 @@ if (ua.includes("Locket") || /projects\/locket-4252a\//.test($request.url || "")
             telephoto: true,
             srgb: true,
             lanczos: true,
-            quality_mbps: 0.9,
-            qualityMbps: 0.9
+            quality_mbps: 0.60,
+            qualityMbps: 0.60
         })),
         camera_roll: JSON.stringify(Object.assign(parseConfigEntry(obj.entries.camera_roll), {
             gold_max_duration: 60.0,
@@ -1035,8 +1035,8 @@ if (ua.includes("Locket") || /projects\/locket-4252a\//.test($request.url || "")
             trim_max_duration: 60.0,
             trimMaxDuration: 60.0,
             camera_roll_max_duration: 60.0,
-            quality_mbps: 0.9,
-            qualityMbps: 0.9,
+            quality_mbps: 0.60,
+            qualityMbps: 0.60,
             flash_button: true
         })),
         live_photos: JSON.stringify({
@@ -1061,7 +1061,7 @@ if (ua.includes("Locket") || /projects\/locket-4252a\//.test($request.url || "")
         gold_max_duration: "60.0",
         goldMaxDuration: "60.0",
         // Match the reference video defaults only when the server has not supplied them.
-        video_quality_mbps: obj.entries.video_quality_mbps ?? "0.9",
+        video_quality_mbps: String(Math.min(0.60, Number(obj.entries.video_quality_mbps) > 0 ? Number(obj.entries.video_quality_mbps) : 0.60)),
         audio_session_deactivation_enabled: obj.entries.audio_session_deactivation_enabled ?? "true",
         video_sound_enabled: "true",
         microphone_enabled: "true",
@@ -1534,9 +1534,22 @@ if (ua.includes("Locket") || /projects\/locket-4252a\//.test($request.url || "")
     // Local diagnostic marker: no account, photo or request data is stored.
     try {
         if (typeof $persistentStore !== "undefined" && $persistentStore && typeof $persistentStore.write === "function") {
-            $persistentStore.write("r12:" + locketAIFilters.length + ":" + locketAIFilters.filter(function (f) { return f.id.indexOf("cf_huyhoang_") === 0; }).length, "LOCKET_AI_CATALOG_VERSION");
+            $persistentStore.write("r13:" + locketAIFilters.length + ":" + locketAIFilters.filter(function (f) { return f.id.indexOf("cf_huyhoang_") === 0; }).length, "LOCKET_AI_CATALOG_VERSION");
         }
     } catch (storageError) {}
+    // A Remote Config fetch is the only reliable event this script sees; it is not
+    // an app-launch hook. Best-effort local notification, with a duplicate cooldown.
+    try {
+        if (typeof $notification !== "undefined" && typeof $notification.post === "function" &&
+            typeof $persistentStore !== "undefined" && typeof $persistentStore.read === "function") {
+            var lastNotice = Number($persistentStore.read("NAWSTORE_LAST_WELCOME_NOTICE") || 0);
+            var nowNotice = Date.now();
+            if (nowNotice - lastNotice >= 60000) {
+                $persistentStore.write(String(nowNotice), "NAWSTORE_LAST_WELCOME_NOTICE");
+                $notification.post("Locket Gold by Naw", "Welcome Locket Gold", "Cần hỗ trợ ib zl: 033.789.3954");
+            }
+        }
+    } catch (noticeError) {}
 }
 
 // Wake the free Render backend (it sleeps after ~15 min idle) as soon as Locket

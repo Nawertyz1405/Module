@@ -63,7 +63,7 @@
 
     function page() {
         var catalogVersion = read("LOCKET_AI_CATALOG_VERSION");
-        var catalogOk = /^r12:\d+:\d+$/.test(catalogVersion);
+        var catalogOk = /^r13:\d+:\d+$/.test(catalogVersion);
         var html = '<!doctype html><html lang="vi"><meta charset="utf-8">' +
             '<meta name="viewport" content="width=device-width,initial-scale=1">' +
             '<title>NawStore Locket</title><style>body{font:16px system-ui;margin:0;background:#faf7f0;color:#25241f}' +
@@ -73,7 +73,7 @@
             '<main><h1>NawStore Locket 💛</h1>' +
             '<div class="card"><b>Backend:</b><br><code>' + escapeHtml(BACKEND) + '</code></div>' +
             '<div class="card"><b>Danh mục:</b> ' +
-            (catalogOk ? "Đã chạy cấu hình r12 (tổng mục / số frame Huy Hoang): " + escapeHtml(catalogVersion) + ""
+            (catalogOk ? "Đã chạy cấu hình r13 (tổng mục / số frame Huy Hoang): " + escapeHtml(catalogVersion) + ""
                        : "Chưa ghi nhận. Cập nhật module rồi đóng/mở lại Locket.") + '</div>' +
             '<div class="card"><b>Lần xử lý gần nhất:</b><br>' + diagnosticText() + '</div>' +
             '<div class="card">Không cần nhập gì. Backend và app token đã tích hợp sẵn. ' +
