@@ -49,6 +49,7 @@
             server_backend_rate_limited: "Backend đã đạt giới hạn mỗi phút.",
             server_unknown_preset: "Khung/Photobooth này chưa được backend hỗ trợ.",
             success: "Backend đã trả ảnh AI mới. Kiểm tra ảnh trong Locket.",
+            filter_success: "Đã áp dụng bộ lọc miễn phí (xử lý thuật toán, không phải AI tạo sinh).",
             runtime_error: "Script gặp lỗi khi xử lý yêu cầu ảnh."
         };
         try {

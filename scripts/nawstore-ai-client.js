@@ -283,9 +283,10 @@
         var id = value.trim().toLowerCase();
         var composition = resolveComposition(id);
         if (composition) return composition;
-        if (Object.prototype.hasOwnProperty.call(prompts, id)) return { prompt: prompts[id] };
+        // effectId lets the backend use a free local filter when one exists.
+        if (Object.prototype.hasOwnProperty.call(prompts, id)) return { prompt: prompts[id], effectId: id };
         if (Object.prototype.hasOwnProperty.call(promptAliases, id)) {
-            return { prompt: prompts[promptAliases[id]] };
+            return { prompt: prompts[promptAliases[id]], effectId: promptAliases[id] };
         }
         return null;
     }
@@ -369,6 +370,7 @@
         if (!composing && inputs.imageUrls) return pass("input", "composition_required");
         if (composing && inputs.urls.length > selected.slotCount) return pass("input", "image_count_mismatch");
         var backendBody = composing ? { presetId: selected.presetId } : { prompt: selected.prompt };
+        if (!composing && selected.effectId) backendBody.effectId = selected.effectId;
         if (inputs.imageUrls) backendBody.imageUrls = inputs.imageUrls;
         else backendBody.imageUrl = inputs.imageUrl;
 
@@ -413,7 +415,7 @@
                         typeof result.expiresInSeconds !== "number" || result.expiresInSeconds <= 0 ||
                         result.expiresInSeconds % 1 !== 0) return pass("backend", "invalid_response");
                     diagnostic("result", result.sourceImageCount === 1 && result.slotCount > 1 ? "composition_single_source" : "composition_success");
-                } else diagnostic("result", "success");
+                } else diagnostic("result", result.processing === "filter" ? "filter_success" : "success");
                 return finish(nativeResponse(outputUrl));
             } catch (error) {
                 return pass("backend", "invalid_response");

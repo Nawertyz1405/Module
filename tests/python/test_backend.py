@@ -200,3 +200,37 @@ def test_edit_safety_block_does_not_fall_back(client, monkeypatch):
     monkeypatch.setattr(gemini, "edit_image", blocked)
     r = client.post("/v1/images/edit", headers=AUTH, json={"imageUrl": IMG, "prompt": "x"})
     assert r.status_code == 422 and calls == ["first-model"]
+
+
+def test_local_filter_runs_without_provider(client, monkeypatch):
+    def must_not_call(*a, **k):
+        raise AssertionError("Gemini must not be called for a local filter")
+    monkeypatch.setattr(gemini, "edit_image", must_not_call)
+    monkeypatch.setattr(appmod, "API_KEY", "")  # works even with no AI key
+    r = client.post("/v1/images/edit", headers=AUTH,
+                    json={"imageUrl": IMG, "prompt": "watercolor", "effectId": "watercolor_art"})
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert body["processing"] == "filter" and body["effectId"] == "watercolor_art"
+
+
+def test_every_local_filter_produces_a_new_png():
+    from backend import filters
+    src = _jpeg_bytes((120, 90, 60), (640, 480))
+    for effect in filters.LOCAL_FILTERS:
+        out = filters.apply(effect, src)
+        with Image.open(io.BytesIO(out)) as im:
+            assert im.format == "PNG" and im.size == (640, 480), effect
+
+
+def test_generative_effect_without_key_is_not_configured(client, monkeypatch):
+    monkeypatch.setattr(appmod, "API_KEY", "")
+    r = client.post("/v1/images/edit", headers=AUTH,
+                    json={"imageUrl": IMG, "prompt": "add a pirate hat", "effectId": "pirate_hat"})
+    assert r.status_code == 503 and r.json()["error"]["code"] == "not_configured"
+
+
+def test_invalid_effect_id_rejected(client):
+    r = client.post("/v1/images/edit", headers=AUTH,
+                    json={"imageUrl": IMG, "prompt": "x", "effectId": "../etc"})
+    assert r.status_code == 400 and r.json()["error"]["code"] == "invalid_input"

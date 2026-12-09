@@ -28,7 +28,7 @@ from fastapi.responses import JSONResponse, Response, HTMLResponse, PlainTextRes
 from PIL import Image, ImageOps
 from starlette.concurrency import run_in_threadpool
 
-from backend import gemini, net
+from backend import filters, gemini, net
 from backend.composition import CompositionError, compose_images, validate_composition_request
 from backend.storage import FileImageStore, image_type
 
@@ -174,6 +174,7 @@ async def health():
         "ok": True,
         "service": "nawstore-locket",
         "configured": bool(API_KEY and IMAGE_MODEL),
+        "localFilters": sorted(filters.LOCAL_FILTERS),
         "compositionConfigured": True,
         "model": IMAGE_MODEL if API_KEY else None,
         "authRequired": bool(ACCESS_TOKEN),
@@ -222,26 +223,37 @@ async def diag_models(request: Request):
                          "models": models}, headers={"Cache-Control": "no-store"})
 
 
+EFFECT_ID_RE = re.compile(r"[a-z0-9_]{1,100}")
+
+
 @app.post("/v1/images/edit")
 async def images_edit(request: Request):
+    """AI/filter edit. ``effectId`` (optional) selects a free local filter when one
+    exists; otherwise the prompt goes to the generative provider chain."""
     try:
         _check_auth(request)
-        if not (API_KEY and IMAGE_MODEL):
-            raise ApiError(503, "not_configured", "The backend needs GEMINI_API_KEY and a model.")
         body = await _read_json(request)
         image_url = body.get("imageUrl")
         prompt = body.get("prompt")
+        effect_id = body.get("effectId")
         if (not isinstance(image_url, str) or not image_url or len(image_url) > 4096
                 or not isinstance(prompt, str) or not prompt.strip() or len(prompt) > 4096):
             raise ApiError(400, "invalid_input", "Provide imageUrl and a non-empty prompt (<=4096 chars).")
+        if effect_id is not None and (not isinstance(effect_id, str) or not EFFECT_ID_RE.fullmatch(effect_id)):
+            raise ApiError(400, "invalid_input", "effectId must be a lowercase identifier.")
+        local = effect_id in filters.LOCAL_FILTERS
+        if not local and not generative_available():
+            raise ApiError(503, "not_configured", "No generative provider is configured for this effect.")
         _rate_gate()
         try:
-            out = await run_in_threadpool(_do_edit, image_url, prompt.strip())
+            out, processing = await run_in_threadpool(_do_edit, image_url, prompt.strip(), effect_id if local else None)
         finally:
             _release()
         filename = store.save(out, "image/png")
         return JSONResponse({"outputUrl": f"{_origin(request)}/images/{filename}",
-                             "expiresInSeconds": IMAGE_TTL},
+                             "expiresInSeconds": IMAGE_TTL,
+                             "processing": processing,
+                             "effectId": effect_id},
                             headers={"Cache-Control": "no-store"})
     except ApiError as e:
         return _err(e.status, e.code, e.message)
@@ -249,7 +261,11 @@ async def images_edit(request: Request):
         return _err(500, "internal_error", "The image request failed.")
 
 
-def _do_edit(image_url: str, prompt: str) -> bytes:
+def generative_available() -> bool:
+    return bool(API_KEY and IMAGE_MODELS)
+
+
+def _download(image_url: str) -> tuple[bytes, str]:
     try:
         url = net.validate_input_url(image_url, ALLOWED_HOSTS, timeout=min(3, DOWNLOAD_TIMEOUT))
         data, mime = net.download_image(url, max_bytes=MAX_IMAGE_BYTES, timeout=DOWNLOAD_TIMEOUT)
@@ -257,6 +273,16 @@ def _do_edit(image_url: str, prompt: str) -> bytes:
         raise ApiError(502 if e.code == "image_download_failed" else 400, e.code, str(e))
     if image_type(data) != mime:
         raise ApiError(415, "invalid_image", "The downloaded bytes are not a supported image.")
+    return data, mime
+
+
+def _do_edit(image_url: str, prompt: str, local_effect: str | None) -> tuple[bytes, str]:
+    data, mime = _download(image_url)
+    if local_effect:
+        try:
+            return filters.apply(local_effect, data), "filter"
+        except filters.FilterError:
+            raise ApiError(415, "invalid_image", "The source photo could not be processed.")
     # GEMINI_IMAGE_MODEL may list several models; try them in order when one is
     # out of quota or unavailable. A safety block is final (no fallback).
     last = None
@@ -264,7 +290,7 @@ def _do_edit(image_url: str, prompt: str) -> bytes:
         try:
             raw, _ = gemini.edit_image(API_KEY, model, (data, mime), prompt, timeout=PROVIDER_TIMEOUT,
                                        max_output_bytes=MAX_IMAGE_BYTES + 2 * MIB)
-            return _normalize_png(raw)
+            return _normalize_png(raw), "ai"
         except gemini.ProviderError as e:
             last = e
             if e.code == "generation_blocked":

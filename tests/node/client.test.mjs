@@ -88,3 +88,15 @@ test("Non-Locket URL is ignored (passes through)", () => {
   vm.runInContext(SRC, sandbox);
   assert.ok(done && !done.response && Object.keys(done).length === 0);
 });
+
+test("AI effect sends its canonical effectId (alias resolved)", () => {
+  const { posted } = run({ imageUrl: PHOTO, filterId: "stk_watercolor_art" });
+  assert.equal(JSON.parse(posted.body).effectId, "watercolor_art");
+  const alias = run({ imageUrl: PHOTO, filterId: "stk_dio_disco" });
+  assert.equal(JSON.parse(alias.posted.body).effectId, "disco_lights");
+});
+
+test("Compositions do not send effectId", () => {
+  const { posted } = run({ imageUrl: PHOTO, filterId: "photobooth_4cut" });
+  assert.equal(JSON.parse(posted.body).effectId, undefined);
+});
