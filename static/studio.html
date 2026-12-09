@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>NawStore Studio</title>
+<style>
+  :root { --bg:#0d0c0a; --card:#1a1814; --line:#3a3326; --gold:#e2ba5c; --text:#f3eee2; --mute:#a69c86;
+          --ok:#5fcf8a; --bad:#ef6f6f; --warn:#f2b14d; }
+  * { box-sizing:border-box }
+  body { margin:0; font:15px/1.45 -apple-system,system-ui,sans-serif; background:var(--bg); color:var(--text) }
+  header { padding:18px 20px 10px; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:12px; flex-wrap:wrap }
+  h1 { margin:0; font:600 22px Georgia,serif; color:var(--gold) }
+  h1 small { color:var(--mute); font:13px system-ui; margin-left:6px }
+  nav { display:flex; gap:6px; flex-wrap:wrap; margin-left:auto }
+  nav button, .btn { background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:10px;
+                     padding:8px 12px; font:inherit; cursor:pointer }
+  nav button.on, .btn.primary { background:var(--gold); color:#1a1408; border-color:var(--gold); font-weight:600 }
+  main { padding:18px 20px 60px; max-width:1200px; margin:0 auto }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:14px }
+  .grid { display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)) }
+  .stat b { display:block; font-size:28px; color:var(--gold) } .stat span { color:var(--mute); font-size:13px }
+  .tile { background:#13110e; border:1px solid var(--line); border-radius:12px; overflow:hidden; cursor:pointer }
+  .tile img { width:100%; aspect-ratio:3/4; object-fit:contain; background:repeating-conic-gradient(#2a261f 0 25%,#1d1a15 0 50%) 50%/16px 16px; display:block }
+  .tile div { padding:6px 8px; font-size:12px } .tile .id { color:var(--mute); word-break:break-all }
+  table { width:100%; border-collapse:collapse; font-size:13px }
+  th, td { text-align:left; padding:7px 6px; border-bottom:1px solid var(--line) } th { color:var(--mute); font-weight:500 }
+  .PASS { color:var(--ok) } .FAIL,.ERROR { color:var(--bad) } .QUOTA,.BLOCKED { color:var(--warn) } .BASE { color:var(--mute) }
+  label { display:block; color:var(--mute); font-size:13px; margin:10px 0 4px }
+  input, select, textarea { width:100%; background:#100f0c; color:var(--text); border:1px solid var(--line); border-radius:10px; padding:9px; font:inherit }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:end } .row > * { flex:1 1 180px }
+  .out img { max-width:100%; border-radius:12px; border:1px solid var(--line) }
+  .msg { padding:10px 12px; border-radius:10px; margin:10px 0; background:#231f17 } .msg.bad { color:var(--bad) } .msg.ok { color:var(--ok) }
+  .hidden { display:none } .filters-tools { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px } .filters-tools > * { flex:1 1 160px }
+  code { background:#100f0c; padding:1px 5px; border-radius:6px }
+  pre { white-space:pre-wrap; word-break:break-all; background:#100f0c; padding:10px; border-radius:10px; font-size:12px; max-height:260px; overflow:auto }
+</style>
+</head>
+<body>
+<header>
+  <h1>NawStore Studio <small>Locket Gold by Naw</small></h1>
+  <nav id="tabs" class="hidden">
+    <button data-tab="overview" class="on">Tổng quan</button>
+    <button data-tab="booths">Photobooth</button>
+    <button data-tab="filters">Filter</button>
+    <button data-tab="lab">Phòng thử</button>
+    <button data-tab="draft">Mẫu nháp</button>
+    <button id="logout">Thoát</button>
+  </nav>
+</header>
+<main>
+  <section id="login" class="card" style="max-width:420px;margin:40px auto">
+    <h2 style="margin-top:0">Đăng nhập quản trị</h2>
+    <p style="color:var(--mute)">Mật khẩu là biến <code>STUDIO_ADMIN_TOKEN</code> trên Render. Mật khẩu chỉ giữ trong tab này.</p>
+    <label for="pw">Mật khẩu</label>
+    <input id="pw" type="password" autocomplete="current-password">
+    <p><button class="btn primary" id="loginBtn">Vào Studio</button></p>
+    <div id="loginMsg"></div>
+  </section>
+
+  <section id="overview" class="hidden"></section>
+
+  <section id="booths" class="hidden">
+    <div class="filters-tools">
+      <select id="boothCount"><option value="">Tất cả số ảnh</option><option>1</option><option>2</option><option>3</option><option>4</option></select>
+      <input id="boothSearch" placeholder="Tìm theo tên hoặc ID">
+    </div>
+    <div id="boothGrid" class="grid"></div>
+  </section>
+
+  <section id="filters" class="hidden">
+    <div class="filters-tools">
+      <select id="filterGroup"><option value="">Tất cả nhóm</option></select>
+      <select id="filterStatus"><option value="">Mọi trạng thái</option><option>PASS</option><option>BASE</option><option>QUOTA</option><option>BLOCKED</option><option>FAIL</option><option>ERROR</option></select>
+      <input id="filterSearch" placeholder="Tìm filter">
+    </div>
+    <div class="card" style="padding:6px 10px"><table><thead><tr><th>Tên</th><th>Nhóm</th><th>Xử lý</th><th>Trạng thái</th><th>Thời gian</th><th></th></tr></thead><tbody id="filterRows"></tbody></table></div>
+  </section>
+
+  <section id="lab" class="hidden">
+    <div class="card">
+      <h3 style="margin-top:0">Phòng thử bằng ảnh thật</h3>
+      <p style="color:var(--mute)">Ảnh thử được xử lý trong bộ nhớ và không lưu lại. Hiệu ứng AI tốn lượt miễn phí trong ngày.</p>
+      <div class="row">
+        <div><label>Chế độ</label><select id="labMode"><option value="compose">Khung / Photobooth</option><option value="filter">Filter / AI</option></select></div>
+        <div id="labPresetBox"><label>Khung</label><select id="labPreset"></select></div>
+        <div id="labEffectBox" class="hidden"><label>Filter</label><select id="labEffect"></select></div>
+      </div>
+      <div id="labPromptBox" class="hidden"><label>Hoặc tự gõ diện mạo (ví dụ: Kính, tóc hồng)</label><input id="labPrompt" maxlength="200"></div>
+      <label>Ảnh thử (chọn đúng số ảnh của khung, theo thứ tự)</label>
+      <input id="labFiles" type="file" accept="image/png,image/jpeg,image/webp" multiple>
+      <p><button class="btn primary" id="labRun">Chạy thử</button></p>
+      <div id="labMsg"></div>
+      <div class="out" id="labOut"></div>
+    </div>
+  </section>
+
+  <section id="draft" class="hidden">
+    <div class="card">
+      <h3 style="margin-top:0">Mẫu khung nháp</h3>
+      <p style="color:var(--mute)">Tải PNG khung có ô ảnh <b>trong suốt</b>, khai báo toạ độ từng ô. Studio kiểm tra alpha, kích thước, ô chồng nhau, ID trùng và xem trước bằng ảnh mẫu đánh số. Gói xuất ra được đưa lên GitHub để xuất bản (Studio không tự ghi vào catalog đang chạy).</p>
+      <div class="row">
+        <div><label>ID (nws_…)</label><input id="dId" placeholder="nws_my_frame_2s"></div>
+        <div><label>Tên hiển thị</label><input id="dName" maxlength="40" placeholder="Khung của tôi · 2 ảnh"></div>
+      </div>
+      <label>Ô ảnh: mỗi dòng <code>x, y, rộng, cao</code></label>
+      <textarea id="dSlots" rows="4" placeholder="60, 230, 425, 800&#10;515, 230, 425, 800"></textarea>
+      <label>PNG khung</label>
+      <input id="dFile" type="file" accept="image/png">
+      <p><button class="btn primary" id="dRun">Kiểm tra &amp; xem trước</button></p>
+      <div id="dMsg"></div>
+      <div class="out" id="dOut"></div>
+    </div>
+  </section>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  let token = sessionStorage.getItem("nawstudio") || "";
+  let presets = [], filtersData = [];
+
+  async function api(path, body) {
+    const opt = { headers: { Authorization: "Bearer " + token } };
+    if (body) { opt.method = "POST"; opt.headers["Content-Type"] = "application/json"; opt.body = JSON.stringify(body); }
+    const r = await fetch(path, opt);
+    if (r.status === 401) { logout(); throw new Error("Sai mật khẩu."); }
+    const type = r.headers.get("content-type") || "";
+    if (!r.ok) {
+      const e = type.includes("json") ? await r.json() : {};
+      throw new Error((e.error && (e.error.code + ": " + e.error.message)) || ("HTTP " + r.status));
+    }
+    return type.includes("json") ? r.json() : r.blob();
+  }
+  const msg = (el, text, kind) => { $(el).innerHTML = text ? `<div class="msg ${kind || ""}">${esc(text)}</div>` : ""; };
+
+  function show(tab) {
+    for (const s of ["overview", "booths", "filters", "lab", "draft"]) $(s).classList.toggle("hidden", s !== tab);
+    document.querySelectorAll("#tabs button[data-tab]").forEach((b) => b.classList.toggle("on", b.dataset.tab === tab));
+  }
+  function logout() { sessionStorage.removeItem("nawstudio"); token = ""; $("tabs").classList.add("hidden"); show(""); $("login").classList.remove("hidden"); }
+
+  async function login() {
+    token = $("pw").value.trim();
+    msg("loginMsg", "Đang kiểm tra…");
+    try {
+      await start();
+      sessionStorage.setItem("nawstudio", token);
+      $("pw").value = "";
+    } catch (e) { msg("loginMsg", e.message, "bad"); }
+  }
+
+  async function start() {
+    const ov = await api("/studio/api/overview");
+    $("login").classList.add("hidden"); $("tabs").classList.remove("hidden"); msg("loginMsg", "");
+    const pb = ov.photobooth, ls = ov.libraryStatus || {};
+    $("overview").innerHTML = `
+      <div class="grid">
+        <div class="card stat"><b>${ov.filtersInMenu}</b><span>mục trong menu Locket</span></div>
+        <div class="card stat"><b>${ov.photoboothTotal}</b><span>khung &amp; Photobooth</span></div>
+        <div class="card stat"><b>${pb["1"]} · ${pb["2"]} · ${pb["3"]} · ${pb["4"]}</b><span>khung 1 · 2 · 3 · 4 ảnh</span></div>
+        <div class="card stat"><b>${ov.localFilters}</b><span>filter cục bộ miễn phí</span></div>
+        <div class="card stat"><b class="PASS">${ls.PASS || 0}</b><span>mẫu thư viện PASS (đã test thật)</span></div>
+        <div class="card stat"><b class="QUOTA">${(ls.QUOTA || 0) + (ls.ERROR || 0) + (ls.FAIL || 0) + (ls.BLOCKED || 0)}</b><span>mẫu chưa bật (hết lượt / lỗi / bị chặn)</span></div>
+      </div>
+      <div class="card"><h3 style="margin-top:0">Nhóm trong menu</h3><table><tbody>${ov.groups.map((g) => `<tr><td>${esc(g.title)}</td><td style="text-align:right">${g.count}</td></tr>`).join("")}</tbody></table>
+      <p style="color:var(--mute)">AI: ${esc((ov.providers || []).join(" → ") || "chưa cấu hình")}</p></div>`;
+    presets = await api("/studio/api/presets");
+    filtersData = await api("/studio/api/filters");
+    renderBooths(); renderFilters(); fillLab(); show("overview");
+  }
+
+  function renderBooths() {
+    const n = $("boothCount").value, q = $("boothSearch").value.toLowerCase();
+    const list = presets.filter((p) => (!n || String(p.slots) === n) && (!q || (p.name + p.id).toLowerCase().includes(q)));
+    $("boothGrid").innerHTML = list.map((p) => `<div class="tile" data-id="${esc(p.id)}"><img loading="lazy" src="${esc(p.preview)}" alt=""><div>${esc(p.name)}<br><span class="id">${p.slots} ảnh · ${esc(p.id)}${p.inMenu ? "" : " · chưa trong menu"}</span></div></div>`).join("")
+      || '<p style="color:var(--mute)">Không có mẫu.</p>';
+  }
+  function renderFilters() {
+    const g = $("filterGroup").value, st = $("filterStatus").value, q = $("filterSearch").value.toLowerCase();
+    if ($("filterGroup").options.length === 1) {
+      [...new Set(filtersData.map((f) => f.group))].forEach((x) => $("filterGroup").add(new Option(x, x)));
+    }
+    const list = filtersData.filter((f) => (!g || f.group === g) && (!st || f.status === st) && (!q || (f.name + f.id).toLowerCase().includes(q)));
+    $("filterRows").innerHTML = list.map((f) => `<tr><td>${esc(f.name)}<br><span style="color:var(--mute);font-size:11px">${esc(f.id)}</span></td><td>${esc(f.group)}</td><td>${f.engine === "local" ? "Cục bộ" : "AI"}</td><td class="${esc(f.status)}">${esc(f.status)}</td><td>${f.ms ? (f.ms / 1000).toFixed(1) + "s" : ""}</td><td><button class="btn" data-try="${esc(f.id)}">Thử</button></td></tr>`).join("");
+  }
+  function fillLab() {
+    $("labPreset").innerHTML = presets.map((p) => `<option value="${esc(p.id)}">${p.slots} ảnh · ${esc(p.name)}</option>`).join("");
+    const seen = new Set();
+    $("labEffect").innerHTML = '<option value="">(tự gõ diện mạo)</option>' + filtersData.filter((f) => !seen.has(f.id) && seen.add(f.id))
+      .map((f) => `<option value="${esc(f.id)}">${f.engine === "local" ? "Cục bộ" : "AI"} · ${esc(f.name)}</option>`).join("");
+  }
+  function labMode() {
+    const c = $("labMode").value === "compose";
+    $("labPresetBox").classList.toggle("hidden", !c); $("labEffectBox").classList.toggle("hidden", c); $("labPromptBox").classList.toggle("hidden", c);
+  }
+  const readFile = (f) => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(f); });
+
+  async function shrink(file) {  // keep uploads small: max 1600px JPEG
+    const url = await readFile(file);
+    const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
+    const k = Math.min(1, 1600 / Math.max(img.width, img.height));
+    if (k === 1 && file.size < 4e6) return url;
+    const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    return c.toDataURL("image/jpeg", 0.9);
+  }
+
+  async function runLab() {
+    const files = [...$("labFiles").files];
+    if (!files.length) return msg("labMsg", "Chọn ảnh thử trước.", "bad");
+    const mode = $("labMode").value;
+    const body = { mode: mode === "compose" ? "compose" : "filter", images: await Promise.all(files.slice(0, 4).map(shrink)) };
+    if (mode === "compose") body.presetId = $("labPreset").value;
+    else { if ($("labEffect").value) body.effectId = $("labEffect").value; if ($("labPrompt").value.trim()) body.prompt = $("labPrompt").value.trim(); }
+    msg("labMsg", "Đang xử lý… (AI có thể mất tới 40 giây)"); $("labOut").innerHTML = "";
+    const t0 = performance.now();
+    try {
+      const blob = await api("/studio/api/test", body);
+      msg("labMsg", `Xong sau ${((performance.now() - t0) / 1000).toFixed(1)} giây.`, "ok");
+      $("labOut").innerHTML = `<img alt="Kết quả" src="${URL.createObjectURL(blob)}">`;
+    } catch (e) { msg("labMsg", e.message, "bad"); }
+  }
+
+  async function runDraft() {
+    const f = $("dFile").files[0];
+    if (!f) return msg("dMsg", "Chọn PNG khung.", "bad");
+    const slots = $("dSlots").value.split("\n").map((l) => l.trim()).filter(Boolean).map((l) => l.split(/[ ,;]+/).map(Number));
+    msg("dMsg", "Đang kiểm tra…"); $("dOut").innerHTML = "";
+    try {
+      const r = await api("/studio/api/draft", { id: $("dId").value.trim(), name: $("dName").value.trim(), slots, overlay: await readFile(f) });
+      if (!r.ok) { $("dMsg").innerHTML = `<div class="msg bad">${r.errors.map(esc).join("<br>")}</div>`; return; }
+      const pkg = { manifest: r.manifest, catalog: r.catalog, assetFile: r.assetFile, checksum: r.checksum };
+      $("dMsg").innerHTML = `<div class="msg ok">Hợp lệ: ${r.slotCount} ô, ${r.size[0]}×${r.size[1]}px.${r.warnings.length ? "<br>" + r.warnings.map(esc).join("<br>") : ""}</div>`;
+      $("dOut").innerHTML = `<img alt="Xem trước" src="${r.preview}"><h4>Gói xuất bản</h4><pre>${esc(JSON.stringify(pkg, null, 2))}</pre>`;
+      const a = document.createElement("a"); a.className = "btn"; a.textContent = "Tải gói nháp (.json)";
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(pkg, null, 2)], { type: "application/json" })); a.download = r.catalog.id + ".json";
+      $("dOut").appendChild(a);
+    } catch (e) { msg("dMsg", e.message, "bad"); }
+  }
+
+  $("loginBtn").onclick = login;
+  $("pw").onkeydown = (e) => { if (e.key === "Enter") login(); };
+  $("logout").onclick = logout;
+  document.querySelectorAll("#tabs button[data-tab]").forEach((b) => (b.onclick = () => show(b.dataset.tab)));
+  $("boothCount").onchange = renderBooths; $("boothSearch").oninput = renderBooths;
+  $("filterGroup").onchange = renderFilters; $("filterStatus").onchange = renderFilters; $("filterSearch").oninput = renderFilters;
+  $("boothGrid").onclick = (e) => { const t = e.target.closest(".tile"); if (!t) return; $("labMode").value = "compose"; labMode(); $("labPreset").value = t.dataset.id; show("lab"); };
+  $("filterRows").onclick = (e) => { const id = e.target.dataset.try; if (!id) return; $("labMode").value = "filter"; labMode(); $("labEffect").value = id; show("lab"); };
+  $("labMode").onchange = labMode; $("labRun").onclick = runLab; $("dRun").onclick = runDraft;
+  if (token) start().catch(() => logout());
+})();
+</script>
+</body>
+</html>

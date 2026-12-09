@@ -25,6 +25,9 @@ sys.path.insert(0, str(ROOT / "tools"))
 from generate_assets import make_icon  # noqa: E402
 from nawstore_frames import DESIGNS, build as build_frame  # noqa: E402
 import filter_library as LIB  # noqa: E402
+from photobooth_themes import DESIGNS as THEME_DESIGNS  # noqa: E402
+
+DESIGNS.update(THEME_DESIGNS)  # build_frame() looks designs up in this same dict
 
 FILTERS = ROOT / "assets" / "filters"
 CATALOG = FILTERS / "catalog.json"

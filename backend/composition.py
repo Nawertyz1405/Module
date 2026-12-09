@@ -46,6 +46,8 @@ CANONICAL_PRESET_IDS = frozenset((
     "nws_pb_teddy", "nws_frame_bunny", "nws_pb2_puppy", "nws_pb3_film", "nws_pb3_cyber", "nws_pb3_matcha",
     "nws_pb3_coquette", "nws_pb3_seoul", "nws_pb3_gold",
 ))
+# NawStore theme library (tools/photobooth_themes.py): nws_t_<theme>_<layout>
+THEME_PRESET_ID = re.compile(r"nws_t_[a-z0-9]{2,12}_(?:1|2s|2v|2p|3r|3s|4)")
 ASSET_PATH = re.compile(r"assets/filters/[a-f0-9]{64}\.png\Z")
 MIME_FORMAT = {"image/png": "PNG", "image/jpeg": "JPEG", "image/webp": "WEBP"}
 
@@ -88,7 +90,7 @@ def _load_preset(preset_id, manifest_path=None, asset_root=None):
         if not isinstance(presets, dict) or not isinstance(aliases, dict):
             raise ValueError()
         canonical = aliases.get(preset_id, preset_id)
-        if canonical not in CANONICAL_PRESET_IDS:
+        if canonical not in CANONICAL_PRESET_IDS and not THEME_PRESET_ID.fullmatch(canonical):
             _fail(400, "unknown_preset", "Choose a supported frame or Photobooth preset.")
         if canonical not in presets:
             raise ValueError()

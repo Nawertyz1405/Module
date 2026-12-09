@@ -56,7 +56,7 @@ def test_every_nawstore_preset_composes_real_pixels():
     import json
     pres = json.load(open("assets/filters/render-presets.json"))["presets"]
     ids = [k for k in pres if k.startswith("nws_")]
-    assert len(ids) == 27
+    assert len(ids) == 103  # 27 hand-drawn + 76 theme-library designs
     for pid in ids:
         out, mime, meta = compose_images([_img((20, 40, 230))], pid)
         assert meta["slotCount"] == len(pres[pid]["slots"]), pid
@@ -96,7 +96,7 @@ def test_three_sources_fill_three_slot_photobooth_in_order():
     pres = json.load(open("assets/filters/render-presets.json"))["presets"]
     colours = [(230, 20, 20), (20, 200, 20), (20, 20, 230)]
     three = [pid for pid, p in pres.items() if len(p["slots"]) == 3]
-    assert len(three) == 6
+    assert len(three) == 30
     for pid in three:
         out, _, meta = compose_images([_img(c) for c in colours], pid)
         assert meta == {"sourceImageCount": 3, "slotCount": 3}, pid
@@ -113,3 +113,12 @@ def test_two_sources_rejected_for_three_slots():
     from backend.composition import CompositionError
     with pytest.raises(CompositionError):
         compose_images([_img((1, 2, 3)), _img((4, 5, 6))], "nws_pb3_film")
+
+
+def test_thirty_or_more_presets_per_photo_count():
+    """Spec section 7: at least 30 designs for each of 1, 2, 3 and 4 photos."""
+    import json
+    from collections import Counter
+    pres = json.load(open("assets/filters/render-presets.json"))["presets"]
+    counts = Counter(len(p["slots"]) for p in pres.values())
+    assert all(counts[n] >= 30 for n in (1, 2, 3, 4)), counts

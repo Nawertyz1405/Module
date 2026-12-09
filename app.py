@@ -22,13 +22,14 @@ import threading
 import time
 from collections import deque
 from io import BytesIO
+from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, Response, HTMLResponse, PlainTextResponse
 from PIL import Image, ImageOps
 from starlette.concurrency import run_in_threadpool
 
-from backend import cloudflare, filters, gemini, looks, net
+from backend import cloudflare, filters, gemini, looks, net, studio
 from backend.composition import CompositionError, compose_images, validate_composition_request
 from backend.storage import FileImageStore, image_type
 
@@ -305,6 +306,13 @@ def _budget(deadline: float) -> float:
 def _do_edit(image_url: str, prompt: str, local_effect: str | None) -> tuple[bytes, str]:
     deadline = time.monotonic() + EDIT_DEADLINE
     data, mime = _download(image_url)
+    return _edit_bytes(data, mime, prompt, local_effect, deadline)
+
+
+def _edit_bytes(data: bytes, mime: str, prompt: str, local_effect: str | None,
+                deadline: float | None = None) -> tuple[bytes, str]:
+    """Apply a local filter or the AI provider chain to already-validated image bytes."""
+    deadline = deadline or time.monotonic() + EDIT_DEADLINE
     if local_effect:
         try:
             return filters.apply(local_effect, data), "filter"
@@ -392,6 +400,11 @@ def _do_compose(source_urls, preset_id):
         if image_type(data) != mime:
             raise ApiError(415, "invalid_image", "A source image is not a supported format.")
         images.append((data, mime))
+    return _compose_bytes(images, preset_id)
+
+
+def _compose_bytes(images, preset_id):
+    """Compose already-validated (bytes, mime) sources into a preset."""
     try:
         generated, mime, meta = compose_images(images, preset_id)
     except CompositionError as e:
@@ -400,3 +413,155 @@ def _do_compose(source_urls, preset_id):
     if mime != "image/png":
         raise ApiError(502, "invalid_generated_image", "Composer returned an unexpected format.")
     return _normalize_png(generated), meta
+
+
+# ----------------------------------------------------------------- NawStore Studio
+# Admin-only. Disabled unless STUDIO_ADMIN_TOKEN (>= 16 chars) is set on Render.
+STUDIO_TOKEN = os.getenv("STUDIO_ADMIN_TOKEN", "")
+STUDIO_MAX_BODY = 24 * MIB
+STUDIO_PAGE = Path(__file__).resolve().parent / "static" / "studio.html"
+_studio_fails: deque = deque()
+STUDIO_HEADERS = {
+    "Cache-Control": "no-store",
+    "X-Frame-Options": "DENY",
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "no-referrer",
+    "Content-Security-Policy": ("default-src 'self'; img-src 'self' data: blob: https://raw.githubusercontent.com; "
+                                "style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; "
+                                "connect-src 'self'; frame-ancestors 'none'"),
+}
+
+
+def _studio_auth(request: Request):
+    if len(STUDIO_TOKEN) < 16:
+        raise ApiError(503, "studio_disabled", "Set STUDIO_ADMIN_TOKEN (16+ characters) on the server to enable the Studio.")
+    now = time.time()
+    with _state_lock:
+        while _studio_fails and now - _studio_fails[0] > 600:
+            _studio_fails.popleft()
+        if len(_studio_fails) >= 10:
+            raise ApiError(429, "studio_locked", "Too many wrong passwords. Try again in 10 minutes.")
+    if not hmac.compare_digest(request.headers.get("authorization", ""), "Bearer " + STUDIO_TOKEN):
+        with _state_lock:
+            _studio_fails.append(now)
+        raise ApiError(401, "unauthorized", "Wrong Studio password.")
+
+
+async def _studio_json(request: Request) -> dict:
+    if not re.match(r"application/json(?:\s*;|$)", request.headers.get("content-type", ""), re.I):
+        raise ApiError(415, "invalid_content_type", "Use application/json.")
+    raw = await request.body()
+    if len(raw) > STUDIO_MAX_BODY:
+        raise ApiError(413, "request_too_large", "The request is too large.")
+    try:
+        body = json.loads(raw)
+    except Exception:
+        raise ApiError(400, "invalid_json", "The request body must be valid JSON.")
+    if not isinstance(body, dict):
+        raise ApiError(400, "invalid_input", "A JSON object is required.")
+    return body
+
+
+def _studio_err(e):
+    return JSONResponse({"error": {"code": e.code, "message": e.message}}, status_code=e.status, headers=STUDIO_HEADERS)
+
+
+@app.get("/studio", response_class=HTMLResponse)
+async def studio_page():
+    return HTMLResponse(STUDIO_PAGE.read_text(encoding="utf-8"), headers=STUDIO_HEADERS)
+
+
+@app.get("/studio/api/{what}")
+async def studio_get(what: str, request: Request):
+    try:
+        _studio_auth(request)
+        if what == "overview":
+            data = {**studio.overview(), "providers": providers(), "localFilters": len(filters.LOCAL_FILTERS)}
+        elif what == "presets":
+            data = studio.presets_list()
+        elif what == "filters":
+            data = studio.filters_list(set(filters.LOCAL_FILTERS))
+        else:
+            raise ApiError(404, "not_found", "Unknown Studio resource.")
+        return JSONResponse(data, headers=STUDIO_HEADERS)
+    except ApiError as e:
+        return _studio_err(e)
+
+
+def _catalog_prompt(effect_id: str) -> str | None:
+    try:
+        for f in json.loads(studio.CATALOG.read_text(encoding="utf-8"))["filters"]:
+            if f["id"] == effect_id and isinstance(f.get("prompt"), str):
+                return f["prompt"]
+    except (OSError, ValueError, KeyError):
+        pass
+    return None
+
+
+def _studio_test(body: dict) -> bytes:
+    mode = body.get("mode")
+    raw = body.get("images")
+    if not isinstance(raw, list) or not 1 <= len(raw) <= 4:
+        raise ApiError(400, "invalid_input", "Send 1 to 4 test photos.")
+    images = []
+    for item in raw:
+        try:
+            data, mime = studio.decode_image(item, MAX_IMAGE_BYTES)
+        except studio.StudioError as e:
+            raise ApiError(e.status, e.code, e.message)
+        if image_type(data) != mime:
+            raise ApiError(415, "invalid_image", "A test photo is not a supported image.")
+        images.append((data, mime))
+    if mode == "compose":
+        out, _meta = _compose_bytes(images, str(body.get("presetId", ""))[:100])
+        return out
+    if len(images) != 1:
+        raise ApiError(400, "invalid_input", "Filters take exactly one photo.")
+    effect = body.get("effectId")
+    if effect is not None and (not isinstance(effect, str) or not EFFECT_ID_RE.fullmatch(effect)):
+        raise ApiError(400, "invalid_input", "effectId must be a lowercase identifier.")
+    if effect in filters.LOCAL_FILTERS:
+        return _edit_bytes(images[0][0], images[0][1], "", effect)[0]
+    prompt = body.get("prompt") if isinstance(body.get("prompt"), str) and body["prompt"].strip() else None
+    prompt = prompt or (effect and _catalog_prompt(effect))
+    if not prompt or len(prompt) > 4096:
+        raise ApiError(400, "invalid_input", "Choose an effect or type a prompt.")
+    if not generative_available():
+        raise ApiError(503, "not_configured", "No generative provider is configured.")
+    if looks.is_custom(prompt, effect):
+        prompt = looks.wrap(prompt)
+    return _edit_bytes(images[0][0], images[0][1], prompt.strip(), None)[0]
+
+
+@app.post("/studio/api/test")
+async def studio_test(request: Request):
+    try:
+        _studio_auth(request)
+        body = await _studio_json(request)
+        _rate_gate()
+        try:
+            out = await run_in_threadpool(_studio_test, body)
+        finally:
+            _release()
+        return Response(out, media_type="image/png", headers=STUDIO_HEADERS)  # never stored
+    except ApiError as e:
+        return _studio_err(e)
+    except Exception:
+        return _studio_err(ApiError(500, "internal_error", "The Studio test failed."))
+
+
+@app.post("/studio/api/draft")
+async def studio_draft(request: Request):
+    try:
+        _studio_auth(request)
+        body = await _studio_json(request)
+        existing = {p["id"] for p in studio.presets_list()}
+        try:
+            report = await run_in_threadpool(studio.validate_draft, body, existing)
+        except studio.StudioError as e:
+            raise ApiError(e.status, e.code, e.message)
+        return JSONResponse(report, headers=STUDIO_HEADERS)
+    except ApiError as e:
+        return _studio_err(e)
+    except Exception:
+        return _studio_err(ApiError(500, "internal_error", "The draft check failed."))

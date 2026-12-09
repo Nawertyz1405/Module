@@ -1,0 +1,415 @@
+{
+ "nws_cam_bright": {
+  "date": "2026-12-09",
+  "engine": "local",
+  "ms": 1552,
+  "name": "Trong Trẻo",
+  "status": "PASS"
+ },
+ "nws_cam_ccd": {
+  "date": "2026-12-09",
+  "engine": "local",
+  "ms": 2337,
+  "name": "CCD",
+  "status": "PASS"
+ },
+ "nws_cam_cinematic": {
+  "date": "2026-12-09",
+  "engine": "local",
+  "ms": 3096,
+  "name": "Điện Ảnh",
+  "status": "PASS"
+ },
+ "nws_cam_cross": {
+  "date": "2026-12-09",
+  "engine": "local",
+  "ms": 1274,
+  "name": "Cross Process",
+  "status": "PASS"
+ },
+ "nws_cam_digicam": {
+  "date": "2026-12-09",
+  "engine": "local",
+  "ms": 1868,
+  "name": "Digicam Y2K",
+  "status": "PASS"
+ },
+ "nws_cam_disposable": {
+  "date": "2026-12-09",
+  "engine": "local",
+  "ms": 2837,
+  "name": "Disposable",
+  "status": "PASS"
+ },
+ "nws_cam_film_green": {
+  "date": "2026-12-09",
+  "engine": "local",
+  "ms": 2047,
+  "name": "Film Xanh",
+  "status": "PASS"
+ },
+ "nws_cam_film_warm": {
+  "date": "2026-12-09",
+  "engine": "local",
+  "ms": 1758,
+  "name": "Film Vàng",
+  "status": "PASS"
+ },
+ "nws_cam_infrared": {
+  "date": "2026-12-09",
+  "engine": "local",
+  "ms": 1326,
+  "name": "Hồng Infrared",
+  "status": "PASS"
+ },
+ "nws_cam_lomo": {
+  "date": "2026-12-09",
+  "engine": "local",
+  "ms": 1141,
+  "name": "Lomo",
+  "status": "PASS"
+ },
+ "nws_cam_matte": {
+  "date": "2026-12-09",
+  "engine": "local",
+  "ms": 1063,
+  "name": "Matte",
+  "status": "PASS"
+ },
+ "nws_cam_moody": {
+  "date": "2026-12-09",
+  "engine": "local",
+  "ms": 2172,
+  "name": "Moody",
+  "status": "PASS"
+ },
+ "nws_cam_nightflash": {
+  "date": "2026-12-09",
+  "engine": "local",
+  "ms": 1360,
+  "name": "Flash Đêm",
+  "status": "PASS"
+ },
+ "nws_cam_pastel": {
+  "date": "2026-12-09",
+  "engine": "local",
+  "ms": 1815,
+  "name": "Pastel Dịu",
+  "status": "PASS"
+ },
+ "nws_cam_polaroid": {
+  "date": "2026-12-09",
+  "engine": "local",
+  "ms": 1468,
+  "name": "Polaroid Fade",
+  "status": "PASS"
+ },
+ "nws_cam_retro70": {
+  "date": "2026-12-09",
+  "engine": "local",
+  "ms": 1399,
+  "name": "Retro 70s",
+  "status": "PASS"
+ },
+ "nws_cam_sepia": {
+  "date": "2026-12-09",
+  "engine": "local",
+  "ms": 1476,
+  "name": "Sepia Xưa",
+  "status": "PASS"
+ },
+ "nws_cam_vhs": {
+  "date": "2026-12-09",
+  "engine": "local",
+  "ms": 1387,
+  "name": "VHS",
+  "status": "PASS"
+ },
+ "nws_pet_bunny": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 5853,
+  "name": "Thỏ Trắng",
+  "status": "PASS"
+ },
+ "nws_pet_corgi": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 5357,
+  "name": "Corgi",
+  "status": "PASS"
+ },
+ "nws_pet_duckling": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 7799,
+  "name": "Vịt Con",
+  "status": "PASS"
+ },
+ "nws_pet_fox": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 6641,
+  "name": "Cáo Con",
+  "status": "PASS"
+ },
+ "nws_pet_golden": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 6414,
+  "name": "Golden Retriever",
+  "status": "PASS"
+ },
+ "nws_pet_hamster": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 6138,
+  "name": "Hamster",
+  "status": "PASS"
+ },
+ "nws_pet_hedgehog": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 6027,
+  "name": "Nhím Con",
+  "status": "PASS"
+ },
+ "nws_pet_kitten_arms": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 5415,
+  "name": "Ôm Mèo Con",
+  "status": "PASS"
+ },
+ "nws_pet_panda": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 6131,
+  "name": "Gấu Trúc Con",
+  "status": "PASS"
+ },
+ "nws_pet_parrot": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 5682,
+  "name": "Vẹt Màu",
+  "status": "PASS"
+ },
+ "nws_pet_penguin": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 5503,
+  "name": "Chim Cánh Cụt",
+  "status": "PASS"
+ },
+ "nws_pet_puppy": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 6128,
+  "name": "Cún Con Bên Cạnh",
+  "status": "PASS"
+ },
+ "nws_pet_shiba": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 6133,
+  "name": "Shiba",
+  "status": "PASS"
+ },
+ "nws_pet_teddy": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 6217,
+  "name": "Gấu Bông",
+  "status": "PASS"
+ },
+ "nws_sc_beach": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 7802,
+  "name": "Biển Nhiệt Đới",
+  "status": "PASS"
+ },
+ "nws_sc_dalat": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 5910,
+  "name": "Đà Lạt Rừng Thông",
+  "status": "PASS"
+ },
+ "nws_sc_halong": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 8584,
+  "name": "Vịnh Hạ Long",
+  "status": "PASS"
+ },
+ "nws_sc_hoian": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 7765,
+  "name": "Phố Cổ Hội An",
+  "status": "PASS"
+ },
+ "nws_sc_jet": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 8299,
+  "name": "Chuyên Cơ Riêng",
+  "status": "PASS"
+ },
+ "nws_sc_paris": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 6783,
+  "name": "Check-in Paris",
+  "status": "PASS"
+ },
+ "nws_sc_seoul": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 12505,
+  "name": "Seoul",
+  "status": "PASS"
+ },
+ "nws_sc_snow_mountain": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 7276,
+  "name": "Núi Tuyết",
+  "status": "PASS"
+ },
+ "nws_sc_sunset": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 5990,
+  "name": "Hoàng Hôn",
+  "status": "PASS"
+ },
+ "nws_sc_supercar": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 6817,
+  "name": "Lái Siêu Xe",
+  "status": "PASS"
+ },
+ "nws_sc_tokyo": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 10639,
+  "name": "Đêm Tokyo",
+  "status": "PASS"
+ },
+ "nws_st_3d_toon": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 6303,
+  "name": "Hoạt Hình 3D",
+  "status": "PASS"
+ },
+ "nws_st_bw_studio": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 5226,
+  "name": "Studio Đen Trắng",
+  "status": "PASS"
+ },
+ "nws_st_chibi": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 8040,
+  "name": "Chibi",
+  "status": "PASS"
+ },
+ "nws_st_clay": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 6638,
+  "name": "Búp Bê Đất Sét",
+  "status": "PASS"
+ },
+ "nws_st_figurine": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 6525,
+  "name": "Mô Hình Figure",
+  "status": "PASS"
+ },
+ "nws_st_ink": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 6083,
+  "name": "Thủy Mặc",
+  "status": "PASS"
+ },
+ "nws_st_korean_profile": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 5672,
+  "name": "Ảnh Profile Hàn",
+  "status": "PASS"
+ },
+ "nws_st_oil": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 7482,
+  "name": "Sơn Dầu",
+  "status": "PASS"
+ },
+ "nws_st_papercut": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 5626,
+  "name": "Giấy Cắt Lớp",
+  "status": "PASS"
+ },
+ "nws_st_plush": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 6125,
+  "name": "Búp Bê Len",
+  "status": "PASS"
+ },
+ "nws_st_popart": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 6101,
+  "name": "Pop Art",
+  "status": "PASS"
+ },
+ "nws_st_portrait": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 7062,
+  "name": "Chân Dung Studio",
+  "status": "PASS"
+ },
+ "nws_st_renaissance": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 7185,
+  "name": "Tranh Phục Hưng",
+  "status": "PASS"
+ },
+ "nws_st_sticker": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 6158,
+  "name": "Sticker Dễ Thương",
+  "status": "PASS"
+ },
+ "nws_st_ukiyoe": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 5540,
+  "name": "Tranh Khắc Gỗ Nhật",
+  "status": "PASS"
+ },
+ "nws_st_yearbook": {
+  "date": "2026-12-09",
+  "engine": "ai",
+  "ms": 7218,
+  "name": "Kỷ Yếu 90s",
+  "status": "PASS"
+ }
+}
