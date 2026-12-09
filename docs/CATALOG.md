@@ -4,7 +4,7 @@ Tổng: **83 mục** = 56 hiệu ứng AI + 27 khung/Photobooth.
 
 ## Hiệu ứng (56)
 
-**Xử lý:** `Bộ lọc miễn phí` = thuật toán OpenCV trên backend, miễn phí, không phải AI tạo sinh. `AI tạo sinh` = cần nhà cung cấp AI có hạn mức tạo ảnh (Gemini có bật thanh toán, hoặc nhà cung cấp miễn phí khi được cấu hình).
+**Xử lý:** `Bộ lọc miễn phí` = thuật toán OpenCV trên backend, miễn phí, không phải AI tạo sinh. `AI tạo sinh` = Cloudflare Workers AI miễn phí (Gemini dự phòng). 44/46 đã thử PASS; `stk_shrek_ogre`, `stk_superhero_cape` bị kiểm duyệt FLUX chặn (xem docs/STATUS.md).
 
 | # | ID | Tên | Xử lý | Prompt (rút gọn) |
 | - | - | - | - | - |

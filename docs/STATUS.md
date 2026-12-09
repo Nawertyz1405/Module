@@ -3,7 +3,7 @@
 Không mục nào được ghi PASS nếu chưa kiểm thử thực tế.
 
 ## Kiểm thử tự động
-- **Python** `pytest tests/python` — **27/27 PASS** (gồm 10 bộ lọc miễn phí) (contract backend, ghép ảnh
+- **Python** `pytest tests/python` — **32/32 PASS** (gồm 10 bộ lọc miễn phí, Cloudflare + thứ tự dự phòng) (contract backend, ghép ảnh
   Pillow kiểm pixel từng ô, alias preset, các mã lỗi, chuyển model dự phòng).
 - **Node** `npm test` — **13/13 PASS** (client AI định tuyến edit/compose, không báo
   thành công khi backend trả lại ảnh gốc, toàn vẹn catalog/presets/module).
@@ -28,6 +28,10 @@ Không mục nào được ghi PASS nếu chưa kiểm thử thực tế.
 | 405 sai phương thức | PASS |
 | 429 vượt 6 yêu cầu/phút | PASS |
 | **10 bộ lọc miễn phí** (`effectId`: watercolor_art, golden_hour, minecraft, fortnite_llama, disco_lights, ocean_underwater, fireworks, cutesy, sweet_hearts, love_bug) | PASS — cả 10 trả 200, `processing:"filter"`, 1,0–3,4 s/ảnh, không gọi Gemini |
+| **AI tạo sinh qua Cloudflare Workers AI** (FLUX.2 klein 4B, gói miễn phí) | **PASS 44/46** — ảnh thử: ảnh stock người không nổi tiếng. 44 hiệu ứng trả 200 `processing:"ai"`, 5–10 s/ảnh, ảnh đầu ra khác ảnh gốc và có thay đổi đúng hướng prompt (đã xem từng ảnh). |
+| Hiệu ứng bị Cloudflare chặn | `stk_shrek_ogre`, `stk_superhero_cape` → 422 `generation_blocked` ("Your output has been flagged"), kiểm duyệt đầu ra của FLUX (nhân vật có bản quyền). Backend trả lỗi rõ, không trả ảnh giả. |
+| Hiệu ứng ra ảnh nhưng thay đổi yếu/lệch | `stk_dio_elf`, `stk_dio_toothless`, `stk_dio_pm2`, `stk_dio_braces`, `stk_dio_bowling_ball`: thay đổi nhỏ. `stk_rain_storm`: đổi trang phục thay vì thêm mưa. Model đôi khi thêm kính vì ảnh thử cầm kính. |
+| Ảnh người nổi tiếng | FLUX có thể chặn biến đổi ảnh người nổi tiếng (thử với ảnh Grace Hopper bị chặn). |
 | Link raw module + 6 scripts + 82 ảnh + catalog trên GitHub | PASS — tất cả 200 |
 
 ## Chưa kiểm thử (cần iPhone thật)
@@ -38,8 +42,8 @@ Không mục nào được ghi PASS nếu chưa kiểm thử thực tế.
 - Tương thích phiên bản iOS/Locket cụ thể.
 
 ## Việc còn mở
-- **10/56 hiệu ứng** chạy miễn phí bằng bộ lọc. **46 hiệu ứng còn lại** (thêm/biến đổi vật thể) cần AI tạo sinh.
-- Đang đánh giá Cloudflare Workers AI (FLUX.2 klein 4B, có hạn mức miễn phí theo ngày) làm nhà cung cấp AI miễn phí; cần tài khoản + API token Cloudflare của chủ dự án.
+- **10/56 hiệu ứng** chạy bằng bộ lọc miễn phí; **44/46** hiệu ứng AI chạy qua Cloudflare miễn phí.
+- Hạn mức Cloudflare: 10.000 neurons/ngày dùng chung cho mọi người dùng (ước tính ~70–80 ảnh), reset 00:00 UTC (7:00 VN). Hết lượt → `provider_rate_limited`, thử Gemini dự phòng.
 - **AI tạo sinh qua Gemini** chỉ hoạt động khi bật thanh toán (billing) cho Gemini API key trên
   Google AI Studio. Đây là quyết định chi phí của chủ dự án; dự án không tự nâng cấp.
   Khi bật, không cần sửa code: backend tự dùng danh sách model trong
