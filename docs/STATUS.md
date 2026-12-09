@@ -168,5 +168,5 @@ giữ nguyên (Node test so khớp từng mục với catalog.json, giới hạn
 | Hạng mục | Kết quả | Bằng chứng |
 |---|---|---|
 | nws_c_noel_navy: nền xanh hoàng gia, viền kem có bóng, MERRY trong ô, CHRISTMAS chữ vàng, lời chúc tiếng Việt | PASS (test ghép cục bộ) | tools/naw_noel2.py |
-| Ghép thật trên Render | xem dưới | |
+| Ghép thật trên Render (bản r20, viền kem đã thấy trong ảnh trả về) | PASS 1/1 | POST /v1/images/compose 200, 1000x1000, ô ảnh khớp ảnh nguồn |
 | Hiển thị trên iPhone | NOT TESTED | |
