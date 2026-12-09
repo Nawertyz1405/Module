@@ -96,3 +96,21 @@ Tổng: **83 mục** = 56 hiệu ứng AI + 27 khung/Photobooth.
 | 25 | `pb_single_y2k_silver_holo` | Khung NawStore 16 | frame | 1 |
 | 26 | `pb_single_denim_ripped` | Khung NawStore 17 | frame | 1 |
 | 27 | `pb_single_film_nostalgia` | Khung NawStore 18 | frame | 1 |
+
+## NawStore Mới ✨ (11 hiệu ứng riêng của NawStore)
+
+Thêm/sửa bằng `tools/sync_catalog.py` (tự đồng bộ catalog.json, nawstore-config.js và bảng prompt trong client).
+
+| ID | Tên | Xử lý |
+| - | - | - |
+| `nws_film_vintage` | Film Cổ Điển | **Bộ lọc miễn phí** |
+| `nws_bw_noir` | Đen Trắng Điện Ảnh | **Bộ lọc miễn phí** |
+| `nws_pencil_sketch` | Ký Họa Bút Chì | **Bộ lọc miễn phí** |
+| `nws_neon_glow` | Viền Neon | **Bộ lọc miễn phí** |
+| `nws_snow_fall` | Tuyết Rơi | **Bộ lọc miễn phí** |
+| `nws_ao_dai` | Áo Dài | AI tạo sinh |
+| `nws_non_la` | Nón Lá | AI tạo sinh |
+| `nws_tet_lixi` | Tết Lì Xì | AI tạo sinh |
+| `nws_christmas_sweater` | Áo Len Noel | AI tạo sinh |
+| `nws_cat_buddy` | Mèo Cưng | AI tạo sinh |
+| `nws_anime_style` | Anime | AI tạo sinh |

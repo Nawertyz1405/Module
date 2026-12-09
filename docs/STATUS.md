@@ -5,7 +5,7 @@ Không mục nào được ghi PASS nếu chưa kiểm thử thực tế.
 ## Kiểm thử tự động
 - **Python** `pytest tests/python` — **32/32 PASS** (gồm 10 bộ lọc miễn phí, Cloudflare + thứ tự dự phòng) (contract backend, ghép ảnh
   Pillow kiểm pixel từng ô, alias preset, các mã lỗi, chuyển model dự phòng).
-- **Node** `npm test` — **13/13 PASS** (client AI định tuyến edit/compose, không báo
+- **Node** `npm test` — **18/18 PASS** (gồm nhận diện bộ lọc miễn phí từ filterId hoặc nguyên văn prompt, config.js khớp catalog) (client AI định tuyến edit/compose, không báo
   thành công khi backend trả lại ảnh gốc, toàn vẹn catalog/presets/module).
 
 ## Kiểm thử trên Render thật — https://naw-locket-photobooth.onrender.com
@@ -32,6 +32,7 @@ Không mục nào được ghi PASS nếu chưa kiểm thử thực tế.
 | Hiệu ứng bị Cloudflare chặn | `stk_shrek_ogre`, `stk_superhero_cape` → 422 `generation_blocked` ("Your output has been flagged"), kiểm duyệt đầu ra của FLUX (nhân vật có bản quyền). Backend trả lỗi rõ, không trả ảnh giả. |
 | Hiệu ứng ra ảnh nhưng thay đổi yếu/lệch | `stk_dio_elf`, `stk_dio_toothless`, `stk_dio_pm2`, `stk_dio_braces`, `stk_dio_bowling_ball`: thay đổi nhỏ. `stk_rain_storm`: đổi trang phục thay vì thêm mưa. Model đôi khi thêm kính vì ảnh thử cầm kính. |
 | Ảnh người nổi tiếng | FLUX có thể chặn biến đổi ảnh người nổi tiếng (thử với ảnh Grace Hopper bị chặn). |
+| **11 hiệu ứng NawStore mới** (nhóm "NawStore Mới ✨") | PASS 11/11 — 5 bộ lọc miễn phí (Film Cổ Điển, Đen Trắng Điện Ảnh, Ký Họa Bút Chì, Viền Neon, Tuyết Rơi: `processing:"filter"`, 3,6–5 s) + 6 AI (Áo Dài, Nón Lá, Tết Lì Xì, Áo Len Noel, Mèo Cưng, Anime: `processing:"ai"`, 6–8 s). Đã xem từng ảnh. Anime có thể làm gương mặt khác đi (đặc trưng phong cách vẽ). |
 | Link raw module + 6 scripts + 82 ảnh + catalog trên GitHub | PASS — tất cả 200 |
 
 ## Chưa kiểm thử (cần iPhone thật)
