@@ -87,7 +87,7 @@ def edit_image(account_id: str, token: str, model: str, image: tuple[bytes, str]
         if e.code == 429 or "allocation" in low or "limit" in low or "quota" in low:
             raise ProviderError("provider_rate_limited", "Cloudflare free daily allocation/rate limit reached. " + detail)
         if "nsfw" in low or "safety" in low or "flagged" in low:
-            raise ProviderError("generation_blocked", "Blocked by provider safety policy.")
+            raise ProviderError("generation_blocked", "Blocked by provider safety policy. " + detail)
         raise ProviderError("provider_rejected_request", "Cloudflare rejected the request. " + detail)
     except Exception as e:
         raise ProviderError("provider_unavailable", f"cloudflare: {type(e).__name__}")
