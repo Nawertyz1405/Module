@@ -207,5 +207,5 @@ Khoá mềm trên máy: script `nawstore-user.js` đọc username của chính t
 |---|---|---|
 | Gộp 4 khung "Hồi Ức Xưa" vào BST Tết (id mới nws_c_tet_*), bỏ nhóm riêng; thêm "Háp pi liu dia" (poster chữ, 2 ảnh) và "Giàu sang sung túc" (phủ toàn ảnh, cỏ + bò thiền) | PASS (test ghép cục bộ) | tools/naw_tet2.py |
 | sync_catalog xoá preset nws_c_* không còn trong code | PASS | tools/sync_catalog.py |
-| Ghép thật trên Render cho 6 khung đổi id/mới | xem dưới | |
+| Ghép thật trên Render cho 6 khung đổi id/mới | PASS 6/6 | POST /v1/images/compose 200, đúng kích thước, ô ảnh khớp ảnh nguồn (Giàu sang có chữ đè lên ảnh nên sai khác 25/255, dưới ngưỡng 40) |
 | Trên iPhone | NOT TESTED | |
