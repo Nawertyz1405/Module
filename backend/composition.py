@@ -39,6 +39,7 @@ CANONICAL_PRESET_IDS = frozenset((
     # NawStore originals (tools/nawstore_frames.py)
     "nws_pb_film_strip", "nws_pb_tet", "nws_pb_noel", "nws_pb_bestie",
     "nws_frame_polaroid", "nws_frame_tet", "nws_frame_noel",
+    "nws_pb2_couple", "nws_pb2_film", "nws_pb2_sky",
 ))
 ASSET_PATH = re.compile(r"assets/filters/[a-f0-9]{64}\.png\Z")
 MIME_FORMAT = {"image/png": "PNG", "image/jpeg": "JPEG", "image/webp": "WEBP"}
@@ -90,10 +91,10 @@ def _load_preset(preset_id, manifest_path=None, asset_root=None):
         if not isinstance(entry, dict) or entry.get("kind") not in ("frame", "photobooth"):
             raise ValueError()
         size, slots, asset = entry.get("size"), entry.get("slots"), entry.get("asset")
-        if not _dimensions(size) or not isinstance(slots, list) or len(slots) not in (1, 4):
+        if not _dimensions(size) or not isinstance(slots, list) or len(slots) not in (1, 2, 4):
             raise ValueError()
         if (entry["kind"] == "frame" and len(slots) != 1
-                or entry["kind"] == "photobooth" and len(slots) != 4):
+                or entry["kind"] == "photobooth" and len(slots) not in (2, 4)):
             raise ValueError()
         if not isinstance(asset, str) or not ASSET_PATH.fullmatch(asset):
             raise ValueError()
@@ -127,7 +128,7 @@ def validate_composition_request(preset_id, source_count, *, manifest_path=None,
     """Validate local preset/count before any source DNS lookup or download."""
     preset = _load_preset(preset_id, manifest_path, asset_root)
     if type(source_count) is not int or source_count not in (1, len(preset.slots)):
-        _fail(400, "invalid_source_count", "Provide one source photo, or four photos for a four-slot preset.")
+        _fail(400, "invalid_source_count", "Provide one source photo, or one photo per slot (2 or 4).")
     return preset
 
 
@@ -171,7 +172,7 @@ def compose_images(images, preset_id, *, manifest_path=None, asset_root=None):
     if Image is None:
         _fail(503, "composition_unavailable", "The local image composer is unavailable.")
     if not isinstance(images, list) or not 1 <= len(images) <= 4:
-        _fail(400, "invalid_source_count", "Provide one source photo, or four photos for a four-slot preset.")
+        _fail(400, "invalid_source_count", "Provide one source photo, or one photo per slot (2 or 4).")
     preset = validate_composition_request(preset_id, len(images), manifest_path=manifest_path, asset_root=asset_root)
     overlay = None
     try:

@@ -133,3 +133,12 @@ test("NawStore effects resolve by id and by catalog prompt", () => {
     assert.equal(JSON.parse(run({ imageUrl: PHOTO, prompt: promptOf(id) }).posted.body).effectId, id);
   }
 });
+
+test("two photos route to a 2-slot Photobooth", () => {
+  const urls = [PHOTO, PHOTO.replace("p.jpg", "q.jpg")];
+  const { posted } = run({ imageUrls: urls, filterId: "nws_pb2_couple" });
+  const body = JSON.parse(posted.body);
+  assert.ok(posted.url.endsWith("/v1/images/compose"));
+  assert.equal(body.presetId, "nws_pb2_couple");
+  assert.deepEqual(body.imageUrls, urls);
+});

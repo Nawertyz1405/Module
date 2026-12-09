@@ -23,7 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from generate_assets import make_icon  # noqa: E402
-from nawstore_frames import DESIGNS  # noqa: E402
+from nawstore_frames import DESIGNS, build as build_frame  # noqa: E402
 
 FILTERS = ROOT / "assets" / "filters"
 CATALOG = FILTERS / "catalog.json"
@@ -136,7 +136,7 @@ def main() -> None:
     presets = json.loads(PRESETS.read_text(encoding="utf-8"))
     frame_ids = {"photobooth": [], "frame": []}
     for fid, (name, colors, symbol, build) in DESIGNS.items():
-        kind, size, slots, img = build()
+        kind, size, slots, img = build_frame(fid)
         fn = hashlib.sha256(("nawstore-frame:" + fid).encode()).hexdigest() + ".png"
         img.save(FILTERS / fn, format="PNG", optimize=True)
         presets["presets"][fid] = {"kind": kind, "asset": "assets/filters/" + fn,

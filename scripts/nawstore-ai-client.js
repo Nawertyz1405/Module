@@ -303,6 +303,9 @@
         "nws_pb_tet": 4,
         "nws_pb_noel": 4,
         "nws_pb_bestie": 4,
+        "nws_pb2_couple": 2,
+        "nws_pb2_film": 2,
+        "nws_pb2_sky": 2,
         "nws_frame_polaroid": 1,
         "nws_frame_tet": 1,
         "nws_frame_noel": 1,
@@ -390,7 +393,7 @@
             // Reject ambiguous or invalid arrays as a whole, never silently discard a source.
             if (arrays.length !== 1 || hasSingleField || !Array.isArray(arrays[0])) return { code: "invalid_images" };
             var urls = arrays[0];
-            if ((urls.length !== 1 && urls.length !== 4) || !urls.every(function (url) { return !!httpsUrl(url, true); })) {
+            if ((urls.length !== 1 && urls.length !== 2 && urls.length !== 4) || !urls.every(function (url) { return !!httpsUrl(url, true); })) {
                 return { code: "invalid_images" };
             }
             return { imageUrls: urls, urls: urls };

@@ -56,7 +56,7 @@ def test_every_nawstore_preset_composes_real_pixels():
     import json
     pres = json.load(open("assets/filters/render-presets.json"))["presets"]
     ids = [k for k in pres if k.startswith("nws_")]
-    assert len(ids) == 7
+    assert len(ids) == 10
     for pid in ids:
         out, mime, meta = compose_images([_img((20, 40, 230))], pid)
         assert meta["slotCount"] == len(pres[pid]["slots"]), pid
@@ -69,3 +69,22 @@ def test_every_nawstore_preset_composes_real_pixels():
             # the decorated border is not the source colour
             r, g, b = rgb.getpixel((5, pres[pid]["size"][1] // 2))
             assert not (b > 180 and r < 80), pid
+
+
+def test_two_sources_fill_two_slot_photobooth_in_order():
+    import json
+    pres = json.load(open("assets/filters/render-presets.json"))["presets"]
+    for pid in ("nws_pb2_couple", "nws_pb2_film", "nws_pb2_sky"):
+        out, _, meta = compose_images([_img((230, 20, 20)), _img((20, 20, 230))], pid)
+        assert meta == {"sourceImageCount": 2, "slotCount": 2}, pid
+        with Image.open(io.BytesIO(out)) as im:
+            rgb = im.convert("RGB")
+            (x1, y1, w1, h1), (x2, y2, w2, h2) = pres[pid]["slots"]
+            assert rgb.getpixel((x1 + w1 // 2, y1 + h1 // 2))[0] > 180, pid
+            assert rgb.getpixel((x2 + w2 // 2, y2 + h2 // 2))[2] > 180, pid
+
+
+def test_wrong_source_count_for_two_slots_rejected():
+    import pytest
+    with pytest.raises(CompositionError):
+        compose_images([_img((1, 1, 1))] * 4, "nws_pb2_couple")

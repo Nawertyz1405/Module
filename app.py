@@ -338,9 +338,9 @@ async def images_compose(request: Request):
                 or ("imageUrl" in body) == ("imageUrls" in body)):
             raise ApiError(400, "invalid_input", "Provide presetId and either imageUrl or imageUrls.")
         source_urls = [body["imageUrl"]] if "imageUrl" in body else body["imageUrls"]
-        if (not isinstance(source_urls, list) or len(source_urls) not in (1, 4)
+        if (not isinstance(source_urls, list) or len(source_urls) not in (1, 2, 4)
                 or any(not isinstance(u, str) or not u or len(u) > 4096 for u in source_urls)):
-            raise ApiError(400, "invalid_input", "Provide one source photo, or four photos for a four-slot preset.")
+            raise ApiError(400, "invalid_input", "Provide one source photo, or one photo per slot (2 or 4).")
         try:
             validate_composition_request(preset_id, len(source_urls))
         except CompositionError as e:

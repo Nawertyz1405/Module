@@ -156,6 +156,9 @@ def test_compose_unknown_preset(client):
 def test_compose_bad_count(client):
     r = client.post("/v1/images/compose", headers=AUTH,
                     json={"presetId": "photobooth_4cut", "imageUrls": [IMG, IMG]})
+    assert r.status_code == 400 and r.json()["error"]["code"] == "invalid_source_count"
+    r = client.post("/v1/images/compose", headers=AUTH,
+                    json={"presetId": "photobooth_4cut", "imageUrls": [IMG, IMG, IMG]})
     assert r.status_code == 400 and r.json()["error"]["code"] == "invalid_input"
 
 

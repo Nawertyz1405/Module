@@ -778,6 +778,72 @@
           1020
         ]
       ]
+    },
+    "nws_pb2_couple": {
+      "kind": "photobooth",
+      "asset": "assets/filters/a0812fa20e14435e17a367edbe4daf77d27a8ada53eac485eead862ce50a8dab.png",
+      "size": [
+        1000,
+        1400
+      ],
+      "slots": [
+        [
+          60,
+          240,
+          425,
+          780
+        ],
+        [
+          515,
+          240,
+          425,
+          780
+        ]
+      ]
+    },
+    "nws_pb2_film": {
+      "kind": "photobooth",
+      "asset": "assets/filters/b8dd04210e8e6215f14c3286bb8eb844cc1c864322a54e2d21e1fbd14d9dd5fb.png",
+      "size": [
+        600,
+        1340
+      ],
+      "slots": [
+        [
+          70,
+          70,
+          460,
+          540
+        ],
+        [
+          70,
+          650,
+          460,
+          540
+        ]
+      ]
+    },
+    "nws_pb2_sky": {
+      "kind": "photobooth",
+      "asset": "assets/filters/1ca304ee0a107b201e2066fac19d80a7ffa210605af2ba21ac71d9b8b19584e8.png",
+      "size": [
+        1000,
+        1400
+      ],
+      "slots": [
+        [
+          80,
+          210,
+          840,
+          520
+        ],
+        [
+          80,
+          790,
+          840,
+          520
+        ]
+      ]
     }
   },
   "aliases": {
