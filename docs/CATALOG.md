@@ -2,66 +2,68 @@
 
 Tổng: **83 mục** = 56 hiệu ứng AI + 27 khung/Photobooth.
 
-## Hiệu ứng AI (gửi prompt tới Gemini)
+## Hiệu ứng (56)
 
-| # | ID | Tên | Prompt (rút gọn) |
-| - | - | - | - |
-| 1 | `stk_rose_flower` | Ngậm Hoa Hồng | Show the person in the photo with the exact same pose and background, … |
-| 2 | `stk_shrek_ogre` | Tai Ogre Shrek | Show the person in the photo with the exact same pose and background, … |
-| 3 | `stk_superhero_cape` | Siêu Anh Hùng | Show the person in the photo with the exact same pose and background, … |
-| 4 | `stk_spooky_ghost` | Bóng Ma Nhỏ | Show the person in the photo with the exact same pose, expression, and… |
-| 5 | `stk_pirate_hat` | Mũ Cướp Biển | Show the person in the photo with the exact same pose and background, … |
-| 6 | `stk_volcano_lava` | Núi Lửa Dung Nham | Show the person in the photo with the exact same pose, background, and… |
-| 7 | `stk_rain_storm` | Mưa Bão Sấm Sét | Retain the exact pose, facial features, distance, and background from … |
-| 8 | `stk_fortnite_llama` | Llama Fortnite | Show the person in the photo with the exact same pose, expression, and… |
-| 9 | `stk_watercolor_art` | Tranh Màu Nước | Show the person in the photo with the exact same pose, expression, and… |
-| 10 | `stk_golden_hour` | Nắng Hoàng Hôn | Show the person in the photo with the exact same pose, expression, and… |
-| 11 | `stk_jungle_leaf` | Rừng Nhiệt Đới | Show the person in the photo with the exact same pose, background, and… |
-| 12 | `stk_cute_zombie` | Zombie Chibi | Show the person in the photo with the exact same pose and background, … |
-| 13 | `stk_fireworks` | Pháo Hoa Rực Rỡ | Show the person in the photo with the exact same pose and background, … |
-| 14 | `stk_new_year_2026` | Năm Mới 2026 | Show the person in the photo with the exact same pose and background, … |
-| 15 | `stk_harry_potter` | Phù Thủy Hogwarts | Show the person in the photo with the exact same pose and background, … |
-| 16 | `stk_minecraft` | Minecraft 3D | Show the person in the photo with the exact same pose, expression, and… |
-| 17 | `stk_fire_flame` | Ngọn Lửa Rực Cháy | Show the persons in the photo with the exact same pose and background,… |
-| 18 | `stk_giant_spider` | Nhện Khổng Lồ | Show the person in the photo with the exact same pose, expression, and… |
-| 19 | `stk_ocean_underwater` | Thủy Cung Đại Dương | Show the person in the photo with the exact same pose, background, and… |
-| 20 | `stk_ufo_alien` | UFO & Alien | Show the person in the photo with the exact same pose and background, … |
-| 21 | `stk_dio_pm2` | Practical Magic 2 | locket |
-| 22 | `stk_dio_looksmaxing` | Looks-Maxxing | looks_maxxing |
-| 23 | `stk_dio_influencer` | Influencer | influencer |
-| 24 | `stk_dio_toothless` | Toothless | toothless |
-| 25 | `stk_dio_orange_wig` | Okay Wig | okay_wig |
-| 26 | `stk_dio_bye_brows` | Bye Brows | bye_brows |
-| 27 | `stk_dio_braces` | Braces | braces |
-| 28 | `stk_dio_tatted` | Tatted | tatted |
-| 29 | `stk_dio_bearded` | Beard | beard |
-| 30 | `stk_dio_buns` | Buns | buns |
-| 31 | `stk_dio_mohawk` | Mohawk | mohawk |
-| 32 | `stk_dio_bob` | Bob Cut | bob_cut |
-| 33 | `stk_dio_bowling_ball` | Bowling Ball | bowling_ball |
-| 34 | `stk_dio_bleached_hair` | Blond & Bleached | blonde_bleached |
-| 35 | `stk_dio_princess` | Princess | princess |
-| 36 | `stk_dio_cash` | Ca$h Money | cash_money |
-| 37 | `stk_dio_slimed` | Slimed | slimed |
-| 38 | `stk_dio_happy_birthday` | Happy Birthday | happy_birthday |
-| 39 | `disco_lights` | Disco | Show the persons in the photo with the exact same pose and background,… |
-| 40 | `stk_dio_flower_crown` | Flower Crown | flower_crown |
-| 41 | `stk_dio_cutesy` | Cutesy | cutesy |
-| 42 | `stk_dio_sticker_face` | Sticker Face | sticker_face |
-| 43 | `stk_dio_love_bug` | Love Bug | love_bug |
-| 44 | `stk_dio_cowboy` | Cowboy & Cowgirl | cowboy_cowgirl |
-| 45 | `stk_dio_giraffe` | Giraffe | giraffe |
-| 46 | `stk_dio_wedding` | Wedding | wedding |
-| 47 | `stk_dio_clown` | Clown | clown |
-| 48 | `stk_dio_sweat_hearts` | Sweet Hearts | sweet_hearts |
-| 49 | `stk_dio_bearded_holiday` | Bearded | bearded |
-| 50 | `stk_dio_frosty` | Frosty | frosty |
-| 51 | `stk_dio_elf` | Elf | elf_cutout |
-| 52 | `stk_dio_santa` | Santa | santa_cutout |
-| 53 | `stk_dio_easter_bunny` | Easter Bunny | easter_bunney_cutout |
-| 54 | `stk_dio_leprechaun` | Leprechaun | leprechaun |
-| 55 | `stk_dio_easter_chick` | Easter Chick | easter_chick_cutout |
-| 56 | `stk_dio_lucky_face` | Lucky Face | lucky_face |
+**Xử lý:** `Bộ lọc miễn phí` = thuật toán OpenCV trên backend, miễn phí, không phải AI tạo sinh. `AI tạo sinh` = cần nhà cung cấp AI có hạn mức tạo ảnh (Gemini có bật thanh toán, hoặc nhà cung cấp miễn phí khi được cấu hình).
+
+| # | ID | Tên | Xử lý | Prompt (rút gọn) |
+| - | - | - | - | - |
+| 1 | `stk_rose_flower` | Ngậm Hoa Hồng | AI tạo sinh | Show the person in the photo with the exact same pose and background, … |
+| 2 | `stk_shrek_ogre` | Tai Ogre Shrek | AI tạo sinh | Show the person in the photo with the exact same pose and background, … |
+| 3 | `stk_superhero_cape` | Siêu Anh Hùng | AI tạo sinh | Show the person in the photo with the exact same pose and background, … |
+| 4 | `stk_spooky_ghost` | Bóng Ma Nhỏ | AI tạo sinh | Show the person in the photo with the exact same pose, expression, and… |
+| 5 | `stk_pirate_hat` | Mũ Cướp Biển | AI tạo sinh | Show the person in the photo with the exact same pose and background, … |
+| 6 | `stk_volcano_lava` | Núi Lửa Dung Nham | AI tạo sinh | Show the person in the photo with the exact same pose, background, and… |
+| 7 | `stk_rain_storm` | Mưa Bão Sấm Sét | AI tạo sinh | Retain the exact pose, facial features, distance, and background from … |
+| 8 | `stk_fortnite_llama` | Llama Fortnite | **Bộ lọc miễn phí** | Show the person in the photo with the exact same pose, expression, and… |
+| 9 | `stk_watercolor_art` | Tranh Màu Nước | **Bộ lọc miễn phí** | Show the person in the photo with the exact same pose, expression, and… |
+| 10 | `stk_golden_hour` | Nắng Hoàng Hôn | **Bộ lọc miễn phí** | Show the person in the photo with the exact same pose, expression, and… |
+| 11 | `stk_jungle_leaf` | Rừng Nhiệt Đới | AI tạo sinh | Show the person in the photo with the exact same pose, background, and… |
+| 12 | `stk_cute_zombie` | Zombie Chibi | AI tạo sinh | Show the person in the photo with the exact same pose and background, … |
+| 13 | `stk_fireworks` | Pháo Hoa Rực Rỡ | **Bộ lọc miễn phí** | Show the person in the photo with the exact same pose and background, … |
+| 14 | `stk_new_year_2026` | Năm Mới 2026 | AI tạo sinh | Show the person in the photo with the exact same pose and background, … |
+| 15 | `stk_harry_potter` | Phù Thủy Hogwarts | AI tạo sinh | Show the person in the photo with the exact same pose and background, … |
+| 16 | `stk_minecraft` | Minecraft 3D | **Bộ lọc miễn phí** | Show the person in the photo with the exact same pose, expression, and… |
+| 17 | `stk_fire_flame` | Ngọn Lửa Rực Cháy | AI tạo sinh | Show the persons in the photo with the exact same pose and background,… |
+| 18 | `stk_giant_spider` | Nhện Khổng Lồ | AI tạo sinh | Show the person in the photo with the exact same pose, expression, and… |
+| 19 | `stk_ocean_underwater` | Thủy Cung Đại Dương | **Bộ lọc miễn phí** | Show the person in the photo with the exact same pose, background, and… |
+| 20 | `stk_ufo_alien` | UFO & Alien | AI tạo sinh | Show the person in the photo with the exact same pose and background, … |
+| 21 | `stk_dio_pm2` | Practical Magic 2 | AI tạo sinh | locket |
+| 22 | `stk_dio_looksmaxing` | Looks-Maxxing | AI tạo sinh | looks_maxxing |
+| 23 | `stk_dio_influencer` | Influencer | AI tạo sinh | influencer |
+| 24 | `stk_dio_toothless` | Toothless | AI tạo sinh | toothless |
+| 25 | `stk_dio_orange_wig` | Okay Wig | AI tạo sinh | okay_wig |
+| 26 | `stk_dio_bye_brows` | Bye Brows | AI tạo sinh | bye_brows |
+| 27 | `stk_dio_braces` | Braces | AI tạo sinh | braces |
+| 28 | `stk_dio_tatted` | Tatted | AI tạo sinh | tatted |
+| 29 | `stk_dio_bearded` | Beard | AI tạo sinh | beard |
+| 30 | `stk_dio_buns` | Buns | AI tạo sinh | buns |
+| 31 | `stk_dio_mohawk` | Mohawk | AI tạo sinh | mohawk |
+| 32 | `stk_dio_bob` | Bob Cut | AI tạo sinh | bob_cut |
+| 33 | `stk_dio_bowling_ball` | Bowling Ball | AI tạo sinh | bowling_ball |
+| 34 | `stk_dio_bleached_hair` | Blond & Bleached | AI tạo sinh | blonde_bleached |
+| 35 | `stk_dio_princess` | Princess | AI tạo sinh | princess |
+| 36 | `stk_dio_cash` | Ca$h Money | AI tạo sinh | cash_money |
+| 37 | `stk_dio_slimed` | Slimed | AI tạo sinh | slimed |
+| 38 | `stk_dio_happy_birthday` | Happy Birthday | AI tạo sinh | happy_birthday |
+| 39 | `disco_lights` | Disco | **Bộ lọc miễn phí** | Show the persons in the photo with the exact same pose and background,… |
+| 40 | `stk_dio_flower_crown` | Flower Crown | AI tạo sinh | flower_crown |
+| 41 | `stk_dio_cutesy` | Cutesy | **Bộ lọc miễn phí** | cutesy |
+| 42 | `stk_dio_sticker_face` | Sticker Face | AI tạo sinh | sticker_face |
+| 43 | `stk_dio_love_bug` | Love Bug | **Bộ lọc miễn phí** | love_bug |
+| 44 | `stk_dio_cowboy` | Cowboy & Cowgirl | AI tạo sinh | cowboy_cowgirl |
+| 45 | `stk_dio_giraffe` | Giraffe | AI tạo sinh | giraffe |
+| 46 | `stk_dio_wedding` | Wedding | AI tạo sinh | wedding |
+| 47 | `stk_dio_clown` | Clown | AI tạo sinh | clown |
+| 48 | `stk_dio_sweat_hearts` | Sweet Hearts | **Bộ lọc miễn phí** | sweet_hearts |
+| 49 | `stk_dio_bearded_holiday` | Bearded | AI tạo sinh | bearded |
+| 50 | `stk_dio_frosty` | Frosty | AI tạo sinh | frosty |
+| 51 | `stk_dio_elf` | Elf | AI tạo sinh | elf_cutout |
+| 52 | `stk_dio_santa` | Santa | AI tạo sinh | santa_cutout |
+| 53 | `stk_dio_easter_bunny` | Easter Bunny | AI tạo sinh | easter_bunney_cutout |
+| 54 | `stk_dio_leprechaun` | Leprechaun | AI tạo sinh | leprechaun |
+| 55 | `stk_dio_easter_chick` | Easter Chick | AI tạo sinh | easter_chick_cutout |
+| 56 | `stk_dio_lucky_face` | Lucky Face | AI tạo sinh | lucky_face |
 
 ## Khung & Photobooth (ghép bằng Pillow)
 

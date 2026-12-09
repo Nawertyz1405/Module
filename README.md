@@ -46,7 +46,7 @@ Người dùng **không cần**: cài web PhotoBooth, nhập Gemini API key, s�
   (dữ liệu mô phỏng entitlement; không tạo giao dịch thật, không thu thập đăng nhập).
 - **Video 60 giây có âm thanh** — đặt `max_duration=60`, bật microphone/audio,
   chất lượng upload. Cờ cấu hình, phụ thuộc app/iOS.
-- **AI Filters (56)** — mỗi hiệu ứng là một prompt chỉnh ảnh gửi tới Gemini. Backend
+- **Hiệu ứng (56)** — 10 hiệu ứng phong cách chạy **miễn phí** bằng bộ lọc OpenCV trên backend (ghi rõ không phải AI). 46 hiệu ứng còn lại mỗi hiệu ứng là một prompt chỉnh ảnh gửi tới Gemini. Backend
   tải ảnh Locket → Gemini → trả ảnh mới. Lỗi/hết quota giữ nguyên request gốc,
   không trả ảnh giả.
 - **Photobooth + khung (27)** — ghép thật bằng Pillow: 9 bố cục 4 ô + 18 khung 1 ô.
@@ -80,9 +80,9 @@ GEMINI_API_KEY=... GEMINI_IMAGE_MODEL=gemini-2.5-flash-image \
 ## Kiểm thử
 
 ```bash
-# Python (23 test: contract backend + composition thật + model dự phòng)
+# Python (27 test: contract backend, ghép ảnh, model dự phòng, 10 bộ lọc miễn phí)
 pip install pytest && python -m pytest tests/python -q
-# Node (11 test: client AI routing + tính toàn vẹn catalog/module)
+# Node (13 test: client AI routing + tính toàn vẹn catalog/module)
 npm test
 ```
 

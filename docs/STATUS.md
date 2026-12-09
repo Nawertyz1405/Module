@@ -3,9 +3,9 @@
 Không mục nào được ghi PASS nếu chưa kiểm thử thực tế.
 
 ## Kiểm thử tự động
-- **Python** `pytest tests/python` — **23/23 PASS** (contract backend, ghép ảnh
+- **Python** `pytest tests/python` — **27/27 PASS** (gồm 10 bộ lọc miễn phí) (contract backend, ghép ảnh
   Pillow kiểm pixel từng ô, alias preset, các mã lỗi, chuyển model dự phòng).
-- **Node** `npm test` — **11/11 PASS** (client AI định tuyến edit/compose, không báo
+- **Node** `npm test` — **13/13 PASS** (client AI định tuyến edit/compose, không báo
   thành công khi backend trả lại ảnh gốc, toàn vẹn catalog/presets/module).
 
 ## Kiểm thử trên Render thật — https://naw-locket-photobooth.onrender.com
@@ -27,6 +27,7 @@ Không mục nào được ghi PASS nếu chưa kiểm thử thực tế.
 | 404 ảnh hết hạn | PASS |
 | 405 sai phương thức | PASS |
 | 429 vượt 6 yêu cầu/phút | PASS |
+| **10 bộ lọc miễn phí** (`effectId`: watercolor_art, golden_hour, minecraft, fortnite_llama, disco_lights, ocean_underwater, fireworks, cutesy, sweet_hearts, love_bug) | PASS — cả 10 trả 200, `processing:"filter"`, 1,0–3,4 s/ảnh, không gọi Gemini |
 | Link raw module + 6 scripts + 82 ảnh + catalog trên GitHub | PASS — tất cả 200 |
 
 ## Chưa kiểm thử (cần iPhone thật)
@@ -37,7 +38,9 @@ Không mục nào được ghi PASS nếu chưa kiểm thử thực tế.
 - Tương thích phiên bản iOS/Locket cụ thể.
 
 ## Việc còn mở
-- **AI tạo sinh** chỉ hoạt động khi bật thanh toán (billing) cho Gemini API key trên
+- **10/56 hiệu ứng** chạy miễn phí bằng bộ lọc. **46 hiệu ứng còn lại** (thêm/biến đổi vật thể) cần AI tạo sinh.
+- Đang đánh giá Cloudflare Workers AI (FLUX.2 klein 4B, có hạn mức miễn phí theo ngày) làm nhà cung cấp AI miễn phí; cần tài khoản + API token Cloudflare của chủ dự án.
+- **AI tạo sinh qua Gemini** chỉ hoạt động khi bật thanh toán (billing) cho Gemini API key trên
   Google AI Studio. Đây là quyết định chi phí của chủ dự án; dự án không tự nâng cấp.
   Khi bật, không cần sửa code: backend tự dùng danh sách model trong
   `GEMINI_IMAGE_MODEL`.
