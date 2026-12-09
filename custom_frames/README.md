@@ -10,3 +10,7 @@
 
 Xem kết quả ở tab **Actions** (dòng `custom_frames: ... -> cf_... (N ảnh)` hoặc lý do bỏ qua).
 Chỉ thêm ảnh bạn sở hữu hoặc có quyền sử dụng.
+
+## Kiểm tra nền trong suốt
+
+Mỗi lần đồng bộ, `tools/frame_alpha.py` kiểm tra toàn bộ overlay đã đăng ký, chỉ làm trong suốt vùng đen/trắng gần đồng nhất bên trong tọa độ ô ảnh. Các trường hợp không chắc chắn được giữ nguyên và ghi `review` vào `assets/filters/frame-alpha-report.json`. Ảnh thumbnail, icon và trang trí không được xử lý như overlay.
