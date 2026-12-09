@@ -78,3 +78,64 @@ async def filter_image(photo: UploadFile = File(...), preset: str = Form("warm")
     out = BytesIO()
     im.save(out,format="JPEG",quality=90)
     return Response(out.getvalue(),media_type="image/jpeg",headers={"Cache-Control":"no-store"})
+
+
+import secrets
+from fastapi import Header
+
+@app.post("/api/ai/filter")
+async def ai_filter(photo: UploadFile = File(...), preset: str = Form("illustration"), x_access_token: str = Header("")):
+    token = os.getenv("AI_ACCESS_TOKEN", "")
+    if not token or not secrets.compare_digest(token, x_access_token):
+        raise HTTPException(403, "Access denied")
+    key = os.getenv("GEMINI_API_KEY")
+    model = os.getenv("GEMINI_IMAGE_MODEL")
+    if not key or not model:
+        raise HTTPException(503, "Image provider not configured")
+    prompts = {"illustration":"Transform into a colorful digital illustration", "watercolor":"Transform into a watercolor painting", "sketch":"Transform into a pencil sketch"}
+    if preset not in prompts:
+        raise HTTPException(400, "Unknown preset")
+    data = await photo.read(8000001)
+    await photo.close()
+    if len(data)>8000000:
+        raise HTTPException(413, "Image too large")
+    try:
+        with Image.open(BytesIO(data)) as im:
+            if im.width*im.height>16000000:
+                raise ValueError()
+            im = ImageOps.exif_transpose(im).convert("RGB")
+            im.thumbnail((1536,1536))
+            out = BytesIO()
+            im.save(out,format="JPEG",quality=90)
+    except Exception:
+        raise HTTPException(400,"Invalid image")
+    payload = {"contents":[{"parts":[{"text":prompts[preset]},{"inlineData":{"mimeType":"image/jpeg","data":base64.b64encode(out.getvalue()).decode()}}]}],"generationConfig":{"responseModalities":["TEXT","IMAGE"]}}
+    def request_image():
+        import re
+        if not re.fullmatch(r"[A-Za-z0-9._-]+",model):
+            raise HTTPException(503,"Invalid model configuration")
+        req = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent",data=json.dumps(payload).encode(),headers={"Content-Type":"application/json","x-goog-api-key":key},method="POST")
+        try:
+            with urllib.request.urlopen(req,timeout=90) as res:
+                result=json.loads(res.read(24000001))
+        except urllib.error.HTTPError as exc:
+            raise HTTPException(429 if exc.code==429 else 502,"Image provider request failed")
+        except Exception:
+            raise HTTPException(502,"Image provider unavailable")
+        for candidate in result.get("candidates",[]):
+            for part in candidate.get("content",{}).get("parts",[]):
+                inline=part.get("inlineData",part.get("inline_data",{}))
+                if inline.get("data"):
+                    try:
+                        raw=base64.b64decode(inline["data"],validate=True)
+                        with Image.open(BytesIO(raw)) as image:
+                            if image.width*image.height>16000000:
+                                raise ValueError()
+                            output=BytesIO()
+                            image.convert("RGB").save(output,format="JPEG",quality=90)
+                        return output.getvalue()
+                    except Exception:
+                        raise HTTPException(502,"Invalid provider image")
+        raise HTTPException(502,"Provider returned no image")
+    result=await run_in_threadpool(request_image)
+    return Response(result,media_type="image/jpeg",headers={"Cache-Control":"no-store"})
