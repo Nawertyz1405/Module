@@ -9,18 +9,28 @@ const catalog = JSON.parse(readFileSync(root + "assets/filters/catalog.json", "u
 const presets = JSON.parse(readFileSync(root + "assets/filters/render-presets.json", "utf8"));
 const BASE = "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/";
 
-test("catalog has 119 filters (54 AI + 27 frames + 11 NawStore effects + 27 NawStore frames)", () => {
-  assert.equal(catalog.filters.length, 119);
+const statusPath = root + "tools/filter_status.json";
+const status = existsSync(statusPath) ? JSON.parse(readFileSync(statusPath, "utf8")) : {};
+const libSrc = readFileSync(root + "tools/filter_library.py", "utf8");
+const libraryIds = [...libSrc.matchAll(/\("(nws_(?:cam|st|pet|sc|art|look)_[a-z0-9_]+)"/g)].map((m) => m[1]);
+const passed = libraryIds.filter((id) => status[id] && status[id].status === "PASS");
+
+test("catalog = 119 base entries + only the live-PASS library effects", () => {
+  assert.equal(libraryIds.length, 94);
+  assert.equal(catalog.filters.length, 119 + passed.length);
   const ids = catalog.filters.map((f) => f.id);
+  for (const id of libraryIds) assert.equal(ids.includes(id), passed.includes(id), id);
   for (const hidden of ["stk_shrek_ogre", "stk_superhero_cape"]) {
     assert.ok(!ids.includes(hidden), hidden);
     assert.ok(!JSON.stringify(catalog.groups).includes(hidden), hidden);
     assert.ok(!catalog.pickerIds.includes(hidden), hidden);
   }
-  const nws = catalog.filters.filter((f) => f.id.startsWith("nws_") && !f.ptbFrameId);
-  assert.equal(nws.length, 11);
-  assert.equal(catalog.groups[0].id, "group_nawstore");
-  assert.deepEqual(catalog.groups[0].filterIds, nws.map((f) => f.id));
+  const original = catalog.filters.filter((f) => f.id.startsWith("nws_") && !f.ptbFrameId && !libraryIds.includes(f.id));
+  assert.equal(original.length, 11);
+  const group = catalog.groups.find((g) => g.id === "group_nawstore");
+  assert.deepEqual(group.filterIds, original.map((f) => f.id));
+  assert.equal(catalog.groups[0].id, "group_studio_ai");
+  assert.ok(!ids.some((id) => id === "stk_minecraft" && catalog.filters.find((f) => f.id === id).name.includes("Minecraft")));
 });
 
 test("config.js embeds exactly the catalog arrays", () => {
