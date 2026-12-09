@@ -415,7 +415,7 @@ def _group_childhood(cat: dict, presets: dict) -> None:
         for k in ("filterIds", "filter_ids"):
             if k in g:
                 g[k] = [x for x in g[k] if x not in ids]
-    title = "Tuổi thơ ùa về 📺"
+    title = "BST Tuổi thơ 📺"
     g = copy.deepcopy(template)
     g.update({"id": "group_tuoi_tho", "title": {"en": title, "vi": title},
               "filterIds": members, "filter_ids": members})
