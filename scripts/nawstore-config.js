@@ -100,11 +100,11 @@ if (ua.includes("Locket") || /projects\/locket-4252a\//.test($request.url || "")
             tag: "LOCKET GOLD NawStore",
             tag_gradient: true,
             tag_style: "gold_gradient",
-            title: "Đã Kich Hoạt 💛",
+            title: "Chào mừng đến Locket Gold của NawStore 💛",
             feature_set: [
                 {
-                    title: "NawStore ✨",
-                    body: "NawStore Locket Gold",
+                    title: "Locket Gold đã kích hoạt ✨",
+                    body: "Kích hoạt ngày 14/05/2026",
                     imageURL: "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/nawstore-intro.png"
                 }
             ],

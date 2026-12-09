@@ -11,7 +11,7 @@
         data.subscriber.entitlements = data.subscriber.entitlements || {};
         // Keep the original identifiers and sample subscription values for compatibility.
         var productId = "locket_1600_1y";
-        var purchaseDate = "2027-11-25T10:10:14Z";
+        var purchaseDate = "2026-05-14T00:00:00Z";
         var expirationDate = "9999-01-09T10:10:14Z";
         data.subscriber.subscriptions[productId] = {
             auto_resume_date: null,
@@ -26,7 +26,7 @@
             grace_period_expires_date: null,
             refunded_at: null,
             unsubscribe_detected_at: null,
-            original_purchase_date: "2027-11-25T10:10:15Z",
+            original_purchase_date: "2026-05-14T00:00:00Z",
             purchase_date: purchaseDate,
             store: "app_store",
             store_transaction_id: "2000001108724193"
