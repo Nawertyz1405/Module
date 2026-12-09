@@ -48,7 +48,9 @@ def _int_env(name, default, lo, hi):
 
 
 API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
-IMAGE_MODEL = os.getenv("GEMINI_IMAGE_MODEL", "gemini-2.5-flash-image").strip()
+IMAGE_MODELS = [m.strip() for m in os.getenv(
+    "GEMINI_IMAGE_MODEL", "gemini-2.5-flash-image").split(",") if m.strip()]
+IMAGE_MODEL = ",".join(IMAGE_MODELS)
 ACCESS_TOKEN = os.getenv("APP_ACCESS_TOKEN", "").strip()
 PUBLIC_BASE_URL = os.getenv("PUBLIC_BASE_URL", "").strip().rstrip("/")
 ALLOWED_HOSTS = tuple(h.strip().lower() for h in os.getenv(
@@ -255,13 +257,20 @@ def _do_edit(image_url: str, prompt: str) -> bytes:
         raise ApiError(502 if e.code == "image_download_failed" else 400, e.code, str(e))
     if image_type(data) != mime:
         raise ApiError(415, "invalid_image", "The downloaded bytes are not a supported image.")
-    try:
-        raw, _ = gemini.edit_image(API_KEY, IMAGE_MODEL, (data, mime), prompt, timeout=PROVIDER_TIMEOUT,
-                                   max_output_bytes=MAX_IMAGE_BYTES + 2 * MIB)
-    except gemini.ProviderError as e:
-        status = {"provider_rate_limited": 429, "generation_blocked": 422}.get(e.code, 502)
-        raise ApiError(status, e.code, str(e))
-    return _normalize_png(raw)
+    # GEMINI_IMAGE_MODEL may list several models; try them in order when one is
+    # out of quota or unavailable. A safety block is final (no fallback).
+    last = None
+    for model in IMAGE_MODELS:
+        try:
+            raw, _ = gemini.edit_image(API_KEY, model, (data, mime), prompt, timeout=PROVIDER_TIMEOUT,
+                                       max_output_bytes=MAX_IMAGE_BYTES + 2 * MIB)
+            return _normalize_png(raw)
+        except gemini.ProviderError as e:
+            last = e
+            if e.code == "generation_blocked":
+                break
+    status = {"provider_rate_limited": 429, "generation_blocked": 422}.get(last.code, 502)
+    raise ApiError(status, last.code, str(last))
 
 
 @app.post("/v1/images/compose")

@@ -82,12 +82,13 @@ def edit_image(api_key: str, model: str, image: tuple[bytes, str], prompt: str,
             msg = (err.get("message") or "").lower()
         except Exception:
             status, msg = "", ""
+        # Google error text never contains the API key; keep a short excerpt for diagnosis.
+        detail = f"{model}: HTTP {e.code} {status} {msg[:180]}".strip()
         if e.code == 429 or status == "RESOURCE_EXHAUSTED":
-            raise ProviderError("provider_rate_limited", "Gemini rate limit / quota reached.")
-        if "safety" in msg or "blocked" in msg or status == "PERMISSION_DENIED" and "policy" in msg:
+            raise ProviderError("provider_rate_limited", "Gemini quota/rate limit reached. " + detail)
+        if "safety" in msg or "blocked" in msg or (status == "PERMISSION_DENIED" and "policy" in msg):
             raise ProviderError("generation_blocked", "Blocked by provider safety policy.")
-        raise ProviderError("provider_rejected_request",
-                            f"Gemini rejected the request (HTTP {e.code}). Check key, model and quota.")
+        raise ProviderError("provider_rejected_request", "Gemini rejected the request. " + detail)
     except Exception as e:
         raise ProviderError("provider_unavailable", str(e))
 

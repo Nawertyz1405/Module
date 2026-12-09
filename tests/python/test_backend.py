@@ -173,3 +173,30 @@ def test_image_not_found(client):
 def test_method_not_allowed(client):
     r = client.get("/v1/images/edit")
     assert r.status_code == 405
+
+
+def test_edit_falls_back_to_next_model(client, monkeypatch):
+    calls = []
+
+    def flaky(key, model, *a, **k):
+        calls.append(model)
+        if model == "first-model":
+            raise gemini.ProviderError("provider_rate_limited", "quota")
+        return _png_bytes((5, 5, 250)), "image/png"
+    monkeypatch.setattr(appmod, "IMAGE_MODELS", ["first-model", "second-model"])
+    monkeypatch.setattr(gemini, "edit_image", flaky)
+    r = client.post("/v1/images/edit", headers=AUTH, json={"imageUrl": IMG, "prompt": "x"})
+    assert r.status_code == 200, r.text
+    assert calls == ["first-model", "second-model"]
+
+
+def test_edit_safety_block_does_not_fall_back(client, monkeypatch):
+    calls = []
+
+    def blocked(key, model, *a, **k):
+        calls.append(model)
+        raise gemini.ProviderError("generation_blocked", "no")
+    monkeypatch.setattr(appmod, "IMAGE_MODELS", ["first-model", "second-model"])
+    monkeypatch.setattr(gemini, "edit_image", blocked)
+    r = client.post("/v1/images/edit", headers=AUTH, json={"imageUrl": IMG, "prompt": "x"})
+    assert r.status_code == 422 and calls == ["first-model"]
