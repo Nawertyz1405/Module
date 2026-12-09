@@ -205,7 +205,10 @@ def compose_images(images, preset_id, *, manifest_path=None, asset_root=None):
             try:
                 slots = preset.slots if len(images) == 1 else (preset.slots[source_index],)
                 for x, y, width, height in slots:
-                    fitted = ImageOps.fit(source, (width, height), method=Image.Resampling.LANCZOS)
+                    # Bias the crop toward the top so faces/heads are kept when a
+                    # tall selfie is fitted into a wide slot.
+                    fitted = ImageOps.fit(source, (width, height), method=Image.Resampling.LANCZOS,
+                                          centering=(0.5, 0.32))
                     try:
                         canvas.alpha_composite(fitted, (x, y))
                     finally:

@@ -465,17 +465,18 @@ def star_rainbow_4cut():
 
 def kitty_pastel_2cut():
     W, H = 1000, 1400
-    slots = [[75, 250, 850, 440], [75, 760, 850, 440]]
+    slots = [[95, 320, 810, 480], [95, 820, 810, 480]]
     img = _gradient((W, H), (255, 236, 244), (255, 224, 236))
     d = ImageDraw.Draw(img, "RGBA")
     _dots(d, (W, H), 58, (255, 255, 255, 120), 5)
     _punch(img, slots, radius=24, border=(255, 255, 255, 255), pad=12, shadow=True)
     d = ImageDraw.Draw(img, "RGBA")
-    _kitten(d, 115, 230, 60)
-    _kitten(d, W - 115, 230, 60, (255, 235, 220, 255))
-    for cx in (130, W - 130):
-        _bow(d, cx, 720, 26, (255, 150, 185, 255))
-    _text(img, (W / 2, 120), "meow ♡ day", 64, (236, 100, 150, 255), serif=True, stroke=4, stroke_fill=(255, 255, 255, 255))
+    # kittens sit in the top margin, fully clear of the photo slots
+    _kitten(d, 185, 258, 50)
+    _kitten(d, W - 185, 258, 50, (255, 235, 220, 255))
+    for cx in (150, W - 150):
+        _bow(d, cx, 805, 24, (255, 150, 185, 255))
+    _text(img, (W / 2, 135), "meow ♡ day", 64, (236, 100, 150, 255), serif=True, stroke=4, stroke_fill=(255, 255, 255, 255))
     _text(img, (W / 2, H - 80), "NawStore Locket", 30, (210, 110, 155, 255))
     return "photobooth", (W, H), slots, img
 
@@ -581,16 +582,16 @@ def _puppy(d, cx, cy, s, body=(240, 220, 195, 255), line=(140, 100, 70, 255), ea
 
 def teddy_4cut():
     W, H = 1000, 1400
-    slots = [[65, 250, 420, 480], [515, 250, 420, 480], [65, 790, 420, 480], [515, 790, 420, 480]]
+    slots = [[75, 300, 410, 455], [515, 300, 410, 455], [75, 800, 410, 455], [515, 800, 410, 455]]
     img = _gradient((W, H), (255, 240, 222), (250, 228, 206))
     d = ImageDraw.Draw(img, "RGBA")
     _dots(d, (W, H), 58, (255, 255, 255, 110), 5)
     _punch(img, slots, radius=20, border=(255, 255, 255, 255), pad=10, shadow=True)
     d = ImageDraw.Draw(img, "RGBA")
-    _bear(d, 120, 225, 62)
-    _bear(d, W - 120, 225, 62, (225, 180, 140, 255))
-    _bear(d, 120, H - 90, 46, (210, 165, 120, 255))
-    _bear(d, W - 120, H - 90, 46)
+    # bears sit in the top margin and in the gap between the two rows, clear of photos
+    _bear(d, 150, 238, 52)
+    _bear(d, W - 150, 238, 52, (225, 180, 140, 255))
+    _bear(d, W / 2, 775, 40, (210, 165, 120, 255))
     _text(img, (W / 2, 120), "teddy day", 68, (150, 100, 60, 255), serif=True, stroke=4, stroke_fill=(255, 255, 255, 255))
     _text(img, (W / 2, H - 70), "NawStore Locket", 30, (160, 115, 75, 255))
     return "photobooth", (W, H), slots, img
@@ -598,14 +599,15 @@ def teddy_4cut():
 
 def bunny_frame():
     W, H = 1000, 1400
-    slots = [[95, 300, 810, 870]]
+    slots = [[95, 360, 810, 820]]
     img = _gradient((W, H), (255, 240, 246), (240, 246, 255))
     d = ImageDraw.Draw(img, "RGBA")
     _dots(d, (W, H), 56, (255, 255, 255, 120), 5)
     _punch(img, slots, radius=20, border=(255, 255, 255, 255), pad=14, shadow=True)
     d = ImageDraw.Draw(img, "RGBA")
-    _bunny(d, 180, 320, 70)
-    _bunny(d, W - 180, 320, 70, (255, 248, 240, 255), (180, 160, 190, 255), (210, 220, 255, 255))
+    # bunnies peek in the top margin, above the photo
+    _bunny(d, 200, 278, 56)
+    _bunny(d, W - 200, 278, 56, (255, 248, 240, 255), (180, 160, 190, 255), (210, 220, 255, 255))
     for cx in (150, W - 150):
         _bow(d, cx, H - 150, 28, (255, 160, 190, 255))
     _text(img, (W / 2, 150), "hop hop ♡", 70, (236, 120, 160, 255), serif=True, stroke=4, stroke_fill=(255, 255, 255, 255))
@@ -615,17 +617,18 @@ def bunny_frame():
 
 def puppy_2cut():
     W, H = 1000, 1400
-    slots = [[75, 250, 850, 440], [75, 760, 850, 440]]
+    slots = [[95, 320, 810, 480], [95, 820, 810, 480]]
     img = _gradient((W, H), (255, 246, 230), (250, 238, 220))
     d = ImageDraw.Draw(img, "RGBA")
     _dots(d, (W, H), 58, (255, 255, 255, 110), 5)
     _punch(img, slots, radius=24, border=(255, 255, 255, 255), pad=12, shadow=True)
     d = ImageDraw.Draw(img, "RGBA")
-    _puppy(d, 120, 225, 60)
-    _puppy(d, W - 120, 225, 60, (225, 200, 170, 255))
-    for cx in (130, W - 130):
-        d.ellipse((cx - 8, 715, cx + 8, 731), fill=(255, 180, 120, 255))
-    _text(img, (W / 2, 120), "woof ♡ day", 62, (180, 120, 70, 255), serif=True, stroke=4, stroke_fill=(255, 255, 255, 255))
+    # puppies sit in the top margin, fully clear of the photo slots
+    _puppy(d, 185, 256, 48)
+    _puppy(d, W - 185, 256, 48, (225, 200, 170, 255))
+    for cx in (150, W - 150):
+        d.ellipse((cx - 8, 803, cx + 8, 819), fill=(255, 180, 120, 255))
+    _text(img, (W / 2, 135), "woof ♡ day", 62, (180, 120, 70, 255), serif=True, stroke=4, stroke_fill=(255, 255, 255, 255))
     _text(img, (W / 2, H - 80), "NawStore Locket", 30, (175, 125, 80, 255))
     return "photobooth", (W, H), slots, img
 
