@@ -180,5 +180,5 @@ Khoá mềm trên máy: script `nawstore-user.js` đọc username của chính t
 | Khung nws_c_vip_ngoaile (đen-vàng, vương miện, "Ngoại lệ") trong nhóm "Ngoại lệ 👑" | PASS (test ghép cục bộ) | tools/naw_vip.py |
 | Catalog: tài khoản khác thấy ảnh mờ + ổ khoá, tên "🔒 Ngoại lệ"; 2 tài khoản được phép thấy khung thật | PASS (test Node) | tests/node/exclusive.test.mjs |
 | Client: tài khoản khác nhận thẻ "Khung độc quyền", không gọi backend | PASS (test Node) | tests/node/exclusive.test.mjs |
-| Ghép thật trên Render | xem dưới | |
+| Ghép thật trên Render | PASS 1/1 | POST /v1/images/compose 200, 1000x1250, ô ảnh khớp ảnh nguồn |
 | Nhận đúng username trên iPhone (endpoint/hình dạng dữ liệu Locket thật) | NOT TESTED | xem trang http://nawstore-locket.invalid/ mục "Tài khoản Locket" |
