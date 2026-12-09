@@ -57,7 +57,7 @@ test("Multi-shot Photobooth: shots 1..3 return progress cards, shot 4 composes a
     const { posted, doneValue } = run({ imageUrl: PHOTOS[k - 1], filterId: "photobooth_4cut" }, { store });
     assert.equal(posted, null, "no backend call before the last shot");
     const out = JSON.parse(doneValue.response.body).result.outputUrl;
-    assert.ok(out.endsWith("/assets/booth/shot_" + k + "_of_4.png"), out);
+    assert.ok(out.endsWith("/assets/booth/shot_" + k + "_of_4.jpg"), out);
   }
   const { posted, doneValue } = run({ imageUrl: PHOTOS[3], filterId: "photobooth_4cut" }, { store, backendResponse: composeOk(4, 4) });
   assert.ok(posted.url.endsWith("/v1/images/compose"), posted.url);
@@ -77,9 +77,9 @@ test("Multi-shot: the same photo sent twice counts once; another frame starts ov
   const store = {};
   run({ imageUrl: PHOTOS[0], filterId: "photobooth_4cut" }, { store });
   const dup = run({ imageUrl: PHOTOS[0], filterId: "photobooth_4cut" }, { store });
-  assert.ok(JSON.parse(dup.doneValue.response.body).result.outputUrl.endsWith("shot_1_of_4.png"));
+  assert.ok(JSON.parse(dup.doneValue.response.body).result.outputUrl.endsWith("shot_1_of_4.jpg"));
   const other = run({ imageUrl: PHOTOS[1], filterId: "pb_strawberry" }, { store });
-  assert.ok(JSON.parse(other.doneValue.response.body).result.outputUrl.endsWith("shot_1_of_4.png"));
+  assert.ok(JSON.parse(other.doneValue.response.body).result.outputUrl.endsWith("shot_1_of_4.jpg"));
   assert.equal(JSON.parse(store.nawstore_pb_session).p, "frame_berry_days", "alias resolved");
 });
 
@@ -87,7 +87,7 @@ test("Multi-shot: an expired session (over 10 minutes) starts over", () => {
   const store = { nawstore_pb_session: JSON.stringify({ p: "photobooth_4cut", u: PHOTOS.slice(0, 3), t: Date.now() - 700000 }) };
   const { posted, doneValue } = run({ imageUrl: PHOTOS[3], filterId: "photobooth_4cut" }, { store });
   assert.equal(posted, null);
-  assert.ok(JSON.parse(doneValue.response.body).result.outputUrl.endsWith("shot_1_of_4.png"));
+  assert.ok(JSON.parse(doneValue.response.body).result.outputUrl.endsWith("shot_1_of_4.jpg"));
 });
 
 test("Single-slot frame composes immediately", () => {

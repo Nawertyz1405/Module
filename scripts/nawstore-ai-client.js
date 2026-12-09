@@ -951,7 +951,7 @@
             if (shots.length < selected.slotCount) {
                 try { $persistentStore.write(JSON.stringify({ p: selected.presetId, u: shots, t: now }), "nawstore_pb_session"); } catch (ignoredSave) {}
                 diagnostic("result", "booth_shot_" + shots.length + "_of_" + selected.slotCount);
-                return finish(nativeResponse(BOOTH_CARDS + "shot_" + shots.length + "_of_" + selected.slotCount + ".png"));
+                return finish(nativeResponse(BOOTH_CARDS + "shot_" + shots.length + "_of_" + selected.slotCount + ".jpg"));
             }
             try { $persistentStore.write("", "nawstore_pb_session"); } catch (ignoredClear) {}
             boothShot = shotUrl;

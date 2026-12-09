@@ -126,7 +126,7 @@ giữ nguyên (Node test so khớp từng mục với catalog.json, giới hạn
 |---|---|---|
 | Popup "Locket Gold by Naw" dùng mã chiến dịch mới mỗi lần tải Remote Config | PASS (đọc mã + node --check) | scripts/nawstore-config.js |
 | Popup hiện lại sau khi xoá Locket khỏi đa nhiệm và mở lại | NOT TESTED | phụ thuộc Locket có tải lại Remote Config khi mở hay không |
-| 5 mẫu phong cách thẻ/lời chào (tools/naw_styles.py) | Chờ người dùng chọn | |
+| Mẫu thẻ/lời chào | Thay bằng ảnh của chủ (r17) | tools/art/booth_card_base.png |
 
 ## r16 — Ảnh chào mừng của Naw, thẻ "Đã chụp" đen vàng, sticker từ ảnh của chủ (2026-12-10)
 
@@ -137,3 +137,11 @@ giữ nguyên (Node test so khớp từng mục với catalog.json, giới hạn
 | custom_stickers/: PNG nền trong → bộ lọc sticker dán (không AI) | PASS (test cục bộ) | tools/quick_stickers.py |
 | Sticker kéo/phóng to/di chuyển trên Locket | KHÔNG HỖ TRỢ | Locket nhận ảnh phẳng từ bộ lọc, không có lớp sticker chỉnh được |
 | Backend nhận preset nws_sk_* | Chờ Render deploy | backend/composition.py |
+
+## r17 — Thẻ "Đã chụp" theo ảnh của Naw (2026-12-10)
+
+| Hạng mục | Kết quả | Bằng chứng |
+|---|---|---|
+| Thẻ 1/2 = ảnh chủ cung cấp; 1/3, 2/3, 1/4, 2/4, 3/4 vẽ lại số trên cùng nền | PASS (xem ảnh) | tools/make_booth_cards_art.py |
+| Thẻ dạng JPG ~215 KB (thay PNG 1,5 MB) | PASS | assets/booth/*.jpg |
+| Hiển thị trên iPhone | NOT TESTED | |
