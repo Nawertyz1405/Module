@@ -330,6 +330,222 @@ def sky_2cut():
     return "photobooth", (W, H), slots, img
 
 
+def _dots(d, size, step, color, r=4):
+    for x in range(0, size[0], step):
+        for y in range(0, size[1], step):
+            if (x // step + y // step) % 2 == 0:
+                d.ellipse((x - r, y - r, x + r, y + r), fill=color)
+
+
+def _lace(d, size, color, teeth=28, depth=22):
+    w, h = size
+    for i in range(teeth + 1):
+        cx = w * i / teeth
+        d.ellipse((cx - depth, -depth, cx + depth, depth), fill=color)
+        d.ellipse((cx - depth, h - depth, cx + depth, h + depth), fill=color)
+    for i in range(int(h / (2 * depth)) + 1):
+        cy = 2 * depth * i
+        d.ellipse((-depth, cy - depth, depth, cy + depth), fill=color)
+        d.ellipse((w - depth, cy - depth, w + depth, cy + depth), fill=color)
+
+
+def _bow(d, cx, cy, s, color, knot=None):
+    knot = knot or color
+    d.polygon([(cx, cy), (cx - s, cy - s * .7), (cx - s, cy + s * .7)], fill=color)
+    d.polygon([(cx, cy), (cx + s, cy - s * .7), (cx + s, cy + s * .7)], fill=color)
+    d.ellipse((cx - s * .28, cy - s * .28, cx + s * .28, cy + s * .28), fill=knot)
+
+
+def _kitten(d, cx, cy, s, body=(255, 240, 245, 255), line=(120, 90, 110, 255)):
+    d.ellipse((cx - s, cy - s, cx + s, cy + s), fill=body, outline=line, width=3)
+    for sx in (-1, 1):
+        d.polygon([(cx + sx * s * .6, cy - s * .7), (cx + sx * s * 1.05, cy - s * 1.4),
+                   (cx + sx * s * .2, cy - s * 1.05)], fill=body, outline=line)
+    for sx in (-1, 1):
+        d.ellipse((cx + sx * s * .5 - s * .12, cy - s * .1, cx + sx * s * .5 + s * .12, cy + s * .14), fill=line)
+    d.ellipse((cx - s * .1, cy + s * .25, cx + s * .1, cy + s * .42), fill=(255, 150, 170, 255))
+    for sx in (-1, 1):
+        for k in range(3):
+            d.line((cx + sx * s * .18, cy + s * .34 + k * 4, cx + sx * s, cy + s * .2 + k * 8), fill=line, width=2)
+
+
+def lace_pastel_frame():
+    W, H = 1000, 1400
+    slots = [[95, 230, 810, 950]]
+    img = _gradient((W, H), (255, 232, 240), (248, 226, 255))
+    d = ImageDraw.Draw(img, "RGBA")
+    _lace(d, (W, H), (255, 255, 255, 255))
+    _dots(d, (W, H), 54, (255, 255, 255, 120), 4)
+    _punch(img, slots, radius=20, border=(255, 255, 255, 255), pad=14, shadow=True)
+    d = ImageDraw.Draw(img, "RGBA")
+    _bow(d, W / 2, 205, 46, (255, 150, 185, 255), (236, 100, 150, 255))
+    for cx in (150, W - 150):
+        _bow(d, cx, 230, 30, (255, 180, 205, 255))
+    _text(img, (W / 2, 120), "sweet day", 72, (236, 72, 140, 255), serif=True, stroke=4, stroke_fill=(255, 255, 255, 255))
+    _text(img, (W / 2, H - 95), "NawStore Locket", 32, (200, 90, 150, 255))
+    return "frame", (W, H), slots, img
+
+
+def y2k_holo_frame():
+    W, H = 1000, 1400
+    slots = [[80, 210, 840, 1010]]
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    base = Image.new("RGB", (1, W + H))
+    cols = [(255, 180, 230), (180, 220, 255), (200, 255, 230), (255, 240, 180), (220, 200, 255)]
+    for y in range(W + H):
+        t = y / (W + H - 1) * (len(cols) - 1)
+        i = int(t); f = t - i; a = cols[i]; b = cols[min(i + 1, len(cols) - 1)]
+        base.putpixel((0, y), tuple(round(a[k] + (b[k] - a[k]) * f) for k in range(3)))
+    base = base.resize((W + H, W + H)).rotate(45).crop((H // 2, H // 2, H // 2 + W, H // 2 + H))
+    img.paste(base, (0, 0))
+    d = ImageDraw.Draw(img, "RGBA")
+    for _ in range(60):
+        import random as _r
+        rng = _r.Random(_)
+        x, y = rng.uniform(0, W), rng.uniform(0, H)
+        _star(d, x, y, rng.uniform(5, 13), (255, 255, 255, 180))
+    _punch(img, slots, radius=28, border=(255, 255, 255, 255), pad=12, shadow=True)
+    d = ImageDraw.Draw(img, "RGBA")
+    _star(d, 150, 120, 46, (255, 255, 255, 255))
+    _star(d, W - 150, 120, 46, (255, 255, 255, 255))
+    _text(img, (W / 2, 120), "Y2K", 90, (255, 255, 255, 255), stroke=5, stroke_fill=(220, 120, 200, 255))
+    _text(img, (W / 2, H - 90), "NawStore Locket", 32, (120, 80, 140, 255))
+    return "frame", (W, H), slots, img
+
+
+def scrapbook_4cut():
+    W, H = 1000, 1400
+    slots = [[70, 220, 410, 480], [520, 220, 410, 480], [70, 760, 410, 480], [520, 760, 410, 480]]
+    img = _gradient((W, H), (244, 236, 222), (232, 222, 204))
+    d = ImageDraw.Draw(img, "RGBA")
+    rng = random.Random(8)
+    for _ in range(140):
+        x, y = rng.uniform(0, W), rng.uniform(0, H)
+        d.ellipse((x, y, x + 2, y + 2), fill=(180, 165, 140, 90))
+    for (x, y, w, h) in slots:  # taped ripped-paper cards, slightly rotated
+        card = Image.new("RGBA", (w + 60, h + 60), (0, 0, 0, 0))
+        cd = ImageDraw.Draw(card)
+        cd.rectangle((20, 20, w + 40, h + 40), fill=(255, 253, 248, 255))
+        card = card.rotate(rng.uniform(-5, 5), expand=False, resample=Image.BICUBIC)
+        img.alpha_composite(card, (x - 30, y - 30))
+    _punch(img, slots, radius=4)
+    d = ImageDraw.Draw(img, "RGBA")
+    for (x, y, w, h) in slots:
+        tp = Image.new("RGBA", (120, 48), (250, 230, 150, 150))
+        tp = tp.rotate(rng.uniform(-18, 18), expand=True)
+        img.alpha_composite(tp, (int(x + w / 2 - 60), y - 34))
+    _text(img, (W / 2, 110), "memories", 74, (150, 110, 70, 255), serif=True)
+    _text(img, (W / 2, H - 70), "NawStore  •  scrapbook", 30, (150, 120, 85, 255))
+    return "photobooth", (W, H), slots, img
+
+
+def star_rainbow_4cut():
+    W, H = 1000, 1400
+    slots = [[65, 215, 420, 495], [515, 215, 420, 495], [65, 765, 420, 495], [515, 765, 420, 495]]
+    img = _gradient((W, H), (255, 228, 240), (224, 236, 255))
+    d = ImageDraw.Draw(img, "RGBA")
+    bands = [(255, 190, 200), (255, 222, 180), (255, 250, 190), (200, 240, 205), (190, 220, 255), (215, 200, 255)]
+    for i, col in enumerate(bands):
+        d.rectangle((0, 150 + i * 14, W, 164 + i * 14), fill=col + (120,))
+        d.rectangle((0, H - 150 - i * 14, W, H - 136 - i * 14), fill=col + (120,))
+    rng = random.Random(2)
+    for _ in range(40):
+        x, y = rng.uniform(10, W - 10), rng.uniform(220, H - 220)
+        if any(sx - 10 < x < sx + sw + 10 and sy - 10 < y < sy + sh + 10 for sx, sy, sw, sh in slots):
+            continue
+        _star(d, x, y, rng.uniform(9, 18), bands[rng.randint(0, 5)] + (255,))
+    _punch(img, slots, radius=20, border=(255, 255, 255, 255), pad=10, shadow=True)
+    d = ImageDraw.Draw(img, "RGBA")
+    _star(d, 140, 110, 42, (255, 210, 90, 255))
+    _star(d, W - 140, 110, 42, (255, 210, 90, 255))
+    _text(img, (W / 2, 108), "super star", 70, (120, 110, 220, 255), serif=True, stroke=4, stroke_fill=(255, 255, 255, 255))
+    _text(img, (W / 2, H - 70), "NawStore Locket", 30, (130, 120, 200, 255))
+    return "photobooth", (W, H), slots, img
+
+
+def kitty_pastel_2cut():
+    W, H = 1000, 1400
+    slots = [[75, 250, 850, 440], [75, 760, 850, 440]]
+    img = _gradient((W, H), (255, 236, 244), (255, 224, 236))
+    d = ImageDraw.Draw(img, "RGBA")
+    _dots(d, (W, H), 58, (255, 255, 255, 120), 5)
+    _punch(img, slots, radius=24, border=(255, 255, 255, 255), pad=12, shadow=True)
+    d = ImageDraw.Draw(img, "RGBA")
+    _kitten(d, 115, 230, 60)
+    _kitten(d, W - 115, 230, 60, (255, 235, 220, 255))
+    for cx in (130, W - 130):
+        _bow(d, cx, 720, 26, (255, 150, 185, 255))
+    _text(img, (W / 2, 120), "meow ♡ day", 64, (236, 100, 150, 255), serif=True, stroke=4, stroke_fill=(255, 255, 255, 255))
+    _text(img, (W / 2, H - 80), "NawStore Locket", 30, (210, 110, 155, 255))
+    return "photobooth", (W, H), slots, img
+
+
+def floral_spring_frame():
+    W, H = 1000, 1400
+    slots = [[100, 240, 800, 930]]
+    img = _gradient((W, H), (236, 255, 238), (248, 240, 255))
+    d = ImageDraw.Draw(img, "RGBA")
+    rng = random.Random(6)
+    _punch(img, slots, radius=18, border=(255, 255, 255, 255), pad=14, shadow=True)
+    d = ImageDraw.Draw(img, "RGBA")
+    corners = [(90, 230, 1, 1), (W - 90, 230, -1, 1), (90, H - 120, 1, -1), (W - 90, H - 120, -1, -1)]
+    palette = [(255, 182, 193), (255, 214, 165), (221, 190, 255), (255, 240, 170)]
+    for cxc, cyc, sx, syc in corners:
+        for k in range(6):
+            fx = cxc + sx * rng.uniform(0, 150)
+            fy = cyc + syc * rng.uniform(0, 150)
+            _blossom(d, fx, fy, rng.uniform(22, 40), palette[rng.randint(0, 3)] + (255,), (255, 230, 120, 255))
+    _text(img, (W / 2, 135), "in bloom", 74, (120, 180, 130, 255), serif=True, stroke=4, stroke_fill=(255, 255, 255, 255))
+    _text(img, (W / 2, H - 70), "NawStore Locket", 30, (140, 170, 140, 255))
+    return "frame", (W, H), slots, img
+
+
+def galaxy_4cut():
+    W, H = 1000, 1400
+    slots = [[65, 215, 420, 495], [515, 215, 420, 495], [65, 765, 420, 495], [515, 765, 420, 495]]
+    img = _gradient((W, H), (34, 18, 64), (12, 10, 36))
+    d = ImageDraw.Draw(img, "RGBA")
+    rng = random.Random(11)
+    for _ in range(220):
+        x, y = rng.uniform(0, W), rng.uniform(0, H)
+        r = rng.uniform(0.5, 2.2)
+        d.ellipse((x, y, x + r, y + r), fill=(255, 255, 255, int(rng.uniform(120, 255))))
+    for _ in range(5):
+        x, y = rng.uniform(0, W), rng.uniform(0, H)
+        _star(d, x, y, rng.uniform(10, 20), (190, 200, 255, 220))
+    _punch(img, slots, radius=20, border=(255, 255, 255, 255), pad=10, shadow=True)
+    d = ImageDraw.Draw(img, "RGBA")
+    _star(d, 140, 110, 40, (255, 240, 150, 255))
+    d.ellipse((W - 180, 70, W - 100, 150), outline=(255, 230, 160, 255), width=5)
+    _text(img, (W / 2, 110), "to the moon", 64, (255, 255, 255, 255), serif=True, stroke=3, stroke_fill=(60, 40, 120, 255))
+    _text(img, (W / 2, H - 70), "NawStore Locket", 30, (210, 210, 255, 255))
+    return "photobooth", (W, H), slots, img
+
+
+def birthday_4cut():
+    W, H = 1000, 1400
+    slots = [[65, 230, 420, 480], [515, 230, 420, 480], [65, 770, 420, 480], [515, 770, 420, 480]]
+    img = _gradient((W, H), (255, 244, 224), (255, 228, 240))
+    d = ImageDraw.Draw(img, "RGBA")
+    pal = [(255, 120, 140), (120, 200, 255), (255, 210, 90), (150, 230, 160), (200, 160, 255)]
+    rng = random.Random(14)
+    for _ in range(70):
+        x, y = rng.uniform(0, W), rng.uniform(190, H - 90)
+        if any(sx - 8 < x < sx + sw + 8 and sy - 8 < y < sy + sh + 8 for sx, sy, sw, sh in slots):
+            continue
+        a = rng.uniform(0, 6.28)
+        d.line((x, y, x + 14 * math.cos(a), y + 14 * math.sin(a)), fill=pal[rng.randint(0, 4)] + (255,), width=5)
+    for i, x in enumerate(range(130, 900, 150)):  # bunting flags along the top
+        col = pal[i % 5]
+        d.polygon([(x - 45, 175), (x + 45, 175), (x, 235)], fill=col + (255,))
+    d.line((70, 178, 930, 178), fill=(150, 120, 90, 255), width=3)
+    _punch(img, slots, radius=18, border=(255, 255, 255, 255), pad=10, shadow=True)
+    d = ImageDraw.Draw(img, "RGBA")
+    _text(img, (W / 2, 120), "happy birthday", 60, (236, 90, 120, 255), serif=True, stroke=3, stroke_fill=(255, 255, 255, 255))
+    _text(img, (W / 2, H - 55), "NawStore Locket", 30, (200, 110, 130, 255))
+    return "photobooth", (W, H), slots, img
+
+
 # id -> (catalog name, colors, sfSymbol, builder)
 DESIGNS = {
     "nws_pb_film_strip": ("Film 4 Cut", ["#18181B", "#F5F0E6"], "film.stack", film_strip),
@@ -339,6 +555,14 @@ DESIGNS = {
     "nws_pb2_couple": ("Couple 2 Cut", ["#FFDEE9", "#E13C78"], "heart.rectangle", couple_2cut),
     "nws_pb2_film": ("Film 2 Cut", ["#181614", "#F0E8D6"], "film", film_2cut),
     "nws_pb2_sky": ("Sky Diary 2 Cut", ["#BAE0FF", "#E8DEFF"], "cloud", sky_2cut),
+    "nws_frame_lace": ("Khung Ren Pastel", ["#FFE8F0", "#F8E2FF"], "heart", lace_pastel_frame),
+    "nws_frame_y2k": ("Khung Y2K Holo", ["#FFB4E6", "#B4DCFF"], "sparkles", y2k_holo_frame),
+    "nws_frame_floral": ("Khung Hoa Xuân", ["#ECFFEE", "#F8F0FF"], "leaf", floral_spring_frame),
+    "nws_pb_scrapbook": ("Scrapbook 4 Cut", ["#F4ECDE", "#E8DECC"], "square.grid.2x2", scrapbook_4cut),
+    "nws_pb_starrainbow": ("Super Star 4 Cut", ["#FFE4F0", "#E0ECFF"], "star", star_rainbow_4cut),
+    "nws_pb_galaxy": ("Galaxy 4 Cut", ["#221240", "#0C0A24"], "moon.stars", galaxy_4cut),
+    "nws_pb_birthday": ("Birthday 4 Cut", ["#FFF4E0", "#FFE4F0"], "gift", birthday_4cut),
+    "nws_pb2_kitty": ("Kitty 2 Cut", ["#FFECF4", "#FFE0EC"], "pawprint", kitty_pastel_2cut),
     "nws_frame_polaroid": ("Khung Polaroid", ["#FDFBF5", "#F4F0E6"], "photo", polaroid_frame),
     "nws_frame_tet": ("Khung Tết", ["#C81622", "#F0BE3C"], "photo", tet_frame),
     "nws_frame_noel": ("Khung Noel", ["#126038", "#FFFFFF"], "photo", noel_frame),

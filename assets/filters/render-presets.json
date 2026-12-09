@@ -844,6 +844,212 @@
           520
         ]
       ]
+    },
+    "nws_frame_lace": {
+      "kind": "frame",
+      "asset": "assets/filters/5abb78fd3e5c5bbc2a191550de0b8795bf0b02f5205d119a756efdfa656e3473.png",
+      "size": [
+        1000,
+        1400
+      ],
+      "slots": [
+        [
+          95,
+          230,
+          810,
+          950
+        ]
+      ]
+    },
+    "nws_frame_y2k": {
+      "kind": "frame",
+      "asset": "assets/filters/06cfab7bdeabbbd2511f97ca61a29b798a5b44df6585dd7c29e2a1dc94de422e.png",
+      "size": [
+        1000,
+        1400
+      ],
+      "slots": [
+        [
+          80,
+          210,
+          840,
+          1010
+        ]
+      ]
+    },
+    "nws_frame_floral": {
+      "kind": "frame",
+      "asset": "assets/filters/0ef8ced62b4fda9e3ff38e9455fd41fe241deb24f5931848da414691a44f0995.png",
+      "size": [
+        1000,
+        1400
+      ],
+      "slots": [
+        [
+          100,
+          240,
+          800,
+          930
+        ]
+      ]
+    },
+    "nws_pb_scrapbook": {
+      "kind": "photobooth",
+      "asset": "assets/filters/31d6c2f31993682f4e0dc52dfe3712ad4f8d6daa53d81910e4d0fb289ed58ce7.png",
+      "size": [
+        1000,
+        1400
+      ],
+      "slots": [
+        [
+          70,
+          220,
+          410,
+          480
+        ],
+        [
+          520,
+          220,
+          410,
+          480
+        ],
+        [
+          70,
+          760,
+          410,
+          480
+        ],
+        [
+          520,
+          760,
+          410,
+          480
+        ]
+      ]
+    },
+    "nws_pb_starrainbow": {
+      "kind": "photobooth",
+      "asset": "assets/filters/6110baaa2e6c0c3e8039e77967a7ac5a5f3656f605abb315d08ee3cf9f82afa5.png",
+      "size": [
+        1000,
+        1400
+      ],
+      "slots": [
+        [
+          65,
+          215,
+          420,
+          495
+        ],
+        [
+          515,
+          215,
+          420,
+          495
+        ],
+        [
+          65,
+          765,
+          420,
+          495
+        ],
+        [
+          515,
+          765,
+          420,
+          495
+        ]
+      ]
+    },
+    "nws_pb_galaxy": {
+      "kind": "photobooth",
+      "asset": "assets/filters/f98213d96cf872bba893313675e05d92356953e7b646ee66ff0e8c5d3e86332a.png",
+      "size": [
+        1000,
+        1400
+      ],
+      "slots": [
+        [
+          65,
+          215,
+          420,
+          495
+        ],
+        [
+          515,
+          215,
+          420,
+          495
+        ],
+        [
+          65,
+          765,
+          420,
+          495
+        ],
+        [
+          515,
+          765,
+          420,
+          495
+        ]
+      ]
+    },
+    "nws_pb_birthday": {
+      "kind": "photobooth",
+      "asset": "assets/filters/6c00ffc1fea3335cc64592321dd0609b4c42f7d6012b0e286e097b0153dba337.png",
+      "size": [
+        1000,
+        1400
+      ],
+      "slots": [
+        [
+          65,
+          230,
+          420,
+          480
+        ],
+        [
+          515,
+          230,
+          420,
+          480
+        ],
+        [
+          65,
+          770,
+          420,
+          480
+        ],
+        [
+          515,
+          770,
+          420,
+          480
+        ]
+      ]
+    },
+    "nws_pb2_kitty": {
+      "kind": "photobooth",
+      "asset": "assets/filters/890a77b6cc2ee415645f49effa47e9d631bdf4c36a1357c22557084469bb0844.png",
+      "size": [
+        1000,
+        1400
+      ],
+      "slots": [
+        [
+          75,
+          250,
+          850,
+          440
+        ],
+        [
+          75,
+          760,
+          850,
+          440
+        ]
+      ]
     }
   },
   "aliases": {
