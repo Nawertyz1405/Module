@@ -28,7 +28,7 @@ from fastapi.responses import JSONResponse, Response, HTMLResponse, PlainTextRes
 from PIL import Image, ImageOps
 from starlette.concurrency import run_in_threadpool
 
-from backend import cloudflare, filters, gemini, net
+from backend import cloudflare, filters, gemini, looks, net
 from backend.composition import CompositionError, compose_images, validate_composition_request
 from backend.storage import FileImageStore, image_type
 
@@ -254,7 +254,10 @@ async def images_edit(request: Request):
             raise ApiError(503, "not_configured", "No generative provider is configured for this effect.")
         _rate_gate()
         try:
-            out, processing = await run_in_threadpool(_do_edit, image_url, prompt.strip(), effect_id if local else None)
+            text = prompt.strip()
+            if not local and looks.is_custom(text, effect_id):
+                text = looks.wrap(text)  # user-typed "Tạo diện mạo" (AI02)
+            out, processing = await run_in_threadpool(_do_edit, image_url, text, effect_id if local else None)
         finally:
             _release()
         filename = store.save(out, "image/png")

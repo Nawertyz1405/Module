@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import io
+import datetime as _dt
 import math
 
 import cv2
@@ -35,6 +36,25 @@ LOCAL_FILTERS = {
     "nws_pencil_sketch": "pencil_sketch",
     "nws_neon_glow": "neon_glow",
     "nws_snow_fall": "snow_fall",
+    # NawStore Camera Filters (free, local): disposable / CCD / digicam looks
+    "nws_cam_disposable": "cam_disposable",
+    "nws_cam_ccd": "cam_ccd",
+    "nws_cam_digicam": "cam_digicam",
+    "nws_cam_retro70": "cam_retro70",
+    "nws_cam_polaroid": "cam_polaroid",
+    "nws_cam_film_warm": "cam_film_warm",
+    "nws_cam_film_green": "cam_film_green",
+    "nws_cam_cinematic": "cam_cinematic",
+    "nws_cam_sepia": "cam_sepia",
+    "nws_cam_vhs": "cam_vhs",
+    "nws_cam_lomo": "cam_lomo",
+    "nws_cam_cross": "cam_cross",
+    "nws_cam_pastel": "cam_pastel",
+    "nws_cam_matte": "cam_matte",
+    "nws_cam_bright": "cam_bright",
+    "nws_cam_moody": "cam_moody",
+    "nws_cam_infrared": "cam_infrared",
+    "nws_cam_nightflash": "cam_nightflash",
 }
 
 
@@ -385,6 +405,253 @@ def snow_fall(img):
     haze = np.clip(1 - np.arange(h, dtype=np.float32)[:, None] / h, 0, 1) * 0.08
     out = out * (1 - haze[..., None]) + 235 * haze[..., None]
     return np.clip(out, 0, 255).astype(np.uint8)
+
+
+# ------------------------------------------------------------ camera looks
+def _f(img):
+    return img.astype(np.float32) / 255
+
+
+def _u8(f):
+    return np.clip(f * 255, 0, 255).astype(np.uint8)
+
+
+def _sat(f, amount):
+    gray = (f[..., 0] * 0.114 + f[..., 1] * 0.587 + f[..., 2] * 0.299)[..., None]
+    return np.clip(gray + (f - gray) * amount, 0, 1)
+
+
+def _contrast(f, amount, pivot=0.5):
+    return np.clip((f - pivot) * amount + pivot, 0, 1)
+
+
+def _grain(img, f, salt, amount):
+    rng = _rng(img, salt)
+    h, w = f.shape[:2]
+    g = cv2.GaussianBlur(rng.normal(0, 1, (h, w)).astype(np.float32), (0, 0), 0.7)
+    return np.clip(f + g[..., None] * amount, 0, 1)
+
+
+def _radial(h, w, cx=0.5, cy=0.45, r=0.6):
+    y, x = np.ogrid[:h, :w]
+    d = np.sqrt(((x / w - cx) / r) ** 2 + ((y / h - cy) / r) ** 2)
+    return np.clip(1 - d, 0, 1).astype(np.float32)
+
+
+def _bloom(f, threshold=0.75, amount=0.5):
+    bright = np.clip((f - threshold) / (1 - threshold), 0, 1)
+    sigma = max(f.shape[:2]) / 60
+    return np.clip(f + cv2.GaussianBlur(bright, (0, 0), sigma) * amount, 0, 1)
+
+
+def _date_stamp(img, text=None):
+    """Orange LED-style date stamp in the bottom-right corner, like a film camera."""
+    h, w = img.shape[:2]
+    if text is None:
+        now = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=7)))
+        text = now.strftime("'%y %m %d")
+    scale = max(0.6, w / 900)
+    thick = max(1, int(round(scale * 2)))
+    (tw, th), _ = cv2.getTextSize(text, cv2.FONT_HERSHEY_DUPLEX, scale, thick)
+    org = (w - tw - int(w * 0.05), h - int(h * 0.05))
+    glow = np.zeros_like(img)
+    cv2.putText(glow, text, org, cv2.FONT_HERSHEY_DUPLEX, scale, (40, 140, 255), thick + 3, cv2.LINE_AA)
+    img = _screen(img, cv2.GaussianBlur(glow, (0, 0), 3))
+    cv2.putText(img, text, org, cv2.FONT_HERSHEY_DUPLEX, scale, (60, 170, 255), thick, cv2.LINE_AA)
+    return img
+
+
+def cam_disposable(img):
+    """Disposable camera: warm cast, hard on-camera flash, grain, dark corners, date stamp."""
+    f = _f(img)
+    h, w = f.shape[:2]
+    f = f * np.array([0.88, 1.0, 1.1], np.float32) + np.array([0.0, 0.02, 0.04], np.float32)
+    f = np.clip(f + _radial(h, w, r=0.55)[..., None] * 0.18, 0, 1)  # flash fall-off
+    f = _contrast(_sat(f, 1.15), 1.12)
+    f = _grain(img, f, "disposable", 0.045)
+    return _date_stamp(_vignette(_u8(f), 0.9))
+
+
+def cam_ccd(img):
+    """Early-2000s CCD compact: cool cyan tint, glowing highlights, crisp digital look."""
+    f = _f(img)
+    f = f * np.array([1.08, 1.03, 0.92], np.float32) + np.array([0.03, 0.02, 0.0], np.float32)
+    f = _bloom(_contrast(f, 1.1), 0.7, 0.55)
+    blur = cv2.GaussianBlur(f, (0, 0), 1.2)
+    f = np.clip(f * 1.5 - blur * 0.5, 0, 1)
+    rng = _rng(img, "ccd")
+    f = np.clip(f + rng.normal(0, 0.015, f.shape).astype(np.float32), 0, 1)
+    return _u8(f)
+
+
+def cam_digicam(img):
+    """Y2K digicam: punchy colours, hard flash, slight magenta, sharpened, date stamp."""
+    f = _f(img)
+    h, w = f.shape[:2]
+    f = _sat(f, 1.35) * np.array([1.04, 0.97, 1.05], np.float32)
+    f = np.clip(f + _radial(h, w, r=0.5)[..., None] * 0.12, 0, 1)
+    blur = cv2.GaussianBlur(f, (0, 0), 1.5)
+    f = _contrast(np.clip(f * 1.6 - blur * 0.6, 0, 1), 1.1)
+    return _date_stamp(_vignette(_u8(f), 0.35))
+
+
+def cam_retro70(img):
+    """1970s print: faded, warm orange-brown, green-tinged shadows."""
+    f = _f(img)
+    f = 0.07 + _contrast(f, 0.85) * 0.85
+    b, g, r = cv2.split(f)
+    r = np.clip(r * 1.1 + 0.03, 0, 1)
+    g = np.clip(g * 1.0 + 0.02, 0, 1)
+    b = np.clip(b * 0.78, 0, 1)
+    f = _sat(cv2.merge([b, g, r]), 0.85)
+    return _vignette(_u8(_grain(img, f, "70s", 0.03)), 0.5)
+
+
+def cam_polaroid(img):
+    """Instant film: soft contrast, creamy highlights, cyan-tinted shadows."""
+    f = _f(img)
+    shadow = np.clip(1 - f.mean(axis=2, keepdims=True) * 1.6, 0, 1)
+    f = f + shadow * np.array([0.06, 0.04, -0.01], np.float32)
+    f = 0.06 + f * 0.88
+    f = f * np.array([0.94, 1.0, 1.04], np.float32)
+    return _vignette(_u8(_sat(_contrast(f, 0.92), 0.9)), 0.35)
+
+
+def cam_film_warm(img):
+    """Warm golden consumer film stock."""
+    f = _f(img)
+    f = f * np.array([0.85, 1.0, 1.1], np.float32) + np.array([0.0, 0.03, 0.05], np.float32)
+    f = 0.04 + _contrast(_sat(f, 1.1), 1.05) * 0.93
+    return _vignette(_u8(_grain(img, f, "warmfilm", 0.035)), 0.4)
+
+
+def cam_film_green(img):
+    """Cool film stock with green shadows and muted colours."""
+    f = _f(img)
+    shadow = np.clip(1 - f.mean(axis=2, keepdims=True) * 1.8, 0, 1)
+    f = f + shadow * np.array([0.0, 0.05, -0.01], np.float32)
+    f = 0.05 + _sat(f, 0.85) * 0.9
+    f = f * np.array([1.0, 1.02, 0.95], np.float32)
+    return _vignette(_u8(_grain(img, f, "greenfilm", 0.035)), 0.4)
+
+
+def cam_cinematic(img):
+    """Teal-and-orange movie grade with letterbox bars."""
+    f = _f(img)
+    lum = f.mean(axis=2, keepdims=True)
+    teal = np.array([0.55, 0.42, 0.1], np.float32)
+    orange = np.array([0.15, 0.45, 0.85], np.float32)
+    tint = teal * (1 - lum) + orange * lum
+    f = _contrast(f * 0.8 + tint * 0.2, 1.15)
+    out = _vignette(_u8(_sat(f, 1.05)), 0.5)
+    h = out.shape[0]
+    bar = int(h * 0.07)
+    out[:bar] = 0
+    out[h - bar:] = 0
+    return out
+
+
+def cam_sepia(img):
+    """Old sepia photograph."""
+    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY).astype(np.float32) / 255
+    gray = 0.08 + _contrast(gray, 0.95) * 0.86
+    f = np.stack([gray * 0.72, gray * 0.88, gray * 1.05], -1)
+    return _vignette(_u8(_grain(img, np.clip(f, 0, 1), "sepia", 0.04)), 0.7)
+
+
+def cam_vhs(img):
+    """VHS tape: colour bleed, scanlines, tracking noise and a PLAY label."""
+    f = _f(img)
+    h, w = f.shape[:2]
+    shift = max(2, w // 160)
+    b, g, r = cv2.split(f)
+    r = np.roll(r, -shift, axis=1)
+    b = np.roll(b, shift, axis=1)
+    f = cv2.merge([b, g, r])
+    f = cv2.GaussianBlur(f, (0, 0), 0.9)
+    f = _sat(f, 1.2) * 0.95 + 0.03
+    lines = (np.arange(h) % 3 == 0).astype(np.float32)[:, None, None]
+    f = f * (1 - lines * 0.18)
+    rng = _rng(img, "vhs")
+    band = int(rng.uniform(h * 0.6, h * 0.9))
+    f[band:band + max(2, h // 120)] = np.clip(f[band:band + max(2, h // 120)] + rng.normal(0.15, 0.1, (min(h - band, max(2, h // 120)), w, 3)).astype(np.float32), 0, 1)
+    out = _u8(f)
+    scale = max(0.6, w / 900)
+    cv2.putText(out, "PLAY >", (int(w * 0.05), int(h * 0.09)), cv2.FONT_HERSHEY_SIMPLEX, scale, (255, 255, 255), max(1, int(scale * 2)), cv2.LINE_AA)
+    return out
+
+
+def cam_lomo(img):
+    """Lomography: saturated, contrasty, heavy vignette."""
+    f = _contrast(_sat(_f(img), 1.45), 1.25)
+    f = f * np.array([0.95, 1.0, 1.05], np.float32)
+    return _vignette(_u8(f), 1.4)
+
+
+def cam_cross(img):
+    """Cross-processed slide film: yellow-green highlights, blue shadows."""
+    f = _f(img)
+    b, g, r = cv2.split(f)
+    r = np.clip(1 / (1 + np.exp(-(r - 0.5) * 6)), 0, 1)
+    g = np.clip(g * 1.08 + 0.03, 0, 1)
+    b = np.clip(b * 0.7 + 0.12, 0, 1)
+    return _vignette(_u8(_sat(cv2.merge([b, g, r]), 1.2)), 0.45)
+
+
+def cam_pastel(img):
+    """Soft pastel: bright, low contrast, pink-lilac tint."""
+    f = _f(img)
+    f = 0.12 + _sat(_contrast(f, 0.8), 0.75) * 0.88
+    f = f * np.array([1.03, 0.98, 1.05], np.float32)
+    return _u8(_bloom(f, 0.8, 0.25))
+
+
+def cam_matte(img):
+    """Matte: lifted blacks, flattened contrast, slightly muted."""
+    f = _f(img)
+    f = 0.1 + _sat(_contrast(f, 0.88), 0.88) * 0.84
+    return _u8(f)
+
+
+def cam_bright(img):
+    """Clean, bright and airy high-key look."""
+    f = _f(img)
+    f = np.power(np.clip(f, 0, 1), 0.78)
+    f = _sat(f, 1.05) * np.array([1.03, 1.0, 0.98], np.float32)
+    return _u8(_contrast(f, 0.95, 0.6))
+
+
+def cam_moody(img):
+    """Moody dark: crushed exposure, desaturated, teal-green shadows."""
+    f = _f(img)
+    f = np.power(np.clip(f, 0, 1), 1.25)
+    shadow = np.clip(1 - f.mean(axis=2, keepdims=True) * 2, 0, 1)
+    f = f + shadow * np.array([0.04, 0.03, -0.01], np.float32)
+    f = _sat(_contrast(f, 1.08), 0.72)
+    return _vignette(_u8(f), 0.8)
+
+
+def cam_infrared(img):
+    """Pink infrared: foliage turns pink-magenta, sky deepens."""
+    hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV).astype(np.float32)
+    hue = hsv[..., 0]
+    green = ((hue > 25) & (hue < 95)).astype(np.float32)
+    green = cv2.GaussianBlur(green, (0, 0), 2)
+    hsv[..., 0] = (hue * (1 - green) + 165 * green) % 180
+    hsv[..., 1] = np.clip(hsv[..., 1] * (1 + 0.35 * green), 0, 255)
+    out = cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2BGR)
+    return _u8(_contrast(_f(out), 1.08))
+
+
+def cam_nightflash(img):
+    """Night party flash: bright subject, falling-off dark background, cool white balance."""
+    f = _f(img)
+    h, w = f.shape[:2]
+    spot = _radial(h, w, cy=0.42, r=0.62)[..., None]
+    f = f * (0.35 + 0.85 * spot) + spot * 0.08
+    f = f * np.array([1.06, 1.0, 0.95], np.float32)
+    f = _contrast(_sat(f, 1.1), 1.18)
+    return _u8(_grain(img, f, "night", 0.03))
 
 
 def apply(effect_id: str, data: bytes) -> bytes:

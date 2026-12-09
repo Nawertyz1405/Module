@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from generate_assets import make_icon  # noqa: E402
 from nawstore_frames import DESIGNS, build as build_frame  # noqa: E402
+import filter_library as LIB  # noqa: E402
 
 FILTERS = ROOT / "assets" / "filters"
 CATALOG = FILTERS / "catalog.json"
@@ -33,6 +34,15 @@ BASE = "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets
 GROUP_ID = "group_nawstore"
 GROUP_TITLE = "NawStore Mới ✨"
 PRESETS = FILTERS / "render-presets.json"
+STATUS = ROOT / "tools" / "filter_status.json"
+# Display names that were third-party brand names in the reference catalog.
+RENAME = {"stk_minecraft": "Khối Pixel 3D"}
+
+
+def _enabled_library() -> list:
+    """Library effects shown in the menu: only those with a live PASS result."""
+    status = json.loads(STATUS.read_text(encoding="utf-8")) if STATUS.exists() else {}
+    return [e for e in LIB.NEW if status.get(e[0], {}).get("status") == "PASS"]
 # Removed from the menu: the free provider's moderation blocks them (copyrighted characters).
 HIDDEN = {"stk_shrek_ogre", "stk_superhero_cape"}
 
@@ -181,6 +191,18 @@ def main() -> None:
         ids.append(fid)
         make_icon(FILTERS / e["iconUrl"].split("/")[-1], name, colors)
 
+    # Filter library (spec section 6): only live-tested effects enter the menu.
+    lib = _enabled_library()
+    lib_ids = {e[0] for e in LIB.NEW}
+    cat["filters"] = [f for f in cat["filters"] if f["id"] not in lib_ids]
+    for fid, name, colors, symbol, prompt in lib:
+        e = _entry(template, fid, name, colors, symbol, prompt)
+        cat["filters"].append(e)
+        make_icon(FILTERS / e["iconUrl"].split("/")[-1], name, colors)
+    for f in cat["filters"]:
+        if f["id"] in RENAME:
+            f["name"] = RENAME[f["id"]]
+
     # NawStore Photobooth/frame designs: overlay PNG + render preset + catalog entry.
     presets = json.loads(PRESETS.read_text(encoding="utf-8"))
     frame_ids = {"photobooth": [], "frame": []}
@@ -228,7 +250,22 @@ def main() -> None:
             group[k] = list(ids)
     cat["groups"] = [group] + [g for g in cat["groups"] if g["id"] != GROUP_ID]
     cat["groups"] = _split_booth_groups(cat["groups"], presets, by_id)
-    new = ids + frame_ids["photobooth"] + frame_ids["frame"]
+    lib_groups = []
+    library_group_ids = {g[0] for g in LIB.GROUPS}
+    for gid, title, members in LIB.GROUPS:
+        g = copy.deepcopy(gtemplate)
+        g["id"] = gid
+        chosen = [x for x in members if x in by_id]
+        for k, v in list(g.items()):
+            if k in ("title", "name"):
+                g[k] = {"en": title, "vi": title} if isinstance(v, dict) else title
+            elif isinstance(v, list) and all(isinstance(x, str) for x in v):
+                g[k] = list(chosen)
+        if chosen:
+            lib_groups.append(g)
+    cat["groups"] = lib_groups + [g for g in cat["groups"] if g["id"] not in library_group_ids]
+    new = [x for _, _, m in LIB.GROUPS for x in m if x in by_id] + ids + frame_ids["photobooth"] + frame_ids["frame"]
+    new = list(dict.fromkeys(new))
     cat["pickerIds"] = new + [p for p in cat["pickerIds"] if p not in new and p not in HIDDEN]
     CATALOG.write_text(json.dumps(cat, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
@@ -240,7 +277,7 @@ def main() -> None:
 
     client = CLIENT.read_text(encoding="utf-8")
     extra_prompts = ",\n".join(f"        {json.dumps(fid)}: {json.dumps(p, ensure_ascii=False)}"
-                               for fid, _, _, _, p in EXTRAS)
+                               for fid, _, _, _, p in EXTRAS + LIB.NEW)
     client = _replace_block(client, "nawstore-extra-prompts", extra_prompts + ",")
     comps = ",\n".join(f"        {json.dumps(fid)}: {len(presets['presets'][fid]['slots'])}" for fid in DESIGNS)
     client = _replace_block(client, "nawstore-compositions", comps + ",")

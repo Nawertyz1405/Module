@@ -723,7 +723,7 @@ if (ua.includes("Locket") || /projects\/locket-4252a\//.test($request.url || "")
     {
         "uid": "stk_minecraft",
         "id": "stk_minecraft",
-        "name": "Minecraft 3D",
+        "name": "Khối Pixel 3D",
         "prompt": "Show the person in the photo with the exact same pose, expression, and background, but make everything in the scene look like it was created from Minecraft-style blocks and show people as Minecraft characters. If no person is present, do not add any people to the output.",
         "productUrl": null,
         "colors": [
@@ -5711,6 +5711,172 @@ if (ua.includes("Locket") || /projects\/locket-4252a\//.test($request.url || "")
 ];
     var locketAIGroups = [
     {
+        "id": "group_studio_ai",
+        "title": {
+            "en": "Studio AI ✨",
+            "vi": "Studio AI ✨"
+        },
+        "filterIds": [
+            "stk_watercolor_art",
+            "nws_anime_style",
+            "nws_pencil_sketch",
+            "stk_minecraft"
+        ],
+        "filter_ids": [
+            "stk_watercolor_art",
+            "nws_anime_style",
+            "nws_pencil_sketch",
+            "stk_minecraft"
+        ],
+        "requires_gold": false,
+        "requiresGold": false,
+        "is_gold": false,
+        "isGold": false,
+        "unlocked": true,
+        "is_unlocked": true,
+        "isUnlocked": true,
+        "free": true
+    },
+    {
+        "id": "group_pet_ai",
+        "title": {
+            "en": "AI · Chụp cùng thú cưng 🐾",
+            "vi": "AI · Chụp cùng thú cưng 🐾"
+        },
+        "filterIds": [
+            "nws_cat_buddy"
+        ],
+        "filter_ids": [
+            "nws_cat_buddy"
+        ],
+        "requires_gold": false,
+        "requiresGold": false,
+        "is_gold": false,
+        "isGold": false,
+        "unlocked": true,
+        "is_unlocked": true,
+        "isUnlocked": true,
+        "free": true
+    },
+    {
+        "id": "group_scene_ai",
+        "title": {
+            "en": "AI · Ghép cảnh Hot 🔥",
+            "vi": "AI · Ghép cảnh Hot 🔥"
+        },
+        "filterIds": [
+            "stk_volcano_lava",
+            "stk_ocean_underwater",
+            "stk_jungle_leaf"
+        ],
+        "filter_ids": [
+            "stk_volcano_lava",
+            "stk_ocean_underwater",
+            "stk_jungle_leaf"
+        ],
+        "requires_gold": false,
+        "requiresGold": false,
+        "is_gold": false,
+        "isGold": false,
+        "unlocked": true,
+        "is_unlocked": true,
+        "isUnlocked": true,
+        "free": true
+    },
+    {
+        "id": "group_art_ai",
+        "title": {
+            "en": "AI · Nghệ thuật 🎨",
+            "vi": "AI · Nghệ thuật 🎨"
+        },
+        "filterIds": [
+            "nws_neon_glow",
+            "nws_snow_fall",
+            "stk_rose_flower",
+            "stk_golden_hour",
+            "stk_fireworks",
+            "stk_fire_flame"
+        ],
+        "filter_ids": [
+            "nws_neon_glow",
+            "nws_snow_fall",
+            "stk_rose_flower",
+            "stk_golden_hour",
+            "stk_fireworks",
+            "stk_fire_flame"
+        ],
+        "requires_gold": false,
+        "requiresGold": false,
+        "is_gold": false,
+        "isGold": false,
+        "unlocked": true,
+        "is_unlocked": true,
+        "isUnlocked": true,
+        "free": true
+    },
+    {
+        "id": "group_camera",
+        "title": {
+            "en": "Camera Filter 📷",
+            "vi": "Camera Filter 📷"
+        },
+        "filterIds": [
+            "nws_film_vintage",
+            "nws_bw_noir"
+        ],
+        "filter_ids": [
+            "nws_film_vintage",
+            "nws_bw_noir"
+        ],
+        "requires_gold": false,
+        "requiresGold": false,
+        "is_gold": false,
+        "isGold": false,
+        "unlocked": true,
+        "is_unlocked": true,
+        "isUnlocked": true,
+        "free": true
+    },
+    {
+        "id": "group_look_ai",
+        "title": {
+            "en": "AI · Diện mạo 💄",
+            "vi": "AI · Diện mạo 💄"
+        },
+        "filterIds": [
+            "nws_ao_dai",
+            "nws_non_la",
+            "nws_christmas_sweater",
+            "stk_dio_bob",
+            "stk_dio_buns",
+            "stk_dio_bleached_hair",
+            "stk_dio_mohawk",
+            "stk_dio_cowboy",
+            "stk_dio_wedding",
+            "stk_pirate_hat"
+        ],
+        "filter_ids": [
+            "nws_ao_dai",
+            "nws_non_la",
+            "nws_christmas_sweater",
+            "stk_dio_bob",
+            "stk_dio_buns",
+            "stk_dio_bleached_hair",
+            "stk_dio_mohawk",
+            "stk_dio_cowboy",
+            "stk_dio_wedding",
+            "stk_pirate_hat"
+        ],
+        "requires_gold": false,
+        "requiresGold": false,
+        "is_gold": false,
+        "isGold": false,
+        "unlocked": true,
+        "is_unlocked": true,
+        "isUnlocked": true,
+        "free": true
+    },
+    {
         "id": "group_nawstore",
         "title": {
             "en": "NawStore Mới ✨",
@@ -6365,17 +6531,33 @@ if (ua.includes("Locket") || /projects\/locket-4252a\//.test($request.url || "")
     }
 ];
     var locketAIPickerIds = [
-    "nws_film_vintage",
-    "nws_bw_noir",
+    "stk_watercolor_art",
+    "nws_anime_style",
     "nws_pencil_sketch",
+    "stk_minecraft",
+    "nws_cat_buddy",
+    "stk_volcano_lava",
+    "stk_ocean_underwater",
+    "stk_jungle_leaf",
     "nws_neon_glow",
     "nws_snow_fall",
+    "stk_rose_flower",
+    "stk_golden_hour",
+    "stk_fireworks",
+    "stk_fire_flame",
+    "nws_film_vintage",
+    "nws_bw_noir",
     "nws_ao_dai",
     "nws_non_la",
-    "nws_tet_lixi",
     "nws_christmas_sweater",
-    "nws_cat_buddy",
-    "nws_anime_style",
+    "stk_dio_bob",
+    "stk_dio_buns",
+    "stk_dio_bleached_hair",
+    "stk_dio_mohawk",
+    "stk_dio_cowboy",
+    "stk_dio_wedding",
+    "stk_pirate_hat",
+    "nws_tet_lixi",
     "nws_pb_film_strip",
     "nws_pb_tet",
     "nws_pb_noel",
@@ -6439,11 +6621,7 @@ if (ua.includes("Locket") || /projects\/locket-4252a\//.test($request.url || "")
     "stk_dio_braces",
     "stk_dio_tatted",
     "stk_dio_bearded",
-    "stk_dio_buns",
-    "stk_dio_mohawk",
-    "stk_dio_bob",
     "stk_dio_bowling_ball",
-    "stk_dio_bleached_hair",
     "stk_dio_princess",
     "stk_dio_cash",
     "stk_dio_slimed",
@@ -6453,9 +6631,7 @@ if (ua.includes("Locket") || /projects\/locket-4252a\//.test($request.url || "")
     "stk_dio_cutesy",
     "stk_dio_sticker_face",
     "stk_dio_love_bug",
-    "stk_dio_cowboy",
     "stk_dio_giraffe",
-    "stk_dio_wedding",
     "stk_dio_clown",
     "stk_dio_sweat_hearts",
     "stk_dio_bearded_holiday",
