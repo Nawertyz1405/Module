@@ -6902,6 +6902,170 @@
           640
         ]
       ]
+    },
+    "nws_c_tet_roofart": {
+      "kind": "frame",
+      "asset": "assets/filters/2abf63d35f427bec2e1b28ae70b2c5bca1c01cebe71d0bc224cf425b95c69027.png",
+      "size": [
+        1000,
+        1000
+      ],
+      "slots": [
+        [
+          290,
+          370,
+          670,
+          480
+        ]
+      ]
+    },
+    "nws_c_tet_dinhmui": {
+      "kind": "photobooth",
+      "asset": "assets/filters/691aedfbb1ad6224dacb515a7b7f2718b9a1239a023cb92f8a79e1eed3a576ea.png",
+      "size": [
+        1000,
+        1000
+      ],
+      "slots": [
+        [
+          80,
+          300,
+          470,
+          560
+        ],
+        [
+          570,
+          300,
+          350,
+          560
+        ]
+      ]
+    },
+    "nws_c_tet_goat": {
+      "kind": "photobooth",
+      "asset": "assets/filters/9c055df85659f62e8d44a902de2d8afe7f828fcf8d853c416fce461d65e8ef22.png",
+      "size": [
+        1000,
+        1000
+      ],
+      "slots": [
+        [
+          110,
+          130,
+          780,
+          320
+        ],
+        [
+          110,
+          470,
+          440,
+          430
+        ],
+        [
+          570,
+          470,
+          320,
+          430
+        ]
+      ]
+    },
+    "nws_c_tet_roof4": {
+      "kind": "photobooth",
+      "asset": "assets/filters/a2bd349c29b9693055de5837218b7056598454c1c6a78fbafb90b658c21cdb51.png",
+      "size": [
+        1000,
+        1000
+      ],
+      "slots": [
+        [
+          100,
+          110,
+          395,
+          395
+        ],
+        [
+          505,
+          110,
+          395,
+          395
+        ],
+        [
+          100,
+          515,
+          395,
+          395
+        ],
+        [
+          505,
+          515,
+          395,
+          395
+        ]
+      ]
+    },
+    "nws_c_xua_hoiuc": {
+      "kind": "frame",
+      "asset": "assets/filters/586f43847d48e8c337bda969b35d7d8b36958b616e9bd12ded427c5be20d1806.png",
+      "size": [
+        1000,
+        1000
+      ],
+      "slots": [
+        [
+          130,
+          230,
+          740,
+          720
+        ]
+      ]
+    },
+    "nws_c_xua_chuc": {
+      "kind": "frame",
+      "asset": "assets/filters/24b1c1f4165ac3b4eac70bce9440991a84a220057f197d2e375f5489a5759434.png",
+      "size": [
+        1000,
+        1000
+      ],
+      "slots": [
+        [
+          50,
+          40,
+          590,
+          920
+        ]
+      ]
+    },
+    "nws_c_xua_oantuxi": {
+      "kind": "frame",
+      "asset": "assets/filters/3f5fcf880bf289a1c085122d4c88efc1f74f0fceebbc2eaabd5c89fddd9a3ae9.png",
+      "size": [
+        1000,
+        1000
+      ],
+      "slots": [
+        [
+          56,
+          110,
+          888,
+          610
+        ]
+      ]
+    },
+    "nws_c_xua_zo": {
+      "kind": "frame",
+      "asset": "assets/filters/4d3970f25b20ad3fda7290375daf0d2925ca61a3fac57fba5ad330a8d7a427de.png",
+      "size": [
+        1000,
+        1000
+      ],
+      "slots": [
+        [
+          440,
+          0,
+          560,
+          1000
+        ]
+      ]
     }
   },
   "aliases": {
