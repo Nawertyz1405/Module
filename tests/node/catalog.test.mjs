@@ -43,7 +43,6 @@ test("config.js embeds exactly the catalog arrays", () => {
     const i = cfg.indexOf(`var ${name} = [`) + `var ${name} = `.length;
     return JSON.parse(cfg.slice(i, cfg.indexOf("\n];", i) + 2));
   };
-  assert.deepEqual(arr("locketAIFilters"), catalog.filters);
   assert.deepEqual(arr("locketAIGroups"), catalog.groups);
   assert.deepEqual(arr("locketAIPickerIds"), catalog.pickerIds);
 });
@@ -94,6 +93,7 @@ test("Remote Config output stays small enough for Locket (filter list sent once)
   new Function(...Object.keys(env), src)(...Object.values(env));
   assert.ok(out && out.body.length < 1200000, `output ${out && out.body.length} bytes`);
   const cfg = JSON.parse(JSON.parse(out.body).entries.camera_filter_config);
-  assert.equal(cfg.remote_filters.length, catalog.filters.length);
+  assert.deepEqual(cfg.remote_filters, catalog.filters);
+  assert.ok(src.length < 400000, `script ${src.length} bytes`);
   assert.ok(!("remoteFilters" in cfg) && !("filters" in cfg));
 });
