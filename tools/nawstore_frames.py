@@ -127,7 +127,7 @@ def film_strip():
         for x in (14, W - 40):
             d.rounded_rectangle((x, y, x + 26, y + 32), 6, fill=(235, 230, 220, 255))
     _punch(img, slots, radius=6)
-    _text(img, (W / 2, 1745), "NawStore  •  4 CUT", 34, (245, 240, 230, 255))
+    _text(img, (W / 2, 1745), "LOCKETGOLDBYNAW  •  4 CUT", 34, (245, 240, 230, 255))
     d = ImageDraw.Draw(img, "RGBA")
     for i, x in enumerate((60, 540)):
         d.text((x, 1745), "★", font=_font(30), fill=(250, 200, 60, 255), anchor="mm")
@@ -150,7 +150,7 @@ def tet_4cut():
     rng = random.Random(7)
     _branch(d, -10, H - 20, 230, H - 220, rng)
     _branch(d, W + 10, H - 20, W - 230, H - 220, rng)
-    _text(img, (W / 2, H - 70), "NawStore Locket", 34, (255, 220, 120, 255))
+    _text(img, (W / 2, H - 70), "LOCKETGOLDBYNAW", 34, (255, 220, 120, 255))
     return "photobooth", (W, H), slots, img
 
 
@@ -180,7 +180,7 @@ def noel_4cut():
     _star(d, W - 90, 95, 40, (255, 210, 60, 255))
     _text(img, (W / 2, 95), "Merry Christmas", 64, (255, 255, 255, 255), serif=True, stroke=3, stroke_fill=(150, 20, 30, 255))
     _text(img, (W / 2, 160), "& Happy New Year", 34, (255, 225, 150, 255))
-    _text(img, (W / 2, H - 60), "NawStore Locket", 34, (255, 255, 255, 255))
+    _text(img, (W / 2, H - 60), "LOCKETGOLDBYNAW", 34, (255, 255, 255, 255))
     return "photobooth", (W, H), slots, img
 
 
@@ -210,7 +210,7 @@ def pastel_hearts_4cut():
     _text(img, (W / 2, 85), "best friends", 70, (236, 72, 153, 255), serif=True, stroke=4, stroke_fill=(255, 255, 255, 255))
     _heart(d, 230, 85, 44, (255, 110, 160, 255))
     _heart(d, 770, 85, 44, (255, 110, 160, 255))
-    _text(img, (W / 2, H - 50), "NawStore Locket", 30, (170, 90, 200, 255))
+    _text(img, (W / 2, H - 50), "LOCKETGOLDBYNAW", 30, (170, 90, 200, 255))
     return "photobooth", (W, H), slots, img
 
 
@@ -219,7 +219,7 @@ def polaroid_frame():
     slots = [[70, 70, 860, 1040]]
     img = _gradient((W, H), (253, 251, 245), (244, 240, 230))
     _punch(img, slots, radius=4)
-    _text(img, (W / 2, 1220), "NawStore ♡", 64, (60, 60, 70, 255), serif=True)
+    _text(img, (W / 2, 1220), "LOCKETGOLDBYNAW ♡", 64, (60, 60, 70, 255), serif=True)
     _text(img, (W / 2, 1300), "a little moment • 2026", 30, (140, 135, 125, 255))
     d = ImageDraw.Draw(img, "RGBA")
     d.polygon([(410, 20), (590, 20), (600, 110), (400, 110)], fill=(250, 230, 150, 190))  # washi tape
@@ -241,7 +241,7 @@ def tet_frame():
     _branch(d, W + 10, H - 330, W - 260, H - 150, rng, 6, 30)
     _lantern(d, W - 75, 50, 52, 66)
     _lantern(d, 75, 50, 52, 66)
-    _text(img, (W / 2, H - 95), "NawStore Locket", 36, (255, 220, 120, 255))
+    _text(img, (W / 2, H - 95), "LOCKETGOLDBYNAW", 36, (255, 220, 120, 255))
     return "frame", (W, H), slots, img
 
 
@@ -266,7 +266,7 @@ def noel_frame():
     _text(img, (W / 2, 95), "Merry Christmas", 64, (255, 255, 255, 255), serif=True, stroke=3, stroke_fill=(150, 20, 30, 255))
     _star(d, 110, 95, 38, (255, 210, 60, 255))
     _star(d, W - 110, 95, 38, (255, 210, 60, 255))
-    _text(img, (W / 2, H - 90), "NawStore Locket", 36, (255, 255, 255, 255))
+    _text(img, (W / 2, H - 90), "LOCKETGOLDBYNAW", 36, (255, 255, 255, 255))
     return "frame", (W, H), slots, img
 
 
@@ -287,7 +287,7 @@ def couple_2cut():
     _heart(d, W / 2 - 60, 1150, 34, (255, 140, 180, 255))
     _heart(d, W / 2 + 60, 1150, 34, (255, 140, 180, 255))
     _text(img, (W / 2, H - 120), "♡  forever  ♡", 44, (225, 60, 120, 255), serif=True)
-    _text(img, (W / 2, H - 55), "NawStore Locket", 30, (200, 90, 140, 255))
+    _text(img, (W / 2, H - 55), "LOCKETGOLDBYNAW", 30, (200, 90, 140, 255))
     return "photobooth", (W, H), slots, img
 
 
@@ -303,7 +303,7 @@ def film_2cut():
     d = ImageDraw.Draw(img, "RGBA")
     for i, (x, y, w, h) in enumerate(slots):
         d.text((x + 8, y + h + 4), f"NS-{i + 1:02d}A", font=_font(18), fill=(250, 170, 60, 255))
-    _text(img, (W / 2, 1265), "NawStore  •  2 CUT", 34, (245, 238, 225, 255))
+    _text(img, (W / 2, 1265), "LOCKETGOLDBYNAW  •  2 CUT", 34, (245, 238, 225, 255))
     return "photobooth", (W, H), slots, img
 
 
@@ -326,7 +326,7 @@ def sky_2cut():
     _punch(img, slots, radius=26, border=(255, 255, 255, 255), pad=12, shadow=True)
     _text(img, (W / 2, 105), "sky diary", 80, (95, 120, 210, 255), serif=True, stroke=4, stroke_fill=(255, 255, 255, 255))
     _text(img, (W / 2, 775), "☁  today was a good day  ☁", 26, (110, 120, 190, 255))
-    _text(img, (W / 2, H - 45), "NawStore Locket", 28, (100, 110, 180, 255))
+    _text(img, (W / 2, H - 45), "LOCKETGOLDBYNAW", 28, (100, 110, 180, 255))
     return "photobooth", (W, H), slots, img
 
 
@@ -382,7 +382,7 @@ def lace_pastel_frame():
     for cx in (150, W - 150):
         _bow(d, cx, 230, 30, (255, 180, 205, 255))
     _text(img, (W / 2, 120), "sweet day", 72, (236, 72, 140, 255), serif=True, stroke=4, stroke_fill=(255, 255, 255, 255))
-    _text(img, (W / 2, H - 95), "NawStore Locket", 32, (200, 90, 150, 255))
+    _text(img, (W / 2, H - 95), "LOCKETGOLDBYNAW", 32, (200, 90, 150, 255))
     return "frame", (W, H), slots, img
 
 
@@ -409,7 +409,7 @@ def y2k_holo_frame():
     _star(d, 150, 120, 46, (255, 255, 255, 255))
     _star(d, W - 150, 120, 46, (255, 255, 255, 255))
     _text(img, (W / 2, 120), "Y2K", 90, (255, 255, 255, 255), stroke=5, stroke_fill=(220, 120, 200, 255))
-    _text(img, (W / 2, H - 90), "NawStore Locket", 32, (120, 80, 140, 255))
+    _text(img, (W / 2, H - 90), "LOCKETGOLDBYNAW", 32, (120, 80, 140, 255))
     return "frame", (W, H), slots, img
 
 
@@ -435,7 +435,7 @@ def scrapbook_4cut():
         tp = tp.rotate(rng.uniform(-18, 18), expand=True)
         img.alpha_composite(tp, (int(x + w / 2 - 60), y - 34))
     _text(img, (W / 2, 110), "memories", 74, (150, 110, 70, 255), serif=True)
-    _text(img, (W / 2, H - 70), "NawStore  •  scrapbook", 30, (150, 120, 85, 255))
+    _text(img, (W / 2, H - 70), "LOCKETGOLDBYNAW  •  scrapbook", 30, (150, 120, 85, 255))
     return "photobooth", (W, H), slots, img
 
 
@@ -459,7 +459,7 @@ def star_rainbow_4cut():
     _star(d, 140, 110, 42, (255, 210, 90, 255))
     _star(d, W - 140, 110, 42, (255, 210, 90, 255))
     _text(img, (W / 2, 108), "super star", 70, (120, 110, 220, 255), serif=True, stroke=4, stroke_fill=(255, 255, 255, 255))
-    _text(img, (W / 2, H - 70), "NawStore Locket", 30, (130, 120, 200, 255))
+    _text(img, (W / 2, H - 70), "LOCKETGOLDBYNAW", 30, (130, 120, 200, 255))
     return "photobooth", (W, H), slots, img
 
 
@@ -478,7 +478,7 @@ def kitty_pastel_2cut():
     for cx in (W / 2 - 40, W / 2 + 40):
         _bow(d, cx, 285, 22, (255, 150, 185, 255))
     _text(img, (W / 2, 150), "meow ♡ day", 64, (236, 100, 150, 255), serif=True, stroke=4, stroke_fill=(255, 255, 255, 255))
-    _text(img, (W / 2, H - 80), "NawStore Locket", 30, (210, 110, 155, 255))
+    _text(img, (W / 2, H - 80), "LOCKETGOLDBYNAW", 30, (210, 110, 155, 255))
     return "photobooth", (W, H), slots, img
 
 
@@ -498,7 +498,7 @@ def floral_spring_frame():
             fy = cyc + syc * rng.uniform(0, 150)
             _blossom(d, fx, fy, rng.uniform(22, 40), palette[rng.randint(0, 3)] + (255,), (255, 230, 120, 255))
     _text(img, (W / 2, 135), "in bloom", 74, (120, 180, 130, 255), serif=True, stroke=4, stroke_fill=(255, 255, 255, 255))
-    _text(img, (W / 2, H - 70), "NawStore Locket", 30, (140, 170, 140, 255))
+    _text(img, (W / 2, H - 70), "LOCKETGOLDBYNAW", 30, (140, 170, 140, 255))
     return "frame", (W, H), slots, img
 
 
@@ -520,7 +520,7 @@ def galaxy_4cut():
     _star(d, 140, 110, 40, (255, 240, 150, 255))
     d.ellipse((W - 180, 70, W - 100, 150), outline=(255, 230, 160, 255), width=5)
     _text(img, (W / 2, 110), "to the moon", 64, (255, 255, 255, 255), serif=True, stroke=3, stroke_fill=(60, 40, 120, 255))
-    _text(img, (W / 2, H - 70), "NawStore Locket", 30, (210, 210, 255, 255))
+    _text(img, (W / 2, H - 70), "LOCKETGOLDBYNAW", 30, (210, 210, 255, 255))
     return "photobooth", (W, H), slots, img
 
 
@@ -544,7 +544,7 @@ def birthday_4cut():
     _punch(img, slots, radius=18, border=(255, 255, 255, 255), pad=10, shadow=True)
     d = ImageDraw.Draw(img, "RGBA")
     _text(img, (W / 2, 120), "happy birthday", 60, (236, 90, 120, 255), serif=True, stroke=3, stroke_fill=(255, 255, 255, 255))
-    _text(img, (W / 2, H - 55), "NawStore Locket", 30, (200, 110, 130, 255))
+    _text(img, (W / 2, H - 55), "LOCKETGOLDBYNAW", 30, (200, 110, 130, 255))
     return "photobooth", (W, H), slots, img
 
 
@@ -594,7 +594,7 @@ def teddy_4cut():
     _bear(d, W - 150, 238, 52, (225, 180, 140, 255))
     _bear(d, W / 2, 775, 40, (210, 165, 120, 255))
     _text(img, (W / 2, 120), "teddy day", 68, (150, 100, 60, 255), serif=True, stroke=4, stroke_fill=(255, 255, 255, 255))
-    _text(img, (W / 2, H - 70), "NawStore Locket", 30, (160, 115, 75, 255))
+    _text(img, (W / 2, H - 70), "LOCKETGOLDBYNAW", 30, (160, 115, 75, 255))
     return "photobooth", (W, H), slots, img
 
 
@@ -612,7 +612,7 @@ def bunny_frame():
     for cx in (150, W - 150):
         _bow(d, cx, H - 150, 28, (255, 160, 190, 255))
     _text(img, (W / 2, 150), "hop hop ♡", 70, (236, 120, 160, 255), serif=True, stroke=4, stroke_fill=(255, 255, 255, 255))
-    _text(img, (W / 2, H - 80), "NawStore Locket", 30, (200, 120, 160, 255))
+    _text(img, (W / 2, H - 80), "LOCKETGOLDBYNAW", 30, (200, 120, 160, 255))
     return "frame", (W, H), slots, img
 
 
@@ -631,7 +631,7 @@ def puppy_2cut():
     for cx in (W / 2 - 40, W / 2 + 40):
         d.ellipse((cx - 8, 278, cx + 8, 294), fill=(255, 180, 120, 255))
     _text(img, (W / 2, 150), "woof ♡ day", 62, (180, 120, 70, 255), serif=True, stroke=4, stroke_fill=(255, 255, 255, 255))
-    _text(img, (W / 2, H - 80), "NawStore Locket", 30, (175, 125, 80, 255))
+    _text(img, (W / 2, H - 80), "LOCKETGOLDBYNAW", 30, (175, 125, 80, 255))
     return "photobooth", (W, H), slots, img
 
 
@@ -651,7 +651,7 @@ def film_3cut():
     d = ImageDraw.Draw(img, "RGBA")
     for i, (x, y, w, h) in enumerate(slots):
         d.text((x + 8, y + h + 4), f"NS-{i + 1:02d}B", font=_font(18), fill=(250, 170, 60, 255))
-    _text(img, (W / 2, 1435), "NawStore  •  3 CUT", 34, (245, 238, 225, 255))
+    _text(img, (W / 2, 1435), "LOCKETGOLDBYNAW  •  3 CUT", 34, (245, 238, 225, 255))
     return "photobooth", (W, H), [list(r) for r in slots], img
 
 
@@ -668,7 +668,7 @@ def cyber_3cut():
         d.rounded_rectangle((x - 8, y - 8, x + w + 8, y + h + 8), 12, outline=(0, 240, 255, 255), width=4)
     _punch(img, _ROWS3, radius=8)
     _text(img, (W / 2, 105), "CYBER BOOTH", 76, (0, 240, 255, 255), stroke=3, stroke_fill=(255, 40, 210, 255))
-    _text(img, (W / 2, 1455), "NawStore  //  3 CUT", 30, (255, 120, 230, 255))
+    _text(img, (W / 2, 1455), "LOCKETGOLDBYNAW  //  3 CUT", 30, (255, 120, 230, 255))
     return "photobooth", (W, H), [list(r) for r in _ROWS3], img
 
 
@@ -684,7 +684,7 @@ def matcha_3cut():
     _punch(img, _ROWS3, radius=24, border=(255, 252, 240, 255), pad=12, shadow=True)
     _text(img, (W / 2, 95), "matcha & chill", 74, (86, 124, 60, 255), serif=True)
     _text(img, (W / 2, 160), "slow days  •  green tea  •  good vibes", 26, (120, 150, 96, 255))
-    _text(img, (W / 2, 1455), "NawStore Locket", 30, (86, 124, 60, 255))
+    _text(img, (W / 2, 1455), "LOCKETGOLDBYNAW", 30, (86, 124, 60, 255))
     return "photobooth", (W, H), [list(r) for r in _ROWS3], img
 
 
@@ -698,7 +698,7 @@ def coquette_3cut():
     for x, y, w, h in _ROWS3:  # bows sit in the gap above each photo
         _bow(d, x + w / 2, y - 34, 26, (236, 110, 150, 255))
     _text(img, (W / 2, 100), "coquette", 80, (214, 84, 132, 255), serif=True)
-    _text(img, (W / 2, 1455), "♡  NawStore Locket  ♡", 30, (214, 84, 132, 255))
+    _text(img, (W / 2, 1455), "♡  LOCKETGOLDBYNAW  ♡", 30, (214, 84, 132, 255))
     return "photobooth", (W, H), [list(r) for r in _ROWS3], img
 
 
@@ -710,7 +710,7 @@ def seoul_3cut():
     _text(img, (90, 110), "seoul mood", 60, (70, 62, 56, 255), anchor="lm")
     _text(img, (910, 118), "3 cuts", 30, (150, 140, 130, 255), anchor="rm")
     d.line((90, 160, 910, 160), fill=(70, 62, 56, 255), width=2)
-    _text(img, (W / 2, 1455), "NAWSTORE  ·  PHOTO  ·  BOOTH", 26, (120, 110, 100, 255))
+    _text(img, (W / 2, 1455), "LOCKETGOLDBYNAW  ·  PHOTOBOOTH", 26, (120, 110, 100, 255))
     return "photobooth", (W, H), [list(r) for r in _ROWS3], img
 
 
@@ -726,7 +726,7 @@ def gold_naw_3cut():
     _punch(img, _ROWS3, radius=2)
     _text(img, (W / 2, 100), "Locket Gold", 70, gold, serif=True)
     _text(img, (W / 2, 165), "by  Naw", 34, (240, 220, 160, 255), serif=True)
-    _text(img, (W / 2, 1452), "NAWSTORE  ·  EST. 14.05.2026", 26, gold)
+    _text(img, (W / 2, 1452), "LOCKETGOLDBYNAW  ·  EST. 14.05.2026", 26, gold)
     return "photobooth", (W, H), [list(r) for r in _ROWS3], img
 
 

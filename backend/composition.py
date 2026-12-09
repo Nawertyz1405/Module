@@ -48,7 +48,7 @@ CANONICAL_PRESET_IDS = frozenset((
 ))
 # NawStore theme library (tools/photobooth_themes.py): nws_t_<theme>_<layout>
 # plus owner-added frames from custom_frames/ (tools/custom_frames.py): cf_<name>
-THEME_PRESET_ID = re.compile(r"nws_t_[a-z0-9]{2,12}_(?:1|2s|2v|2p|3r|3s|4)|cf_[a-z0-9_]{2,60}|nws_sk_[a-z0-9]{2,20}")
+THEME_PRESET_ID = re.compile(r"nws_t_[a-z0-9]{2,12}_(?:1|2s|2v|2p|3r|3s|4)|cf_[a-z0-9_]{2,60}|nws_sk_[a-z0-9]{2,20}|nws_c_[a-z]{2,8}_[a-z0-9]{1,20}")
 ASSET_PATH = re.compile(r"assets/filters/[a-f0-9]{64}\.png\Z")
 MIME_FORMAT = {"image/png": "PNG", "image/jpeg": "JPEG", "image/webp": "WEBP"}
 

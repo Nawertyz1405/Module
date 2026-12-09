@@ -35,6 +35,8 @@ DESIGNS.update(THEME_DESIGNS)  # build_frame() looks designs up in this same dic
 DESIGNS.update(load_custom_frames())
 from quick_stickers import DESIGNS as STICKER_DESIGNS, GROUP as STICKER_GROUP, ICON_SOURCE as STICKER_ART, icon as sticker_icon  # noqa: E402
 DESIGNS.update(STICKER_DESIGNS)
+from naw_collections import DESIGNS as COLLECTION_DESIGNS, GROUPS as COLLECTION_GROUPS  # noqa: E402
+DESIGNS.update(COLLECTION_DESIGNS)
 
 FILTERS = ROOT / "assets" / "filters"
 CATALOG = FILTERS / "catalog.json"
@@ -407,7 +409,7 @@ def main() -> None:
         presets["presets"].pop(k)
     cat["filters"] = [f for f in cat["filters"] if f["id"] not in gone]
     cat["pickerIds"] = [p for p in cat["pickerIds"] if p not in gone]
-    frame_ids = {"photobooth": [], "frame": [], "sticker": []}
+    frame_ids = {"photobooth": [], "frame": [], "sticker": [], "collection": []}
     for fid, (name, colors, symbol, build) in DESIGNS.items():
         kind, size, slots, img = build_frame(fid)
         fn = hashlib.sha256(("nawstore-frame:" + fid).encode()).hexdigest() + ".png"
@@ -432,7 +434,7 @@ def main() -> None:
             cat["filters"][by_id[fid]] = e
         else:
             cat["filters"].append(e)
-        frame_ids["sticker" if fid in STICKER_DESIGNS else kind].append(fid)
+        frame_ids["sticker" if fid in STICKER_DESIGNS else "collection" if fid in COLLECTION_DESIGNS else kind].append(fid)
     PRESETS.write_text(json.dumps(presets, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     for g in cat["groups"]:
         add = frame_ids["photobooth"] if g["id"] == "group_photobooth" else frame_ids["frame"] if g["id"] == "group_frames" else []
@@ -478,8 +480,21 @@ def main() -> None:
             sg[k] = list(frame_ids["sticker"])
     rest = [g for g in cat["groups"] if g["id"] != STICKER_GROUP[0]]
     at = 1 if rest and rest[0]["id"] == "group_studio_ai" else 0  # right after "Tạo diện mạo" Studio
-    cat["groups"] = rest[:at] + [sg] + rest[at:]
-    new = frame_ids["sticker"] + [x for _, _, m in LIB.GROUPS for x in m if x in by_id] + ids + frame_ids["photobooth"] + frame_ids["frame"]
+    # Locket Gold by Naw collections (BST Noel, BST Tết, Lễ lạt, Đọc To Lên): one group each.
+    coll = []
+    for cid, ctitle, members in COLLECTION_GROUPS:
+        cg = copy.deepcopy(gtemplate)
+        cg["id"] = cid
+        for k, v in list(cg.items()):
+            if k in ("title", "name"):
+                cg[k] = {"en": ctitle, "vi": ctitle} if isinstance(v, dict) else ctitle
+            elif isinstance(v, list) and all(isinstance(x, str) for x in v):
+                cg[k] = list(members)
+        coll.append(cg)
+    cids = {c["id"] for c in coll}
+    rest = [g for g in rest if g["id"] not in cids]
+    cat["groups"] = rest[:at] + [sg] + coll + rest[at:]
+    new = frame_ids["sticker"] + frame_ids["collection"] + [x for _, _, m in LIB.GROUPS for x in m if x in by_id] + ids + frame_ids["photobooth"] + frame_ids["frame"]
     new = list(dict.fromkeys(new))
     cat["pickerIds"] = new + [p for p in cat["pickerIds"] if p not in new and p not in HIDDEN]
     _icons_and_groups(cat, presets)

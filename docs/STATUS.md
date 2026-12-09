@@ -145,3 +145,12 @@ giữ nguyên (Node test so khớp từng mục với catalog.json, giới hạn
 | Thẻ 1/2 = ảnh chủ cung cấp; 1/3, 2/3, 1/4, 2/4, 3/4 vẽ lại số trên cùng nền | PASS (xem ảnh) | tools/make_booth_cards_art.py |
 | Thẻ dạng JPG ~215 KB (thay PNG 1,5 MB) | PASS | assets/booth/*.jpg |
 | Hiển thị trên iPhone | NOT TESTED | |
+
+## r18 — Bộ sưu tập Locket Gold by Naw + chữ ký LOCKETGOLDBYNAW (2026-12-10)
+
+| Hạng mục | Kết quả | Bằng chứng |
+|---|---|---|
+| Chữ ký LOCKETGOLDBYNAW ở chân 192 khung NawStore (thay "NawStore") | PASS (vẽ lại) | tools/nawstore_frames.py, tools/photobooth_themes.py |
+| 4 nhóm mới: BST Noel (6), BST Tết Đinh Mùi (6), Lễ lạt (6), Đọc To Lên (10) | PASS (test ghép cục bộ) | tools/naw_collections.py |
+| Ghép thật trên Render cho khung nws_c_* | xem dưới | |
+| Hiển thị trên iPhone | NOT TESTED | |

@@ -84,7 +84,7 @@ THEMES = {
     "noel": ("Giáng Sinh", (18, 98, 58), (10, 66, 40), (255, 255, 255), (255, 214, 214), (255, 255, 255),
              16, "Merry Christmas", "joy  ·  snow  ·  love", "snowflake", "snow"),
     "film": ("Film Cổ Điển", (26, 24, 22), (16, 15, 14), (245, 238, 225), (250, 170, 60), (240, 232, 214),
-             4, "NAWSTORE FILM", "ISO 400  ·  35mm", "film", "film"),
+             4, "LOCKET GOLD FILM", "ISO 400  ·  35mm", "film", "film"),
     "fan": ("Fan Idol · Bias Của Tôi", (58, 20, 104), (196, 60, 160), (255, 236, 252), (255, 196, 236), (255, 255, 255),
             22, "with my bias", "me  ·  my idol  ·  forever fan", "star.fill", "stars"),
     "concert": ("Concert Night", (14, 10, 40), (60, 24, 110), (255, 255, 255), (190, 170, 255), (210, 190, 255),
@@ -378,7 +378,7 @@ def _builder(key, layout):
         _text(img, (w / 2, title_y), title, title_size, tcol + (255,), serif=decor not in ("film", "stars"))
         if sub and not narrow:
             _text(img, (w / 2, title_y + 58), sub, 26, scol + (255,))
-        _text(img, (w / 2, foot), "NawStore  ·  %d ảnh" % count if narrow else "NawStore Locket  ·  %d ảnh" % count,
+        _text(img, (w / 2, foot), "LOCKETGOLDBYNAW" if narrow else "LOCKETGOLDBYNAW  ·  %d ảnh" % count,
               24 if narrow else 28, scol + (255,))
         kind = "frame" if count == 1 else "photobooth"
         return kind, size, [list(s) for s in slots], img
