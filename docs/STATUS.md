@@ -189,5 +189,5 @@ Khoá mềm trên máy: script `nawstore-user.js` đọc username của chính t
 |---|---|---|
 | Nhóm đổi tên "BST Ngoại lệ 👑", thêm 5 khung: Đôi (2), 3 Tấm (3), 4 Tấm (4), Ngọc Trai (vòm), Trái Tim (cửa sổ trái tim) | PASS (test ghép cục bộ) | tools/naw_vip.py |
 | Cả 6 khung có ảnh mờ + ổ khoá và bị chặn ở client với tài khoản khác | PASS (test Node) | tests/node/exclusive.test.mjs |
-| Ghép thật trên Render cho 5 khung mới | xem dưới | |
+| Ghép thật trên Render cho 5 khung mới | PASS 5/5 | POST /v1/images/compose 200, đúng kích thước, mỗi ô khớp ảnh nguồn theo thứ tự |
 | Trên iPhone | NOT TESTED | |
