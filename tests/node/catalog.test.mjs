@@ -27,8 +27,11 @@ test("catalog = 195 base entries + only the live-PASS library effects", () => {
   }
   const original = catalog.filters.filter((f) => f.id.startsWith("nws_") && !f.ptbFrameId && !libraryIds.includes(f.id));
   assert.equal(original.length, 11);
-  const group = catalog.groups.find((g) => g.id === "group_nawstore");
-  assert.deepEqual(group.filterIds, original.map((f) => f.id));
+  // Locket shows a filter only in the first group listing it: every filter is in exactly one group.
+  const listed = catalog.groups.flatMap((g) => g.filterIds);
+  assert.equal(new Set(listed).size, listed.length);
+  for (const g of catalog.groups) assert.deepEqual(g.filterIds, g.filter_ids, g.id);
+  for (const f of original) assert.ok(listed.includes(f.id), f.id);
   assert.equal(catalog.groups[0].id, "group_studio_ai");
   assert.ok(!ids.some((id) => id === "stk_minecraft" && catalog.filters.find((f) => f.id === id).name.includes("Minecraft")));
 });

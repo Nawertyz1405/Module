@@ -11,7 +11,9 @@ import math
 import random
 import zlib
 
-from PIL import ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
+
+from emoji_icons import render as _emoji
 
 from nawstore_frames import (_blossom, _bow, _bunny, _gradient, _heart, _kitten, _lantern, _puppy, _punch,
                              _snowflake, _star, _text, _bear, _font)
@@ -128,6 +130,134 @@ def _decorate(img, key, size, slots, seed):
         _scatter(rng, size, slots, 40, pad, lambda x, y, s: d.ellipse((x - 1.6 * s, y - 1.6 * s, x + 1.6 * s, y + 1.6 * s), fill=(210, 170, 90, 200)))
 
 
+# ---------------------------------------------------------------- stickers
+# Die-cut emoji stickers (Noto Color Emoji, OFL): white outline + soft shadow.
+STICKERS = {
+    "korea": "🎀📷🫧☁️🌷✨💌",
+    "coquette": "🎀🍓💗🦢🌸🍰💌",
+    "matcha": "🍵🌿🍃🍡🌱🐸🧋",
+    "y2k": "💿⭐🦋💖📱🌈✨",
+    "pet": "🐶🐱🐾🦴🐰🐹🧶",
+    "love": "💖💘💌🌹💞🧸💋",
+    "bestie": "🌈🍭🫶🎈✌️💫🍦",
+    "birthday": "🎂🎈🎁🥳🎉🍰🧁",
+    "tet": "🧧🏮🌼🍊🎆🌸🐉",
+    "noel": "🎄🎅⛄🎁❄️🦌🍪",
+    "film": "🎞️📸🎬⭐",
+    "gold": "👑✨💎🥂",
+}
+_sticker_cache = {}
+
+
+def _sticker(e, px):
+    key = (e, px)
+    if key not in _sticker_cache:
+        g = _emoji(e, px)
+        pad = max(6, px // 10)
+        a = Image.new("L", (g.width + pad * 2, g.height + pad * 2), 0)
+        a.paste(g.getchannel("A"), (pad, pad))
+        outline = a.filter(ImageFilter.MaxFilter(2 * (pad // 2) + 1)).point(lambda v: 255 if v > 40 else 0)
+        st = Image.new("RGBA", a.size, (255, 255, 255, 0))
+        st.putalpha(outline)
+        st.alpha_composite(g, (pad, pad))
+        _sticker_cache[key] = st
+    return _sticker_cache[key]
+
+
+def _place(img, e, cx, cy, px, angle):
+    st = _sticker(e, px).rotate(angle, resample=Image.BICUBIC, expand=True)
+    sh = Image.new("RGBA", st.size, (0, 0, 0, 0))
+    sh.putalpha(st.getchannel("A").point(lambda v: v * 0.28).filter(ImageFilter.GaussianBlur(5)))
+    x, y = int(cx - st.width / 2), int(cy - st.height / 2)
+    img.alpha_composite(sh, (max(0, x + 4), max(0, y + 6)))
+    img.alpha_composite(st, (max(0, x), max(0, y)))
+
+
+def _pattern(img, key, size, zones=(), backing=None):
+    layer = Image.new("RGBA", size, (0, 0, 0, 0))
+    _pattern_on(layer, key, size)
+    if backing is not None:  # calm, solid label areas so titles stay readable
+        m = ImageDraw.Draw(layer)
+        for x, y, zw, zh in zones:
+            m.rounded_rectangle((x, y, x + zw, y + zh), 28, fill=(0, 0, 0, 0))
+    img.alpha_composite(layer)
+    if backing is not None:
+        d = ImageDraw.Draw(img)
+        for x, y, zw, zh in zones:
+            d.rounded_rectangle((x, y, x + zw, y + zh), 28, fill=backing)
+
+
+def _pattern_on(img, key, size):
+    d = ImageDraw.Draw(img)
+    w, h = size
+    if key in ("coquette", "matcha"):  # gingham
+        col = (255, 255, 255, 70) if key == "coquette" else (255, 255, 255, 80)
+        for x in range(0, w, 60):
+            d.rectangle((x, 0, x + 29, h), fill=col)
+        for y in range(0, h, 60):
+            d.rectangle((0, y, w, y + 29), fill=col)
+    elif key == "korea":  # grid paper
+        for x in range(0, w, 40):
+            d.line((x, 0, x, h), fill=(200, 180, 170, 60), width=1)
+        for y in range(0, h, 40):
+            d.line((0, y, w, y), fill=(200, 180, 170, 60), width=1)
+    elif key == "y2k":  # checker
+        for y in range(0, h, 80):
+            for x in range(0, w, 80):
+                if (x // 80 + y // 80) % 2:
+                    d.rectangle((x, y, x + 79, y + 79), fill=(255, 255, 255, 45))
+    elif key in ("pet", "birthday", "bestie"):  # polka dots
+        col = {"pet": (214, 170, 120, 50), "birthday": (255, 170, 120, 60), "bestie": (255, 255, 255, 90)}[key]
+        for j, y in enumerate(range(20, h, 70)):
+            for x in range(20 + (35 if j % 2 else 0), w, 70):
+                d.ellipse((x - 9, y - 9, x + 9, y + 9), fill=col)
+    elif key == "noel":  # candy stripes
+        for x in range(-h, w, 90):
+            d.polygon([(x, 0), (x + 30, 0), (x + 30 + h, h), (x + h, h)], fill=(255, 255, 255, 18))
+    elif key == "love":
+        for j, y in enumerate(range(30, h, 90)):
+            for x in range(30 + (45 if j % 2 else 0), w, 90):
+                _heart(d, x, y, 9, (255, 255, 255, 70))
+
+
+def _stickers(img, key, size, slots, zones, seed):
+    """Corner stickers on the photo edges plus a few in the margins (never over the
+    slot centre, never on the text)."""
+    rng = random.Random(seed ^ 0x5EED)
+    pack = list(STICKERS[key])
+    pack = [c for c in pack if c not in "\ufe0f"]
+    w, h = size
+    placed = []
+    sparse = key in ("film", "gold")
+    # corner stickers: alternate top-left / bottom-right corners of the slots
+    for i, (x, y, sw, sh) in enumerate(slots):
+        if sparse and i % 2:
+            continue
+        px = int(max(72, min(150, min(sw, sh) * 0.26)))
+        corners = [(x + 8, y + 8), (x + sw - 8, y + sh - 8), (x + sw - 8, y + 8), (x + 8, y + sh - 8)]
+        corners = corners[i % 4:] + corners[:i % 4]
+        r = px * .6
+        corner = next((c for c in corners if not any(zx - r < c[0] < zx + zw + r and zy - r < c[1] < zy + zh + r
+                                                     for zx, zy, zw, zh in zones)), corners[0])
+        _place(img, pack[i % len(pack)], corner[0], corner[1], px, rng.uniform(-18, 18))
+        placed.append((corner[0], corner[1], px))
+    # margin stickers
+    n = 3 if sparse else (6 if w < 800 else 9)
+    tries = 0
+    while n and tries < 400:
+        tries += 1
+        px = rng.randint(90, 140) if w >= 800 else rng.randint(64, 96)
+        cx, cy = rng.uniform(px * .6, w - px * .6), rng.uniform(px * .6, h - px * .6)
+        r = px * .55
+        if any(sx - r < cx < sx + sw + r and sy - r < cy < sy + sh + r for sx, sy, sw, sh in slots + zones):
+            continue
+        if any(math.hypot(cx - a, cy - b) < (px + q) * .6 for a, b, q in placed):
+            continue
+        _place(img, rng.choice(pack), cx, cy, px, rng.uniform(-22, 22))
+        placed.append((cx, cy, px))
+        n -= 1
+
+
 def _characters(img, key, size, slots):
     """A few large cute motifs in clear margins (generic animals, no brands)."""
     d = ImageDraw.Draw(img, "RGBA")
@@ -179,6 +309,7 @@ def _builder(key, layout):
 
     def build():
         img = _gradient(size, top, bottom)
+        _pattern(img, key, size, text_zones, (top + (235,)) if key in ("coquette", "matcha", "y2k", "korea", "love", "bestie", "birthday", "pet") else None)
         _decorate(img, decor, size, slots + text_zones, zlib.crc32(f"{key}:{layout}".encode()))
         if decor == "gold":
             d = ImageDraw.Draw(img, "RGBA")
@@ -195,6 +326,7 @@ def _builder(key, layout):
         else:
             _punch(img, slots, radius=radius, border=border + (255,), pad=10, shadow=True)
         _characters(img, key, size, slots)
+        _stickers(img, key, size, slots, text_zones, zlib.crc32(f"{key}:{layout}".encode()))
         _text(img, (w / 2, title_y), title, title_size, tcol + (255,), serif=decor not in ("film", "stars"))
         if sub and not narrow:
             _text(img, (w / 2, title_y + 58), sub, 26, scol + (255,))

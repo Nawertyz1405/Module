@@ -24,6 +24,16 @@ Mẫu: mã | nguyên nhân | file sửa | cách sửa | bằng chứng | trạng
 | CF01–CF15 | Cùng URL cho Config và Modules; nhiều module Locket bật cùng lúc | `module/nawstore-locket.module` | Phiên bản r4 + `?v=` mới để làm mới cache | — | Giới hạn: chỉ dùng **một** nơi (khuyến nghị: Modules) và tắt module Locket khác |
 | 120 filter / 120 Photobooth / NawStore Studio | Mục tiêu mở rộng | — | Xem bản r5 bên dưới | — | Xem r5 |
 
+## Bản 2026.12.09-r6 — phản hồi từ iPhone (00:15–00:17)
+
+| Mã | Nguyên nhân | File | Cách sửa | Bằng chứng | Trạng thái |
+|---|---|---|---|---|---|
+| AI "Không thể áp dụng bộ lọc" (lỗi đã gặp) | Log Render: các yêu cầu từ iPhone bị trả **400** (không phải hết quota). Log cũ không ghi mã lỗi | `app.py`, `backend/net.py` | Ghi log mã lỗi + tên miền ảnh (không ghi URL); chấp nhận thêm subdomain lưu trữ Firebase/Locket và cổng :443; prompt dài của Locket được cắt còn 4000 ký tự thay vì từ chối | Test allowlist; cần iPhone thử lại để đọc log | NOT TESTED (iPhone) |
+| Menu "chỉ hiển thị chữ" | Icon là ô chữ cái tự vẽ; ảnh khung có ô trong suốt nên trên nền tối chỉ thấy chữ | `tools/emoji_icons.py`, `tools/sync_catalog.py` | Icon emoji (Noto Color Emoji, giấy phép OFL) cho mọi hiệu ứng; ảnh xem trước khung có ô xám + hình người mẫu | Ảnh xem trước menu | NOT TESTED (iPhone) |
+| Nhóm cuối chỉ hiện vài mục | Locket chỉ hiện mỗi filter ở nhóm đầu tiên chứa nó | `tools/sync_catalog.py` | Mỗi filter chỉ nằm trong 1 nhóm, bỏ nhóm rỗng | Node test "every filter is in exactly one group" | PASS (unit) |
+| Camera Disposable (chủ đề máy ảnh) | `upsell_features.camera_theme = true` (mọi module tham khảo đặt `false`) | `scripts/nawstore-config.js` | Đặt `false` cho camera_theme và các mục Gold khác | — | NOT TESTED (iPhone) |
+| Nền Photobooth | Nền trơn | `tools/photobooth_themes.py` | Hoạ tiết (kẻ ô, caro, chấm bi, sọc), sticker emoji viền trắng ở góc ảnh và lề | Ảnh xem trước | Xem kiểm thử live |
+
 ## Bản 2026.12.09-r5 — 120 filter, 130 Photobooth, Camera, Studio
 
 | Mã | Nội dung | File | Cách làm | Bằng chứng kiểm thử | Trạng thái |

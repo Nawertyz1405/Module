@@ -22,9 +22,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-from generate_assets import make_icon  # noqa: E402
 from nawstore_frames import DESIGNS, build as build_frame  # noqa: E402
 import filter_library as LIB  # noqa: E402
+from emoji_icons import emoji_for, make_emoji_icon  # noqa: E402
+from PIL import Image, ImageDraw  # noqa: E402
 from photobooth_themes import DESIGNS as THEME_DESIGNS  # noqa: E402
 
 DESIGNS.update(THEME_DESIGNS)  # build_frame() looks designs up in this same dict
@@ -180,6 +181,62 @@ def _split_booth_groups(groups: list, presets: dict, by_id: dict) -> list:
     return rest[:first] + out + rest[first:]
 
 
+def _thumbnail(asset: Path, slots, out: Path) -> None:
+    """Menu tile for a frame: the frame over grey photo placeholders (slots are see-through)."""
+    frame = Image.open(asset).convert("RGBA")
+    base = Image.new("RGBA", frame.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(base)
+    for x, y, w, h in slots:
+        d.rectangle((x, y, x + w, y + h), fill=(209, 209, 214, 255))
+        r = min(w, h) * 0.16
+        cx, cy = x + w / 2, y + h * 0.45
+        d.ellipse((cx - r, cy - r * 1.1, cx + r, cy + r * 0.9), fill=(235, 235, 240, 255))
+        d.pieslice((cx - r * 2.1, cy + r * 1.1, cx + r * 2.1, cy + r * 4.6), 180, 360, fill=(235, 235, 240, 255))
+        d.rectangle((x, y, x + w, y + h), outline=None)
+    # keep the placeholder inside the slot only
+    clip = Image.new("L", frame.size, 0)
+    ImageDraw.Draw(clip).rectangle((0, 0) + frame.size, fill=0)
+    for x, y, w, h in slots:
+        ImageDraw.Draw(clip).rectangle((x, y, x + w, y + h), fill=255)
+    base.putalpha(Image.composite(base.getchannel("A"), clip, clip))
+    base.alpha_composite(frame)
+    base.thumbnail((480, 480), Image.LANCZOS)
+    base.save(out, format="PNG", optimize=True)
+
+
+def _icons_and_groups(cat: dict, presets: dict) -> None:
+    """Emoji icons for effects, placeholder thumbnails for frames; one group per filter
+    (Locket shows a filter only in the first group that lists it)."""
+    for f in cat["filters"]:
+        preset = presets["presets"].get(f["id"])
+        if preset:
+            fn = hashlib.sha256(b"nawstore-thumb:" + (ROOT / preset["asset"]).read_bytes()).hexdigest() + ".png"
+            if not (FILTERS / fn).exists():
+                _thumbnail(ROOT / preset["asset"], preset["slots"], FILTERS / fn)
+        else:
+            emoji = emoji_for(f["id"], f.get("name", ""))
+            fn = hashlib.sha256(("nawstore-emoji:" + f["id"] + emoji).encode()).hexdigest() + ".png"
+            if not (FILTERS / fn).exists():
+                make_emoji_icon(FILTERS / fn, emoji)
+        url = BASE + fn
+        if isinstance(f.get("icon"), dict):
+            f["icon"].update({"url": url, "iconUrl": url, "remoteImage": url})
+        for k in ("overlayImageUrl", "overlayImageURL", "imageUrl", "iconUrl"):
+            if k in f or k == "iconUrl":
+                f[k] = url
+    seen, groups = set(), []
+    for g in cat["groups"]:
+        ids = [x for x in g.get("filter_ids", g.get("filterIds", [])) if x not in seen]
+        seen.update(ids)
+        if not ids:
+            continue
+        for k in ("filter_ids", "filterIds"):
+            if k in g:
+                g[k] = list(ids)
+        groups.append(g)
+    cat["groups"] = groups
+
+
 def main() -> None:
     cat = json.loads(CATALOG.read_text(encoding="utf-8"))
     template = next(f for f in cat["filters"] if f["id"] == "stk_golden_hour")
@@ -192,7 +249,6 @@ def main() -> None:
         else:
             cat["filters"].append(e)
         ids.append(fid)
-        make_icon(FILTERS / e["iconUrl"].split("/")[-1], name, colors)
 
     # Filter library (spec section 6): only live-tested effects enter the menu.
     lib = _enabled_library()
@@ -201,7 +257,6 @@ def main() -> None:
     for fid, name, colors, symbol, prompt in lib:
         e = _entry(template, fid, name, colors, symbol, prompt)
         cat["filters"].append(e)
-        make_icon(FILTERS / e["iconUrl"].split("/")[-1], name, colors)
     for f in cat["filters"]:
         if f["id"] in RENAME:
             f["name"] = RENAME[f["id"]]
@@ -270,6 +325,7 @@ def main() -> None:
     new = [x for _, _, m in LIB.GROUPS for x in m if x in by_id] + ids + frame_ids["photobooth"] + frame_ids["frame"]
     new = list(dict.fromkeys(new))
     cat["pickerIds"] = new + [p for p in cat["pickerIds"] if p not in new and p not in HIDDEN]
+    _icons_and_groups(cat, presets)
     CATALOG.write_text(json.dumps(cat, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
     cfg = CONFIG.read_text(encoding="utf-8")
