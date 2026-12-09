@@ -80,7 +80,7 @@ GEMINI_API_KEY=... GEMINI_IMAGE_MODEL=gemini-2.5-flash-image \
 ## Kiểm thử
 
 ```bash
-# Python (21 test: contract backend + composition thật)
+# Python (23 test: contract backend + composition thật + model dự phòng)
 pip install pytest && python -m pytest tests/python -q
 # Node (11 test: client AI routing + tính toàn vẹn catalog/module)
 npm test

@@ -1,29 +1,45 @@
 # Trạng thái kiểm thử — NawStore Locket
 
-Cập nhật: xem commit cuối. Không mục nào PASS nếu chưa kiểm thử thực tế.
+Không mục nào được ghi PASS nếu chưa kiểm thử thực tế.
 
 ## Kiểm thử tự động
-- **Python (`pytest tests/python`)** — 21/21 PASS: contract backend (edit, compose,
-  auth, content-type, JSON, rate-limit, các mã lỗi), ghép ảnh Pillow thật (kiểm
-  pixel trong từng ô), alias preset, image TTL/404.
-- **Node (`npm test`)** — 11/11 PASS: client AI định tuyến đúng `/v1/images/edit`
-  vs `/v1/images/compose`, giải alias, không báo thành công khi backend trả lại ảnh
-  gốc, bỏ qua URL không phải Locket; toàn vẹn catalog/presets/module.
+- **Python** `pytest tests/python` — **23/23 PASS** (contract backend, ghép ảnh
+  Pillow kiểm pixel từng ô, alias preset, các mã lỗi, chuyển model dự phòng).
+- **Node** `npm test` — **11/11 PASS** (client AI định tuyến edit/compose, không báo
+  thành công khi backend trả lại ảnh gốc, toàn vẹn catalog/presets/module).
 
-## Kiểm thử Render thật (live API)
-> Điền sau khi deploy — xem phần cuối commit bàn giao.
+## Kiểm thử trên Render thật — https://naw-locket-photobooth.onrender.com
+Ảnh thử: ảnh công khai trên `storage.googleapis.com` (host được allowlist).
 
 | Hạng mục | Kết quả |
 | --- | --- |
-| `GET /health` | _đang kiểm thử_ |
-| `GET /v1/diagnostics/models` (model Gemini khả dụng) | _đang kiểm thử_ |
-| `POST /v1/images/compose` (ảnh thật, Photobooth) | _đang kiểm thử_ |
-| `POST /v1/images/edit` (Gemini thật) | _đang kiểm thử_ |
-| Các mã lỗi 400/401/404/415/429/503 | _đang kiểm thử_ |
+| `GET /health` | PASS — `configured:true`, `compositionConfigured:true` |
+| `GET /v1/diagnostics/models` | PASS — key thấy 68 model, gồm `gemini-2.5-flash-image`, `gemini-3.1-flash-image`, `gemini-3.1-flash-lite-image`, `gemini-3-pro-image` |
+| Ghép Photobooth 4 ô (`photobooth_4cut`, 1 ảnh) | PASS — 5,6 s, PNG 1000×1400, 946 KB, `sourceImageCount:1, slotCount:4` |
+| Ghép Photobooth 4 ảnh riêng (`pb_holo_4cut`) | PASS — 200 |
+| Khung 1 ô (`frame_classic_pb`) | PASS — 200 |
+| **Tạo ảnh AI bằng Gemini** (`/v1/images/edit`) | **FAIL — do hạn mức, không phải lỗi code.** Cả 4 model ảnh trả `429 RESOURCE_EXHAUSTED: you exceeded your current quota, please check your plan and billing` ngay từ yêu cầu đầu tiên. Gói Gemini API miễn phí có hạn mức 0 cho tạo ảnh. Backend trả đúng mã `provider_rate_limited`, không trả ảnh giả. |
+| 401 thiếu/sai token | PASS |
+| 415 sai Content-Type | PASS |
+| 400 JSON lỗi / thiếu trường / preset lạ | PASS |
+| 400 host không allowlist, http thay vì https (chống SSRF) | PASS |
+| 502 ảnh nguồn không tải được | PASS |
+| 404 ảnh hết hạn | PASS |
+| 405 sai phương thức | PASS |
+| 429 vượt 6 yêu cầu/phút | PASS |
+| Link raw module + 6 scripts + 82 ảnh + catalog trên GitHub | PASS — tất cả 200 |
 
 ## Chưa kiểm thử (cần iPhone thật)
 - Danh mục 83 mục hiển thị trong Locket sau khi cài module.
-- Chụp bằng hiệu ứng AI → ảnh Gemini thay thế và gửi được.
-- Chụp bằng khung/Photobooth → ảnh ghép hiển thị đúng.
+- Chọn khung/Photobooth trong Locket → ảnh ghép hiển thị và gửi được.
+- Locket Gold hiển thị.
 - Video 60 giây: người nhận xem được và **nghe được âm thanh**.
 - Tương thích phiên bản iOS/Locket cụ thể.
+
+## Việc còn mở
+- **AI tạo sinh** chỉ hoạt động khi bật thanh toán (billing) cho Gemini API key trên
+  Google AI Studio. Đây là quyết định chi phí của chủ dự án; dự án không tự nâng cấp.
+  Khi bật, không cần sửa code: backend tự dùng danh sách model trong
+  `GEMINI_IMAGE_MODEL`.
+- Repo `NawStore/Module` chưa cấp quyền cho Claude, nên module được phục vụ từ
+  `nguyenngan1405/Locket-Gold`.
