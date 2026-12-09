@@ -635,6 +635,101 @@ def puppy_2cut():
     return "photobooth", (W, H), slots, img
 
 
+# ---------------------------------------------------------------- 3-photo booths
+_ROWS3 = [[90, 210, 820, 370], [90, 620, 820, 370], [90, 1030, 820, 370]]
+
+
+def film_3cut():
+    W, H = 600, 1500
+    slots = [[70, 70, 460, 400], [70, 520, 460, 400], [70, 970, 460, 400]]
+    img = Image.new("RGBA", (W, H), (24, 22, 20, 255))
+    d = ImageDraw.Draw(img, "RGBA")
+    for y in range(18, H - 10, 56):
+        for x in (14, W - 40):
+            d.rounded_rectangle((x, y, x + 26, y + 32), 6, fill=(240, 232, 214, 255))
+    _punch(img, slots, radius=6)
+    d = ImageDraw.Draw(img, "RGBA")
+    for i, (x, y, w, h) in enumerate(slots):
+        d.text((x + 8, y + h + 4), f"NS-{i + 1:02d}B", font=_font(18), fill=(250, 170, 60, 255))
+    _text(img, (W / 2, 1435), "NawStore  •  3 CUT", 34, (245, 238, 225, 255))
+    return "photobooth", (W, H), [list(r) for r in slots], img
+
+
+def cyber_3cut():
+    W, H = 1000, 1500
+    img = _gradient((W, H), (14, 10, 40), (40, 8, 60))
+    d = ImageDraw.Draw(img, "RGBA")
+    for x in range(0, W, 50):
+        d.line((x, 0, x, H), fill=(0, 240, 255, 28), width=1)
+    for y in range(0, H, 50):
+        d.line((0, y, W, y), fill=(255, 0, 200, 22), width=1)
+    for x, y, w, h in _ROWS3:  # neon double outline
+        d.rounded_rectangle((x - 16, y - 16, x + w + 16, y + h + 16), 18, outline=(255, 40, 210, 255), width=4)
+        d.rounded_rectangle((x - 8, y - 8, x + w + 8, y + h + 8), 12, outline=(0, 240, 255, 255), width=4)
+    _punch(img, _ROWS3, radius=8)
+    _text(img, (W / 2, 105), "CYBER BOOTH", 76, (0, 240, 255, 255), stroke=3, stroke_fill=(255, 40, 210, 255))
+    _text(img, (W / 2, 1455), "NawStore  //  3 CUT", 30, (255, 120, 230, 255))
+    return "photobooth", (W, H), [list(r) for r in _ROWS3], img
+
+
+def matcha_3cut():
+    W, H = 1000, 1500
+    img = _gradient((W, H), (238, 244, 222), (214, 230, 196))
+    d = ImageDraw.Draw(img, "RGBA")
+    rng = random.Random(33)
+    for _ in range(26):  # little leaves in the margins
+        x, y = rng.choice([rng.uniform(10, 70), rng.uniform(930, 990)]), rng.uniform(200, 1400)
+        r = rng.uniform(10, 18)
+        d.ellipse((x - r, y - r / 2, x + r, y + r / 2), fill=(120, 160, 90, 200))
+    _punch(img, _ROWS3, radius=24, border=(255, 252, 240, 255), pad=12, shadow=True)
+    _text(img, (W / 2, 95), "matcha & chill", 74, (86, 124, 60, 255), serif=True)
+    _text(img, (W / 2, 160), "slow days  •  green tea  •  good vibes", 26, (120, 150, 96, 255))
+    _text(img, (W / 2, 1455), "NawStore Locket", 30, (86, 124, 60, 255))
+    return "photobooth", (W, H), [list(r) for r in _ROWS3], img
+
+
+def coquette_3cut():
+    W, H = 1000, 1500
+    img = _gradient((W, H), (255, 232, 240), (252, 214, 228))
+    d = ImageDraw.Draw(img, "RGBA")
+    _dots(d, (W, H), 44, (255, 255, 255, 150), r=4)
+    _punch(img, _ROWS3, radius=26, border=(255, 255, 255, 255), pad=12, shadow=True)
+    d = ImageDraw.Draw(img, "RGBA")
+    for x, y, w, h in _ROWS3:  # bows sit in the gap above each photo
+        _bow(d, x + w / 2, y - 34, 26, (236, 110, 150, 255))
+    _text(img, (W / 2, 100), "coquette", 80, (214, 84, 132, 255), serif=True)
+    _text(img, (W / 2, 1455), "♡  NawStore Locket  ♡", 30, (214, 84, 132, 255))
+    return "photobooth", (W, H), [list(r) for r in _ROWS3], img
+
+
+def seoul_3cut():
+    W, H = 1000, 1500
+    img = Image.new("RGBA", (W, H), (246, 241, 233, 255))
+    _punch(img, _ROWS3, radius=4)
+    d = ImageDraw.Draw(img, "RGBA")
+    _text(img, (90, 110), "seoul mood", 60, (70, 62, 56, 255), anchor="lm")
+    _text(img, (910, 118), "3 cuts", 30, (150, 140, 130, 255), anchor="rm")
+    d.line((90, 160, 910, 160), fill=(70, 62, 56, 255), width=2)
+    _text(img, (W / 2, 1455), "NAWSTORE  ·  PHOTO  ·  BOOTH", 26, (120, 110, 100, 255))
+    return "photobooth", (W, H), [list(r) for r in _ROWS3], img
+
+
+def gold_naw_3cut():
+    W, H = 1000, 1500
+    img = _gradient((W, H), (22, 20, 18), (6, 6, 6))
+    d = ImageDraw.Draw(img, "RGBA")
+    gold = (226, 186, 92, 255)
+    d.rectangle((24, 24, W - 25, H - 25), outline=gold, width=3)
+    d.rectangle((36, 36, W - 37, H - 37), outline=(226, 186, 92, 120), width=1)
+    for x, y, w, h in _ROWS3:
+        d.rectangle((x - 10, y - 10, x + w + 10, y + h + 10), outline=gold, width=4)
+    _punch(img, _ROWS3, radius=2)
+    _text(img, (W / 2, 100), "Locket Gold", 70, gold, serif=True)
+    _text(img, (W / 2, 165), "by  Naw", 34, (240, 220, 160, 255), serif=True)
+    _text(img, (W / 2, 1452), "NAWSTORE  ·  EST. 14.05.2026", 26, gold)
+    return "photobooth", (W, H), [list(r) for r in _ROWS3], img
+
+
 # id -> (catalog name, colors, sfSymbol, builder)
 DESIGNS = {
     "nws_pb_film_strip": ("Film 4 Cut", ["#18181B", "#F5F0E6"], "film.stack", film_strip),
@@ -655,6 +750,12 @@ DESIGNS = {
     "nws_pb_teddy": ("Teddy 4 Cut", ["#FFF0DE", "#FAE4CE"], "pawprint", teddy_4cut),
     "nws_frame_bunny": ("Khung Thỏ Bông", ["#FFF0F6", "#F0F6FF"], "hare", bunny_frame),
     "nws_pb2_puppy": ("Puppy 2 Cut", ["#FFF6E6", "#FAEEDC"], "pawprint", puppy_2cut),
+    "nws_pb3_film": ("Film 3 Cut", ["#181614", "#F0E8D6"], "film", film_3cut),
+    "nws_pb3_cyber": ("Cyber Neon 3 Cut", ["#0E0A28", "#FF28D2"], "bolt", cyber_3cut),
+    "nws_pb3_matcha": ("Matcha 3 Cut", ["#EEF4DE", "#56783C"], "leaf", matcha_3cut),
+    "nws_pb3_coquette": ("Coquette 3 Cut", ["#FFE8F0", "#D65484"], "heart", coquette_3cut),
+    "nws_pb3_seoul": ("Seoul Mood 3 Cut", ["#F6F1E9", "#463E38"], "square.split.1x2", seoul_3cut),
+    "nws_pb3_gold": ("Gold by Naw 3 Cut", ["#161412", "#E2BA5C"], "crown", gold_naw_3cut),
     "nws_frame_polaroid": ("Khung Polaroid", ["#FDFBF5", "#F4F0E6"], "photo", polaroid_frame),
     "nws_frame_tet": ("Khung Tết", ["#C81622", "#F0BE3C"], "photo", tet_frame),
     "nws_frame_noel": ("Khung Noel", ["#126038", "#FFFFFF"], "photo", noel_frame),

@@ -159,6 +159,9 @@ def test_compose_bad_count(client):
     assert r.status_code == 400 and r.json()["error"]["code"] == "invalid_source_count"
     r = client.post("/v1/images/compose", headers=AUTH,
                     json={"presetId": "photobooth_4cut", "imageUrls": [IMG, IMG, IMG]})
+    assert r.status_code == 400 and r.json()["error"]["code"] == "invalid_source_count"
+    r = client.post("/v1/images/compose", headers=AUTH,
+                    json={"presetId": "photobooth_4cut", "imageUrls": [IMG] * 5})
     assert r.status_code == 400 and r.json()["error"]["code"] == "invalid_input"
 
 
@@ -313,3 +316,29 @@ def test_cloudflare_adapter_builds_multipart_and_decodes(monkeypatch):
 def test_cloudflare_adapter_rejects_bad_account():
     with pytest.raises(gemini.ProviderError):
         cloudflare.edit_image("not-an-id", "tok", "@cf/x/y", (_jpeg_bytes(), "image/jpeg"), "p")
+
+
+def test_edit_chain_respects_deadline(monkeypatch):
+    """AI05: the provider chain stops within the whole-request budget instead of
+    trying every Gemini model for 90s each while the iPhone has already given up."""
+    import time as _t
+    import app as appmod
+    from backend import gemini
+    calls = []
+
+    def slow(*a, timeout=None, **k):
+        calls.append(timeout)
+        raise gemini.ProviderError("provider_unavailable", "slow")
+    monkeypatch.setattr(appmod, "EDIT_DEADLINE", 4)
+    monkeypatch.setattr(appmod, "_download", lambda url: (b"x", "image/png"))
+    monkeypatch.setattr(appmod, "providers", lambda: ["gemini"])
+    monkeypatch.setattr(appmod, "IMAGE_MODELS", ["m1", "m2", "m3", "m4"])
+    monkeypatch.setattr(gemini, "edit_image", lambda *a, timeout=None, **k: (_t.sleep(1.2), slow(timeout=timeout))[1])
+    t0 = _t.monotonic()
+    try:
+        appmod._do_edit("https://firebasestorage.googleapis.com/x.png", "glasses", None)
+    except appmod.ApiError as e:
+        assert e.code == "provider_unavailable"
+    assert _t.monotonic() - t0 < 4.5
+    assert all(t is None or t <= 4 for t in calls)
+    assert len(calls) < 4

@@ -43,7 +43,8 @@ CANONICAL_PRESET_IDS = frozenset((
     "nws_frame_lace", "nws_frame_y2k", "nws_frame_floral",
     "nws_pb_scrapbook", "nws_pb_starrainbow", "nws_pb_galaxy",
     "nws_pb_birthday", "nws_pb2_kitty",
-    "nws_pb_teddy", "nws_frame_bunny", "nws_pb2_puppy",
+    "nws_pb_teddy", "nws_frame_bunny", "nws_pb2_puppy", "nws_pb3_film", "nws_pb3_cyber", "nws_pb3_matcha",
+    "nws_pb3_coquette", "nws_pb3_seoul", "nws_pb3_gold",
 ))
 ASSET_PATH = re.compile(r"assets/filters/[a-f0-9]{64}\.png\Z")
 MIME_FORMAT = {"image/png": "PNG", "image/jpeg": "JPEG", "image/webp": "WEBP"}
@@ -95,10 +96,10 @@ def _load_preset(preset_id, manifest_path=None, asset_root=None):
         if not isinstance(entry, dict) or entry.get("kind") not in ("frame", "photobooth"):
             raise ValueError()
         size, slots, asset = entry.get("size"), entry.get("slots"), entry.get("asset")
-        if not _dimensions(size) or not isinstance(slots, list) or len(slots) not in (1, 2, 4):
+        if not _dimensions(size) or not isinstance(slots, list) or len(slots) not in (1, 2, 3, 4):
             raise ValueError()
         if (entry["kind"] == "frame" and len(slots) != 1
-                or entry["kind"] == "photobooth" and len(slots) not in (2, 4)):
+                or entry["kind"] == "photobooth" and len(slots) not in (2, 3, 4)):
             raise ValueError()
         if not isinstance(asset, str) or not ASSET_PATH.fullmatch(asset):
             raise ValueError()
@@ -132,7 +133,7 @@ def validate_composition_request(preset_id, source_count, *, manifest_path=None,
     """Validate local preset/count before any source DNS lookup or download."""
     preset = _load_preset(preset_id, manifest_path, asset_root)
     if type(source_count) is not int or source_count not in (1, len(preset.slots)):
-        _fail(400, "invalid_source_count", "Provide one source photo, or one photo per slot (2 or 4).")
+        _fail(400, "invalid_source_count", "Provide one source photo, or one photo per slot (2, 3 or 4).")
     return preset
 
 
@@ -176,7 +177,7 @@ def compose_images(images, preset_id, *, manifest_path=None, asset_root=None):
     if Image is None:
         _fail(503, "composition_unavailable", "The local image composer is unavailable.")
     if not isinstance(images, list) or not 1 <= len(images) <= 4:
-        _fail(400, "invalid_source_count", "Provide one source photo, or one photo per slot (2 or 4).")
+        _fail(400, "invalid_source_count", "Provide one source photo, or one photo per slot (2, 3 or 4).")
     preset = validate_composition_request(preset_id, len(images), manifest_path=manifest_path, asset_root=asset_root)
     overlay = None
     try:

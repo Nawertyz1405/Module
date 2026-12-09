@@ -56,7 +56,7 @@ def test_every_nawstore_preset_composes_real_pixels():
     import json
     pres = json.load(open("assets/filters/render-presets.json"))["presets"]
     ids = [k for k in pres if k.startswith("nws_")]
-    assert len(ids) == 21
+    assert len(ids) == 27
     for pid in ids:
         out, mime, meta = compose_images([_img((20, 40, 230))], pid)
         assert meta["slotCount"] == len(pres[pid]["slots"]), pid
@@ -88,3 +88,28 @@ def test_wrong_source_count_for_two_slots_rejected():
     import pytest
     with pytest.raises(CompositionError):
         compose_images([_img((1, 1, 1))] * 4, "nws_pb2_couple")
+
+
+def test_three_sources_fill_three_slot_photobooth_in_order():
+    """PB05/PB06: three different photos land in their own slot, in order, none duplicated."""
+    import json
+    pres = json.load(open("assets/filters/render-presets.json"))["presets"]
+    colours = [(230, 20, 20), (20, 200, 20), (20, 20, 230)]
+    three = [pid for pid, p in pres.items() if len(p["slots"]) == 3]
+    assert len(three) == 6
+    for pid in three:
+        out, _, meta = compose_images([_img(c) for c in colours], pid)
+        assert meta == {"sourceImageCount": 3, "slotCount": 3}, pid
+        with Image.open(io.BytesIO(out)) as im:
+            rgb = im.convert("RGB")
+            for (x, y, w, h), c in zip(pres[pid]["slots"], colours):
+                got = rgb.getpixel((x + w // 2, y + h // 2))
+                assert max(range(3), key=lambda i: got[i]) == max(range(3), key=lambda i: c[i]), (pid, got)
+
+
+def test_two_sources_rejected_for_three_slots():
+    """PB07: never silently duplicate photos to fill a multi-photo booth."""
+    import pytest
+    from backend.composition import CompositionError
+    with pytest.raises(CompositionError):
+        compose_images([_img((1, 2, 3)), _img((4, 5, 6))], "nws_pb3_film")

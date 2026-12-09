@@ -317,6 +317,12 @@
         "nws_pb_teddy": 4,
         "nws_frame_bunny": 1,
         "nws_pb2_puppy": 2,
+        "nws_pb3_film": 3,
+        "nws_pb3_cyber": 3,
+        "nws_pb3_matcha": 3,
+        "nws_pb3_coquette": 3,
+        "nws_pb3_seoul": 3,
+        "nws_pb3_gold": 3,
         "nws_frame_polaroid": 1,
         "nws_frame_tet": 1,
         "nws_frame_noel": 1,
@@ -404,7 +410,7 @@
             // Reject ambiguous or invalid arrays as a whole, never silently discard a source.
             if (arrays.length !== 1 || hasSingleField || !Array.isArray(arrays[0])) return { code: "invalid_images" };
             var urls = arrays[0];
-            if ((urls.length !== 1 && urls.length !== 2 && urls.length !== 4) || !urls.every(function (url) { return !!httpsUrl(url, true); })) {
+            if ((urls.length < 1 || urls.length > 4) || !urls.every(function (url) { return !!httpsUrl(url, true); })) {
                 return { code: "invalid_images" };
             }
             return { imageUrls: urls, urls: urls };
@@ -540,14 +546,28 @@
         if (inputs.imageUrls) backendBody.imageUrls = inputs.imageUrls;
         else backendBody.imageUrl = inputs.imageUrl;
 
-        // HTTP client timeout is in seconds. The local guard stays below the module's 60 seconds.
-        watchdog = setTimeout(function () { pass("backend", "timeout"); }, 50000);
+        // Duplicate guard: the same request (same photo + same effect) within 5 minutes
+        // reuses the previous result instead of spending AI quota again. Only the
+        // request fingerprint and the temporary result URL are stored - no image, no token.
+        var fingerprint = String(djb2(JSON.stringify(backendBody)));
+        try {
+            var previous = JSON.parse($persistentStore.read("nawstore_ai_last") || "null");
+            if (previous && previous.k === fingerprint && typeof previous.u === "string" &&
+                Date.now() - previous.t < 300000 && httpsUrl(previous.u, false)) {
+                diagnostic("result", "duplicate_reused");
+                return finish(nativeResponse(previous.u));
+            }
+        } catch (ignoredPrevious) {}
+
+        // HTTP client timeout is in seconds. The backend answers within ~40s; the
+        // local guard stays just below the module's 60 seconds.
+        watchdog = setTimeout(function () { pass("backend", "timeout"); }, 57000);
         diagnostic("backend", "started");
         $httpClient.post({
             url: endpoint.origin + (composing ? "/v1/images/compose" : "/v1/images/edit"),
             headers: { "Authorization": "Bearer " + token, "Content-Type": "application/json" },
             body: JSON.stringify(backendBody),
-            timeout: 45,
+            timeout: 56,
             "auto-redirect": false,
             "auto-cookie": false
         }, function (error, response, data) {
@@ -582,6 +602,7 @@
                         result.expiresInSeconds % 1 !== 0) return pass("backend", "invalid_response");
                     diagnostic("result", result.sourceImageCount === 1 && result.slotCount > 1 ? "composition_single_source" : "composition_success");
                 } else diagnostic("result", result.processing === "filter" ? "filter_success" : "success");
+                try { $persistentStore.write(JSON.stringify({ k: fingerprint, u: outputUrl, t: Date.now() }), "nawstore_ai_last"); } catch (ignoredWrite) {}
                 return finish(nativeResponse(outputUrl));
             } catch (error) {
                 return pass("backend", "invalid_response");

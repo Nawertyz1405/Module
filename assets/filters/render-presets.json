@@ -1122,6 +1122,174 @@
           790
         ]
       ]
+    },
+    "nws_pb3_film": {
+      "kind": "photobooth",
+      "asset": "assets/filters/70529c2ed59c67222a9b55bab40f6111086b753f2262fc3a79ab13dde2570917.png",
+      "size": [
+        600,
+        1500
+      ],
+      "slots": [
+        [
+          70,
+          70,
+          460,
+          400
+        ],
+        [
+          70,
+          520,
+          460,
+          400
+        ],
+        [
+          70,
+          970,
+          460,
+          400
+        ]
+      ]
+    },
+    "nws_pb3_cyber": {
+      "kind": "photobooth",
+      "asset": "assets/filters/4ffdf642db33981e7e944d01bf76838fadd1f789170c6d066754d63074ac7bfd.png",
+      "size": [
+        1000,
+        1500
+      ],
+      "slots": [
+        [
+          90,
+          210,
+          820,
+          370
+        ],
+        [
+          90,
+          620,
+          820,
+          370
+        ],
+        [
+          90,
+          1030,
+          820,
+          370
+        ]
+      ]
+    },
+    "nws_pb3_matcha": {
+      "kind": "photobooth",
+      "asset": "assets/filters/9997f121e0126c74a237359aa3426c51cbedfa6c7886c391c560da7e5e2b4e81.png",
+      "size": [
+        1000,
+        1500
+      ],
+      "slots": [
+        [
+          90,
+          210,
+          820,
+          370
+        ],
+        [
+          90,
+          620,
+          820,
+          370
+        ],
+        [
+          90,
+          1030,
+          820,
+          370
+        ]
+      ]
+    },
+    "nws_pb3_coquette": {
+      "kind": "photobooth",
+      "asset": "assets/filters/1f58ecb49e67e80114e7b6d04471170f3f4083f994a7ca1c7696fc8b3f423bd6.png",
+      "size": [
+        1000,
+        1500
+      ],
+      "slots": [
+        [
+          90,
+          210,
+          820,
+          370
+        ],
+        [
+          90,
+          620,
+          820,
+          370
+        ],
+        [
+          90,
+          1030,
+          820,
+          370
+        ]
+      ]
+    },
+    "nws_pb3_seoul": {
+      "kind": "photobooth",
+      "asset": "assets/filters/3a24287f09dbd3a4d304c30cdbab8907d7a823d2ca5edc4344fdfea4e9814d15.png",
+      "size": [
+        1000,
+        1500
+      ],
+      "slots": [
+        [
+          90,
+          210,
+          820,
+          370
+        ],
+        [
+          90,
+          620,
+          820,
+          370
+        ],
+        [
+          90,
+          1030,
+          820,
+          370
+        ]
+      ]
+    },
+    "nws_pb3_gold": {
+      "kind": "photobooth",
+      "asset": "assets/filters/b955a2ec3015e5592ad8047e1b7e39fe22e7e3695b5b69325a39484ca40ddcc4.png",
+      "size": [
+        1000,
+        1500
+      ],
+      "slots": [
+        [
+          90,
+          210,
+          820,
+          370
+        ],
+        [
+          90,
+          620,
+          820,
+          370
+        ],
+        [
+          90,
+          1030,
+          820,
+          370
+        ]
+      ]
     }
   },
   "aliases": {

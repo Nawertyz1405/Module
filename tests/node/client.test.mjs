@@ -11,12 +11,13 @@ const BACKEND = "https://naw-locket-photobooth.onrender.com";
 const AI_URL = "https://api.locketcamera.com/generateFilteredImage";
 const PHOTO = "https://firebasestorage.googleapis.com/v0/b/x/o/p.jpg?alt=media";
 
-function run(requestBody, { backendResponse } = {}) {
+function run(requestBody, { backendResponse, store } = {}) {
   let posted = null;
+  const kv = store || {};
   let doneValue = null;
   const sandbox = {
     $request: { url: AI_URL, method: "POST", body: JSON.stringify(requestBody) },
-    $persistentStore: { read: () => "", write: () => true },
+    $persistentStore: { read: (k) => kv[k] || "", write: (v, k) => { kv[k] = v; return true; } },
     $httpClient: {
       post(opts, cb) {
         posted = opts;
@@ -80,7 +81,7 @@ test("Non-Locket URL is ignored (passes through)", () => {
   let done = "unset";
   const sandbox = {
     $request: { url: "https://example.com/other", method: "POST", body: "{}" },
-    $persistentStore: { read: () => "", write: () => true },
+    $persistentStore: { read: (k) => kv[k] || "", write: (v, k) => { kv[k] = v; return true; } },
     $httpClient: { post: () => { throw new Error("should not be called"); } },
     $done: (v) => { done = v; }, setTimeout: () => 0, clearTimeout: () => {}, console,
   };
@@ -141,4 +142,25 @@ test("two photos route to a 2-slot Photobooth", () => {
   assert.ok(posted.url.endsWith("/v1/images/compose"));
   assert.equal(body.presetId, "nws_pb2_couple");
   assert.deepEqual(body.imageUrls, urls);
+});
+
+test("Three photos are sent in order to a 3-slot Photobooth", () => {
+  const urls = [1, 2, 3].map((i) => PHOTO.replace("p.jpg", "p" + i + ".jpg"));
+  const { posted } = run({ imageUrls: urls, filterId: "nws_pb3_film" }, {
+    backendResponse: { status: 200, body: JSON.stringify({ outputUrl: BACKEND + "/images/" + "c".repeat(48) + ".png", expiresInSeconds: 900, sourceImageCount: 3, slotCount: 3 }) },
+  });
+  const body = JSON.parse(posted.body);
+  assert.equal(body.presetId, "nws_pb3_film");
+  assert.deepEqual(body.imageUrls, urls);
+});
+
+test("Identical repeat request reuses the result instead of spending AI quota again", () => {
+  const store = {};
+  const first = run({ imageUrl: PHOTO, filterId: "stk_minecraft" }, { store });
+  assert.ok(first.posted, "first request calls the backend");
+  const second = run({ imageUrl: PHOTO, filterId: "stk_minecraft" }, { store });
+  assert.equal(second.posted, null, "duplicate must not call the backend");
+  assert.equal(second.doneValue.response.status, 200);
+  const third = run({ imageUrl: PHOTO, filterId: "stk_rose_flower" }, { store });
+  assert.ok(third.posted, "a different effect is a new request");
 });

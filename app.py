@@ -65,7 +65,10 @@ RATE_LIMIT = _int_env("RATE_LIMIT_PER_MINUTE", 6, 1, 120)
 MAX_CONCURRENT = _int_env("MAX_CONCURRENT", 2, 1, 8)
 MAX_BODY_BYTES = 32 * 1024
 MAX_IMAGE_BYTES = 10 * MIB
-PROVIDER_TIMEOUT = _int_env("PROVIDER_TIMEOUT_MS", 90000, 1000, 110000) / 1000
+PROVIDER_TIMEOUT = _int_env("PROVIDER_TIMEOUT_MS", 30000, 1000, 110000) / 1000
+# Whole-request budget for the AI provider chain. The iPhone client waits 55s,
+# so the backend must answer (success or a clear error) well before that.
+EDIT_DEADLINE = _int_env("EDIT_DEADLINE_MS", 40000, 5000, 110000) / 1000
 DOWNLOAD_TIMEOUT = _int_env("DOWNLOAD_TIMEOUT_MS", 8000, 1000, 15000) / 1000
 
 store = FileImageStore(DATA_DIR, IMAGE_TTL)
@@ -291,7 +294,13 @@ def _download(image_url: str) -> tuple[bytes, str]:
     return data, mime
 
 
+def _budget(deadline: float) -> float:
+    """Per-attempt timeout: never past the whole-request deadline."""
+    return max(1.0, min(PROVIDER_TIMEOUT, deadline - time.monotonic()))
+
+
 def _do_edit(image_url: str, prompt: str, local_effect: str | None) -> tuple[bytes, str]:
+    deadline = time.monotonic() + EDIT_DEADLINE
     data, mime = _download(image_url)
     if local_effect:
         try:
@@ -304,15 +313,19 @@ def _do_edit(image_url: str, prompt: str, local_effect: str | None) -> tuple[byt
     if "cloudflare" in providers():
         attempts.append(lambda: cloudflare.edit_image(
             CF_ACCOUNT_ID, CF_API_TOKEN, CF_IMAGE_MODEL, (data, mime), prompt, image_field=CF_IMAGE_FIELD,
-            timeout=PROVIDER_TIMEOUT, max_output_bytes=MAX_IMAGE_BYTES + 2 * MIB))
+            timeout=_budget(deadline), max_output_bytes=MAX_IMAGE_BYTES + 2 * MIB))
     if "gemini" in providers():
         for model in IMAGE_MODELS:
             attempts.append(lambda model=model: gemini.edit_image(
-                API_KEY, model, (data, mime), prompt, timeout=PROVIDER_TIMEOUT,
+                API_KEY, model, (data, mime), prompt, timeout=_budget(deadline),
                 max_output_bytes=MAX_IMAGE_BYTES + 2 * MIB))
     last = None
     errors = []
     for attempt in attempts:
+        if deadline - time.monotonic() < 3:
+            errors.append("provider_unavailable: time budget used up")
+            last = last or gemini.ProviderError("provider_unavailable", "AI providers did not answer in time.")
+            break
         try:
             raw, _ = attempt()
             return _normalize_png(raw), "ai"
@@ -338,9 +351,9 @@ async def images_compose(request: Request):
                 or ("imageUrl" in body) == ("imageUrls" in body)):
             raise ApiError(400, "invalid_input", "Provide presetId and either imageUrl or imageUrls.")
         source_urls = [body["imageUrl"]] if "imageUrl" in body else body["imageUrls"]
-        if (not isinstance(source_urls, list) or len(source_urls) not in (1, 2, 4)
+        if (not isinstance(source_urls, list) or len(source_urls) not in (1, 2, 3, 4)
                 or any(not isinstance(u, str) or not u or len(u) > 4096 for u in source_urls)):
-            raise ApiError(400, "invalid_input", "Provide one source photo, or one photo per slot (2 or 4).")
+            raise ApiError(400, "invalid_input", "Provide one source photo, or one photo per slot (2, 3 or 4).")
         try:
             validate_composition_request(preset_id, len(source_urls))
         except CompositionError as e:
