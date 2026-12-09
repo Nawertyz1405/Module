@@ -48,7 +48,7 @@ from starlette.concurrency import run_in_threadpool
 
 @app.get("/api/capabilities")
 def capabilities():
-    return {"photobooth": True, "gemini_configured": bool(os.getenv("GEMINI_API_KEY")), "locket_integration_verified": False}
+    return {"photobooth": True, "local_filters": ["warm", "mono", "vivid", "soft"], "gemini_configured": bool(os.getenv("GEMINI_API_KEY")), "ai_model_configured": bool(os.getenv("GEMINI_IMAGE_MODEL")), "ai_access_configured": bool(os.getenv("AI_ACCESS_TOKEN")), "ai_ready_for_testing": all(bool(os.getenv(k)) for k in ("GEMINI_API_KEY", "GEMINI_IMAGE_MODEL", "AI_ACCESS_TOKEN")), "locket_integration_verified": False}
 
 @app.post("/api/filter")
 async def filter_image(photo: UploadFile = File(...), preset: str = Form("warm")):
