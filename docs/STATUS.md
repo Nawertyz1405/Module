@@ -160,5 +160,5 @@ giữ nguyên (Node test so khớp từng mục với catalog.json, giới hạn
 | Hạng mục | Kết quả | Bằng chứng |
 |---|---|---|
 | 7 khung Noel mới vẽ bằng code (nhung đỏ 4 ảnh, nỉ đỏ-xanh 3 ảnh, sọc nhung, cành thông, Christmas Frame 2 và 3 ảnh, merry Christmas 2 polaroid nghiêng); font OFL trong tools/fonts | PASS (test ghép cục bộ) | tools/naw_noel2.py; BST Noel nay 13 khung |
-| Ghép thật trên Render cho 7 khung mới | xem dưới | |
+| Ghép thật trên Render (deploy dep-dccrvm3bc2fs73coafk0) cho 7 khung mới | PASS 7/7 | POST /v1/images/compose 200, đúng kích thước, mỗi ô khớp đúng ảnh nguồn theo thứ tự |
 | Hiển thị trên iPhone | NOT TESTED | |
