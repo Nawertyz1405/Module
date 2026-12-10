@@ -15,6 +15,7 @@ expire. Source photos are never written to disk.
 from __future__ import annotations
 
 import asyncio
+import base64
 import hashlib
 import hmac
 import json
@@ -368,6 +369,85 @@ async def images_edit(request: Request):
                              "processing": processing,
                              "effectId": effect_id},
                             headers={"Cache-Control": "no-store"})
+    except ApiError as e:
+        return _err(e.status, e.code, e.message)
+    except Exception:
+        return _err(500, "internal_error", "The image request failed.")
+
+
+async def _read_body_bytes(request: Request, limit=MAX_IMAGE_BYTES) -> bytes:
+    raw = bytearray()
+    async for chunk in request.stream():
+        if len(raw) + len(chunk) > limit:
+            raise ApiError(413, "request_too_large", "The uploaded image is too large.")
+        raw.extend(chunk)
+    return bytes(raw)
+
+
+def _to_jpeg(data: bytes) -> bytes:
+    """Re-encode processed bytes as a clean JPEG (no EXIF/GPS), sized for Locket upload."""
+    try:
+        with Image.open(BytesIO(data)) as im:
+            if im.width * im.height > MAX_PIXELS or im.width < 1 or im.height < 1:
+                raise ValueError("pixel bound")
+            out = BytesIO()
+            ImageOps.exif_transpose(im).convert("RGB").save(out, format="JPEG", quality=90, optimize=True)
+    except Exception:
+        raise ApiError(502, "invalid_generated_image", "The processed image was not valid.")
+    return out.getvalue()
+
+
+@app.post("/v1/images/process")
+async def images_process(request: Request):
+    """Apply-on-send: accept raw image bytes in the body and return the processed
+    image bytes directly (no URL, nothing stored). The Shadowrocket upload hook
+    swaps the posted photo with this result. Effect selection comes from headers:
+      X-Naw-Effect : a local filter / fortune / homework id (optional)
+      X-Naw-Prompt : base64 of the AI prompt text (optional, for generative edits)
+    Exactly one of the two should drive the result; a local effect wins if both
+    are present. Photobooth composition (multiple inputs) is not handled here."""
+    try:
+        _check_auth(request)
+        data = await _read_body_bytes(request)
+        if not data:
+            raise ApiError(400, "invalid_input", "The request body must contain image bytes.")
+        mime = image_type(data)
+        if mime is None:
+            raise ApiError(415, "invalid_image", "The uploaded bytes are not a supported image.")
+
+        effect_id = (request.headers.get("x-naw-effect") or "").strip() or None
+        if effect_id is not None and not EFFECT_ID_RE.fullmatch(effect_id):
+            raise ApiError(400, "invalid_input", "X-Naw-Effect must be a lowercase identifier.")
+        prompt = ""
+        raw_prompt = request.headers.get("x-naw-prompt") or ""
+        if raw_prompt:
+            try:
+                prompt = base64.b64decode(raw_prompt, validate=True).decode("utf-8")[:4000].strip()
+            except Exception:
+                raise ApiError(400, "invalid_input", "X-Naw-Prompt must be base64 of UTF-8 text.")
+
+        local = effect_id in filters.LOCAL_FILTERS or effect_id in fortune.FORTUNE_EFFECTS
+        homework = effect_id == fortune.HOMEWORK_ID
+        if not local and not homework and not prompt:
+            raise ApiError(400, "invalid_input", "Provide X-Naw-Effect or X-Naw-Prompt.")
+        if homework and not API_KEY:
+            raise ApiError(503, "not_configured", "Giải Bài Tập needs the Gemini key on the backend.")
+        if not local and not homework and not generative_available():
+            raise ApiError(503, "not_configured", "No generative provider is configured for this effect.")
+
+        _rate_gate(local=local)
+        try:
+            text = prompt
+            if not local and not homework and looks.is_custom(text, effect_id):
+                text = looks.wrap(text)
+            out, processing = await run_in_threadpool(
+                _edit_bytes, data, mime, text, effect_id if (local or homework) else None)
+            jpeg = await run_in_threadpool(_to_jpeg, out)
+        finally:
+            _release(local=local)
+        log.info("process_ready processing=%s in=%d out=%d", processing, len(data), len(jpeg))
+        return Response(jpeg, media_type="image/jpeg",
+                        headers={"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"})
     except ApiError as e:
         return _err(e.status, e.code, e.message)
     except Exception:
