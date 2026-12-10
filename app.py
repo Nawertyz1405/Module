@@ -584,6 +584,7 @@ def _studio_auth(request: Request):
 
 
 def _studio_err(e):
+    log.info("studio_error status=%s code=%s", e.status, e.code)
     return JSONResponse({"error": {"code": e.code, "message": e.message}}, status_code=e.status, headers=STUDIO_HEADERS)
 
 
