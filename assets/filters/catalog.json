@@ -19765,6 +19765,56 @@
    "captureCountHint": 4
   },
   {
+   "uid": "nws_c_goc_polaroiddo",
+   "id": "nws_c_goc_polaroiddo",
+   "name": "Polaroid Nơ Đỏ",
+   "category": "Photobooth",
+   "prompt": "nws_c_goc_polaroiddo",
+   "style": "cutout",
+   "type": "normal",
+   "filterType": "cutout",
+   "overlay": true,
+   "imageUrl": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/75bcfdf9c1b1c7a96650856a8906b1471378f99cbd9d8aec1ac5b596062daae0.png",
+   "iconUrl": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/75bcfdf9c1b1c7a96650856a8906b1471378f99cbd9d8aec1ac5b596062daae0.png",
+   "overlayImageUrl": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/fc8effbc2bac248a7c0704fbf397eb09376ffc06a998b1c5a8c582b72319e168.png",
+   "overlayImageURL": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/fc8effbc2bac248a7c0704fbf397eb09376ffc06a998b1c5a8c582b72319e168.png",
+   "tintColor": "#3C0A0E",
+   "colors": [
+    "#3C0A0E",
+    "#C83C46"
+   ],
+   "captureButtonColors": [
+    "#3C0A0E",
+    "#C83C46"
+   ],
+   "icon": {
+    "url": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/75bcfdf9c1b1c7a96650856a8906b1471378f99cbd9d8aec1ac5b596062daae0.png",
+    "iconUrl": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/75bcfdf9c1b1c7a96650856a8906b1471378f99cbd9d8aec1ac5b596062daae0.png",
+    "remoteImage": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/75bcfdf9c1b1c7a96650856a8906b1471378f99cbd9d8aec1ac5b596062daae0.png",
+    "sfSymbol": "photo.on.rectangle",
+    "symbol": "photo.on.rectangle",
+    "emoji": ""
+   },
+   "outputUrl": null,
+   "productUrl": null,
+   "textColor": "#FFFFFF",
+   "referenceImages": [],
+   "requires_gold": false,
+   "requiresGold": false,
+   "is_gold": false,
+   "isGold": false,
+   "unlocked": true,
+   "is_unlocked": true,
+   "isUnlocked": true,
+   "free": true,
+   "allowsTryFilter": true,
+   "allows_try_filter": true,
+   "tryButtonEnabled": true,
+   "try_button_enabled": true,
+   "ptbFrameId": "nws_c_goc_polaroiddo",
+   "captureCountHint": 2
+  },
+  {
    "uid": "nws_cam_disposable",
    "id": "nws_cam_disposable",
    "name": "Disposable",
@@ -22843,56 +22893,6 @@
    "try_button_enabled": true,
    "type": "normal",
    "filterType": "normal"
-  },
-  {
-   "uid": "nws_c_goc_polaroiddo",
-   "id": "nws_c_goc_polaroiddo",
-   "name": "Polaroid Nơ Đỏ",
-   "category": "Photobooth",
-   "prompt": "nws_c_goc_polaroiddo",
-   "style": "cutout",
-   "type": "normal",
-   "filterType": "cutout",
-   "overlay": true,
-   "imageUrl": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/75bcfdf9c1b1c7a96650856a8906b1471378f99cbd9d8aec1ac5b596062daae0.png",
-   "iconUrl": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/75bcfdf9c1b1c7a96650856a8906b1471378f99cbd9d8aec1ac5b596062daae0.png",
-   "overlayImageUrl": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/fc8effbc2bac248a7c0704fbf397eb09376ffc06a998b1c5a8c582b72319e168.png",
-   "overlayImageURL": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/fc8effbc2bac248a7c0704fbf397eb09376ffc06a998b1c5a8c582b72319e168.png",
-   "tintColor": "#3C0A0E",
-   "colors": [
-    "#3C0A0E",
-    "#C83C46"
-   ],
-   "captureButtonColors": [
-    "#3C0A0E",
-    "#C83C46"
-   ],
-   "icon": {
-    "url": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/75bcfdf9c1b1c7a96650856a8906b1471378f99cbd9d8aec1ac5b596062daae0.png",
-    "iconUrl": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/75bcfdf9c1b1c7a96650856a8906b1471378f99cbd9d8aec1ac5b596062daae0.png",
-    "remoteImage": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/75bcfdf9c1b1c7a96650856a8906b1471378f99cbd9d8aec1ac5b596062daae0.png",
-    "sfSymbol": "photo.on.rectangle",
-    "symbol": "photo.on.rectangle",
-    "emoji": ""
-   },
-   "outputUrl": null,
-   "productUrl": null,
-   "textColor": "#FFFFFF",
-   "referenceImages": [],
-   "requires_gold": false,
-   "requiresGold": false,
-   "is_gold": false,
-   "isGold": false,
-   "unlocked": true,
-   "is_unlocked": true,
-   "isUnlocked": true,
-   "free": true,
-   "allowsTryFilter": true,
-   "allows_try_filter": true,
-   "tryButtonEnabled": true,
-   "try_button_enabled": true,
-   "ptbFrameId": "nws_c_goc_polaroiddo",
-   "captureCountHint": 2
   }
  ],
  "groups": [
