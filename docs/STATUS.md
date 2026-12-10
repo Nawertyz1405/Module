@@ -262,3 +262,15 @@ Khoá mềm trên máy: script `nawstore-user.js` đọc username của chính t
 | sync 489 filter / 30 nhóm, Node 40/40, pytest 82 | PASS | |
 | Ghép thật trên Render cho 5 khung đổi | PASS 5/5 | POST /v1/images/compose 200; khung ngoài ô khớp repo (0.0); Nhà giáo xanh: ảnh phủ kín, so ở 760062 điểm khung trong suốt lệch 0.26/255 (bài so vùng giữa báo 57 vì chữ đè lên ảnh — đã xem ảnh trả về) |
 | Trên iPhone | NOT TESTED | |
+
+## r31 — Bói Toán 🔮 (5 hiệu ứng) và Giải Bài Tập 📚
+
+| Hạng mục | Kết quả | Bằng chứng |
+|---|---|---|
+| 5 hiệu ứng Bói Toán (Đỏ đen, Nên/Kỵ, Tình duyên, Vũ trụ, Gieo quẻ): xử lý trên server, không gọi AI, kết quả ngẫu nhiên, ghi rõ "Chỉ để vui thôi" | PASS 5/5 trên Render | tools/filter_status.json: processing "filter", ảnh trả về khác ảnh gốc, đã xem ảnh |
+| Giải Bài Tập: gửi ảnh cho Gemini (model chữ gemini-3.5-flash-lite → 3.5-flash → flash-latest), nhận JSON, vẽ thẻ đáp án; ghi "AI có thể sai, kiểm tra lại nhé" | PASS trên Render | Đề thật homework.png (Google cloud-samples-data): trả "x + 4√(3x) + 12" và "x - 3" — đúng |
+| Ảnh không có đề | PASS | Ảnh chân dung → "CHƯA THẤY ĐỀ / Chụp rõ đề bài rồi thử lại nhé", không bịa đáp án |
+| Lỗi ban đầu: gemini-2.5-* trả 404 "no longer available to new users" | Đã sửa | Đổi sang 3.5; lỗi giờ trả kèm lý do của Gemini (không chứa key) |
+| Đáp án LaTeX (\sqrt, \frac, ^2) đổi sang ký tự √ ² / | PASS | tests/python/test_fortune.py |
+| Độ chính xác với đề tiếng Việt / trắc nghiệm chụp bằng điện thoại | NOT TESTED | chưa có ảnh đề thật trên host được phép |
+| Trên iPhone | NOT TESTED | |

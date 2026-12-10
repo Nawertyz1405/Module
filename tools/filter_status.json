@@ -192,12 +192,11 @@
   "status": "PASS"
  },
  "nws_giai_bai": {
-  "code": "provider_rejected_request",
   "date": "2026-12-10",
   "engine": "ai",
-  "ms": 2781,
   "name": "Giải Bài Tập",
-  "status": "ERROR"
+  "note": "real exercise (cloud-samples-data homework.png): answers x + 4√(3x) + 12, x - 3 correct",
+  "status": "PASS"
  },
  "nws_pet_bunny": {
   "date": "2026-12-09",

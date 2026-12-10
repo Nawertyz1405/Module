@@ -12,14 +12,14 @@ const BASE = "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/
 const statusPath = root + "tools/filter_status.json";
 const status = existsSync(statusPath) ? JSON.parse(readFileSync(statusPath, "utf8")) : {};
 const libSrc = readFileSync(root + "tools/filter_library.py", "utf8");
-const libraryIds = [...libSrc.matchAll(/\("(nws_(?:cam|st|pet|sc|art|look)_[a-z0-9_]+)"/g)].map((m) => m[1]);
+const libraryIds = [...libSrc.matchAll(/\("(nws_(?:cam|st|pet|sc|art|look|boi|giai)_[a-z0-9_]+)"/g)].map((m) => m[1]);
 const customFrames = Object.keys(presets.presets).filter((k) => k.startsWith("cf_")).length;
 const quickStickers = Object.keys(presets.presets).filter((k) => k.startsWith("nws_sk_")).length;
 const collections = Object.keys(presets.presets).filter((k) => k.startsWith("nws_c_")).length;
 const passed = libraryIds.filter((id) => status[id] && status[id].status === "PASS");
 
 test("catalog = 284 base entries + only the live-PASS library effects", () => {
-  assert.equal(libraryIds.length, 94);
+  assert.equal(libraryIds.length, 100);
   assert.equal(catalog.filters.length, 284 + customFrames + quickStickers + collections + passed.length);
   const ids = catalog.filters.map((f) => f.id);
   for (const id of libraryIds) assert.equal(ids.includes(id), passed.includes(id), id);

@@ -25943,6 +25943,270 @@
    "try_button_enabled": true,
    "type": "normal",
    "filterType": "normal"
+  },
+  {
+   "uid": "nws_boi_dode",
+   "id": "nws_boi_dode",
+   "name": "Hôm Nay Đỏ Hay Đen?",
+   "prompt": "Fortune card: is today a red (lucky) or black (unlucky) day.",
+   "productUrl": null,
+   "colors": [
+    "#7A0E1E",
+    "#FAD678"
+   ],
+   "captureButtonColors": [
+    "#7A0E1E",
+    "#FAD678"
+   ],
+   "icon": {
+    "url": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/9d8d14df3c8d2f8c959b50d70c18f0b3f767dcb297d86b968dab0e9764ce29ca.png",
+    "iconUrl": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/9d8d14df3c8d2f8c959b50d70c18f0b3f767dcb297d86b968dab0e9764ce29ca.png",
+    "remoteImage": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/9d8d14df3c8d2f8c959b50d70c18f0b3f767dcb297d86b968dab0e9764ce29ca.png",
+    "sfSymbol": "dice",
+    "emoji": ""
+   },
+   "textColor": "#FFFFFF",
+   "style": "cutout",
+   "overlay": true,
+   "overlayImageUrl": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/9d8d14df3c8d2f8c959b50d70c18f0b3f767dcb297d86b968dab0e9764ce29ca.png",
+   "overlayImageURL": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/9d8d14df3c8d2f8c959b50d70c18f0b3f767dcb297d86b968dab0e9764ce29ca.png",
+   "imageUrl": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/9d8d14df3c8d2f8c959b50d70c18f0b3f767dcb297d86b968dab0e9764ce29ca.png",
+   "iconUrl": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/9d8d14df3c8d2f8c959b50d70c18f0b3f767dcb297d86b968dab0e9764ce29ca.png",
+   "referenceImages": [],
+   "requires_gold": false,
+   "requiresGold": false,
+   "is_gold": false,
+   "isGold": false,
+   "unlocked": true,
+   "is_unlocked": true,
+   "isUnlocked": true,
+   "free": true,
+   "allowsTryFilter": true,
+   "allows_try_filter": true,
+   "tryButtonEnabled": true,
+   "try_button_enabled": true,
+   "type": "normal",
+   "filterType": "normal"
+  },
+  {
+   "uid": "nws_boi_nenky",
+   "id": "nws_boi_nenky",
+   "name": "Nay Nên Hay Kỵ?",
+   "prompt": "Fortune card: one thing to do and one thing to avoid today.",
+   "productUrl": null,
+   "colors": [
+    "#5C0E1E",
+    "#FAD678"
+   ],
+   "captureButtonColors": [
+    "#5C0E1E",
+    "#FAD678"
+   ],
+   "icon": {
+    "url": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/4ac79b5a179e8874306c3826118fc3fcbd2949e2b8bc3b83673538757b6bd936.png",
+    "iconUrl": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/4ac79b5a179e8874306c3826118fc3fcbd2949e2b8bc3b83673538757b6bd936.png",
+    "remoteImage": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/4ac79b5a179e8874306c3826118fc3fcbd2949e2b8bc3b83673538757b6bd936.png",
+    "sfSymbol": "checklist",
+    "emoji": ""
+   },
+   "textColor": "#FFFFFF",
+   "style": "cutout",
+   "overlay": true,
+   "overlayImageUrl": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/4ac79b5a179e8874306c3826118fc3fcbd2949e2b8bc3b83673538757b6bd936.png",
+   "overlayImageURL": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/4ac79b5a179e8874306c3826118fc3fcbd2949e2b8bc3b83673538757b6bd936.png",
+   "imageUrl": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/4ac79b5a179e8874306c3826118fc3fcbd2949e2b8bc3b83673538757b6bd936.png",
+   "iconUrl": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/4ac79b5a179e8874306c3826118fc3fcbd2949e2b8bc3b83673538757b6bd936.png",
+   "referenceImages": [],
+   "requires_gold": false,
+   "requiresGold": false,
+   "is_gold": false,
+   "isGold": false,
+   "unlocked": true,
+   "is_unlocked": true,
+   "isUnlocked": true,
+   "free": true,
+   "allowsTryFilter": true,
+   "allows_try_filter": true,
+   "tryButtonEnabled": true,
+   "try_button_enabled": true,
+   "type": "normal",
+   "filterType": "normal"
+  },
+  {
+   "uid": "nws_boi_tinhduyen",
+   "id": "nws_boi_tinhduyen",
+   "name": "Đường Tình Duyên Hôm Nay",
+   "prompt": "Fortune card: today's love luck percentage.",
+   "productUrl": null,
+   "colors": [
+    "#9D174D",
+    "#FBCFE8"
+   ],
+   "captureButtonColors": [
+    "#9D174D",
+    "#FBCFE8"
+   ],
+   "icon": {
+    "url": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/6d722365faffa03fd2fc66502f33bd5621debde5a2dcc6e8b52f53c4a2c8889f.png",
+    "iconUrl": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/6d722365faffa03fd2fc66502f33bd5621debde5a2dcc6e8b52f53c4a2c8889f.png",
+    "remoteImage": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/6d722365faffa03fd2fc66502f33bd5621debde5a2dcc6e8b52f53c4a2c8889f.png",
+    "sfSymbol": "heart.circle",
+    "emoji": ""
+   },
+   "textColor": "#FFFFFF",
+   "style": "cutout",
+   "overlay": true,
+   "overlayImageUrl": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/6d722365faffa03fd2fc66502f33bd5621debde5a2dcc6e8b52f53c4a2c8889f.png",
+   "overlayImageURL": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/6d722365faffa03fd2fc66502f33bd5621debde5a2dcc6e8b52f53c4a2c8889f.png",
+   "imageUrl": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/6d722365faffa03fd2fc66502f33bd5621debde5a2dcc6e8b52f53c4a2c8889f.png",
+   "iconUrl": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/6d722365faffa03fd2fc66502f33bd5621debde5a2dcc6e8b52f53c4a2c8889f.png",
+   "referenceImages": [],
+   "requires_gold": false,
+   "requiresGold": false,
+   "is_gold": false,
+   "isGold": false,
+   "unlocked": true,
+   "is_unlocked": true,
+   "isUnlocked": true,
+   "free": true,
+   "allowsTryFilter": true,
+   "allows_try_filter": true,
+   "tryButtonEnabled": true,
+   "try_button_enabled": true,
+   "type": "normal",
+   "filterType": "normal"
+  },
+  {
+   "uid": "nws_boi_vutru",
+   "id": "nws_boi_vutru",
+   "name": "Hôm Nay Vũ Trụ Nói Gì?",
+   "prompt": "Fortune card: a message from the universe for today.",
+   "productUrl": null,
+   "colors": [
+    "#312E81",
+    "#C4B5FD"
+   ],
+   "captureButtonColors": [
+    "#312E81",
+    "#C4B5FD"
+   ],
+   "icon": {
+    "url": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/35bdee1ca0c99708cce035b3bea6f0b787acc35052096f9ebbf8fb887486961f.png",
+    "iconUrl": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/35bdee1ca0c99708cce035b3bea6f0b787acc35052096f9ebbf8fb887486961f.png",
+    "remoteImage": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/35bdee1ca0c99708cce035b3bea6f0b787acc35052096f9ebbf8fb887486961f.png",
+    "sfSymbol": "sparkles",
+    "emoji": ""
+   },
+   "textColor": "#FFFFFF",
+   "style": "cutout",
+   "overlay": true,
+   "overlayImageUrl": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/35bdee1ca0c99708cce035b3bea6f0b787acc35052096f9ebbf8fb887486961f.png",
+   "overlayImageURL": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/35bdee1ca0c99708cce035b3bea6f0b787acc35052096f9ebbf8fb887486961f.png",
+   "imageUrl": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/35bdee1ca0c99708cce035b3bea6f0b787acc35052096f9ebbf8fb887486961f.png",
+   "iconUrl": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/35bdee1ca0c99708cce035b3bea6f0b787acc35052096f9ebbf8fb887486961f.png",
+   "referenceImages": [],
+   "requires_gold": false,
+   "requiresGold": false,
+   "is_gold": false,
+   "isGold": false,
+   "unlocked": true,
+   "is_unlocked": true,
+   "isUnlocked": true,
+   "free": true,
+   "allowsTryFilter": true,
+   "allows_try_filter": true,
+   "tryButtonEnabled": true,
+   "try_button_enabled": true,
+   "type": "normal",
+   "filterType": "normal"
+  },
+  {
+   "uid": "nws_boi_que",
+   "id": "nws_boi_que",
+   "name": "Xem Quẻ Hôm Nay",
+   "prompt": "Fortune card: today's fortune stick reading, lucky number and colour.",
+   "productUrl": null,
+   "colors": [
+    "#78350F",
+    "#FDE68A"
+   ],
+   "captureButtonColors": [
+    "#78350F",
+    "#FDE68A"
+   ],
+   "icon": {
+    "url": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/7785dc92d57d80b909e11e85cd670d8864789447d0fca941bf0d0ba71d9795ce.png",
+    "iconUrl": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/7785dc92d57d80b909e11e85cd670d8864789447d0fca941bf0d0ba71d9795ce.png",
+    "remoteImage": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/7785dc92d57d80b909e11e85cd670d8864789447d0fca941bf0d0ba71d9795ce.png",
+    "sfSymbol": "seal",
+    "emoji": ""
+   },
+   "textColor": "#FFFFFF",
+   "style": "cutout",
+   "overlay": true,
+   "overlayImageUrl": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/7785dc92d57d80b909e11e85cd670d8864789447d0fca941bf0d0ba71d9795ce.png",
+   "overlayImageURL": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/7785dc92d57d80b909e11e85cd670d8864789447d0fca941bf0d0ba71d9795ce.png",
+   "imageUrl": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/7785dc92d57d80b909e11e85cd670d8864789447d0fca941bf0d0ba71d9795ce.png",
+   "iconUrl": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/7785dc92d57d80b909e11e85cd670d8864789447d0fca941bf0d0ba71d9795ce.png",
+   "referenceImages": [],
+   "requires_gold": false,
+   "requiresGold": false,
+   "is_gold": false,
+   "isGold": false,
+   "unlocked": true,
+   "is_unlocked": true,
+   "isUnlocked": true,
+   "free": true,
+   "allowsTryFilter": true,
+   "allows_try_filter": true,
+   "tryButtonEnabled": true,
+   "try_button_enabled": true,
+   "type": "normal",
+   "filterType": "normal"
+  },
+  {
+   "uid": "nws_giai_bai",
+   "id": "nws_giai_bai",
+   "name": "Giải Bài Tập",
+   "prompt": "Homework helper: read the exercise in the photo and show the answers.",
+   "productUrl": null,
+   "colors": [
+    "#166534",
+    "#DCFCE7"
+   ],
+   "captureButtonColors": [
+    "#166534",
+    "#DCFCE7"
+   ],
+   "icon": {
+    "url": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/cc0478474092ce4d946e93b670f17e15e037c79451ac88a358d3e8b5f8046e59.png",
+    "iconUrl": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/cc0478474092ce4d946e93b670f17e15e037c79451ac88a358d3e8b5f8046e59.png",
+    "remoteImage": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/cc0478474092ce4d946e93b670f17e15e037c79451ac88a358d3e8b5f8046e59.png",
+    "sfSymbol": "checkmark.seal",
+    "emoji": ""
+   },
+   "textColor": "#FFFFFF",
+   "style": "cutout",
+   "overlay": true,
+   "overlayImageUrl": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/cc0478474092ce4d946e93b670f17e15e037c79451ac88a358d3e8b5f8046e59.png",
+   "overlayImageURL": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/cc0478474092ce4d946e93b670f17e15e037c79451ac88a358d3e8b5f8046e59.png",
+   "imageUrl": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/cc0478474092ce4d946e93b670f17e15e037c79451ac88a358d3e8b5f8046e59.png",
+   "iconUrl": "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/cc0478474092ce4d946e93b670f17e15e037c79451ac88a358d3e8b5f8046e59.png",
+   "referenceImages": [],
+   "requires_gold": false,
+   "requiresGold": false,
+   "is_gold": false,
+   "isGold": false,
+   "unlocked": true,
+   "is_unlocked": true,
+   "isUnlocked": true,
+   "free": true,
+   "allowsTryFilter": true,
+   "allows_try_filter": true,
+   "tryButtonEnabled": true,
+   "try_button_enabled": true,
+   "type": "normal",
+   "filterType": "normal"
   }
  ],
  "groups": [
@@ -26743,6 +27007,56 @@
     "stk_fireworks",
     "stk_fire_flame",
     "nws_art_flowers"
+   ],
+   "requires_gold": false,
+   "requiresGold": false,
+   "is_gold": false,
+   "isGold": false,
+   "unlocked": true,
+   "is_unlocked": true,
+   "isUnlocked": true,
+   "free": true
+  },
+  {
+   "id": "group_boi_toan",
+   "title": {
+    "en": "Bói Toán 🔮",
+    "vi": "Bói Toán 🔮"
+   },
+   "filterIds": [
+    "nws_boi_dode",
+    "nws_boi_nenky",
+    "nws_boi_tinhduyen",
+    "nws_boi_vutru",
+    "nws_boi_que"
+   ],
+   "filter_ids": [
+    "nws_boi_dode",
+    "nws_boi_nenky",
+    "nws_boi_tinhduyen",
+    "nws_boi_vutru",
+    "nws_boi_que"
+   ],
+   "requires_gold": false,
+   "requiresGold": false,
+   "is_gold": false,
+   "isGold": false,
+   "unlocked": true,
+   "is_unlocked": true,
+   "isUnlocked": true,
+   "free": true
+  },
+  {
+   "id": "group_giai_bai",
+   "title": {
+    "en": "Giải Bài Tập 📚",
+    "vi": "Giải Bài Tập 📚"
+   },
+   "filterIds": [
+    "nws_giai_bai"
+   ],
+   "filter_ids": [
+    "nws_giai_bai"
    ],
    "requires_gold": false,
    "requiresGold": false,
@@ -27875,6 +28189,12 @@
   "stk_fireworks",
   "stk_fire_flame",
   "nws_art_flowers",
+  "nws_boi_dode",
+  "nws_boi_nenky",
+  "nws_boi_tinhduyen",
+  "nws_boi_vutru",
+  "nws_boi_que",
+  "nws_giai_bai",
   "nws_film_vintage",
   "nws_bw_noir",
   "nws_cam_disposable",
