@@ -8,6 +8,8 @@ At build time:
   * overlapping slot rectangles (tilted polaroids) are split along the cheapest line,
     and any window pixels left outside every slot are filled in, so no slot is hidden,
   * the owner's mark is added.
+The author's own signature has been replaced with LOCKETGOLDBYNAW in the source
+files themselves (vintage_01, vintage_03, tet_04, christmas_4), as agreed with the author.
 Frames with licensed characters, brands or real people are not imported.
 """
 import os
@@ -103,12 +105,14 @@ def _separate(boxes, comps):
     raise ValueError("slots still overlap")
 
 
-def load(folder, name, split=None, min_frac=0.015):
+def load(folder, name, split=None, min_frac=0.015, signed=False, badge=True):
     def build():
         im = Image.open(os.path.join(SRC, folder, name)).convert("RGBA")
         if im.size != (SIZE, SIZE):
             im = im.resize((SIZE, SIZE), Image.LANCZOS)
-        rgba = _remove_badge(np.asarray(im).copy())
+        rgba = np.asarray(im).copy()
+        if badge:
+            rgba = _remove_badge(rgba)
         hole = (rgba[..., 3] < 128).astype(np.uint8)
         core = cv2.morphologyEx(hole, cv2.MORPH_OPEN, np.ones((9, 9), np.uint8))
         n, lab, st, _ = cv2.connectedComponentsWithStats(core, 8)
@@ -132,7 +136,8 @@ def load(folder, name, split=None, min_frac=0.015):
             rgba = np.dstack([rgb, np.where(stray > 0, 255, rgba[..., 3]).astype(np.uint8)])
         img = Image.fromarray(rgba.astype(np.uint8), "RGBA")
         strip = np.asarray(img.convert("L").crop((380, 975, 620, 1000)), np.float32).mean()
-        sign(img, (SIZE / 2, SIZE - 12), (40, 20, 20, 190) if strip > 150 else (255, 245, 240, 200), 11)
+        if not signed:  # frames whose artwork already carries LOCKETGOLDBYNAW at the bottom
+            sign(img, (SIZE / 2, SIZE - 12), (40, 20, 20, 190) if strip > 150 else (255, 245, 240, 200), 11)
         slots = sorted([[b[0], b[1], b[2] - b[0], b[3] - b[1]] for b in boxes], key=lambda s: (s[1] // 60, s[0]))
         return ("frame" if len(slots) == 1 else "photobooth"), (SIZE, SIZE), slots, img
     return build
@@ -147,7 +152,7 @@ NOEL = {
     "merry": F("christmas", "christmas_frame_1_polaroid_red.png"),
     "grid2": F("christmas", "christmas_frame_2_stripe_red.png"),
     "stripes": F("christmas", "christmas_frame_3_stripe_single.png"),
-    "argyle": F("christmas", "christmas_frame_4_green_tree.png"),
+    "argyle": F("christmas", "christmas_frame_4_green_tree.png", signed=True),
     "grid3": F("christmas", "christmas_frame_5_reindeer_green.png"),
     "velvet": F("christmas", "christmas_frame_6_4slots_red.png"),
     "pine": F("christmas", "christmas_frame_7_pine_single.png"),
@@ -169,6 +174,7 @@ LE = {
     "bday4": F("extra", "frame_01_happy_birthday.png"),
     "nhagiao": F("extra", "frame_02_nha_giao_20_11.png"),
     "mensred": F("extra", "frame_03_mens_day_19_11.png"),
+    "thayco": F("extra", "frame_04_nha_giao_20_11_blue.png", badge=False),
     "mensgreen": F("extra", "frame_05_mens_day_teal.png"),
     "vanhoa": F("extra", "frame_06_van_hoa_vn_24_11.png"),
     "kyquansan": F("extra", "frame_07_ky_quan_san_3046m.png"),
@@ -203,7 +209,7 @@ VIN_GROUP = ("group_vintage", "Vintage 📼")
 VIN = [
     ("lips", "Locket Gold Lips", ["#7A0E18", "#F2D6C8"], F("vintage", "vintage_01_locket_gold_lips_4slots.png")),
     ("happy", "Polaroid Happy", ["#F4F4F2", "#222222"], F("vintage", "vintage_02_polaroid_happy_4slots.png")),
-    ("memory", "Memory", ["#1E3A2A", "#F0EEE6"], F("vintage", "vintage_03_memory_green_3slots.png")),
+    ("memory", "Memory", ["#1E3A2A", "#F0EEE6"], F("vintage", "vintage_03_memory_green_3slots.png", signed=True)),
     ("saigon", "Saigon Memory Wall", ["#C8A878", "#2A4A6A"], F("vintage", "vintage_04_saigon_memory_3slots.png")),
     ("plaid", "Blue Plaid", ["#14234A", "#B01A22"], F("vintage", "vintage_05_blue_plaid_3slots.png")),
     ("stars", "Red Stars", ["#5A0A12", "#F2E2B8"], F("vintage", "vintage_06_red_stars_3slots.png")),

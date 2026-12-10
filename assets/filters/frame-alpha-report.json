@@ -2261,14 +2261,14 @@
       "slots": [
         {
           "slot": [
-            30,
-            30,
-            940,
-            640
+            0,
+            0,
+            1000,
+            1000
           ],
           "status": "already_transparent",
-          "alpha_before": 0.9446,
-          "alpha_after": 0.9446
+          "alpha_before": 0.7616,
+          "alpha_after": 0.7616
         }
       ]
     },

@@ -250,5 +250,15 @@ Khoá mềm trên máy: script `nawstore-user.js` đọc username của chính t
 | Xoá huy hiệu trái tim của app, tự dò ô, tách ô chồng nhau (polaroid nghiêng), lấp lỗ trong suốt thừa | PASS (kiểm tra từng khung bằng ảnh) | |
 | Không nhập: Hello Kitty, Kuromi, Snoopy, Spider-Man, Mario (aesthetic_03), logo Locket (3 khung), Free Fire, ảnh người thật (5 meme), ảnh chụp màn hình app (frame_04) — giữ bản vẽ lại | — | |
 | sync 489 filter / 30 nhóm, Node 40/40, pytest 82 | PASS | |
+| Ghép thật trên Render | PASS 50/50 | POST /v1/images/compose 200, ô ảnh khớp ảnh nguồn theo thứ tự, phần khung ngoài ô khớp file trong repo (sai khác < 12/255) |
+| Trên iPhone | NOT TESTED | |
+
+## r30 — xoá chữ ký tác giả trong ảnh gốc, thêm khung Nhà giáo xanh
+
+| Hạng mục | Kết quả | Bằng chứng |
+|---|---|---|
+| Xoá "anhtu4n" trong chính file ảnh (vintage_01 ×2, vintage_03, tet_04, christmas_4), vẽ lại nền và ghi LOCKETGOLDBYNAW / "by naw" | PASS (kiểm tra bằng ảnh cắt cận) | tools/frames_src/ |
+| Nhà giáo Việt Nam xanh (ảnh phủ kín, chữ đè lên ảnh) thay bản vẽ lại nws_c_le_thayco | PASS (test ghép cục bộ) | tools/frames_src/extra/frame_04_nha_giao_20_11_blue.png |
+| sync 489 filter / 30 nhóm, Node 40/40, pytest 82 | PASS | |
 | Ghép thật trên Render | (chờ deploy) | |
 | Trên iPhone | NOT TESTED | |
