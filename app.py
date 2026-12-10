@@ -14,6 +14,8 @@ expire. Source photos are never written to disk.
 """
 from __future__ import annotations
 
+import asyncio
+import hashlib
 import hmac
 import json
 import logging
@@ -22,6 +24,7 @@ import re
 import threading
 import time
 from collections import deque
+from contextlib import asynccontextmanager, suppress
 from io import BytesIO
 from pathlib import Path
 
@@ -67,6 +70,7 @@ ALLOWED_HOSTS = tuple(h.strip().lower() for h in os.getenv(
 DATA_DIR = os.getenv("DATA_DIR", "/tmp/nawstore-generated")
 IMAGE_TTL = _int_env("IMAGE_TTL_SECONDS", 900, 60, 86400)
 RATE_LIMIT = _int_env("RATE_LIMIT_PER_MINUTE", 6, 1, 120)
+LOCAL_RATE_LIMIT = _int_env("LOCAL_RATE_LIMIT_PER_MINUTE", 30, 1, 1000)
 MAX_CONCURRENT = _int_env("MAX_CONCURRENT", 2, 1, 8)
 MAX_BODY_BYTES = 32 * 1024
 MAX_IMAGE_BYTES = 10 * MIB
@@ -76,13 +80,38 @@ PROVIDER_TIMEOUT = _int_env("PROVIDER_TIMEOUT_MS", 30000, 1000, 110000) / 1000
 EDIT_DEADLINE = _int_env("EDIT_DEADLINE_MS", 40000, 5000, 110000) / 1000
 DOWNLOAD_TIMEOUT = _int_env("DOWNLOAD_TIMEOUT_MS", 8000, 1000, 15000) / 1000
 
-store = FileImageStore(DATA_DIR, IMAGE_TTL)
+if os.getenv("IMAGE_STORE", "file") == "r2":
+    from backend.r2_storage import R2ImageStore
+    store = R2ImageStore.from_env(IMAGE_TTL)
+else:
+    store = FileImageStore(DATA_DIR, IMAGE_TTL)
 _state_lock = threading.Lock()
 _times: deque[float] = deque()
+_local_times: deque[float] = deque()
 _in_flight = 0
+_ai_in_flight = 0
 _last_cleanup = 0.0
+_compose_waiters = deque()
+COMPOSE_QUEUE_SIZE = _int_env("COMPOSE_QUEUE_SIZE", 100, 1, 200)
+COMPOSE_QUEUE_SECONDS = _int_env("COMPOSE_QUEUE_SECONDS", 8, 1, 15)
 
-app = FastAPI(title="NawStore Locket Backend", docs_url=None, redoc_url=None)
+@asynccontextmanager
+async def lifespan(application):
+    async def clean_expired():
+        while True:
+            await run_in_threadpool(_maybe_cleanup)
+            await asyncio.sleep(60)
+
+    task = asyncio.create_task(clean_expired())
+    try:
+        yield
+    finally:
+        task.cancel()
+        with suppress(asyncio.CancelledError):
+            await task
+
+
+app = FastAPI(title="NawStore Locket Backend", docs_url=None, redoc_url=None, lifespan=lifespan)
 
 
 class ApiError(Exception):
@@ -138,24 +167,54 @@ def _check_auth(request: Request):
         raise ApiError(401, "unauthorized", "A valid access token is required.")
 
 
-def _rate_gate():
-    global _in_flight
+def _rate_gate(*, local=False):
+    global _in_flight, _ai_in_flight
     with _state_lock:
-        if _in_flight >= MAX_CONCURRENT:
+        # Preserve a shared hard resource ceiling; when there are at least two
+        # slots, AI cannot occupy every slot and starve local image composition.
+        if _in_flight >= MAX_CONCURRENT or (not local and _ai_in_flight >= max(1, MAX_CONCURRENT - 1)):
             raise ApiError(429, "backend_busy", "Another image is being processed. Try again shortly.")
-        now = time.time()
-        while _times and now - _times[0] >= 60:
-            _times.popleft()
-        if len(_times) >= RATE_LIMIT:
+        times = _local_times if local else _times
+        limit = LOCAL_RATE_LIMIT if local else RATE_LIMIT
+        now = time.monotonic()
+        while times and now - times[0] >= 60:
+            times.popleft()
+        if len(times) >= limit:
             raise ApiError(429, "backend_rate_limited", "The per-minute request limit was reached.")
-        _times.append(now)
+        times.append(now)
         _in_flight += 1
+        if not local:
+            _ai_in_flight += 1
 
 
-def _release():
-    global _in_flight
+async def _admit_compose():
+    # One FIFO per server process. Keep waiting requests off the worker threads.
+    if len(_compose_waiters) >= COMPOSE_QUEUE_SIZE:
+        raise ApiError(429, "queue_full", "The composition queue is full.")
+    ticket = object()
+    _compose_waiters.append(ticket)
+    deadline = time.monotonic() + COMPOSE_QUEUE_SECONDS
+    try:
+        while time.monotonic() < deadline:
+            if _compose_waiters[0] is ticket:
+                try:
+                    _rate_gate(local=True)
+                    return
+                except ApiError as exc:
+                    if exc.code != "backend_busy":
+                        raise
+            await asyncio.sleep(0.025)
+        raise ApiError(429, "queue_timeout", "The composition wait budget expired.")
+    finally:
+        _compose_waiters.remove(ticket)
+
+
+def _release(*, local=False):
+    global _in_flight, _ai_in_flight
     with _state_lock:
         _in_flight = max(0, _in_flight - 1)
+        if not local:
+            _ai_in_flight = max(0, _ai_in_flight - 1)
 
 
 def _maybe_cleanup():
@@ -185,13 +244,15 @@ def _normalize_png(raw: bytes) -> bytes:
     return data
 
 
-async def _read_json(request: Request) -> dict:
+async def _read_json(request: Request, limit=MAX_BODY_BYTES) -> dict:
     ctype = request.headers.get("content-type", "")
     if not re.match(r"application/json(?:\s*;|$)", ctype, re.I):
         raise ApiError(415, "invalid_content_type", "Use application/json.")
-    raw = await request.body()
-    if len(raw) > MAX_BODY_BYTES:
-        raise ApiError(413, "request_too_large", "The request is too large.")
+    raw = bytearray()
+    async for chunk in request.stream():
+        if len(raw) + len(chunk) > limit:
+            raise ApiError(413, "request_too_large", "The request is too large.")
+        raw.extend(chunk)
     try:
         body = json.loads(raw)
     except Exception:
@@ -229,15 +290,22 @@ async def home():
         "<p>No photos or personal data are stored beyond short-lived generated results.</p>")
 
 
-@app.get("/images/{name}")
-async def get_image(name: str):
-    _maybe_cleanup()
-    result = store.read(name)
+@app.api_route("/images/{name}", methods=["GET", "HEAD"])
+async def get_image(name: str, request: Request):
+    trace = hashlib.sha256(name.encode()).hexdigest()[:16]
+    await run_in_threadpool(_maybe_cleanup)
+    try:
+        result = await run_in_threadpool(store.read, name)
+    except Exception:
+        return _err(503, "storage_unavailable", "Result storage is temporarily unavailable.")
     if result is None:
+        log.info("result_missing trace=%s", trace)
         return _err(404, "image_not_found", "The image does not exist or has expired.")
     data, mime = result
-    return Response(data, media_type=mime, headers={
-        "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"})
+    log.info("result_read trace=%s method=%s bytes=%d", trace, request.method, len(data))
+    headers = {"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff",
+               "Content-Length": str(len(data))}
+    return Response(b"" if request.method == "HEAD" else data, media_type=mime, headers=headers)
 
 
 @app.get("/v1/diagnostics/models")
@@ -283,16 +351,18 @@ async def images_edit(request: Request):
             raise ApiError(503, "not_configured", "Giải Bài Tập needs the Gemini key on the backend.")
         if not local and not homework and not generative_available():
             raise ApiError(503, "not_configured", "No generative provider is configured for this effect.")
-        _rate_gate()
+        _rate_gate(local=local)
         try:
             text = prompt.strip()
             if not local and not homework and looks.is_custom(text, effect_id):
                 text = looks.wrap(text)  # user-typed "Tạo diện mạo" (AI02)
             out, processing = await run_in_threadpool(_do_edit, image_url, text,
                                                       effect_id if local or homework else None)
+            filename = await run_in_threadpool(store.save, out, "image/png")
         finally:
-            _release()
-        filename = store.save(out, "image/png")
+            _release(local=local)
+        trace = hashlib.sha256(filename.encode()).hexdigest()[:16]
+        log.info("edit_ready trace=%s bytes=%d", trace, len(out))
         return JSONResponse({"outputUrl": f"{_origin(request)}/images/{filename}",
                              "expiresInSeconds": IMAGE_TTL,
                              "processing": processing,
@@ -411,6 +481,7 @@ def _edit_bytes(data: bytes, mime: str, prompt: str, local_effect: str | None,
 
 @app.post("/v1/images/compose")
 async def images_compose(request: Request):
+    arrival = time.monotonic()
     try:
         _check_auth(request)
         body = await _read_json(request)
@@ -427,12 +498,17 @@ async def images_compose(request: Request):
             validate_composition_request(preset_id, len(source_urls))
         except CompositionError as e:
             raise ApiError(e.status, e.code if e.code in _COMPOSE_CODES else "invalid_composition", e.message)
-        _rate_gate()
+        await _admit_compose()
+        started = time.monotonic()
         try:
             out, meta = await run_in_threadpool(_do_compose, source_urls, preset_id)
+            filename = await run_in_threadpool(store.save, out, "image/png")
         finally:
-            _release()
-        filename = store.save(out, "image/png")
+            _release(local=True)
+        trace = hashlib.sha256(filename.encode()).hexdigest()[:16]
+        log.info("compose_ready trace=%s slots=%d wait_ms=%d work_ms=%d bytes=%d",
+                 trace, len(source_urls), (started - arrival) * 1000,
+                 (time.monotonic() - started) * 1000, len(out))
         return JSONResponse({"outputUrl": f"{_origin(request)}/images/{filename}",
                              "expiresInSeconds": IMAGE_TTL,
                              "sourceImageCount": meta["sourceImageCount"],
@@ -444,20 +520,25 @@ async def images_compose(request: Request):
         return _err(500, "internal_error", "The composition request failed.")
 
 
-_COMPOSE_CODES = {"unknown_preset", "invalid_source_count", "composition_unavailable", "invalid_image"}
+_COMPOSE_CODES = {"unknown_preset", "invalid_source_count", "composition_unavailable", "composition_too_large", "invalid_image"}
 
 
 def _do_compose(source_urls, preset_id):
     images = []
+    # Only reuse identical URLs within this one authenticated request.
+    # No shared cache of user photos or signed URLs.
+    downloaded = {}
     for u in source_urls:
-        try:
-            url = net.validate_input_url(u, ALLOWED_HOSTS, timeout=min(3, DOWNLOAD_TIMEOUT))
-            data, mime = net.download_image(url, max_bytes=MAX_IMAGE_BYTES, timeout=DOWNLOAD_TIMEOUT)
-        except net.DownloadError as e:
-            raise _url_error(u, e)
-        if image_type(data) != mime:
-            raise ApiError(415, "invalid_image", "A source image is not a supported format.")
-        images.append((data, mime))
+        if u not in downloaded:
+            try:
+                url = net.validate_input_url(u, ALLOWED_HOSTS, timeout=min(3, DOWNLOAD_TIMEOUT))
+                data, mime = net.download_image(url, max_bytes=MAX_IMAGE_BYTES, timeout=DOWNLOAD_TIMEOUT)
+            except net.DownloadError as e:
+                raise _url_error(u, e)
+            if image_type(data) != mime:
+                raise ApiError(415, "invalid_image", "A source image is not a supported format.")
+            downloaded[u] = (data, mime)
+        images.append(downloaded[u])
     return _compose_bytes(images, preset_id)
 
 
@@ -470,7 +551,7 @@ def _compose_bytes(images, preset_id):
         raise ApiError(e.status, code, e.message)
     if mime != "image/png":
         raise ApiError(502, "invalid_generated_image", "Composer returned an unexpected format.")
-    return _normalize_png(generated), meta
+    return generated, meta  # The composer already emits a bounded, metadata-free PNG.
 
 
 # ----------------------------------------------------------------- NawStore Studio
@@ -505,22 +586,8 @@ def _studio_auth(request: Request):
         raise ApiError(401, "unauthorized", "Wrong Studio password.")
 
 
-async def _studio_json(request: Request) -> dict:
-    if not re.match(r"application/json(?:\s*;|$)", request.headers.get("content-type", ""), re.I):
-        raise ApiError(415, "invalid_content_type", "Use application/json.")
-    raw = await request.body()
-    if len(raw) > STUDIO_MAX_BODY:
-        raise ApiError(413, "request_too_large", "The request is too large.")
-    try:
-        body = json.loads(raw)
-    except Exception:
-        raise ApiError(400, "invalid_json", "The request body must be valid JSON.")
-    if not isinstance(body, dict):
-        raise ApiError(400, "invalid_input", "A JSON object is required.")
-    return body
-
-
 def _studio_err(e):
+    log.info("studio_error status=%s code=%s", e.status, e.code)
     return JSONResponse({"error": {"code": e.code, "message": e.message}}, status_code=e.status, headers=STUDIO_HEADERS)
 
 
@@ -538,7 +605,7 @@ async def studio_get(what: str, request: Request):
         elif what == "presets":
             data = studio.presets_list()
         elif what == "filters":
-            data = studio.filters_list(set(filters.LOCAL_FILTERS))
+            data = studio.filters_list(set(filters.LOCAL_FILTERS).union(fortune.FORTUNE_EFFECTS))
         else:
             raise ApiError(404, "not_found", "Unknown Studio resource.")
         return JSONResponse(data, headers=STUDIO_HEADERS)
@@ -578,7 +645,9 @@ def _studio_test(body: dict) -> bytes:
     effect = body.get("effectId")
     if effect is not None and (not isinstance(effect, str) or not EFFECT_ID_RE.fullmatch(effect)):
         raise ApiError(400, "invalid_input", "effectId must be a lowercase identifier.")
-    if effect in filters.LOCAL_FILTERS:
+    if effect == fortune.HOMEWORK_ID and not API_KEY:
+        raise ApiError(503, "not_configured", "Giải Bài Tập needs the Gemini key on the backend.")
+    if effect == fortune.HOMEWORK_ID or effect in filters.LOCAL_FILTERS or effect in fortune.FORTUNE_EFFECTS:
         return _edit_bytes(images[0][0], images[0][1], "", effect)[0]
     prompt = body.get("prompt") if isinstance(body.get("prompt"), str) and body["prompt"].strip() else None
     prompt = prompt or (effect and _catalog_prompt(effect))
@@ -595,12 +664,16 @@ def _studio_test(body: dict) -> bytes:
 async def studio_test(request: Request):
     try:
         _studio_auth(request)
-        body = await _studio_json(request)
-        _rate_gate()
+        body = await _read_json(request, STUDIO_MAX_BODY)
+        effect = body.get("effectId")
+        if effect is not None and (not isinstance(effect, str) or not EFFECT_ID_RE.fullmatch(effect)):
+            raise ApiError(400, "invalid_input", "Invalid effect ID.")
+        local = body.get("mode") == "compose" or effect in filters.LOCAL_FILTERS or effect in fortune.FORTUNE_EFFECTS
+        _rate_gate(local=local)
         try:
             out = await run_in_threadpool(_studio_test, body)
         finally:
-            _release()
+            _release(local=local)
         return Response(out, media_type="image/png", headers=STUDIO_HEADERS)  # never stored
     except ApiError as e:
         return _studio_err(e)
@@ -608,11 +681,34 @@ async def studio_test(request: Request):
         return _studio_err(ApiError(500, "internal_error", "The Studio test failed."))
 
 
+@app.post("/studio/api/delivery-test")
+async def studio_delivery_test(request: Request):
+    """Synthetic image only: check the real result store without user photos or AI."""
+    try:
+        _studio_auth(request)
+        _rate_gate(local=True)
+        try:
+            buf = BytesIO()
+            Image.new("RGB", (320, 320), (30, 160, 210)).save(buf, format="PNG")
+            data = buf.getvalue()
+            filename = await run_in_threadpool(store.save, data, "image/png")
+        finally:
+            _release(local=True)
+        log.info("studio_delivery_ready trace=%s bytes=%d",
+                 hashlib.sha256(filename.encode()).hexdigest()[:16], len(data))
+        return JSONResponse({"path": "/images/" + filename, "bytes": len(data),
+                             "width": 320, "height": 320}, headers=STUDIO_HEADERS)
+    except ApiError as e:
+        return _studio_err(e)
+    except Exception:
+        return _studio_err(ApiError(503, "storage_unavailable", "Synthetic image storage failed."))
+
+
 @app.post("/studio/api/draft")
 async def studio_draft(request: Request):
     try:
         _studio_auth(request)
-        body = await _studio_json(request)
+        body = await _read_json(request, STUDIO_MAX_BODY)
         existing = {p["id"] for p in studio.presets_list()}
         try:
             report = await run_in_threadpool(studio.validate_draft, body, existing)

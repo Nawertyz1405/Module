@@ -67,9 +67,13 @@ class ValidatedUrl:
 def validate_input_url(value: str, allowed_hosts, timeout: float = 3) -> ValidatedUrl:
     if not isinstance(value, str) or not value or len(value) > 4096 or "#" in value:
         raise DownloadError("unsafe_image_url", "Invalid image URL")
-    parts = urlsplit(value)
-    host = (parts.hostname or "").lower()
-    if parts.scheme != "https" or not host or "@" in parts.netloc or parts.port not in (None, 443):
+    try:
+        parts = urlsplit(value)
+        host = (parts.hostname or "").lower()
+        port = parts.port
+    except ValueError:
+        raise DownloadError("unsafe_image_url", "Invalid image URL")
+    if parts.scheme != "https" or not host or "@" in parts.netloc or port not in (None, 443):
         raise DownloadError("unsafe_image_url", "The image URL must use an approved HTTPS host.")
     if not host_allowed(host, allowed_hosts):
         raise DownloadError("unsafe_image_url", "The image URL must use an approved HTTPS image host.")
