@@ -1,7 +1,7 @@
 {
-  "total": 385,
+  "total": 400,
   "counts": {
-    "already_transparent": 384,
+    "already_transparent": 399,
     "repaired": 0,
     "review": 1,
     "error": 0
@@ -1280,6 +1280,771 @@
           "status": "already_transparent",
           "alpha_before": 0.7024,
           "alpha_after": 0.7024
+        }
+      ]
+    },
+    {
+      "id": "cf_than_tuong_blackpink",
+      "asset": "assets/filters/5579559506c0359a0251c8578733c0cad4b57d3b66cb234a1927b6fe48ff48ae.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            198,
+            249,
+            284,
+            292
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9696,
+          "alpha_after": 0.9696
+        },
+        {
+          "slot": [
+            542,
+            249,
+            284,
+            292
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9704,
+          "alpha_after": 0.9704
+        },
+        {
+          "slot": [
+            198,
+            603,
+            284,
+            301
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9738,
+          "alpha_after": 0.9738
+        },
+        {
+          "slot": [
+            542,
+            603,
+            284,
+            301
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9739,
+          "alpha_after": 0.9739
+        }
+      ]
+    },
+    {
+      "id": "cf_than_tuong_bts",
+      "asset": "assets/filters/864b9cf163b0c996b97c0a4f02b38fc276afc6398aa42a86a758e53a09f5121c.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            205,
+            256,
+            306,
+            317
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9594,
+          "alpha_after": 0.9594
+        },
+        {
+          "slot": [
+            568,
+            256,
+            307,
+            317
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9566,
+          "alpha_after": 0.9566
+        },
+        {
+          "slot": [
+            205,
+            621,
+            307,
+            336
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9086,
+          "alpha_after": 0.9086
+        },
+        {
+          "slot": [
+            568,
+            621,
+            307,
+            336
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9523,
+          "alpha_after": 0.9523
+        }
+      ]
+    },
+    {
+      "id": "cf_than_tuong_hieuthuhai",
+      "asset": "assets/filters/30ed9c054f694e78e9917ce62ccf9fa0d98b6c4a4114ad3a04af25701b996662.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            200,
+            260,
+            314,
+            321
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9079,
+          "alpha_after": 0.9079
+        },
+        {
+          "slot": [
+            565,
+            260,
+            316,
+            321
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9063,
+          "alpha_after": 0.9063
+        },
+        {
+          "slot": [
+            204,
+            614,
+            315,
+            340
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9357,
+          "alpha_after": 0.9357
+        },
+        {
+          "slot": [
+            565,
+            613,
+            312,
+            341
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9498,
+          "alpha_after": 0.9498
+        }
+      ]
+    },
+    {
+      "id": "cf_than_tuong_j97",
+      "asset": "assets/filters/3710e3a04334c8ec664bb595dd47aad9fc7b4306ccb48627bf87e0b7e35bed7b.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            191,
+            241,
+            300,
+            307
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9217,
+          "alpha_after": 0.9217
+        },
+        {
+          "slot": [
+            534,
+            241,
+            299,
+            307
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9632,
+          "alpha_after": 0.9632
+        },
+        {
+          "slot": [
+            191,
+            574,
+            300,
+            339
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9909,
+          "alpha_after": 0.9909
+        },
+        {
+          "slot": [
+            534,
+            574,
+            299,
+            339
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9917,
+          "alpha_after": 0.9917
+        }
+      ]
+    },
+    {
+      "id": "cf_than_tuong_jennie",
+      "asset": "assets/filters/90287605b95e900345fc0b8bbb3ca47ee9d501f796d4331d198605fe032b7b27.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            196,
+            248,
+            288,
+            292
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9658,
+          "alpha_after": 0.9658
+        },
+        {
+          "slot": [
+            540,
+            248,
+            288,
+            292
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.966,
+          "alpha_after": 0.966
+        },
+        {
+          "slot": [
+            195,
+            586,
+            289,
+            326
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9407,
+          "alpha_after": 0.9407
+        },
+        {
+          "slot": [
+            540,
+            586,
+            288,
+            326
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.944,
+          "alpha_after": 0.944
+        }
+      ]
+    },
+    {
+      "id": "cf_than_tuong_jhope",
+      "asset": "assets/filters/d446208d0b0b9be0438b599d1d9ad4ad16380fe9f3a775043a0282767c51a064.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            202,
+            256,
+            314,
+            319
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9204,
+          "alpha_after": 0.9204
+        },
+        {
+          "slot": [
+            564,
+            255,
+            314,
+            320
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9228,
+          "alpha_after": 0.9228
+        },
+        {
+          "slot": [
+            202,
+            616,
+            313,
+            343
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9377,
+          "alpha_after": 0.9377
+        },
+        {
+          "slot": [
+            564,
+            616,
+            314,
+            343
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9339,
+          "alpha_after": 0.9339
+        }
+      ]
+    },
+    {
+      "id": "cf_than_tuong_jimin",
+      "asset": "assets/filters/e7df5e3b7dabfc01c31ae6a1c28c83f0f0a385ed87f906f9c846b5d145275545.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            207,
+            258,
+            302,
+            309
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9253,
+          "alpha_after": 0.9253
+        },
+        {
+          "slot": [
+            569,
+            258,
+            302,
+            311
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9199,
+          "alpha_after": 0.9199
+        },
+        {
+          "slot": [
+            209,
+            623,
+            302,
+            332
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9184,
+          "alpha_after": 0.9184
+        },
+        {
+          "slot": [
+            571,
+            628,
+            306,
+            327
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.912,
+          "alpha_after": 0.912
+        }
+      ]
+    },
+    {
+      "id": "cf_than_tuong_jin",
+      "asset": "assets/filters/7fdaa0733c4d7ea7bc79d5acc548ca8b64b2c1bd7efd11098b2b59e0ba8adaad.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            195,
+            255,
+            315,
+            316
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.8807,
+          "alpha_after": 0.8807
+        },
+        {
+          "slot": [
+            570,
+            255,
+            307,
+            316
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.921,
+          "alpha_after": 0.921
+        },
+        {
+          "slot": [
+            195,
+            618,
+            315,
+            339
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9059,
+          "alpha_after": 0.9059
+        },
+        {
+          "slot": [
+            568,
+            618,
+            309,
+            339
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9272,
+          "alpha_after": 0.9272
+        }
+      ]
+    },
+    {
+      "id": "cf_than_tuong_jisoo",
+      "asset": "assets/filters/3f5d8a3709cb1db7849a570f376ef78136c03c5d57a5a08140483d3b6ad666dd.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            197,
+            245,
+            286,
+            296
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9669,
+          "alpha_after": 0.9669
+        },
+        {
+          "slot": [
+            541,
+            245,
+            286,
+            296
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9672,
+          "alpha_after": 0.9672
+        },
+        {
+          "slot": [
+            197,
+            587,
+            286,
+            318
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9716,
+          "alpha_after": 0.9716
+        },
+        {
+          "slot": [
+            541,
+            586,
+            286,
+            319
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9688,
+          "alpha_after": 0.9688
+        }
+      ]
+    },
+    {
+      "id": "cf_than_tuong_jungkook",
+      "asset": "assets/filters/001eed73248786e15e067e16b74db9435e112ed84b0895d56a7ea68ff84b23df.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            207,
+            262,
+            303,
+            308
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9793,
+          "alpha_after": 0.9793
+        },
+        {
+          "slot": [
+            570,
+            262,
+            303,
+            308
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9651,
+          "alpha_after": 0.9651
+        },
+        {
+          "slot": [
+            207,
+            621,
+            303,
+            332
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9843,
+          "alpha_after": 0.9843
+        },
+        {
+          "slot": [
+            570,
+            621,
+            303,
+            332
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9841,
+          "alpha_after": 0.9841
+        }
+      ]
+    },
+    {
+      "id": "cf_than_tuong_lisa",
+      "asset": "assets/filters/18d5a14c9f6cd275cc4a14b64483826b92230add9cd69e89c7717578fc37c5bf.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            197,
+            247,
+            286,
+            294
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9504,
+          "alpha_after": 0.9504
+        },
+        {
+          "slot": [
+            540,
+            247,
+            287,
+            293
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9403,
+          "alpha_after": 0.9403
+        },
+        {
+          "slot": [
+            197,
+            587,
+            286,
+            318
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.953,
+          "alpha_after": 0.953
+        },
+        {
+          "slot": [
+            540,
+            587,
+            294,
+            318
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9276,
+          "alpha_after": 0.9276
+        }
+      ]
+    },
+    {
+      "id": "cf_than_tuong_messi",
+      "asset": "assets/filters/0816cfb66671684942e712938897d0ee6db91916c56b29d7e7eae9f4a69296b5.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            147,
+            28,
+            411,
+            345
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.7861,
+          "alpha_after": 0.7861
+        },
+        {
+          "slot": [
+            526,
+            28,
+            376,
+            250
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.7707,
+          "alpha_after": 0.7707
+        },
+        {
+          "slot": [
+            147,
+            618,
+            426,
+            365
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.8905,
+          "alpha_after": 0.8905
+        },
+        {
+          "slot": [
+            523,
+            667,
+            379,
+            316
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.8784,
+          "alpha_after": 0.8784
+        }
+      ]
+    },
+    {
+      "id": "cf_than_tuong_neymar",
+      "asset": "assets/filters/429e5644c539d5289a7856cb7ad3d95e3106f692e9ea0897eb158b2329133eec.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            36,
+            126,
+            465,
+            368
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9172,
+          "alpha_after": 0.9172
+        },
+        {
+          "slot": [
+            538,
+            126,
+            453,
+            368
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.8934,
+          "alpha_after": 0.8934
+        },
+        {
+          "slot": [
+            36,
+            530,
+            465,
+            372
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9139,
+          "alpha_after": 0.9139
+        },
+        {
+          "slot": [
+            538,
+            530,
+            453,
+            373
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9834,
+          "alpha_after": 0.9834
+        }
+      ]
+    },
+    {
+      "id": "cf_than_tuong_rm",
+      "asset": "assets/filters/3508435b951b8360ead16b6717a621929a0f7137800d47df9c7542445255439e.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            208,
+            260,
+            301,
+            308
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9718,
+          "alpha_after": 0.9718
+        },
+        {
+          "slot": [
+            571,
+            260,
+            302,
+            308
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9596,
+          "alpha_after": 0.9596
+        },
+        {
+          "slot": [
+            208,
+            629,
+            301,
+            325
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9599,
+          "alpha_after": 0.9599
+        },
+        {
+          "slot": [
+            571,
+            629,
+            301,
+            324
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9682,
+          "alpha_after": 0.9682
+        }
+      ]
+    },
+    {
+      "id": "cf_than_tuong_ronaldo",
+      "asset": "assets/filters/60aecb3be563079fe69b768bc7fb1999624ffe5e18d8be04885834f15686d1d3.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            41,
+            136,
+            487,
+            384
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.8737,
+          "alpha_after": 0.8737
+        },
+        {
+          "slot": [
+            570,
+            136,
+            472,
+            383
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.8418,
+          "alpha_after": 0.8418
+        },
+        {
+          "slot": [
+            41,
+            560,
+            486,
+            388
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9074,
+          "alpha_after": 0.9074
+        },
+        {
+          "slot": [
+            570,
+            561,
+            472,
+            387
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.968,
+          "alpha_after": 0.968
         }
       ]
     },
