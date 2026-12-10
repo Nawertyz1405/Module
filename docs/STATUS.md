@@ -282,3 +282,14 @@ Khoá mềm trên máy: script `nawstore-user.js` đọc username của chính t
 | Rút Bài Tarot, Cung Hoàng Đạo May Mắn, Vận Tài Lộc, Kiếp Trước Bạn Là, 10 Năm Nữa Bạn Sẽ, Người Yêu Tương Lai, Vận Thi Cử, Hôm Nay Ăn Gì?, Hôm Nay Bạn Là Con Gì?, Crush Nghĩ Gì Về Bạn?, Có Hay Không?, Pin Năng Lượng — xử lý trên server, không gọi AI; thẻ màu hồng (tình yêu), tím (vũ trụ), xanh-vàng (tiền/thi) | PASS 12/12 trên Render | tools/filter_status.json (processing "filter", ảnh khác ảnh gốc), docs/boi_toan_them_preview.jpg |
 | sync 553 filter / 35 nhóm, Node 40/40, pytest 88 | PASS | |
 | Trên iPhone | NOT TESTED | |
+
+## r33 — bỏ tên "Huy Hoang"
+
+| Hạng mục | Kết quả | Bằng chứng |
+|---|---|---|
+| 27 khung cf_huyhoang_*: xoá chữ "HOANG / LOCKET", "HOANG / PHOTOBOOTH" trong ảnh, ghi "LOCKET GOLD / BY NAW" hoặc "LOCKET GOLD / PHOTOBOOTH" (chữ sáng trên nền tối) | PASS (xem ảnh cắt cận) | custom_frames/huyhoang_*.png |
+| Tên trong menu: "Photobooth Gold NN", "Khung Gold NN"; nhóm "PhotoBooth Locket Gold · 4 ảnh", "Khung Locket Gold · 1 ảnh" | PASS | custom_frames/frames.json, tools/sync_catalog.py |
+| Ghép thật trên Render | PASS 27/27 | POST /v1/images/compose 200; dải chữ của ảnh trả về khớp file mới (lệch 0.0) |
+| Lỗi "Không thể áp dụng bộ lọc" lúc 16:34 trên iPhone | CHƯA RÕ | Render không nhận yêu cầu nào từ máy lúc đó → script dừng trên máy; cần trang trạng thái để biết mã lỗi |
+| Video mất âm thanh | CHƯA RÕ | module không đổi phần âm thanh gần đây; cần thử tắt module để so sánh |
+| Trên iPhone | NOT TESTED | |
