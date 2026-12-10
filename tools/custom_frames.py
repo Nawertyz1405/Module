@@ -55,12 +55,38 @@ def detect_slots(img: Image.Image) -> list[list[int]]:
     return slots
 
 
+
+# These original overlays have non-rectangular or connected photo windows.
+# Coordinates describe the actual alpha regions, not a replacement image.
+OWNER_SLOT_OVERRIDES = {
+    "aesthetic_08_spiderman_2slots.png": ((1000, 1000), [[337, 37, 385, 390], [163, 495, 402, 400]]),
+    "meme_06_drake_2slots.png": ((1000, 1000), [[389, 0, 611, 500], [389, 500, 611, 500]]),
+    "meme_07_sieu_ba_khi_smoke.png": ((1000, 1000), [[202, 155, 715, 688]]),
+}
+
+
+def slots_for(path: Path, img: Image.Image) -> list[list[int]]:
+    override = OWNER_SLOT_OVERRIDES.get(path.name)
+    if override is None:
+        return detect_slots(img)
+    expected, boxes = override
+    if img.size != expected:
+        raise ValueError("explicit photo slots require the original image dimensions")
+    alpha = np.array(img.getchannel("A"))
+    for x, y, w, h in boxes:
+        if x < 0 or y < 0 or x + w > img.width or y + h > img.height:
+            raise ValueError("explicit photo slot out of bounds")
+        if np.mean(alpha[y:y+h, x:x+w] < 24) < .50:
+            raise ValueError("explicit photo slot lacks transparency")
+    return [list(box) for box in boxes]
+
+
 def _builder(path: Path):
     def build():
         img = Image.open(path).convert("RGBA")
         if max(img.size) > MAX_SIDE:
             img.thumbnail((MAX_SIDE, MAX_SIDE), Image.LANCZOS)
-        slots = detect_slots(img)
+        slots = slots_for(path, img)
         kind = "frame" if len(slots) == 1 else "photobooth"
         return kind, img.size, slots, img
     return build
@@ -84,7 +110,11 @@ def load() -> dict:
             continue
         if max(img.size) > MAX_SIDE:
             img.thumbnail((MAX_SIDE, MAX_SIDE), Image.LANCZOS)
-        n = len(detect_slots(img))
+        try:
+            n = len(slots_for(path, img))
+        except ValueError as exc:
+            print(f"custom_frames: skip {path.name}: {exc}")
+            continue
         if not 1 <= n <= 4:
             print(f"custom_frames: skip {path.name}: found {n} transparent photo areas (need 1-4)")
             continue
