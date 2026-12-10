@@ -1,12 +1,110 @@
 {
-  "total": 369,
+  "total": 385,
   "counts": {
-    "already_transparent": 368,
+    "already_transparent": 384,
     "repaired": 0,
     "review": 1,
     "error": 0
   },
   "frames": [
+    {
+      "id": "cf_aesthetic_03_red_tv_3slots",
+      "asset": "assets/filters/fbaee645a6ebd3450db85fe2eab0fd0e19db2443796ae0bd7037a32cfd1e8f3a.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            250,
+            71,
+            315,
+            264
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.7914,
+          "alpha_after": 0.7914
+        },
+        {
+          "slot": [
+            457,
+            378,
+            305,
+            249
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.8621,
+          "alpha_after": 0.8621
+        },
+        {
+          "slot": [
+            258,
+            686,
+            327,
+            283
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.723,
+          "alpha_after": 0.723
+        }
+      ]
+    },
+    {
+      "id": "cf_aesthetic_07_snoopy_navy_2slots",
+      "asset": "assets/filters/8426d7e82c5cbca5086a8228bb30f6985d4eb76c235e5cb6ca5da03265827421.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            445,
+            141,
+            308,
+            306
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.8503,
+          "alpha_after": 0.8503
+        },
+        {
+          "slot": [
+            272,
+            500,
+            319,
+            319
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.7664,
+          "alpha_after": 0.7664
+        }
+      ]
+    },
+    {
+      "id": "cf_aesthetic_08_spiderman_2slots",
+      "asset": "assets/filters/75cab1c0290be79f30e027924af8fb37b9157dfb9a86d917de011ff73d6f6398.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            337,
+            37,
+            385,
+            390
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.6033,
+          "alpha_after": 0.6033
+        },
+        {
+          "slot": [
+            163,
+            495,
+            402,
+            400
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.6341,
+          "alpha_after": 0.6341
+        }
+      ]
+    },
     {
       "id": "cf_cuios_widget_aura",
       "asset": "assets/filters/769558ce2729f6852c9490040225ffcb310ca00d7a3edfef4d1be9b0f5f3cd0f.png",
@@ -58,6 +156,93 @@
           "status": "already_transparent",
           "alpha_before": 0.9839,
           "alpha_after": 0.9839
+        }
+      ]
+    },
+    {
+      "id": "cf_cute_03_hello_kitty",
+      "asset": "assets/filters/13de2e9104e7f92eb69820138ddb67b7fcdd0a3f22e920e76958b18e25a8fbc8.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            26,
+            48,
+            947,
+            919
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9005,
+          "alpha_after": 0.9005
+        }
+      ]
+    },
+    {
+      "id": "cf_cute_04_kuromi_purple",
+      "asset": "assets/filters/8c2205813a6cd64441ba7c0f254515319f5c16799769d1d27ba31aab4370b44b.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            17,
+            34,
+            960,
+            921
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.8146,
+          "alpha_after": 0.8146
+        }
+      ]
+    },
+    {
+      "id": "cf_cute_10_locket_yellow_4slots",
+      "asset": "assets/filters/2c31f3349a4fa2263e572f0ecfd57de1f1412a666d57e64625c231017b5348e7.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            71,
+            141,
+            416,
+            349
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9302,
+          "alpha_after": 0.9302
+        },
+        {
+          "slot": [
+            516,
+            141,
+            429,
+            349
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.945,
+          "alpha_after": 0.945
+        },
+        {
+          "slot": [
+            64,
+            538,
+            425,
+            374
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9637,
+          "alpha_after": 0.9637
+        },
+        {
+          "slot": [
+            517,
+            538,
+            428,
+            374
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9582,
+          "alpha_after": 0.9582
         }
       ]
     },
@@ -845,6 +1030,260 @@
       ]
     },
     {
+      "id": "cf_locket_01_pink_purple_4slots",
+      "asset": "assets/filters/c81fac508239e150bd7728f2d1a712f64ad3be01c186614a3d9a990c95a9e224.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            71,
+            141,
+            412,
+            347
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9326,
+          "alpha_after": 0.9326
+        },
+        {
+          "slot": [
+            524,
+            141,
+            417,
+            347
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9465,
+          "alpha_after": 0.9465
+        },
+        {
+          "slot": [
+            68,
+            538,
+            411,
+            372
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9574,
+          "alpha_after": 0.9574
+        },
+        {
+          "slot": [
+            527,
+            538,
+            416,
+            372
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9536,
+          "alpha_after": 0.9536
+        }
+      ]
+    },
+    {
+      "id": "cf_locket_02_y2k_neon_4slots",
+      "asset": "assets/filters/9e06e48ce5528eb324e120bc1bfe2853b830e4a8ae0ffbba82e74bb81dee4500.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            63,
+            141,
+            422,
+            354
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9107,
+          "alpha_after": 0.9107
+        },
+        {
+          "slot": [
+            521,
+            141,
+            422,
+            354
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.8953,
+          "alpha_after": 0.8953
+        },
+        {
+          "slot": [
+            62,
+            532,
+            422,
+            384
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.7783,
+          "alpha_after": 0.7783
+        },
+        {
+          "slot": [
+            531,
+            546,
+            405,
+            363
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.8896,
+          "alpha_after": 0.8896
+        }
+      ]
+    },
+    {
+      "id": "cf_meme_01_museum_frame",
+      "asset": "assets/filters/7ed9b74e65db12396b3b400309dece32962ae36fe9f92bc22e50a7c53cf6bcc5.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            254,
+            55,
+            534,
+            752
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9547,
+          "alpha_after": 0.9547
+        }
+      ]
+    },
+    {
+      "id": "cf_meme_02_bodybuilder_face",
+      "asset": "assets/filters/b1c33e00c541cc9b45188c7d92d0604f7838ada456bc0c57fdd03f1f9ed47cce.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            406,
+            199,
+            288,
+            319
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.7649,
+          "alpha_after": 0.7649
+        }
+      ]
+    },
+    {
+      "id": "cf_meme_06_drake_2slots",
+      "asset": "assets/filters/d1bb8eae4cd538bcc24e73c1910c993975582b868baabb380048a17558bb0de9.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            389,
+            0,
+            611,
+            500
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9807,
+          "alpha_after": 0.9807
+        },
+        {
+          "slot": [
+            389,
+            500,
+            611,
+            500
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9804,
+          "alpha_after": 0.9804
+        }
+      ]
+    },
+    {
+      "id": "cf_meme_07_sieu_ba_khi_smoke",
+      "asset": "assets/filters/4290051490c7189230099ffff03dbbfe3f058bd982da55a8a733427a46c53e80.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            202,
+            155,
+            715,
+            688
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.6703,
+          "alpha_after": 0.6703
+        }
+      ]
+    },
+    {
+      "id": "cf_meme_08_free_fire_4slots",
+      "asset": "assets/filters/1c8f2ba5ac94fe07cd872c71720f0738fe9979d8dc266e394b85210f219013b4.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            140,
+            175,
+            329,
+            283
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9521,
+          "alpha_after": 0.9521
+        },
+        {
+          "slot": [
+            531,
+            175,
+            332,
+            283
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9488,
+          "alpha_after": 0.9488
+        },
+        {
+          "slot": [
+            201,
+            518,
+            271,
+            281
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9112,
+          "alpha_after": 0.9112
+        },
+        {
+          "slot": [
+            529,
+            517,
+            301,
+            282
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.8829,
+          "alpha_after": 0.8829
+        }
+      ]
+    },
+    {
+      "id": "cf_meme_09_sieu_ba_khi_flame",
+      "asset": "assets/filters/e2e0b4db0c493bcbbedb90711a5e268f76df26ef88948a5d5a41119b001527cc.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            33,
+            24,
+            925,
+            910
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.7024,
+          "alpha_after": 0.7024
+        }
+      ]
+    },
+    {
       "id": "cf_than_tuong_rose",
       "asset": "assets/filters/7aabde6e2abd8d0c716c723ead095cc3138f786bbfd46867554892ca0fdbb331.png",
       "status": "already_transparent",
@@ -1397,6 +1836,53 @@
           "status": "already_transparent",
           "alpha_before": 0.9197,
           "alpha_after": 0.9197
+        }
+      ]
+    },
+    {
+      "id": "cf_tuoi_tho_spongebob_2",
+      "asset": "assets/filters/454dd4706b6d816f1e8087b34ea78f31778427d0e52086d2abd24c0a5543620e.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            205,
+            314,
+            320,
+            532
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.8821,
+          "alpha_after": 0.8821
+        },
+        {
+          "slot": [
+            546,
+            324,
+            324,
+            631
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.7567,
+          "alpha_after": 0.7567
+        }
+      ]
+    },
+    {
+      "id": "cf_tuoi_tho_tom_jerry_1",
+      "asset": "assets/filters/73b13503e13b77b239ec39468aa70680ab214b4b6c17867f5e0998a532deb4db.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            175,
+            204,
+            720,
+            752
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.8241,
+          "alpha_after": 0.8241
         }
       ]
     },
