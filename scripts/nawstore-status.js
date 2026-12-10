@@ -73,7 +73,7 @@
             '<main><h1>NawStore Locket 💛</h1>' +
             '<div class="card"><b>Backend:</b><br><code>' + escapeHtml(BACKEND) + '</code></div>' +
             '<div class="card"><b>Danh mục:</b> ' +
-            (catalogOk ? "Đã chạy cấu hình r13 (tổng mục / số frame Huy Hoang): " + escapeHtml(catalogVersion) + ""
+            (catalogOk ? "Đã chạy cấu hình r13 (tổng mục / số frame Locket Gold): " + escapeHtml(catalogVersion) + ""
                        : "Chưa ghi nhận. Cập nhật module rồi đóng/mở lại Locket.") + '</div>' +
             '<div class="card"><b>Lần xử lý gần nhất:</b><br>' + diagnosticText() + '</div>' +
             '<div class="card"><b>Tài khoản Locket (khung Ngoại lệ):</b><br>' +

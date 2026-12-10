@@ -391,7 +391,7 @@ def _prioritize_huyhoang(cat: dict, presets: dict) -> None:
             if k in g:
                 g[k] = [x for x in g[k] if x not in ids]
     featured = []
-    for n, title in ((4, "PhotoBooth Huy Hoang · 4 ảnh"), (1, "Khung Huy Hoang · 1 ảnh")):
+    for n, title in ((4, "PhotoBooth Locket Gold · 4 ảnh"), (1, "Khung Locket Gold · 1 ảnh")):
         selected = [x for x in members if len(presets["presets"][x]["slots"]) == n]
         if selected:
             g = copy.deepcopy(template)
