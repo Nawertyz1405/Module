@@ -24,6 +24,10 @@ if (ua.includes("Locket") || /projects\/locket-4252a\//.test($request.url || "")
     // The source uses UPDATE so clients consume injected catalog data after NO_CHANGE.
     obj.state = "UPDATE";
     obj.templateVersion = String(Date.now());
+    // A fresh etag every time so Locket treats this as a new config version and
+    // re-applies it on each launch (otherwise it keeps the cached one: no mic /
+    // no filter button / no welcome until a chance re-fetch).
+    obj.etag = "nawstore-" + Date.now() + "-" + Math.floor(Math.random() * 1e9);
     obj.entries.cache_ttl_seconds = "0";
     obj.entries.client_cache_ttl_sec = "0";
 
@@ -1879,7 +1883,24 @@ try {
     }
 } catch (warmError) {}
 
-$done({ body: JSON.stringify(obj) });
+// Return the config with no-store headers and no validator, so neither
+// Shadowrocket nor Locket serves a cached copy on the next launch (which would
+// skip this script and drop the mic button, filter button and welcome).
+var outHeaders = {};
+try {
+    var rh = $response.headers || {};
+    for (var hk in rh) {
+        if (!Object.prototype.hasOwnProperty.call(rh, hk)) continue;
+        var lk = hk.toLowerCase();
+        if (lk === "etag" || lk === "last-modified" || lk === "cache-control" || lk === "expires" || lk === "age") continue;
+        outHeaders[hk] = rh[hk];
+    }
+} catch (hErr) {}
+outHeaders["Content-Type"] = "application/json; charset=UTF-8";
+outHeaders["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0";
+outHeaders["Pragma"] = "no-cache";
+outHeaders["Expires"] = "0";
+$done({ body: JSON.stringify(obj), headers: outHeaders });
 } catch (err) {
     // Pass through the original response if the server format changes.
     $done({});

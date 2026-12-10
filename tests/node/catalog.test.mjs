@@ -101,6 +101,29 @@ test("Remote Config output stays small enough for Locket (filter list sent once)
   assert.ok(!("remoteFilters" in cfg) && !("filters" in cfg));
 });
 
+test("Remote Config answer is never cached, so Locket re-applies it every launch", () => {
+  const src = readFileSync(root + "scripts/nawstore-config.js", "utf8");
+  const run = () => {
+    let out = null;
+    const env = {
+      $request: { url: "https://firebaseremoteconfig.googleapis.com/v1/projects/locket-4252a/namespaces/firebase:fetch", headers: {} },
+      $response: { headers: { ETag: 'W/"abc"', "Cache-Control": "max-age=300" }, body: JSON.stringify({ entries: {}, state: "NO_CHANGE", etag: "old" }) },
+      $httpClient: { get() {} }, $notification: { post() {} },
+      $persistentStore: { read: (k) => (k === "nawstore_username" ? "nawertyz" : null), write() {} },
+      $done: (o) => { out = o; },
+    };
+    new Function(...Object.keys(env), src)(...Object.values(env));
+    return out;
+  };
+  const a = run(), b = run();
+  const ba = JSON.parse(a.body), bb = JSON.parse(b.body);
+  assert.equal(ba.state, "UPDATE");                       // even when the server said NO_CHANGE
+  assert.ok(/^nawstore-/.test(ba.etag) && ba.etag !== bb.etag, "a fresh etag each time");
+  const cc = (a.headers["Cache-Control"] || "").toLowerCase();
+  assert.ok(cc.includes("no-store"), "no-store on the config response");
+  assert.ok(!("ETag" in a.headers) && !("etag" in a.headers), "the upstream validator is dropped");
+});
+
 test("quick stickers: single-slot full-canvas overlays in their own group", () => {
   for (const [id, p] of Object.entries(presets.presets).filter(([k]) => k.startsWith("nws_sk_"))) {
     assert.equal(p.kind, "frame", id);

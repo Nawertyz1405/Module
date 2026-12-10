@@ -333,3 +333,12 @@ Khoá mềm trên máy: script `nawstore-user.js` đọc username của chính t
 |---|---|---|
 | Bỏ việc tách module (r36): một module duy nhất `nawstore-locket.module` có lại luật áp bộ lọc generateFilteredImage; xoá `nawstore-filters.module` | Đã làm | `git diff a077022 -- module scripts tests` rỗng |
 | Lỗi "Không thể áp dụng bộ lọc" trên iPhone | CHƯA SỬA | |
+
+## r39 — cấu hình áp lại mỗi lần mở (mất nút micro/bộ lọc)
+
+| Hạng mục | Kết quả | Bằng chứng |
+|---|---|---|
+| iPhone: lúc có lúc mất nút micro + nút bộ lọc + màn hình chào (đều do script cấu hình tạo) | Nguyên nhân: câu trả lời cấu hình không đổi ETag và không có no-store → Locket giữ bản cũ, bỏ qua script ở lần mở sau | ảnh 16:27 (có đủ) vs 19:46 (mất hết); script cũ `$done({body})` không gắn header |
+| Mỗi lần trả về: `etag` mới (nawstore-<time>-<rand>), `state=UPDATE`, header `Cache-Control: no-store`, bỏ ETag/Last-Modified/Cache-Control gốc | PASS (test) | tests/node/catalog.test.mjs: 2 lần chạy ra 2 etag khác nhau, có no-store, bỏ validator |
+| Vẫn 1 module duy nhất (có luật áp bộ lọc) như r35 | PASS | |
+| Trên iPhone | NOT TESTED | |
