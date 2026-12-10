@@ -405,3 +405,17 @@ def test_photobooth_still_available_when_ai_budget_exhausted(client, monkeypatch
                            json={"presetId": "photobooth_4cut", "imageUrl": IMG})
     assert response.status_code == 429
     assert response.json()["error"]["code"] == "backend_rate_limited"
+
+
+def test_compose_reuses_download_only_within_request(client, monkeypatch):
+    calls = []
+    def download(url, **kwargs):
+        calls.append(url.url)
+        return _jpeg_bytes(), "image/jpeg"
+    monkeypatch.setattr(net, "download_image", download)
+    payload = {"presetId": "photobooth_4cut", "imageUrls": [IMG] * 4}
+    for _ in range(2):
+        response = client.post("/v1/images/compose", headers=AUTH, json=payload)
+        assert response.status_code == 200, response.text
+        assert response.json()["sourceImageCount"] == 4
+    assert calls == [IMG, IMG]
