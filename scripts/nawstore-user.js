@@ -46,20 +46,28 @@
         var uid = myUid();
         var asked = requestedUid();
         var data = JSON.parse($response.body || "null");
-        var found = "", seen = 0;
+        var found = "", seen = 0, names = [], idKeys = "";
+        var ID_KEYS = ["uid", "user_uid", "userUid", "user_id", "userId", "id", "localId"];
         (function walk(node, depth) {
             if (found || !node || typeof node !== "object" || depth > 8 || ++seen > 5000) return;
             if (typeof node.username === "string" && /^[A-Za-z0-9._]{2,40}$/.test(node.username)) {
-                var id = String(node.uid || node.user_uid || node.id || node.userId || "");
-                if ((uid && id === uid) || (!id && uid && asked === uid)) { found = node.username; return; }
+                var keys = ID_KEYS.filter(function (k) { return typeof node[k] === "string" && node[k]; });
+                if (!names.length) idKeys = keys.join("+") || "none";
+                names.push(node.username);
+                if (uid && keys.some(function (k) { return node[k] === uid; })) { found = node.username; return; }
             }
             for (var k in node) if (Object.prototype.hasOwnProperty.call(node, k)) walk(node[k], depth + 1);
         })(data, 0);
+        // Asked for my own profile and the answer holds exactly one username: that is mine.
+        if (!found && uid && asked === uid && names.length === 1) found = names[0];
         if (found) {
             store("nawstore_username", found.toLowerCase());
             store("nawstore_username_t", String(Date.now()));
         }
-        store("nawstore_user_diag", path + (found ? ":ok" : uid ? ":no_match" : ":no_token"));
+        // Diagnostic: key names and counts only, never ids, tokens or other people's usernames.
+        var who = !asked ? "none" : asked === uid ? "self" : "other";
+        store("nawstore_user_diag", path + (found ? ":ok" : uid ? ":no_match" : ":no_token") +
+            ":ask=" + who + ":n=" + names.length + ":k=" + (idKeys || "-"));
     } catch (e) {
         store("nawstore_user_diag", path + ":unreadable");
     }

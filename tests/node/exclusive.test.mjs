@@ -103,17 +103,30 @@ function user(body, { uid = "U1", reqBody = null } = {}) {
 test("user script: stores only the signed-in account's username, lowercased", () => {
   const kv = user({ result: { data: [{ uid: "F9", username: "friend" }, { uid: "U1", username: "NawErtyz" }] } });
   assert.equal(kv.nawstore_username, "nawertyz");
-  assert.equal(kv.nawstore_user_diag, "/fetchUserV2:ok");
+  assert.equal(kv.nawstore_user_diag, "/fetchUserV2:ok:ask=none:n=2:k=uid");
   assert.ok(!JSON.stringify(kv).includes("Bearer") && !JSON.stringify(kv).includes("eyJ"));
 });
 
 test("user script: a friend's profile is ignored", () => {
   const kv = user({ result: { data: { uid: "F9", username: "friend" } } });
   assert.equal(kv.nawstore_username, undefined);
-  assert.equal(kv.nawstore_user_diag, "/fetchUserV2:no_match");
+  assert.equal(kv.nawstore_user_diag, "/fetchUserV2:no_match:ask=none:n=1:k=uid");
 });
 
 test("user script: profile without uid counts only when the request asked for my uid", () => {
   assert.equal(user({ result: { username: "hiimi" } }, { reqBody: { data: { user_uid: "U1" } } }).nawstore_username, "hiimi");
   assert.equal(user({ result: { username: "x_friend" } }, { reqBody: { data: { user_uid: "F9" } } }).nawstore_username, undefined);
+});
+
+test("user script: my own profile under another id key is still recognised", () => {
+  const kv = user({ result: { data: { profile_uid: "x", username: "NawErtyz" } } }, { reqBody: { data: { user_uid: "U1" } } });
+  assert.equal(kv.nawstore_username, "nawertyz");
+  assert.equal(user({ result: { data: { localId: "U1", username: "hiimi" } } }).nawstore_username, "hiimi");
+});
+
+test("user script: a friend lookup never stores a username, even a single one", () => {
+  const kv = user({ result: { data: { username: "friend" } } }, { reqBody: { data: { user_uid: "F9" } } });
+  assert.equal(kv.nawstore_username, undefined);
+  assert.equal(kv.nawstore_user_diag, "/fetchUserV2:no_match:ask=other:n=1:k=none");
+  assert.ok(!kv.nawstore_user_diag.includes("friend"));
 });

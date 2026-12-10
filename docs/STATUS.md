@@ -301,3 +301,12 @@ Khoá mềm trên máy: script `nawstore-user.js` đọc username của chính t
 | Xoá 27 khung cf_huyhoang_* (ảnh nguồn, mục trong frames.json, 54 file ảnh khung/thumbnail, 2 nhóm "PhotoBooth/Khung Locket Gold") | PASS | sync 526 filter / 33 nhóm; không còn "huyhoang" trong catalog, presets, script |
 | Node 40/40, pytest 88 | PASS | |
 | Trên iPhone | NOT TESTED | |
+
+## r35 — nhận username cho khung Ngoại lệ
+
+| Hạng mục | Kết quả | Bằng chứng |
+|---|---|---|
+| iPhone báo `/fetchUserV2:no_match` (chưa nhận ra username) | Đã sửa cách nhận | Khớp uid với các khoá uid/user_uid/userUid/user_id/userId/id/localId; nếu request hỏi đúng uid của mình và phản hồi chỉ có 1 username thì lấy username đó |
+| Chẩn đoán thêm `ask=self/other/none`, `n=` số username, `k=` tên khoá id (không ghi giá trị) | PASS | tests/node/exclusive.test.mjs (42/42) |
+| Lỗi bộ lọc lúc 16:34–16:41 | Nguyên nhân: hết lượt AI miễn phí trong ngày (`server_provider_rate_limited`) | trang trạng thái trên iPhone |
+| Trên iPhone | NOT TESTED | chờ ảnh trang trạng thái sau khi cập nhật |
