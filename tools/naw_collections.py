@@ -15,7 +15,7 @@ from naw_tet2 import TET2
 from naw_le2 import LE2
 from naw_vui import GROUP as VUI_GROUP, VUI
 from naw_beo import GROUP as BEO_GROUP, BEO
-from naw_import import GROUP as GOC_GROUP, GOC
+from naw_import import AES, AES_GROUP, REPLACE, VIN, VIN_GROUP
 
 SANS = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 SANS_REG = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
@@ -597,12 +597,20 @@ COLLECTIONS = [
     ]),
     (VUI_GROUP[0], VUI_GROUP[1], "vui", VUI),
     (BEO_GROUP[0], BEO_GROUP[1], "beo", BEO),
-    (GOC_GROUP[0], GOC_GROUP[1], "goc", GOC),
+    (AES_GROUP[0], AES_GROUP[1], "aes", AES),
+    (VIN_GROUP[0], VIN_GROUP[1], "vin", VIN),
     ("group_doc_to_len", "Đọc To Lên 🔊", "quote", [
         (str(i + 1), "Đọc To Lên", ["#181818", "#F5F5F5"] if QUOTES[i][1] == "dark" else ["#FAF8F4", "#181818"], quote(i))
         for i in range(len(QUOTES))
     ]),
 ]
+
+# the owner's original artwork replaces the redrawn version, keeping its id
+COLLECTIONS = [
+    (_g, _t, _k, [(n, l, c, REPLACE.get(_k, {}).get(n, b)) for n, l, c, b in _items])
+    for _g, _t, _k, _items in COLLECTIONS
+]
+assert all(n in {i[0] for g in COLLECTIONS if g[2] == k for i in g[3]} for k, d in REPLACE.items() for n in d)
 
 DESIGNS = {}
 GROUPS = []

@@ -241,3 +241,14 @@ Khoá mềm trên máy: script `nawstore-user.js` đọc username của chính t
 | sync 474 filter / 29 nhóm, Node 40/40 | PASS | |
 | Ghép thật trên Render | PASS 1/1 | POST /v1/images/compose 200, 1000x1000, 2 ô khớp ảnh nguồn theo thứ tự |
 | Trên iPhone | NOT TESTED | |
+
+## r29 — dùng khung gốc (bản trong suốt do chủ cung cấp, đã có phép tác giả)
+
+| Hạng mục | Kết quả | Bằng chứng |
+|---|---|---|
+| 50 khung gốc: 34 thay bản vẽ lại (giữ id), 2 nhóm mới Aesthetic ✨ (7) và Vintage 📼 (9); bỏ nhóm "Khung gốc" (Polaroid Nơ Đỏ chuyển sang Aesthetic) | PASS (test ghép cục bộ) | tools/naw_import.py, tools/frames_src/ |
+| Xoá huy hiệu trái tim của app, tự dò ô, tách ô chồng nhau (polaroid nghiêng), lấp lỗ trong suốt thừa | PASS (kiểm tra từng khung bằng ảnh) | |
+| Không nhập: Hello Kitty, Kuromi, Snoopy, Spider-Man, Mario (aesthetic_03), logo Locket (3 khung), Free Fire, ảnh người thật (5 meme), ảnh chụp màn hình app (frame_04) — giữ bản vẽ lại | — | |
+| sync 489 filter / 30 nhóm, Node 40/40, pytest 82 | PASS | |
+| Ghép thật trên Render | (chờ deploy) | |
+| Trên iPhone | NOT TESTED | |

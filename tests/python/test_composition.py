@@ -57,7 +57,7 @@ def test_every_nawstore_preset_composes_real_pixels():
     pres = json.load(open("assets/filters/render-presets.json"))["presets"]
     ids = [k for k in pres if k.startswith("nws_")]
     assert len([k for k in ids if not k.startswith(("nws_sk_", "nws_c_"))]) == 192  # 27 hand-drawn + 165 theme designs
-    assert len([k for k in ids if k.startswith("nws_c_")]) == 90  # Locket Gold by Naw collections + Ngoại lệ
+    assert len([k for k in ids if k.startswith("nws_c_")]) == 105  # Locket Gold by Naw collections + Ngoại lệ
     for pid in ids:
         out, mime, meta = compose_images([_img((20, 40, 230))], pid)
         assert meta["slotCount"] == len(pres[pid]["slots"]), pid
@@ -73,8 +73,11 @@ def test_every_nawstore_preset_composes_real_pixels():
                 r, g, b = rgb.getpixel((x + w // 2, y + h // 2))
                 assert b > 180 and r < 80, (pid, (r, g, b))
             # the decorated border is not the source colour
-            r, g, b = rgb.getpixel((5, pres[pid]["size"][1] // 2))
-            assert not (b > 180 and r < 80), pid
+            w0, h0 = pres[pid]["size"]
+            outside = [p for p in ((5, h0 // 2), (5, h0 - 5), (w0 // 2, h0 - 5), (w0 - 5, h0 // 2), (5, 5))
+                       if not any(x <= p[0] < x + w and y <= p[1] < y + h for x, y, w, h in pres[pid]["slots"])]
+            r, g, b = rgb.getpixel(outside[0])
+            assert abs(r - 20) + abs(g - 40) + abs(b - 230) > 30, (pid, (r, g, b))
 
 
 def test_two_sources_fill_two_slot_photobooth_in_order():
@@ -102,7 +105,7 @@ def test_three_sources_fill_three_slot_photobooth_in_order():
     pres = json.load(open("assets/filters/render-presets.json"))["presets"]
     colours = [(230, 20, 20), (20, 200, 20), (20, 20, 230)]
     three = [pid for pid, p in pres.items() if len(p["slots"]) == 3]
-    assert len(three) == 67  # 58 + 9 collection designs
+    assert len(three) == 77  # 58 + 19 collection designs
     for pid in three:
         out, _, meta = compose_images([_img(c) for c in colours], pid)
         assert meta == {"sourceImageCount": 3, "slotCount": 3}, pid
