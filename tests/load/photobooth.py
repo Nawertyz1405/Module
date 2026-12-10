@@ -86,11 +86,12 @@ async def measure(ports, count, rpm, mixed):
             except (httpx.HTTPError, ValueError, OSError) as exc:
                 status = type(exc).__name__
             elapsed = time.monotonic() - scheduled
-            return ("late" if status == "200" and elapsed > 55 else status), elapsed
+            return ("late" if status == "200" and elapsed > 55 else status), elapsed, time.monotonic() - start
 
         rows = await asyncio.gather(*(request(i) for i in range(count)))
-        latencies = sorted(t for _, t in rows)
-        print(json.dumps({"total":count,"rpm":rpm,"mixed":mixed,"status":dict(Counter(k for k,_ in rows)),
+        latencies = sorted(t for _, t, _ in rows)
+        print(json.dumps({"total":count,"rpm":rpm,"mixed":mixed,"status":dict(Counter(k for k,_,_ in rows)),
+                          "success_by_minute":dict(Counter(int(end // 60) + 1 for k, _, end in rows if k == "200")),
                           "mean":statistics.mean(latencies),"p50":latencies[math.ceil(count*.5)-1],
                           "p95":latencies[math.ceil(count*.95)-1],"p99":latencies[math.ceil(count*.99)-1],
                           "wall":time.monotonic()-start}))
