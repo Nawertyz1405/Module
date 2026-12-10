@@ -93,7 +93,8 @@ test("Remote Config output stays small enough for Locket (filter list sent once)
     $done: (o) => { out = o; },
   };
   new Function(...Object.keys(env), src)(...Object.values(env));
-  assert.ok(out && out.body.length < 1200000, `output ${out && out.body.length} bytes`);
+  // 2.3 MB lost the filter button on iPhone, 1.75 MB still worked (docs/STATUS.md): keep a margin below that
+  assert.ok(out && out.body.length < 1500000, `output ${out && out.body.length} bytes`);
   const cfg = JSON.parse(JSON.parse(out.body).entries.camera_filter_config);
   assert.deepEqual(cfg.remote_filters, catalog.filters);
   assert.ok(src.length < 400000, `script ${src.length} bytes`);
@@ -116,7 +117,8 @@ test("Locket Gold by Naw collections: 8 groups + Ngoại lệ, 105 frames, each 
   for (const [gid, n] of Object.entries(want)) {
     const g = catalog.groups.find((x) => x.id === gid);
     assert.ok(g, gid);
-    const ids = g.filter_ids || g.filterIds;
+    // the owner may add her own custom_frames (cf_*) to these groups; count the collection's own frames
+    const ids = (g.filter_ids || g.filterIds).filter((id) => !id.startsWith("cf_"));
     assert.equal(ids.length, n, gid);
     for (const id of ids) assert.ok(id.startsWith("nws_c_"), id);
   }

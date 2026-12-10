@@ -105,7 +105,7 @@ def test_three_sources_fill_three_slot_photobooth_in_order():
     pres = json.load(open("assets/filters/render-presets.json"))["presets"]
     colours = [(230, 20, 20), (20, 200, 20), (20, 20, 230)]
     three = [pid for pid, p in pres.items() if len(p["slots"]) == 3]
-    assert len(three) == 77  # 58 + 19 collection designs
+    assert len([p for p in three if not p.startswith("cf_")]) == 77  # 58 + 19 collection designs (owner cf_* vary)
     for pid in three:
         out, _, meta = compose_images([_img(c) for c in colours], pid)
         assert meta == {"sourceImageCount": 3, "slotCount": 3}, pid
