@@ -419,3 +419,20 @@ def test_compose_reuses_download_only_within_request(client, monkeypatch):
         assert response.status_code == 200, response.text
         assert response.json()["sourceImageCount"] == 4
     assert calls == [IMG, IMG]
+
+
+@pytest.mark.parametrize("limit", [500, 1000])
+def test_high_local_rate_budget_can_be_configured(client, monkeypatch, limit):
+    monkeypatch.setenv("LOCAL_RATE_LIMIT_PER_MINUTE", str(limit))
+    assert appmod._int_env("LOCAL_RATE_LIMIT_PER_MINUTE", 30, 1, 1000) == limit
+    monkeypatch.setattr(appmod, "LOCAL_RATE_LIMIT", limit)
+    monkeypatch.setattr(appmod.time, "monotonic", lambda: 100.0)
+    # This exercises only admission accounting, not image-processing throughput.
+    for _ in range(limit):
+        appmod._rate_gate(local=True)
+        appmod._release(local=True)
+    with pytest.raises(appmod.ApiError) as error:
+        appmod._rate_gate(local=True)
+    assert error.value.code == "backend_rate_limited"
+    assert appmod._in_flight == 0
+    assert len(appmod._times) == 0
