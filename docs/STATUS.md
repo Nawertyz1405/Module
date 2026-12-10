@@ -293,3 +293,11 @@ Khoá mềm trên máy: script `nawstore-user.js` đọc username của chính t
 | Lỗi "Không thể áp dụng bộ lọc" lúc 16:34 trên iPhone | CHƯA RÕ | Render không nhận yêu cầu nào từ máy lúc đó → script dừng trên máy; cần trang trạng thái để biết mã lỗi |
 | Video mất âm thanh | CHƯA RÕ | module không đổi phần âm thanh gần đây; cần thử tắt module để so sánh |
 | Trên iPhone | NOT TESTED | |
+
+## r34 — bỏ hẳn 27 khung Huy Hoang
+
+| Hạng mục | Kết quả | Bằng chứng |
+|---|---|---|
+| Xoá 27 khung cf_huyhoang_* (ảnh nguồn, mục trong frames.json, 54 file ảnh khung/thumbnail, 2 nhóm "PhotoBooth/Khung Locket Gold") | PASS | sync 526 filter / 33 nhóm; không còn "huyhoang" trong catalog, presets, script |
+| Node 40/40, pytest 88 | PASS | |
+| Trên iPhone | NOT TESTED | |

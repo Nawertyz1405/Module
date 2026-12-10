@@ -379,29 +379,6 @@ def _locked_js(locked: dict) -> str:
             "    var NAW_ALLOWED = " + json.dumps(list(naw_vip.ALLOWED)) + ";")
 
 
-def _prioritize_huyhoang(cat: dict, presets: dict) -> None:
-    members = [f["id"] for f in cat["filters"] if f["id"].startswith("cf_huyhoang_") and f["id"] in presets["presets"]]
-    ids = set(members)
-    template = next((g for g in cat["groups"] if g["id"] == "group_photobooth"), None)
-    if not template or not ids:
-        return
-    groups = [g for g in cat["groups"] if not g["id"].startswith("group_huyhoang_")]
-    for g in groups:
-        for k in ("filterIds", "filter_ids"):
-            if k in g:
-                g[k] = [x for x in g[k] if x not in ids]
-    featured = []
-    for n, title in ((4, "PhotoBooth Locket Gold · 4 ảnh"), (1, "Khung Locket Gold · 1 ảnh")):
-        selected = [x for x in members if len(presets["presets"][x]["slots"]) == n]
-        if selected:
-            g = copy.deepcopy(template)
-            g.update({"id": f"group_huyhoang_{n}", "title": {"en": title, "vi": title}, "filterIds": selected, "filter_ids": selected})
-            featured.append(g)
-    cat["groups"] = groups[:1] + featured + groups[1:]
-    cat["pickerIds"] = [x for g in featured for x in g["filterIds"]] + [x for x in cat["pickerIds"] if x not in ids]
-
-
-
 def _group_childhood(cat: dict, presets: dict) -> None:
     """Group only actual imported childhood frames, without duplicate menu entries."""
     members = [f["id"] for f in cat["filters"]
@@ -628,7 +605,6 @@ def main() -> None:
     new = list(dict.fromkeys(new))
     cat["pickerIds"] = new + [p for p in cat["pickerIds"] if p not in new and p not in HIDDEN]
     _icons_and_groups(cat, presets)
-    _prioritize_huyhoang(cat, presets)
     _group_childhood(cat, presets)
     _group_idols(cat, presets)
     _group_owner_frames(cat, presets)
