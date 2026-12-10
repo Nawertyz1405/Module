@@ -460,15 +460,20 @@ _COMPOSE_CODES = {"unknown_preset", "invalid_source_count", "composition_unavail
 
 def _do_compose(source_urls, preset_id):
     images = []
+    # Only reuse identical URLs within this one authenticated request.
+    # No shared cache of user photos or signed URLs.
+    downloaded = {}
     for u in source_urls:
-        try:
-            url = net.validate_input_url(u, ALLOWED_HOSTS, timeout=min(3, DOWNLOAD_TIMEOUT))
-            data, mime = net.download_image(url, max_bytes=MAX_IMAGE_BYTES, timeout=DOWNLOAD_TIMEOUT)
-        except net.DownloadError as e:
-            raise _url_error(u, e)
-        if image_type(data) != mime:
-            raise ApiError(415, "invalid_image", "A source image is not a supported format.")
-        images.append((data, mime))
+        if u not in downloaded:
+            try:
+                url = net.validate_input_url(u, ALLOWED_HOSTS, timeout=min(3, DOWNLOAD_TIMEOUT))
+                data, mime = net.download_image(url, max_bytes=MAX_IMAGE_BYTES, timeout=DOWNLOAD_TIMEOUT)
+            except net.DownloadError as e:
+                raise _url_error(u, e)
+            if image_type(data) != mime:
+                raise ApiError(415, "invalid_image", "A source image is not a supported format.")
+            downloaded[u] = (data, mime)
+        images.append(downloaded[u])
     return _compose_bytes(images, preset_id)
 
 
