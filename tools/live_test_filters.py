@@ -98,7 +98,7 @@ def main():
         Path(a.out).mkdir(parents=True, exist_ok=True)
     token = _token()
     status = json.loads(STATUS.read_text(encoding="utf-8")) if STATUS.exists() else {}
-    camera = {e[0] for e in LIB.CAMERA}
+    camera = LIB.LOCAL_IDS
     hashes = {u: hashlib.sha256(_get(u)).hexdigest() for u in (PERSON, SCENE)}
     quota_hits = 0
     for fid, name, _c, _s, prompt in LIB.NEW:

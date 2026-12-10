@@ -62,6 +62,9 @@ EMOJI = {
     "nws_look_glasses": "👓", "nws_look_sunglasses": "🕶️", "nws_look_wavy_hair": "💁‍♀️", "nws_look_pink_hair": "🎀",
     "nws_look_hanbok": "👘", "nws_look_suit": "🤵", "nws_look_pearls": "🦪", "nws_look_beret": "👒",
     "nws_look_hoodie": "🧥", "nws_look_flower_crown": "💮",
+    # Bói Toán / Giải Bài Tập
+    "nws_boi_dode": "🎲", "nws_boi_nenky": "📜", "nws_boi_tinhduyen": "💘", "nws_boi_vutru": "🌌",
+    "nws_boi_que": "🏮", "nws_giai_bai": "📝",
 }
 
 _font = None

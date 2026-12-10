@@ -113,3 +113,47 @@ def edit_image(api_key: str, model: str, image: tuple[bytes, str], prompt: str,
                     out_mime = "image/png"
                 return raw, out_mime
     raise ProviderError("invalid_provider_response", "Provider returned no image")
+
+
+def ask_json(api_key: str, model: str, image: tuple[bytes, str], prompt: str, *, timeout: float = 40) -> str:
+    """Ask a text model about the photo; return its text answer (expected to be JSON)."""
+    data, mime = image
+    if not MODEL_RE.fullmatch(model or ""):
+        raise ProviderError("provider_rejected_request", "Invalid model name")
+    payload = {
+        "contents": [{"role": "user", "parts": [
+            {"text": prompt},
+            {"inline_data": {"mime_type": mime, "data": base64.b64encode(data).decode("ascii")}},
+        ]}],
+        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.1,
+                             "maxOutputTokens": 2048},
+    }
+    req = urllib.request.Request(
+        f"https://{GENAI_HOST}/v1beta/models/{model}:generateContent",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
+        method="POST")
+    try:
+        with _no_redirect_opener().open(req, timeout=timeout) as res:
+            result = json.loads(res.read(1024 * 1024))
+    except urllib.error.HTTPError as e:
+        try:
+            err = json.loads(e.read(65536)).get("error", {})
+            status, msg = err.get("status", ""), (err.get("message") or "").lower()
+        except Exception:
+            status, msg = "", ""
+        detail = f"{model}: HTTP {e.code} {status} {msg[:180]}".strip()
+        if e.code == 429 or status == "RESOURCE_EXHAUSTED":
+            raise ProviderError("provider_rate_limited", "Gemini quota/rate limit reached. " + detail)
+        raise ProviderError("provider_rejected_request", "Gemini rejected the request. " + detail)
+    except Exception as e:
+        raise ProviderError("provider_unavailable", str(e))
+    if result.get("promptFeedback", {}).get("blockReason"):
+        raise ProviderError("generation_blocked", "Blocked by provider safety policy.")
+    for cand in result.get("candidates", []):
+        if cand.get("finishReason") in ("SAFETY", "PROHIBITED_CONTENT", "BLOCKLIST"):
+            raise ProviderError("generation_blocked", "Blocked by provider safety policy.")
+        text = "".join(p.get("text", "") for p in cand.get("content", {}).get("parts", []))
+        if text.strip():
+            return text
+    raise ProviderError("invalid_provider_response", "Provider returned no text")

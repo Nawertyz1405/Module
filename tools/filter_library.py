@@ -207,7 +207,27 @@ LOOKS = [
      "Put a fresh flower crown of small pink and white blossoms on the person's head. " + KEEP),
 ]
 
-NEW = CAMERA + STUDIO + PETS + SCENES + ART + LOOKS
+# Bói Toán: local, free, a random reading drawn on a card (backend/fortune.py).
+FORTUNE = [
+    ("nws_boi_dode", "Hôm Nay Đỏ Hay Đen?", ["#7A0E1E", "#FAD678"], "dice",
+     "Fortune card: is today a red (lucky) or black (unlucky) day."),
+    ("nws_boi_nenky", "Nay Nên Hay Kỵ?", ["#5C0E1E", "#FAD678"], "checklist",
+     "Fortune card: one thing to do and one thing to avoid today."),
+    ("nws_boi_tinhduyen", "Đường Tình Duyên Hôm Nay", ["#9D174D", "#FBCFE8"], "heart.circle",
+     "Fortune card: today's love luck percentage."),
+    ("nws_boi_vutru", "Hôm Nay Vũ Trụ Nói Gì?", ["#312E81", "#C4B5FD"], "sparkles",
+     "Fortune card: a message from the universe for today."),
+    ("nws_boi_que", "Xem Quẻ Hôm Nay", ["#78350F", "#FDE68A"], "seal",
+     "Fortune card: today's fortune stick reading, lucky number and colour."),
+]
+# Giải Bài Tập: a Gemini text model reads the exercise in the photo; answers drawn on a card.
+HOMEWORK = [
+    ("nws_giai_bai", "Giải Bài Tập", ["#166534", "#DCFCE7"], "checkmark.seal",
+     "Homework helper: read the exercise in the photo and show the answers."),
+]
+LOCAL_IDS = {e[0] for e in CAMERA + FORTUNE}
+
+NEW = CAMERA + STUDIO + PETS + SCENES + ART + LOOKS + FORTUNE + HOMEWORK
 
 # Six groups of the specification. Existing effects are reused where they fit.
 GROUPS = [
@@ -219,6 +239,8 @@ GROUPS = [
     ("group_art_ai", "AI · Nghệ thuật 🎨",
      ["nws_neon_glow", "nws_snow_fall", "stk_rose_flower", "stk_golden_hour", "stk_fireworks", "stk_fire_flame"]
      + [e[0] for e in ART]),
+    ("group_boi_toan", "Bói Toán 🔮", [e[0] for e in FORTUNE]),
+    ("group_giai_bai", "Giải Bài Tập 📚", [e[0] for e in HOMEWORK]),
     ("group_camera", "Camera Filter 📷", ["nws_film_vintage", "nws_bw_noir"] + [e[0] for e in CAMERA]),
     ("group_look_ai", "AI · Diện mạo 💄",
      ["nws_ao_dai", "nws_non_la", "nws_christmas_sweater", "stk_dio_bob", "stk_dio_buns",

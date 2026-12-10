@@ -30,7 +30,7 @@ from fastapi.responses import JSONResponse, Response, HTMLResponse, PlainTextRes
 from PIL import Image, ImageOps
 from starlette.concurrency import run_in_threadpool
 
-from backend import cloudflare, filters, gemini, looks, net, studio
+from backend import cloudflare, filters, fortune, gemini, looks, net, studio
 from backend.composition import CompositionError, compose_images, validate_composition_request
 from backend.storage import FileImageStore, image_type
 
@@ -53,6 +53,9 @@ API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
 IMAGE_MODELS = [m.strip() for m in os.getenv(
     "GEMINI_IMAGE_MODEL", "gemini-2.5-flash-image").split(",") if m.strip()]
 IMAGE_MODEL = ",".join(IMAGE_MODELS)
+# Giải Bài Tập reads the exercise with a text model (tried in order on quota errors).
+TEXT_MODELS = [m.strip() for m in os.getenv(
+    "GEMINI_TEXT_MODEL", "gemini-2.5-flash,gemini-2.0-flash,gemini-2.5-flash-lite").split(",") if m.strip()]
 CF_ACCOUNT_ID = os.getenv("CF_ACCOUNT_ID", "").strip().lower()
 CF_API_TOKEN = os.getenv("CF_API_TOKEN", "").strip()
 CF_IMAGE_MODEL = os.getenv("CF_IMAGE_MODEL", "@cf/black-forest-labs/flux-2-klein-4b").strip()
@@ -274,15 +277,19 @@ async def images_edit(request: Request):
         prompt = prompt.strip()[:4000]  # Locket's own templates can be long; providers get a bounded prompt
         if effect_id is not None and (not isinstance(effect_id, str) or not EFFECT_ID_RE.fullmatch(effect_id)):
             raise ApiError(400, "invalid_input", "effectId must be a lowercase identifier.")
-        local = effect_id in filters.LOCAL_FILTERS
-        if not local and not generative_available():
+        local = effect_id in filters.LOCAL_FILTERS or effect_id in fortune.FORTUNE_EFFECTS
+        homework = effect_id == fortune.HOMEWORK_ID
+        if homework and not API_KEY:
+            raise ApiError(503, "not_configured", "Giải Bài Tập needs the Gemini key on the backend.")
+        if not local and not homework and not generative_available():
             raise ApiError(503, "not_configured", "No generative provider is configured for this effect.")
         _rate_gate()
         try:
             text = prompt.strip()
-            if not local and looks.is_custom(text, effect_id):
+            if not local and not homework and looks.is_custom(text, effect_id):
                 text = looks.wrap(text)  # user-typed "Tạo diện mạo" (AI02)
-            out, processing = await run_in_threadpool(_do_edit, image_url, text, effect_id if local else None)
+            out, processing = await run_in_threadpool(_do_edit, image_url, text,
+                                                      effect_id if local or homework else None)
         finally:
             _release()
         filename = store.save(out, "image/png")
@@ -327,6 +334,25 @@ def _budget(deadline: float) -> float:
     return max(1.0, min(PROVIDER_TIMEOUT, deadline - time.monotonic()))
 
 
+def _homework(data: bytes, mime: str, deadline: float) -> bytes:
+    """Read the exercise in the photo with a Gemini text model and draw the answers on it."""
+    last = None
+    for model in TEXT_MODELS:
+        try:
+            text = gemini.ask_json(API_KEY, model, (data, mime), fortune.HOMEWORK_PROMPT, timeout=_budget(deadline))
+            result = fortune.parse_answers(text)
+            return fortune.homework_card(data, result)
+        except gemini.ProviderError as e:
+            last = e
+            if e.code == "generation_blocked":
+                break
+        except fortune.FortuneError:
+            raise ApiError(502, "invalid_provider_response", "The answer could not be read.")
+    code = last.code if last else "provider_unavailable"
+    status = {"provider_rate_limited": 429, "generation_blocked": 422}.get(code, 502)
+    raise ApiError(status, code, "Giải Bài Tập is unavailable right now.")
+
+
 def _do_edit(image_url: str, prompt: str, local_effect: str | None) -> tuple[bytes, str]:
     deadline = time.monotonic() + EDIT_DEADLINE
     data, mime = _download(image_url)
@@ -337,6 +363,13 @@ def _edit_bytes(data: bytes, mime: str, prompt: str, local_effect: str | None,
                 deadline: float | None = None) -> tuple[bytes, str]:
     """Apply a local filter or the AI provider chain to already-validated image bytes."""
     deadline = deadline or time.monotonic() + EDIT_DEADLINE
+    if local_effect == fortune.HOMEWORK_ID:
+        return _homework(data, mime, deadline), "ai"
+    if local_effect in fortune.FORTUNE_EFFECTS:
+        try:
+            return fortune.fortune(local_effect, data), "filter"
+        except fortune.FortuneError:
+            raise ApiError(415, "invalid_image", "The source photo could not be processed.")
     if local_effect:
         try:
             return filters.apply(local_effect, data), "filter"
