@@ -88,7 +88,7 @@
         <div id="labEffectBox" class="hidden"><label>Filter</label><select id="labEffect"></select></div>
       </div>
       <div id="labPromptBox" class="hidden"><label>Hoặc tự gõ diện mạo (ví dụ: Kính, tóc hồng)</label><input id="labPrompt" maxlength="200"></div>
-      <label>Ảnh thử (chọn đúng số ảnh của khung, theo thứ tự)</label>
+      <label id="labFileLabel" for="labFiles">Ảnh thử (chọn đúng số ảnh của khung, theo thứ tự)</label>
       <input id="labFiles" type="file" accept="image/png,image/jpeg,image/webp" multiple>
       <p><button class="btn primary" id="labRun">Chạy thử</button></p>
       <div id="labMsg"></div>
@@ -191,9 +191,20 @@
     $("labEffect").innerHTML = '<option value="">(tự gõ diện mạo)</option>' + filtersData.filter((f) => !seen.has(f.id) && seen.add(f.id))
       .map((f) => `<option value="${esc(f.id)}">${f.engine === "local" ? "Cục bộ" : "AI"} · ${esc(f.name)}</option>`).join("");
   }
+  function labSelection() {
+    const c = $("labMode").value === "compose";
+    const preset = presets.find(p => p.id === $("labPreset").value);
+    const count = c ? Number(preset?.slots || 1) : 1;
+    $("labFiles").value = "";
+    $("labFiles").multiple = count > 1;
+    $("labFileLabel").textContent = `Ảnh thử: chọn đúng ${count} ảnh theo thứ tự`;
+    msg("labMsg", `Hãy chọn lại đúng ${count} ảnh.`);
+    clearLabOutput();
+  }
   function labMode() {
     const c = $("labMode").value === "compose";
     $("labPresetBox").classList.toggle("hidden", !c); $("labEffectBox").classList.toggle("hidden", c); $("labPromptBox").classList.toggle("hidden", c);
+    labSelection();
   }
   const readFile = (f) => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(f); });
 
@@ -207,20 +218,48 @@
     return c.toDataURL("image/jpeg", 0.9);
   }
 
+  let labResultUrl = "";
+  function clearLabOutput() {
+    if (labResultUrl) URL.revokeObjectURL(labResultUrl);
+    labResultUrl = "";
+    $("labOut").replaceChildren();
+  }
   async function runLab() {
     const files = [...$("labFiles").files];
-    if (!files.length) return msg("labMsg", "Chọn ảnh thử trước.", "bad");
     const mode = $("labMode").value;
-    const body = { mode: mode === "compose" ? "compose" : "filter", images: await Promise.all(files.slice(0, 4).map(shrink)) };
-    if (mode === "compose") body.presetId = $("labPreset").value;
-    else { if ($("labEffect").value) body.effectId = $("labEffect").value; if ($("labPrompt").value.trim()) body.prompt = $("labPrompt").value.trim(); }
-    msg("labMsg", "Đang xử lý… (AI có thể mất tới 40 giây)"); $("labOut").innerHTML = "";
+    const preset = presets.find(p => p.id === $("labPreset").value);
+    const expected = mode === "compose" ? Number(preset?.slots || 0) : 1;
+    if (!expected || files.length !== expected)
+      return msg("labMsg", "Cần đúng " + expected + " ảnh; đã chọn " + files.length + " ảnh.", "bad");
+    const effect = $("labEffect").value;
+    const prompt = $("labPrompt").value.trim();
+    if (mode !== "compose" && !effect && !prompt)
+      return msg("labMsg", "Hãy chọn bộ lọc hoặc nhập diện mạo.", "bad");
+    $("labRun").disabled = true;
     const t0 = performance.now();
+    clearLabOutput();
+    msg("labMsg", "Đang chuẩn bị ảnh…");
     try {
+      const body = {mode: mode === "compose" ? "compose" : "filter", images: []};
+      for (const file of files) body.images.push(await shrink(file));
+      if (mode === "compose") body.presetId = preset.id;
+      else { if (effect) body.effectId = effect; if (prompt) body.prompt = prompt; }
+      msg("labMsg", "Đang xử lý… (AI có thể mất tới 40 giây)");
       const blob = await api("/studio/api/test", body);
-      msg("labMsg", `Xong sau ${((performance.now() - t0) / 1000).toFixed(1)} giây.`, "ok");
-      $("labOut").innerHTML = `<img alt="Kết quả" src="${URL.createObjectURL(blob)}">`;
-    } catch (e) { msg("labMsg", e.message, "bad"); }
+      if (!(blob instanceof Blob) || !blob.type.startsWith("image/") || !blob.size)
+        throw new Error("Backend trả về dữ liệu không phải ảnh.");
+      labResultUrl = URL.createObjectURL(blob);
+      const img = new Image();
+      img.alt = "Kết quả";
+      await new Promise((resolve, reject) => {
+        img.onload = resolve;
+        img.onerror = () => reject(new Error("HTTP thành công nhưng trình duyệt không giải mã được ảnh kết quả."));
+        img.src = labResultUrl;
+      });
+      $("labOut").replaceChildren(img);
+      msg("labMsg", "Xong sau " + ((performance.now()-t0)/1000).toFixed(1) + " giây · " + img.naturalWidth + "×" + img.naturalHeight + " px · " + Math.round(blob.size/1024) + " KB.", "ok");
+    } catch (e) { clearLabOutput(); msg("labMsg", e?.message || "Không đọc được ảnh đã chọn. Hãy thử ảnh JPEG hoặc PNG.", "bad"); }
+    finally { $("labRun").disabled = false; }
   }
 
   async function runDraft() {
@@ -246,9 +285,9 @@
   document.querySelectorAll("#tabs button[data-tab]").forEach((b) => (b.onclick = () => show(b.dataset.tab)));
   $("boothCount").onchange = renderBooths; $("boothSearch").oninput = renderBooths;
   $("filterGroup").onchange = renderFilters; $("filterStatus").onchange = renderFilters; $("filterSearch").oninput = renderFilters;
-  $("boothGrid").onclick = (e) => { const t = e.target.closest(".tile"); if (!t) return; $("labMode").value = "compose"; labMode(); $("labPreset").value = t.dataset.id; show("lab"); };
+  $("boothGrid").onclick = (e) => { const t = e.target.closest(".tile"); if (!t) return; $("labMode").value = "compose"; labMode(); $("labPreset").value = t.dataset.id; labSelection(); show("lab"); };
   $("filterRows").onclick = (e) => { const id = e.target.dataset.try; if (!id) return; $("labMode").value = "filter"; labMode(); $("labEffect").value = id; show("lab"); };
-  $("labMode").onchange = labMode; $("labRun").onclick = runLab; $("dRun").onclick = runDraft;
+  $("labMode").onchange = labMode; $("labPreset").onchange = labSelection; $("labRun").onclick = runLab; $("dRun").onclick = runDraft;
   if (token) start().catch(() => logout());
 })();
 </script>
