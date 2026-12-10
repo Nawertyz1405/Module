@@ -77,7 +77,11 @@ PROVIDER_TIMEOUT = _int_env("PROVIDER_TIMEOUT_MS", 30000, 1000, 110000) / 1000
 EDIT_DEADLINE = _int_env("EDIT_DEADLINE_MS", 40000, 5000, 110000) / 1000
 DOWNLOAD_TIMEOUT = _int_env("DOWNLOAD_TIMEOUT_MS", 8000, 1000, 15000) / 1000
 
-store = FileImageStore(DATA_DIR, IMAGE_TTL)
+if os.getenv("IMAGE_STORE", "file") == "r2":
+    from backend.r2_storage import R2ImageStore
+    store = R2ImageStore.from_env(IMAGE_TTL)
+else:
+    store = FileImageStore(DATA_DIR, IMAGE_TTL)
 _state_lock = threading.Lock()
 _times: deque[float] = deque()
 _local_times: deque[float] = deque()
@@ -242,8 +246,11 @@ async def home():
 
 @app.get("/images/{name}")
 async def get_image(name: str):
-    _maybe_cleanup()
-    result = store.read(name)
+    await run_in_threadpool(_maybe_cleanup)
+    try:
+        result = await run_in_threadpool(store.read, name)
+    except Exception:
+        return _err(503, "storage_unavailable", "Result storage is temporarily unavailable.")
     if result is None:
         return _err(404, "image_not_found", "The image does not exist or has expired.")
     data, mime = result
@@ -301,9 +308,9 @@ async def images_edit(request: Request):
                 text = looks.wrap(text)  # user-typed "Tạo diện mạo" (AI02)
             out, processing = await run_in_threadpool(_do_edit, image_url, text,
                                                       effect_id if local or homework else None)
+            filename = await run_in_threadpool(store.save, out, "image/png")
         finally:
             _release(local=local)
-        filename = store.save(out, "image/png")
         return JSONResponse({"outputUrl": f"{_origin(request)}/images/{filename}",
                              "expiresInSeconds": IMAGE_TTL,
                              "processing": processing,
@@ -441,9 +448,9 @@ async def images_compose(request: Request):
         _rate_gate(local=True)
         try:
             out, meta = await run_in_threadpool(_do_compose, source_urls, preset_id)
+            filename = await run_in_threadpool(store.save, out, "image/png")
         finally:
             _release(local=True)
-        filename = store.save(out, "image/png")
         return JSONResponse({"outputUrl": f"{_origin(request)}/images/{filename}",
                              "expiresInSeconds": IMAGE_TTL,
                              "sourceImageCount": meta["sourceImageCount"],
