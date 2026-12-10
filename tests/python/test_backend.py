@@ -49,7 +49,9 @@ def client(monkeypatch):
     monkeypatch.setattr(gemini, "edit_image", lambda *a, **k: (_png_bytes((10, 220, 90)), "image/png"))
     # Reset shared rate-limit / concurrency state so tests are independent.
     appmod._times.clear()
+    appmod._local_times.clear()
     appmod._in_flight = 0
+    appmod._ai_in_flight = 0
     return TestClient(appmod.app)
 
 
@@ -342,3 +344,48 @@ def test_edit_chain_respects_deadline(monkeypatch):
     assert _t.monotonic() - t0 < 4.5
     assert all(t is None or t <= 4 for t in calls)
     assert len(calls) < 4
+
+
+def test_local_filter_has_separate_budget(client, monkeypatch):
+    monkeypatch.setattr(appmod, "RATE_LIMIT", 1)
+    monkeypatch.setattr(appmod, "LOCAL_RATE_LIMIT", 2)
+    appmod._rate_gate()
+    appmod._release()
+    payload = {"imageUrl": IMG, "prompt": "watercolor", "effectId": "watercolor_art"}
+    for _ in range(2):
+        response = client.post("/v1/images/edit", headers=AUTH, json=payload)
+        assert response.status_code == 200, response.text
+    response = client.post("/v1/images/edit", headers=AUTH, json=payload)
+    assert response.status_code == 429
+    assert response.json()["error"]["code"] == "backend_rate_limited"
+
+
+def test_local_slot_reserved_and_shared_capacity_preserved(client, monkeypatch):
+    monkeypatch.setattr(appmod, "MAX_CONCURRENT", 2)
+    appmod._rate_gate()
+    try:
+        with pytest.raises(appmod.ApiError) as error:
+            appmod._rate_gate()
+        assert error.value.code == "backend_busy"
+        appmod._rate_gate(local=True)
+        try:
+            with pytest.raises(appmod.ApiError) as error:
+                appmod._rate_gate(local=True)
+            assert error.value.code == "backend_busy"
+        finally:
+            appmod._release(local=True)
+    finally:
+        appmod._release()
+    assert appmod._in_flight == appmod._ai_in_flight == 0
+
+
+def test_local_budget_does_not_consume_ai_budget(client, monkeypatch):
+    monkeypatch.setattr(appmod, "RATE_LIMIT", 1)
+    monkeypatch.setattr(appmod, "LOCAL_RATE_LIMIT", 1)
+    appmod._rate_gate(local=True)
+    appmod._release(local=True)
+    appmod._rate_gate()
+    appmod._release()
+    with pytest.raises(appmod.ApiError) as error:
+        appmod._rate_gate()
+    assert error.value.code == "backend_rate_limited"
