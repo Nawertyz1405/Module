@@ -319,3 +319,11 @@ Khoá mềm trên máy: script `nawstore-user.js` đọc username của chính t
 | `module/nawstore-locket.module`: bỏ luật generateFilteredImage; giữ Gold, menu, trang trạng thái, nhận username | PASS (test) | tests/node/catalog.test.mjs |
 | `module/nawstore-filters.module` (mới): chỉ luật generateFilteredImage → nawstore-ai-client.js | PASS (test) | luật giống hệt bản cũ |
 | Trên iPhone | NOT TESTED | |
+
+## r37 — module "NawStore Chẩn đoán bộ lọc"
+
+| Hạng mục | Kết quả | Bằng chứng |
+|---|---|---|
+| `module/nawstore-diag.module` + `scripts/nawstore-diag.js`: không chặn, không sửa; ghi cấu trúc yêu cầu/câu trả lời generateFilteredImage thật của Locket (tên trường, kiểu, độ dài, tên miền link; giá trị chỉ cho status/code/error/message) | PASS (test) | tests/node/diag.test.mjs: không lưu đường dẫn link, token, uid, prompt |
+| Trang trạng thái hiện 2 mục chẩn đoán (đã escape HTML) | PASS (test) | |
+| Thu cấu trúc thật trên iPhone | NOT TESTED | chờ người dùng bật module chẩn đoán |
