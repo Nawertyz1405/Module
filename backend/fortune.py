@@ -74,6 +74,63 @@ QUE = [
     ("TRUNG BÌNH", "Nhẫn một chút, trời sẽ sáng"), ("HẠ", "Kiên nhẫn chờ thời, chưa vội"),
 ]
 COLORS = ["Đỏ", "Vàng", "Hồng", "Xanh lá", "Xanh dương", "Tím", "Trắng", "Cam", "Be"]
+TAROT = [
+    ("THE SUN", "Mặt Trời: niềm vui, mọi thứ sáng sủa"), ("THE STAR", "Ngôi Sao: hy vọng, điều ước sắp thành"),
+    ("THE LOVERS", "Tình Nhân: một lựa chọn từ trái tim"), ("THE MAGICIAN", "Nhà Ảo Thuật: bạn có đủ mọi thứ cần"),
+    ("THE WORLD", "Thế Giới: một chặng đường trọn vẹn"), ("WHEEL OF FORTUNE", "Bánh Xe Số Phận: vận đổi chiều tốt"),
+    ("STRENGTH", "Sức Mạnh: dịu dàng mà kiên cường"), ("THE FOOL", "Chàng Khờ: cứ thử đi, đừng sợ sai"),
+    ("THE MOON", "Mặt Trăng: tin trực giác, đừng vội tin lời đồn"), ("THE HERMIT", "Ẩn Sĩ: cần chút thời gian một mình"),
+    ("TEMPERANCE", "Tiết Độ: cân bằng là chìa khoá"), ("THE EMPRESS", "Nữ Hoàng: sung túc, được yêu thương"),
+]
+CUNG = ["Bạch Dương", "Kim Ngưu", "Song Tử", "Cự Giải", "Sư Tử", "Xử Nữ",
+        "Thiên Bình", "Bọ Cạp", "Nhân Mã", "Ma Kết", "Bảo Bình", "Song Ngư"]
+CUNG_LOI = ["Hợp tác với bạn sẽ ra tiền", "Là người hiểu bạn nhất hôm nay", "Sẽ mang tin vui cho bạn",
+            "Hợp để rủ đi ăn", "Có thể là crush tương lai", "Nên tránh tranh cãi cùng"]
+TIEN = [
+    (99, "Tiền vào như nước, ví sắp chật"), (86, "Có lộc bất ngờ, để ý tin nhắn"),
+    (72, "Được bao một bữa ngon"), (60, "Đủ tiêu, nhớ tiết kiệm chút"),
+    (45, "Ví hơi gầy, hạn chế chốt đơn"), (23, "Tháng này ăn mì gói nha"),
+    (8, "Cất thẻ đi, đừng mở app mua sắm"),
+]
+KIEP = ["Công chúa ngủ quên trong rừng", "Hoàng tử cưỡi ngựa trắng", "Một chú mèo được cả xóm cưng",
+        "Đầu bếp trong cung đình", "Thư sinh đi thi trạng nguyên", "Nữ hiệp giang hồ", "Con cá vàng trong ao làng",
+        "Nhà thơ lãng mạn hay buồn", "Thương nhân giàu nhất phố cổ", "Cây xương rồng giữa sa mạc",
+        "Ca sĩ hát rong khắp nơi", "Chú chim sẻ hay hóng chuyện"]
+TUONG_LAI = ["Có nhà riêng và một con mèo", "Đi du lịch vòng quanh thế giới", "Làm sếp, nhân viên quý lắm",
+             "Mở quán cà phê nhỏ xinh", "Nổi tiếng trên mạng", "Cưới được người mình thương",
+             "Giàu nhưng vẫn mê trà sữa", "Sống chill ở Đà Lạt", "Thành chuyên gia trong nghề",
+             "Có một gia đình thật ấm áp", "Đi học thêm ở nước ngoài", "Có 3 con chó và 1 khu vườn"]
+NY_CAO = ["1m60", "1m65", "1m70", "1m75", "1m80", "1m85"]
+NY_TINH = ["Hiền như cục bột", "Hài hước, hay chọc bạn cười", "Lạnh lùng nhưng ấm áp", "Cực kỳ chiều chuộng",
+           "Mê ăn, mê ngủ", "Giỏi nấu ăn", "Hơi trẻ con nhưng chung thủy", "Thông minh, ít nói"]
+NY_NGHE = ["Bác sĩ", "Lập trình viên", "Giáo viên", "Đầu bếp", "Nhiếp ảnh gia", "Kinh doanh", "Kỹ sư", "Nghệ sĩ"]
+THI = [
+    ("10 ĐIỂM", "Học tới đâu trúng tới đó"), ("9 ĐIỂM", "Làm bài cẩn thận là ăn trọn"),
+    ("8 ĐIỂM", "Ổn rồi, ôn thêm chút là đẹp"), ("7 ĐIỂM", "Đọc kỹ đề, đừng làm vội"),
+    ("QUA MÔN", "Vừa đủ an toàn, đừng chủ quan"), ("CẦU CỨU", "Mở sách ra học ngay đi nè"),
+]
+AN = ["Bún bò Huế", "Phở bò tái", "Cơm tấm sườn bì", "Bánh mì thịt", "Lẩu Thái", "Bánh tráng trộn",
+      "Gà rán", "Mì cay cấp 7", "Bún chả", "Ốc xào me", "Pizza", "Sushi", "Hủ tiếu Nam Vang", "Bánh xèo",
+      "Cơm gà Hội An", "Bún đậu mắm tôm", "Trà sữa trân châu", "Chè thập cẩm"]
+CON_VAT = [
+    ("MÈO LƯỜI", "Chỉ muốn nằm, ai gọi cũng không dậy"), ("CÚN VUI VẺ", "Gặp ai cũng muốn chạy tới chơi"),
+    ("GẤU TRÚC", "Ăn xong rồi ngủ, đời thật đẹp"), ("CÁO TINH RANH", "Hôm nay mưu mẹo đầy mình"),
+    ("THỎ NGOAN", "Hiền lành, dễ thương hết nấc"), ("SƯ TỬ", "Tự tin, nói là làm"),
+    ("CÚ ĐÊM", "Ban ngày buồn ngủ, đêm thì tỉnh"), ("HEO MẬP", "Đói bụng cả ngày luôn"),
+    ("CHIM CÁNH CỤT", "Lạch bạch nhưng rất kiên trì"), ("CÁ HEO", "Năng lượng tích cực lan toả"),
+]
+CRUSH = [
+    ("THẦM THÍCH", "Crush đang để ý bạn đó"), ("TÒ MÒ", "Crush muốn biết thêm về bạn"),
+    ("NGẠI NGÙNG", "Muốn nhắn mà không dám"), ("BẠN TỐT", "Hiện tại chỉ coi là bạn thôi"),
+    ("CHƯA ĐỂ Ý", "Thử xuất hiện nhiều hơn xem"), ("NHỚ NHỚ", "Vừa nghĩ tới bạn xong đó"),
+]
+CO_KHONG = [
+    ("CÓ", "Chắc chắn luôn!"), ("CÓ", "Mọi dấu hiệu đều nói có"), ("CÓ LẼ", "Thử đi rồi biết"),
+    ("HỎI LẠI SAU", "Vũ trụ đang bận, hỏi lại nhé"), ("KHÔNG", "Đừng trông chờ vào nó"),
+    ("KHÔNG", "Câu trả lời là không, tiếc ghê"), ("CHƯA PHẢI LÚC", "Kiên nhẫn thêm chút nữa"),
+]
+NANG_LUONG = ["Hãy dành 10 phút cho bản thân", "Ăn gì ngon vào sạc pin", "Ra ngoài hít thở chút đi",
+              "Hôm nay quẩy hết mình được", "Ngủ một giấc là ổn", "Tìm bạn thân tâm sự đi"]
 
 
 def _reading(effect_id: str):
@@ -91,10 +148,59 @@ def _reading(effect_id: str):
     if effect_id == "nws_boi_que":
         head, line = _pick(QUE)
         return "Xem Quẻ Hôm Nay", f"QUẺ {head}", [line, f"Số may: {secrets.randbelow(100):02d} · Màu: {_pick(COLORS)}"]
+    if effect_id == "nws_boi_tarot":
+        head, line = _pick(TAROT)
+        return "Lá Bài Tarot Của Bạn", head, [line]
+    if effect_id == "nws_boi_cung":
+        return "Cung Hoàng Đạo May Mắn Hôm Nay", _pick(CUNG).upper(), [_pick(CUNG_LOI), f"Màu may mắn: {_pick(COLORS)}"]
+    if effect_id == "nws_boi_tienbac":
+        pct, line = _pick(TIEN)
+        return "Vận Tài Lộc Hôm Nay", f"{pct}%", [line]
+    if effect_id == "nws_boi_kieptruoc":
+        return "Kiếp Trước Bạn Là", "BẠN LÀ...", [_pick(KIEP)]
+    if effect_id == "nws_boi_tuonglai":
+        return "10 Năm Nữa Bạn Sẽ", "TƯƠNG LAI", [_pick(TUONG_LAI)]
+    if effect_id == "nws_boi_nguoiyeu":
+        letter = _pick("ABCDĐGHKLMNPQSTVXY")
+        return "Người Yêu Tương Lai", f"TÊN CÓ CHỮ {letter}", [
+            f"Cao {_pick(NY_CAO)} · {_pick(NY_NGHE)}", _pick(NY_TINH)]
+    if effect_id == "nws_boi_thicu":
+        head, line = _pick(THI)
+        return "Vận Thi Cử Lần Tới", head, [line]
+    if effect_id == "nws_boi_angi":
+        return "Hôm Nay Ăn Gì?", _pick(AN).upper(), ["Vũ trụ đã chọn, đi ăn thôi!"]
+    if effect_id == "nws_boi_convat":
+        head, line = _pick(CON_VAT)
+        return "Hôm Nay Bạn Là Con Gì?", head, [line]
+    if effect_id == "nws_boi_crush":
+        head, line = _pick(CRUSH)
+        return "Crush Nghĩ Gì Về Bạn?", head, [line, f"Độ hợp nhau: {40 + secrets.randbelow(60)}%"]
+    if effect_id == "nws_boi_cokhong":
+        head, line = _pick(CO_KHONG)
+        return "Điều Bạn Đang Nghĩ Sẽ...", head, [line]
+    if effect_id == "nws_boi_nangluong":
+        pct = 5 + secrets.randbelow(96)
+        level = "Đầy pin" if pct >= 80 else "Khá ổn" if pct >= 55 else "Hơi yếu" if pct >= 30 else "Sắp sập nguồn"
+        return "Pin Năng Lượng Hôm Nay", f"{pct}%", [level, _pick(NANG_LUONG)]
     raise FortuneError("unknown effect")
 
 
-FORTUNE_EFFECTS = ("nws_boi_dode", "nws_boi_nenky", "nws_boi_tinhduyen", "nws_boi_vutru", "nws_boi_que")
+FORTUNE_EFFECTS = ("nws_boi_dode", "nws_boi_nenky", "nws_boi_tinhduyen", "nws_boi_vutru", "nws_boi_que",
+                   "nws_boi_tarot", "nws_boi_cung", "nws_boi_tienbac", "nws_boi_kieptruoc", "nws_boi_tuonglai",
+                   "nws_boi_nguoiyeu", "nws_boi_thicu", "nws_boi_angi", "nws_boi_convat", "nws_boi_crush",
+                   "nws_boi_cokhong", "nws_boi_nangluong")
+# card colours: (top, bottom, edge, title/headline, text)
+THEMES = {
+    "fortune": ((92, 14, 30), (40, 6, 20), (232, 190, 96), (250, 214, 120), (255, 240, 225)),
+    "love": ((190, 40, 100), (110, 14, 60), (255, 200, 220), (255, 225, 236), (255, 244, 248)),
+    "cosmic": ((49, 30, 129), (18, 10, 52), (196, 181, 253), (233, 222, 255), (244, 240, 255)),
+    "money": ((10, 80, 50), (4, 40, 26), (240, 200, 90), (252, 222, 130), (236, 252, 240)),
+    "homework": ((252, 252, 248), (240, 244, 236), (40, 160, 90), (30, 120, 70), (30, 40, 35)),
+}
+EFFECT_THEME = {"nws_boi_tinhduyen": "love", "nws_boi_nguoiyeu": "love", "nws_boi_crush": "love",
+                "nws_boi_vutru": "cosmic", "nws_boi_tarot": "cosmic", "nws_boi_cung": "cosmic",
+                "nws_boi_cokhong": "cosmic", "nws_boi_kieptruoc": "cosmic",
+                "nws_boi_tienbac": "money", "nws_boi_thicu": "money"}
 
 
 # ------------------------------------------------------------------ drawing
@@ -141,10 +247,7 @@ def _card(photo: Image.Image, title: str, headline: str, lines: list[str], *, th
     ch = pad + int(52 * s) + hh * len(heads) + int(14 * s) + lh * len(body) + int(40 * s) + pad
     ch = min(ch, int(H * 0.8))
     x0, y0 = (W - cw) // 2, H - ch - int(H * 0.05)
-    if theme == "homework":
-        top, bot, edge, gold, ink = (252, 252, 248), (240, 244, 236), (40, 160, 90), (30, 120, 70), (30, 40, 35)
-    else:
-        top, bot, edge, gold, ink = (92, 14, 30), (40, 6, 20), (232, 190, 96), (250, 214, 120), (255, 240, 225)
+    top, bot, edge, gold, ink = THEMES.get(theme, THEMES["fortune"])
     card = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
     grad = Image.new("RGBA", (1, ch))
     for y in range(ch):
@@ -187,7 +290,7 @@ def _card(photo: Image.Image, title: str, headline: str, lines: list[str], *, th
 
 def fortune(effect_id: str, data: bytes) -> bytes:
     title, head, lines = _reading(effect_id)
-    return _card(_load(data), title, head, lines, theme="fortune")
+    return _card(_load(data), title, head, lines, theme=EFFECT_THEME.get(effect_id, "fortune"))
 
 
 # ------------------------------------------------------------------ homework

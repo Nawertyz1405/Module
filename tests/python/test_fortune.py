@@ -57,3 +57,12 @@ def test_latex_answers_become_plain_symbols():
         assert _plain(src) == want, src
     r = parse_answers('{"found": true, "answers": [{"q": "1", "a": "x + 4\\\\sqrt{3x} + 12"}], "summary": "Rút gọn"}')
     assert r["answers"] == [("1", "x + 4√(3x) + 12")]
+
+
+def test_menu_fortunes_match_server_fortunes():
+    import importlib.util, pathlib
+    spec = importlib.util.spec_from_file_location("fl", pathlib.Path(__file__).parents[2] / "tools" / "filter_library.py")
+    lib = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(lib)
+    assert [e[0] for e in lib.FORTUNE] == list(fortune.FORTUNE_EFFECTS)
+    assert len(fortune.FORTUNE_EFFECTS) == 17

@@ -65,6 +65,9 @@ EMOJI = {
     # Bói Toán / Giải Bài Tập
     "nws_boi_dode": "🎲", "nws_boi_nenky": "📜", "nws_boi_tinhduyen": "💘", "nws_boi_vutru": "🌌",
     "nws_boi_que": "🏮", "nws_giai_bai": "📝",
+    "nws_boi_tarot": "🃏", "nws_boi_cung": "♏", "nws_boi_tienbac": "💰", "nws_boi_kieptruoc": "⏳",
+    "nws_boi_tuonglai": "🔮", "nws_boi_nguoiyeu": "💑", "nws_boi_thicu": "🎓", "nws_boi_angi": "🍜",
+    "nws_boi_convat": "🐾", "nws_boi_crush": "😳", "nws_boi_cokhong": "🎱", "nws_boi_nangluong": "🔋",
 }
 
 _font = None

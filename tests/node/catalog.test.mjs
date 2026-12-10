@@ -19,7 +19,7 @@ const collections = Object.keys(presets.presets).filter((k) => k.startsWith("nws
 const passed = libraryIds.filter((id) => status[id] && status[id].status === "PASS");
 
 test("catalog = 284 base entries + only the live-PASS library effects", () => {
-  assert.equal(libraryIds.length, 100);
+  assert.equal(libraryIds.length, 112);
   assert.equal(catalog.filters.length, 284 + customFrames + quickStickers + collections + passed.length);
   const ids = catalog.filters.map((f) => f.id);
   for (const id of libraryIds) assert.equal(ids.includes(id), passed.includes(id), id);
