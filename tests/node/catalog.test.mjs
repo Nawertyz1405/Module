@@ -110,9 +110,9 @@ test("quick stickers: single-slot full-canvas overlays in their own group", () =
   else assert.equal((g.filter_ids || g.filterIds).length, quickStickers);
 });
 
-test("Locket Gold by Naw collections: 4 groups + Ngoại lệ, 68 frames, each only in its own group", () => {
-  assert.equal(collections, 68);
-  const want = { group_ngoai_le: 6, group_bst_noel: 13, group_bst_tet: 16, group_le_lat: 23, group_doc_to_len: 10 };
+test("Locket Gold by Naw collections: 5 groups + Ngoại lệ, 76 frames, each only in its own group", () => {
+  assert.equal(collections, 76);
+  const want = { group_ngoai_le: 6, group_bst_noel: 13, group_bst_tet: 16, group_le_lat: 23, group_hai_huoc: 8, group_doc_to_len: 10 };
   for (const [gid, n] of Object.entries(want)) {
     const g = catalog.groups.find((x) => x.id === gid);
     assert.ok(g, gid);

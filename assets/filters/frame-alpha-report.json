@@ -1,7 +1,7 @@
 {
-  "total": 317,
+  "total": 325,
   "counts": {
-    "already_transparent": 316,
+    "already_transparent": 324,
     "repaired": 0,
     "review": 1,
     "error": 0
@@ -3046,6 +3046,194 @@
           "status": "already_transparent",
           "alpha_before": 1.0,
           "alpha_after": 1.0
+        }
+      ]
+    },
+    {
+      "id": "nws_c_vui_baki",
+      "asset": "assets/filters/4c3e69de11bd2f15d582d2bd1e720b071bd549c5f4cfe9cc9af740b05cb29a11.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            301,
+            165,
+            630,
+            660
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.6852,
+          "alpha_after": 0.6852
+        }
+      ]
+    },
+    {
+      "id": "nws_c_vui_cobap",
+      "asset": "assets/filters/1fb02878c7bf82878259ff935e368a410a8f050b601fc6f6d1bda9b4cde53232.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            390,
+            155,
+            300,
+            350
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.7786,
+          "alpha_after": 0.7786
+        }
+      ]
+    },
+    {
+      "id": "nws_c_vui_dungsai",
+      "asset": "assets/filters/538d0141a0b7a841f8d218190d2b9c6a11df7a01674d1c08d70ffc88a67dca42.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            440,
+            0,
+            560,
+            495
+          ],
+          "status": "already_transparent",
+          "alpha_before": 1.0,
+          "alpha_after": 1.0
+        },
+        {
+          "slot": [
+            440,
+            505,
+            560,
+            495
+          ],
+          "status": "already_transparent",
+          "alpha_before": 1.0,
+          "alpha_after": 1.0
+        }
+      ]
+    },
+    {
+      "id": "nws_c_vui_game",
+      "asset": "assets/filters/b2bdb514c76451f95339194c547d81bdd897617930b10627833c3e9f8a7ffce0.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            135,
+            175,
+            360,
+            300
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9914,
+          "alpha_after": 0.9914
+        },
+        {
+          "slot": [
+            555,
+            175,
+            360,
+            300
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9914,
+          "alpha_after": 0.9914
+        },
+        {
+          "slot": [
+            135,
+            545,
+            360,
+            300
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9914,
+          "alpha_after": 0.9914
+        },
+        {
+          "slot": [
+            555,
+            545,
+            360,
+            300
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9914,
+          "alpha_after": 0.9914
+        }
+      ]
+    },
+    {
+      "id": "nws_c_vui_khi1",
+      "asset": "assets/filters/5f1bd8cefffdfa9388f1d7f1382c9a4bfdc6e4bb400d3d0b83ab982a337e0ab2.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            260,
+            80,
+            540,
+            560
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9992,
+          "alpha_after": 0.9992
+        }
+      ]
+    },
+    {
+      "id": "nws_c_vui_khi2",
+      "asset": "assets/filters/ceff7ca731503d6b15b64f6672fa84111b91e618e10318dff53c537842683df2.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            332,
+            50,
+            416,
+            430
+          ],
+          "status": "already_transparent",
+          "alpha_before": 1.0,
+          "alpha_after": 1.0
+        }
+      ]
+    },
+    {
+      "id": "nws_c_vui_khi3",
+      "asset": "assets/filters/8c70d721bd7fc94a5d43c025e0df499ecc43e9d157bdcca2044c040b18f193b1.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            318,
+            595,
+            372,
+            380
+          ],
+          "status": "already_transparent",
+          "alpha_before": 1.0,
+          "alpha_after": 1.0
+        }
+      ]
+    },
+    {
+      "id": "nws_c_vui_khung",
+      "asset": "assets/filters/44b9756dd82d63ddb532dabee8b0a267cfb59afd2c7156f4a81b1d1741781de1.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            268,
+            70,
+            504,
+            730
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9978,
+          "alpha_after": 0.9978
         }
       ]
     },
