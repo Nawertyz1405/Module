@@ -2,7 +2,12 @@ FROM python:3.14-slim
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt boto3
-COPY . .
+COPY app.py .
+COPY backend ./backend
+COPY assets/filters ./assets/filters
+COPY static ./static
+COPY tools/fonts ./tools/fonts
+COPY tools/filter_status.json ./tools/filter_status.json
 ENV DATA_DIR=/tmp/nawstore-generated PYTHONUNBUFFERED=1
 EXPOSE 8080
-CMD ["sh", "-c", "uvicorn app:app --host 0.0.0.0 --port ${PORT:-8080}"]
+CMD ["sh", "-c", "exec uvicorn app:app --no-access-log --host 0.0.0.0 --port ${PORT:-8080}"]

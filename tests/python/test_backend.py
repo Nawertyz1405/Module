@@ -124,11 +124,8 @@ def test_edit_download_failed(client, monkeypatch):
 
 def test_compose_single_source_four_slots(client):
     r = client.post("/v1/images/compose", headers=AUTH, json={"presetId": "photobooth_4cut", "imageUrl": IMG})
-    assert r.status_code == 200, r.text
-    body = r.json()
-    assert body["sourceImageCount"] == 1 and body["slotCount"] == 4
-    import re
-    assert re.search(r"/images/[A-Za-z0-9_-]{24,128}\.png$", body["outputUrl"])
+    assert r.status_code == 400
+    assert r.json()["error"]["code"] == "invalid_source_count"
 
 
 def test_compose_four_sources(client):
@@ -145,7 +142,7 @@ def test_compose_single_frame(client):
 
 
 def test_compose_alias(client):
-    r = client.post("/v1/images/compose", headers=AUTH, json={"presetId": "pb_strawberry", "imageUrl": IMG})
+    r = client.post("/v1/images/compose", headers=AUTH, json={"presetId": "pb_strawberry", "imageUrls": [IMG] * 4})
     assert r.status_code == 200, r.text
     assert r.json()["slotCount"] == 4
 
@@ -398,11 +395,11 @@ def test_photobooth_still_available_when_ai_budget_exhausted(client, monkeypatch
     appmod._release()
     for _ in range(2):
         response = client.post("/v1/images/compose", headers=AUTH,
-                               json={"presetId": "photobooth_4cut", "imageUrl": IMG})
+                               json={"presetId": "photobooth_4cut", "imageUrls": [IMG] * 4})
         assert response.status_code == 200, response.text
         assert response.json()["slotCount"] == 4
     response = client.post("/v1/images/compose", headers=AUTH,
-                           json={"presetId": "photobooth_4cut", "imageUrl": IMG})
+                           json={"presetId": "photobooth_4cut", "imageUrls": [IMG] * 4})
     assert response.status_code == 429
     assert response.json()["error"]["code"] == "backend_rate_limited"
 
@@ -436,3 +433,28 @@ def test_high_local_rate_budget_can_be_configured(client, monkeypatch, limit):
     assert error.value.code == "backend_rate_limited"
     assert appmod._in_flight == 0
     assert len(appmod._times) == 0
+
+
+def test_compose_queue_cancellation_frees_place_and_fifo_resumes(client, monkeypatch):
+    import asyncio
+
+    async def scenario():
+        monkeypatch.setattr(appmod, "MAX_CONCURRENT", 1)
+        monkeypatch.setattr(appmod, "COMPOSE_QUEUE_SIZE", 2)
+        appmod._rate_gate(local=True)
+        first = asyncio.create_task(appmod._admit_compose())
+        second = asyncio.create_task(appmod._admit_compose())
+        await asyncio.sleep(0)
+        with pytest.raises(appmod.ApiError) as exc:
+            await appmod._admit_compose()
+        assert exc.value.code == "queue_full"
+        first.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await first
+        appmod._release(local=True)
+        await asyncio.wait_for(second, 1)
+        assert not appmod._compose_waiters
+        assert appmod._in_flight == 1
+        appmod._release(local=True)
+
+    asyncio.run(scenario())

@@ -14,6 +14,8 @@ expire. Source photos are never written to disk.
 """
 from __future__ import annotations
 
+import asyncio
+import hashlib
 import hmac
 import json
 import logging
@@ -22,6 +24,7 @@ import re
 import threading
 import time
 from collections import deque
+from contextlib import asynccontextmanager, suppress
 from io import BytesIO
 from pathlib import Path
 
@@ -88,8 +91,27 @@ _local_times: deque[float] = deque()
 _in_flight = 0
 _ai_in_flight = 0
 _last_cleanup = 0.0
+_compose_waiters = deque()
+COMPOSE_QUEUE_SIZE = _int_env("COMPOSE_QUEUE_SIZE", 100, 1, 200)
+COMPOSE_QUEUE_SECONDS = _int_env("COMPOSE_QUEUE_SECONDS", 8, 1, 15)
 
-app = FastAPI(title="NawStore Locket Backend", docs_url=None, redoc_url=None)
+@asynccontextmanager
+async def lifespan(application):
+    async def clean_expired():
+        while True:
+            await run_in_threadpool(_maybe_cleanup)
+            await asyncio.sleep(60)
+
+    task = asyncio.create_task(clean_expired())
+    try:
+        yield
+    finally:
+        task.cancel()
+        with suppress(asyncio.CancelledError):
+            await task
+
+
+app = FastAPI(title="NawStore Locket Backend", docs_url=None, redoc_url=None, lifespan=lifespan)
 
 
 class ApiError(Exception):
@@ -165,6 +187,28 @@ def _rate_gate(*, local=False):
             _ai_in_flight += 1
 
 
+async def _admit_compose():
+    # One FIFO per server process. Keep waiting requests off the worker threads.
+    if len(_compose_waiters) >= COMPOSE_QUEUE_SIZE:
+        raise ApiError(429, "queue_full", "The composition queue is full.")
+    ticket = object()
+    _compose_waiters.append(ticket)
+    deadline = time.monotonic() + COMPOSE_QUEUE_SECONDS
+    try:
+        while time.monotonic() < deadline:
+            if _compose_waiters[0] is ticket:
+                try:
+                    _rate_gate(local=True)
+                    return
+                except ApiError as exc:
+                    if exc.code != "backend_busy":
+                        raise
+            await asyncio.sleep(0.025)
+        raise ApiError(429, "queue_timeout", "The composition wait budget expired.")
+    finally:
+        _compose_waiters.remove(ticket)
+
+
 def _release(*, local=False):
     global _in_flight, _ai_in_flight
     with _state_lock:
@@ -200,13 +244,15 @@ def _normalize_png(raw: bytes) -> bytes:
     return data
 
 
-async def _read_json(request: Request) -> dict:
+async def _read_json(request: Request, limit=MAX_BODY_BYTES) -> dict:
     ctype = request.headers.get("content-type", "")
     if not re.match(r"application/json(?:\s*;|$)", ctype, re.I):
         raise ApiError(415, "invalid_content_type", "Use application/json.")
-    raw = await request.body()
-    if len(raw) > MAX_BODY_BYTES:
-        raise ApiError(413, "request_too_large", "The request is too large.")
+    raw = bytearray()
+    async for chunk in request.stream():
+        if len(raw) + len(chunk) > limit:
+            raise ApiError(413, "request_too_large", "The request is too large.")
+        raw.extend(chunk)
     try:
         body = json.loads(raw)
     except Exception:
@@ -246,14 +292,17 @@ async def home():
 
 @app.get("/images/{name}")
 async def get_image(name: str):
+    trace = hashlib.sha256(name.encode()).hexdigest()[:16]
     await run_in_threadpool(_maybe_cleanup)
     try:
         result = await run_in_threadpool(store.read, name)
     except Exception:
         return _err(503, "storage_unavailable", "Result storage is temporarily unavailable.")
     if result is None:
+        log.info("result_missing trace=%s", trace)
         return _err(404, "image_not_found", "The image does not exist or has expired.")
     data, mime = result
+    log.info("result_read trace=%s bytes=%d", trace, len(data))
     return Response(data, media_type=mime, headers={
         "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"})
 
@@ -429,6 +478,7 @@ def _edit_bytes(data: bytes, mime: str, prompt: str, local_effect: str | None,
 
 @app.post("/v1/images/compose")
 async def images_compose(request: Request):
+    arrival = time.monotonic()
     try:
         _check_auth(request)
         body = await _read_json(request)
@@ -445,12 +495,17 @@ async def images_compose(request: Request):
             validate_composition_request(preset_id, len(source_urls))
         except CompositionError as e:
             raise ApiError(e.status, e.code if e.code in _COMPOSE_CODES else "invalid_composition", e.message)
-        _rate_gate(local=True)
+        await _admit_compose()
+        started = time.monotonic()
         try:
             out, meta = await run_in_threadpool(_do_compose, source_urls, preset_id)
             filename = await run_in_threadpool(store.save, out, "image/png")
         finally:
             _release(local=True)
+        trace = hashlib.sha256(filename.encode()).hexdigest()[:16]
+        log.info("compose_ready trace=%s slots=%d wait_ms=%d work_ms=%d bytes=%d",
+                 trace, len(source_urls), (started - arrival) * 1000,
+                 (time.monotonic() - started) * 1000, len(out))
         return JSONResponse({"outputUrl": f"{_origin(request)}/images/{filename}",
                              "expiresInSeconds": IMAGE_TTL,
                              "sourceImageCount": meta["sourceImageCount"],
@@ -462,7 +517,7 @@ async def images_compose(request: Request):
         return _err(500, "internal_error", "The composition request failed.")
 
 
-_COMPOSE_CODES = {"unknown_preset", "invalid_source_count", "composition_unavailable", "invalid_image"}
+_COMPOSE_CODES = {"unknown_preset", "invalid_source_count", "composition_unavailable", "composition_too_large", "invalid_image"}
 
 
 def _do_compose(source_urls, preset_id):
@@ -493,7 +548,7 @@ def _compose_bytes(images, preset_id):
         raise ApiError(e.status, code, e.message)
     if mime != "image/png":
         raise ApiError(502, "invalid_generated_image", "Composer returned an unexpected format.")
-    return _normalize_png(generated), meta
+    return generated, meta  # The composer already emits a bounded, metadata-free PNG.
 
 
 # ----------------------------------------------------------------- NawStore Studio
@@ -528,21 +583,6 @@ def _studio_auth(request: Request):
         raise ApiError(401, "unauthorized", "Wrong Studio password.")
 
 
-async def _studio_json(request: Request) -> dict:
-    if not re.match(r"application/json(?:\s*;|$)", request.headers.get("content-type", ""), re.I):
-        raise ApiError(415, "invalid_content_type", "Use application/json.")
-    raw = await request.body()
-    if len(raw) > STUDIO_MAX_BODY:
-        raise ApiError(413, "request_too_large", "The request is too large.")
-    try:
-        body = json.loads(raw)
-    except Exception:
-        raise ApiError(400, "invalid_json", "The request body must be valid JSON.")
-    if not isinstance(body, dict):
-        raise ApiError(400, "invalid_input", "A JSON object is required.")
-    return body
-
-
 def _studio_err(e):
     return JSONResponse({"error": {"code": e.code, "message": e.message}}, status_code=e.status, headers=STUDIO_HEADERS)
 
@@ -561,7 +601,7 @@ async def studio_get(what: str, request: Request):
         elif what == "presets":
             data = studio.presets_list()
         elif what == "filters":
-            data = studio.filters_list(set(filters.LOCAL_FILTERS))
+            data = studio.filters_list(set(filters.LOCAL_FILTERS).union(fortune.FORTUNE_EFFECTS))
         else:
             raise ApiError(404, "not_found", "Unknown Studio resource.")
         return JSONResponse(data, headers=STUDIO_HEADERS)
@@ -601,7 +641,9 @@ def _studio_test(body: dict) -> bytes:
     effect = body.get("effectId")
     if effect is not None and (not isinstance(effect, str) or not EFFECT_ID_RE.fullmatch(effect)):
         raise ApiError(400, "invalid_input", "effectId must be a lowercase identifier.")
-    if effect in filters.LOCAL_FILTERS:
+    if effect == fortune.HOMEWORK_ID and not API_KEY:
+        raise ApiError(503, "not_configured", "Giải Bài Tập needs the Gemini key on the backend.")
+    if effect == fortune.HOMEWORK_ID or effect in filters.LOCAL_FILTERS or effect in fortune.FORTUNE_EFFECTS:
         return _edit_bytes(images[0][0], images[0][1], "", effect)[0]
     prompt = body.get("prompt") if isinstance(body.get("prompt"), str) and body["prompt"].strip() else None
     prompt = prompt or (effect and _catalog_prompt(effect))
@@ -618,12 +660,16 @@ def _studio_test(body: dict) -> bytes:
 async def studio_test(request: Request):
     try:
         _studio_auth(request)
-        body = await _studio_json(request)
-        _rate_gate()
+        body = await _read_json(request, STUDIO_MAX_BODY)
+        effect = body.get("effectId")
+        if effect is not None and (not isinstance(effect, str) or not EFFECT_ID_RE.fullmatch(effect)):
+            raise ApiError(400, "invalid_input", "Invalid effect ID.")
+        local = body.get("mode") == "compose" or effect in filters.LOCAL_FILTERS or effect in fortune.FORTUNE_EFFECTS
+        _rate_gate(local=local)
         try:
             out = await run_in_threadpool(_studio_test, body)
         finally:
-            _release()
+            _release(local=local)
         return Response(out, media_type="image/png", headers=STUDIO_HEADERS)  # never stored
     except ApiError as e:
         return _studio_err(e)
@@ -635,7 +681,7 @@ async def studio_test(request: Request):
 async def studio_draft(request: Request):
     try:
         _studio_auth(request)
-        body = await _studio_json(request)
+        body = await _read_json(request, STUDIO_MAX_BODY)
         existing = {p["id"] for p in studio.presets_list()}
         try:
             report = await run_in_threadpool(studio.validate_draft, body, existing)

@@ -1,0 +1,527 @@
+ID,Tên,Nhóm,Loại xử lý,Số ảnh
+stk_rose_flower,Ngậm Hoa Hồng,AI · Nghệ thuật 🎨,AI tạo sinh,1
+stk_spooky_ghost,Bóng Ma Nhỏ,Hiệu Ứng AI 3D Hot 🔥,AI tạo sinh,1
+stk_pirate_hat,Mũ Cướp Biển,AI · Diện mạo 💄,AI tạo diện mạo,1
+stk_volcano_lava,Núi Lửa Dung Nham,AI · Ghép cảnh Hot 🔥,AI tạo sinh,1
+stk_rain_storm,Mưa Bão Sấm Sét,Hiệu Ứng AI 3D Hot 🔥,AI tạo sinh,1
+stk_fortnite_llama,Llama Fortnite,Hiệu Ứng AI 3D Hot 🔥,AI tạo sinh,1
+stk_watercolor_art,Tranh Màu Nước,Studio AI ✨,AI tạo sinh,1
+stk_golden_hour,Nắng Hoàng Hôn,AI · Nghệ thuật 🎨,AI tạo sinh,1
+stk_jungle_leaf,Rừng Nhiệt Đới,AI · Ghép cảnh Hot 🔥,AI tạo sinh,1
+stk_cute_zombie,Zombie Chibi,Hiệu Ứng AI 3D Hot 🔥,AI tạo sinh,1
+stk_fireworks,Pháo Hoa Rực Rỡ,AI · Nghệ thuật 🎨,AI tạo sinh,1
+stk_new_year_2026,Năm Mới 2026,Hiệu Ứng AI 3D Hot 🔥,AI tạo sinh,1
+stk_harry_potter,Phù Thủy Hogwarts,Hiệu Ứng AI 3D Hot 🔥,AI tạo sinh,1
+stk_minecraft,Khối Pixel 3D,Studio AI ✨,AI tạo sinh,1
+stk_fire_flame,Ngọn Lửa Rực Cháy,AI · Nghệ thuật 🎨,AI tạo sinh,1
+stk_giant_spider,Nhện Khổng Lồ,Hiệu Ứng AI 3D Hot 🔥,AI tạo sinh,1
+stk_ocean_underwater,Thủy Cung Đại Dương,AI · Ghép cảnh Hot 🔥,AI tạo sinh,1
+stk_ufo_alien,UFO & Alien,Hiệu Ứng AI 3D Hot 🔥,AI tạo sinh,1
+frame_berry_days,Photobooth NawStore 01,Photobooth 4 ảnh 📸,Photobooth,4
+frame_happy_snap,Photobooth NawStore 02,Photobooth 4 ảnh 📸,Photobooth,4
+frame_sky_diary,Photobooth NawStore 03,Photobooth 4 ảnh 📸,Photobooth,4
+photobooth_4cut,Photobooth NawStore 04,Photobooth 4 ảnh 📸,Photobooth,4
+photobooth_cute,Photobooth NawStore 05,Photobooth 4 ảnh 📸,Photobooth,4
+pb_holo_4cut,Photobooth NawStore 06,Photobooth 4 ảnh 📸,Photobooth,4
+pb_scrapbook_ripped_4cut,Photobooth NawStore 07,Photobooth 4 ảnh 📸,Photobooth,4
+pb_ripped_paper_4cut,Photobooth NawStore 08,Photobooth 4 ảnh 📸,Photobooth,4
+pb_denim_ripped_2x2,Photobooth NawStore 09,Photobooth 4 ảnh 📸,Photobooth,4
+frame_classic_pb,Khung NawStore 01,Khung 1 ảnh 🖼️,Khung / sticker,1
+sticker_b_nh_lu_n_minh_tu,Khung NawStore 02,Khung 1 ảnh 🖼️,Khung / sticker,1
+cmt_locket,Khung NawStore 03,Khung 1 ảnh 🖼️,Khung / sticker,1
+khung_hello_kitty_pastel_ng_t_ng_o,Khung NawStore 04,Khung 1 ảnh 🖼️,Khung / sticker,1
+khung_hello_kitty_h_ng_pastel,Khung NawStore 05,Khung 1 ảnh 🖼️,Khung / sticker,1
+khung_nh_n_pastel_vi_n_ren,Khung NawStore 06,Khung 1 ảnh 🖼️,Khung / sticker,1
+khung_nh_hoa_pastel_vi_n_xanh_m_nh,Khung NawStore 07,Khung 1 ảnh 🖼️,Khung / sticker,1
+khung_nh_vu_ng_m_ng_nh_n_b_c,Khung NawStore 08,Khung 1 ảnh 🖼️,Khung / sticker,1
+khung_kh_ng_gian_xanh_pastel,Khung NawStore 09,Khung 1 ảnh 🖼️,Khung / sticker,1
+khung_vu_ng_ng_i_sao_h_ng_pastel,Khung NawStore 10,Khung 1 ảnh 🖼️,Khung / sticker,1
+khung_nh_pastel_vi_n_s_h_i_c_u,Khung NawStore 11,Khung 1 ảnh 🖼️,Khung / sticker,1
+khung_nh_shin_chan_vi_n_m_nh,Khung NawStore 12,Khung 1 ảnh 🖼️,Khung / sticker,1
+khung_anh_o_kitty_v_sao,Khung NawStore 13,Khung 1 ảnh 🖼️,Khung / sticker,1
+khung_xanh_v_tay_sao_v_ng,Khung NawStore 14,Khung 1 ảnh 🖼️,Khung / sticker,1
+sinh_nh_t_hello_kitty_ho_i_c,Khung NawStore 15,Khung 1 ảnh 🖼️,Khung / sticker,1
+pb_single_y2k_silver_holo,Khung NawStore 16,Khung 1 ảnh 🖼️,Khung / sticker,1
+pb_single_denim_ripped,Khung NawStore 17,Khung 1 ảnh 🖼️,Khung / sticker,1
+pb_single_film_nostalgia,Khung NawStore 18,Khung 1 ảnh 🖼️,Khung / sticker,1
+stk_dio_pm2,Practical Magic 2,Sự kiện,AI tạo sinh,1
+stk_dio_looksmaxing,Looks-Maxxing,Tinh nghịch,AI tạo sinh,1
+stk_dio_influencer,Influencer,Tinh nghịch,AI tạo sinh,1
+stk_dio_toothless,Toothless,Tinh nghịch,AI tạo sinh,1
+stk_dio_orange_wig,Okay Wig,Tinh nghịch,AI tạo sinh,1
+stk_dio_bye_brows,Bye Brows,Ngoại hình,AI tạo sinh,1
+stk_dio_braces,Braces,Ngoại hình,AI tạo sinh,1
+stk_dio_tatted,Tatted,Ngoại hình,AI tạo sinh,1
+stk_dio_bearded,Beard,Ngoại hình,AI tạo sinh,1
+stk_dio_buns,Buns,AI · Diện mạo 💄,AI tạo diện mạo,1
+stk_dio_mohawk,Mohawk,AI · Diện mạo 💄,AI tạo diện mạo,1
+stk_dio_bob,Bob Cut,AI · Diện mạo 💄,AI tạo diện mạo,1
+stk_dio_bowling_ball,Bowling Ball,Ngoại hình,AI tạo sinh,1
+stk_dio_bleached_hair,Blond & Bleached,AI · Diện mạo 💄,AI tạo diện mạo,1
+stk_dio_princess,Princess,Ăn mừng,AI tạo sinh,1
+stk_dio_cash,Ca$h Money,Ăn mừng,AI tạo sinh,1
+stk_dio_slimed,Slimed,Ăn mừng,AI tạo sinh,1
+stk_dio_happy_birthday,Happy Birthday,Ăn mừng,AI tạo sinh,1
+disco_lights,Disco,Ăn mừng,Thuật toán cục bộ,1
+stk_dio_flower_crown,Flower Crown,Dễ thương,AI tạo sinh,1
+stk_dio_cutesy,Cutesy,Dễ thương,AI tạo sinh,1
+stk_dio_sticker_face,Sticker Face,Dễ thương,AI tạo sinh,1
+stk_dio_love_bug,Love Bug,Dễ thương,AI tạo sinh,1
+stk_dio_cowboy,Cowboy & Cowgirl,AI · Diện mạo 💄,AI tạo diện mạo,1
+stk_dio_giraffe,Giraffe,Trang phục,AI tạo sinh,1
+stk_dio_wedding,Wedding,AI · Diện mạo 💄,AI tạo diện mạo,1
+stk_dio_clown,Clown,Trang phục,AI tạo sinh,1
+stk_dio_sweat_hearts,Sweet Hearts,Ngày lễ,AI tạo sinh,1
+stk_dio_bearded_holiday,Bearded,Ngày lễ,AI tạo sinh,1
+stk_dio_frosty,Frosty,Ngày lễ,AI tạo sinh,1
+stk_dio_elf,Elf,Ngày lễ,AI tạo sinh,1
+stk_dio_santa,Santa,Ngày lễ,AI tạo sinh,1
+stk_dio_easter_bunny,Easter Bunny,Ngày lễ,AI tạo sinh,1
+stk_dio_leprechaun,Leprechaun,Ngày lễ,AI tạo sinh,1
+stk_dio_easter_chick,Easter Chick,Ngày lễ,AI tạo sinh,1
+stk_dio_lucky_face,Lucky Face,Ngày lễ,AI tạo sinh,1
+nws_film_vintage,Film Cổ Điển,Camera Filter 📷,Thuật toán cục bộ,1
+nws_bw_noir,Đen Trắng Điện Ảnh,Camera Filter 📷,Thuật toán cục bộ,1
+nws_pencil_sketch,Ký Họa Bút Chì,Studio AI ✨,Thuật toán cục bộ,1
+nws_neon_glow,Viền Neon,AI · Nghệ thuật 🎨,Thuật toán cục bộ,1
+nws_snow_fall,Tuyết Rơi,AI · Nghệ thuật 🎨,Thuật toán cục bộ,1
+nws_ao_dai,Áo Dài,AI · Diện mạo 💄,AI tạo diện mạo,1
+nws_non_la,Nón Lá,AI · Diện mạo 💄,AI tạo diện mạo,1
+nws_tet_lixi,Tết Lì Xì,NawStore Mới ✨,AI tạo sinh,1
+nws_christmas_sweater,Áo Len Noel,AI · Diện mạo 💄,AI tạo diện mạo,1
+nws_cat_buddy,Mèo Cưng,AI · Chụp cùng thú cưng 🐾,AI tạo sinh,1
+nws_anime_style,Anime,Studio AI ✨,AI tạo sinh,1
+nws_pb_film_strip,Film 4 Cut,Photobooth 4 ảnh 📸,Photobooth,4
+nws_pb_tet,Photobooth Tết,Photobooth 4 ảnh 📸,Photobooth,4
+nws_pb_noel,Photobooth Noel,Photobooth 4 ảnh 📸,Photobooth,4
+nws_pb_bestie,Best Friends 4 Cut,Photobooth 4 ảnh 📸,Photobooth,4
+nws_frame_polaroid,Khung Polaroid,Khung 1 ảnh 🖼️,Khung / sticker,1
+nws_frame_tet,Khung Tết,Khung 1 ảnh 🖼️,Khung / sticker,1
+nws_frame_noel,Khung Noel,Khung 1 ảnh 🖼️,Khung / sticker,1
+nws_pb2_couple,Couple 2 Cut,Photobooth 2 ảnh 📸,Photobooth,2
+nws_pb2_film,Film 2 Cut,Photobooth 2 ảnh 📸,Photobooth,2
+nws_pb2_sky,Sky Diary 2 Cut,Photobooth 2 ảnh 📸,Photobooth,2
+nws_frame_lace,Khung Ren Pastel,Khung 1 ảnh 🖼️,Khung / sticker,1
+nws_frame_y2k,Khung Y2K Holo,Khung 1 ảnh 🖼️,Khung / sticker,1
+nws_frame_floral,Khung Hoa Xuân,Khung 1 ảnh 🖼️,Khung / sticker,1
+nws_pb_scrapbook,Scrapbook 4 Cut,Photobooth 4 ảnh 📸,Photobooth,4
+nws_pb_starrainbow,Super Star 4 Cut,Photobooth 4 ảnh 📸,Photobooth,4
+nws_pb_galaxy,Galaxy 4 Cut,Photobooth 4 ảnh 📸,Photobooth,4
+nws_pb_birthday,Birthday 4 Cut,Photobooth 4 ảnh 📸,Photobooth,4
+nws_pb2_kitty,Kitty 2 Cut,Photobooth 2 ảnh 📸,Photobooth,2
+nws_pb_teddy,Teddy 4 Cut,Photobooth 4 ảnh 📸,Photobooth,4
+nws_frame_bunny,Khung Thỏ Bông,Khung 1 ảnh 🖼️,Khung / sticker,1
+nws_pb2_puppy,Puppy 2 Cut,Photobooth 2 ảnh 📸,Photobooth,2
+nws_pb3_film,Film 3 Cut,Photobooth 3 ảnh 📸,Photobooth,3
+nws_pb3_cyber,Cyber Neon 3 Cut,Photobooth 3 ảnh 📸,Photobooth,3
+nws_pb3_matcha,Matcha 3 Cut,Photobooth 3 ảnh 📸,Photobooth,3
+nws_pb3_coquette,Coquette 3 Cut,Photobooth 3 ảnh 📸,Photobooth,3
+nws_pb3_seoul,Seoul Mood 3 Cut,Photobooth 3 ảnh 📸,Photobooth,3
+nws_pb3_gold,Gold by Naw 3 Cut,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_korea_1,Seoul Mood · 1 ảnh,Khung 1 ảnh 🖼️,Khung / sticker,1
+nws_t_coquette_1,Coquette Nơ Hồng · 1 ảnh,Khung 1 ảnh 🖼️,Khung / sticker,1
+nws_t_matcha_1,Matcha & Chill · 1 ảnh,Khung 1 ảnh 🖼️,Khung / sticker,1
+nws_t_y2k_1,Y2K Holo · 1 ảnh,Khung 1 ảnh 🖼️,Khung / sticker,1
+nws_t_pet_1,Thú Cưng Đáng Yêu · 1 ảnh,Khung 1 ảnh 🖼️,Khung / sticker,1
+nws_t_love_1,Tình Yêu · 1 ảnh,Khung 1 ảnh 🖼️,Khung / sticker,1
+nws_t_bestie_1,Bạn Thân · 1 ảnh,Khung 1 ảnh 🖼️,Khung / sticker,1
+nws_t_birthday_1,Sinh Nhật · 1 ảnh,Khung 1 ảnh 🖼️,Khung / sticker,1
+nws_t_tet_1,Tết Sum Vầy · 1 ảnh,Khung 1 ảnh 🖼️,Khung / sticker,1
+nws_t_noel_1,Giáng Sinh · 1 ảnh,Khung 1 ảnh 🖼️,Khung / sticker,1
+nws_t_film_1,Film Cổ Điển · 1 ảnh,Khung 1 ảnh 🖼️,Khung / sticker,1
+nws_t_gold_1,Gold by Naw · 1 ảnh,Khung 1 ảnh 🖼️,Khung / sticker,1
+nws_t_korea_2s,Seoul Mood · 2 ảnh Đôi,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_coquette_2s,Coquette Nơ Hồng · 2 ảnh Đôi,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_matcha_2s,Matcha & Chill · 2 ảnh Đôi,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_y2k_2s,Y2K Holo · 2 ảnh Đôi,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_pet_2s,Thú Cưng Đáng Yêu · 2 ảnh Đôi,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_love_2s,Tình Yêu · 2 ảnh Đôi,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_bestie_2s,Bạn Thân · 2 ảnh Đôi,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_birthday_2s,Sinh Nhật · 2 ảnh Đôi,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_tet_2s,Tết Sum Vầy · 2 ảnh Đôi,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_noel_2s,Giáng Sinh · 2 ảnh Đôi,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_film_2s,Film Cổ Điển · 2 ảnh Đôi,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_gold_2s,Gold by Naw · 2 ảnh Đôi,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_korea_2v,Seoul Mood · 2 ảnh Chồng,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_coquette_2v,Coquette Nơ Hồng · 2 ảnh Chồng,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_matcha_2v,Matcha & Chill · 2 ảnh Chồng,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_y2k_2v,Y2K Holo · 2 ảnh Chồng,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_pet_2v,Thú Cưng Đáng Yêu · 2 ảnh Chồng,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_love_2v,Tình Yêu · 2 ảnh Chồng,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_bestie_2v,Bạn Thân · 2 ảnh Chồng,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_birthday_2v,Sinh Nhật · 2 ảnh Chồng,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_tet_2v,Tết Sum Vầy · 2 ảnh Chồng,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_noel_2v,Giáng Sinh · 2 ảnh Chồng,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_film_2v,Film Cổ Điển · 2 ảnh Chồng,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_gold_2v,Gold by Naw · 2 ảnh Chồng,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_korea_2p,Seoul Mood · 2 ảnh Polaroid,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_coquette_2p,Coquette Nơ Hồng · 2 ảnh Polaroid,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_y2k_2p,Y2K Holo · 2 ảnh Polaroid,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_love_2p,Tình Yêu · 2 ảnh Polaroid,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_korea_3r,Seoul Mood · 3 ảnh Ngang,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_coquette_3r,Coquette Nơ Hồng · 3 ảnh Ngang,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_matcha_3r,Matcha & Chill · 3 ảnh Ngang,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_y2k_3r,Y2K Holo · 3 ảnh Ngang,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_pet_3r,Thú Cưng Đáng Yêu · 3 ảnh Ngang,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_love_3r,Tình Yêu · 3 ảnh Ngang,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_bestie_3r,Bạn Thân · 3 ảnh Ngang,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_birthday_3r,Sinh Nhật · 3 ảnh Ngang,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_tet_3r,Tết Sum Vầy · 3 ảnh Ngang,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_noel_3r,Giáng Sinh · 3 ảnh Ngang,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_film_3r,Film Cổ Điển · 3 ảnh Ngang,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_gold_3r,Gold by Naw · 3 ảnh Ngang,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_korea_3s,Seoul Mood · 3 ảnh Dải,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_coquette_3s,Coquette Nơ Hồng · 3 ảnh Dải,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_matcha_3s,Matcha & Chill · 3 ảnh Dải,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_y2k_3s,Y2K Holo · 3 ảnh Dải,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_pet_3s,Thú Cưng Đáng Yêu · 3 ảnh Dải,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_love_3s,Tình Yêu · 3 ảnh Dải,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_bestie_3s,Bạn Thân · 3 ảnh Dải,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_birthday_3s,Sinh Nhật · 3 ảnh Dải,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_tet_3s,Tết Sum Vầy · 3 ảnh Dải,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_noel_3s,Giáng Sinh · 3 ảnh Dải,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_film_3s,Film Cổ Điển · 3 ảnh Dải,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_gold_3s,Gold by Naw · 3 ảnh Dải,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_korea_4,Seoul Mood · 4 ảnh,Photobooth 4 ảnh 📸,Photobooth,4
+nws_t_coquette_4,Coquette Nơ Hồng · 4 ảnh,Photobooth 4 ảnh 📸,Photobooth,4
+nws_t_matcha_4,Matcha & Chill · 4 ảnh,Photobooth 4 ảnh 📸,Photobooth,4
+nws_t_y2k_4,Y2K Holo · 4 ảnh,Photobooth 4 ảnh 📸,Photobooth,4
+nws_t_pet_4,Thú Cưng Đáng Yêu · 4 ảnh,Photobooth 4 ảnh 📸,Photobooth,4
+nws_t_love_4,Tình Yêu · 4 ảnh,Photobooth 4 ảnh 📸,Photobooth,4
+nws_t_bestie_4,Bạn Thân · 4 ảnh,Photobooth 4 ảnh 📸,Photobooth,4
+nws_t_birthday_4,Sinh Nhật · 4 ảnh,Photobooth 4 ảnh 📸,Photobooth,4
+nws_t_tet_4,Tết Sum Vầy · 4 ảnh,Photobooth 4 ảnh 📸,Photobooth,4
+nws_t_noel_4,Giáng Sinh · 4 ảnh,Photobooth 4 ảnh 📸,Photobooth,4
+nws_t_film_4,Film Cổ Điển · 4 ảnh,Photobooth 4 ảnh 📸,Photobooth,4
+nws_t_gold_4,Gold by Naw · 4 ảnh,Photobooth 4 ảnh 📸,Photobooth,4
+nws_t_fan_1,Fan Idol · Bias Của Tôi · 1 ảnh,Khung 1 ảnh 🖼️,Khung / sticker,1
+nws_t_concert_1,Concert Night · 1 ảnh,Khung 1 ảnh 🖼️,Khung / sticker,1
+nws_t_fan_2s,Fan Idol · Bias Của Tôi · 2 ảnh Đôi,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_concert_2s,Concert Night · 2 ảnh Đôi,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_fan_2v,Fan Idol · Bias Của Tôi · 2 ảnh Chồng,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_concert_2v,Concert Night · 2 ảnh Chồng,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_fan_2p,Fan Idol · Bias Của Tôi · 2 ảnh Polaroid,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_fan_3r,Fan Idol · Bias Của Tôi · 3 ảnh Ngang,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_concert_3r,Concert Night · 3 ảnh Ngang,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_fan_3s,Fan Idol · Bias Của Tôi · 3 ảnh Dải,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_concert_3s,Concert Night · 3 ảnh Dải,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_fan_4,Fan Idol · Bias Của Tôi · 4 ảnh,Photobooth 4 ảnh 📸,Photobooth,4
+nws_t_concert_4,Concert Night · 4 ảnh,Photobooth 4 ảnh 📸,Photobooth,4
+nws_t_beach_1,Biển Hè · 1 ảnh,Khung 1 ảnh 🖼️,Khung / sticker,1
+nws_t_sakura_1,Hoa Anh Đào · 1 ảnh,Khung 1 ảnh 🖼️,Khung / sticker,1
+nws_t_galaxy_1,Dải Ngân Hà · 1 ảnh,Khung 1 ảnh 🖼️,Khung / sticker,1
+nws_t_news_1,Báo Cũ Retro · 1 ảnh,Khung 1 ảnh 🖼️,Khung / sticker,1
+nws_t_strawberry_1,Sữa Dâu · 1 ảnh,Khung 1 ảnh 🖼️,Khung / sticker,1
+nws_t_cafe_1,Cà Phê Chiều · 1 ảnh,Khung 1 ảnh 🖼️,Khung / sticker,1
+nws_t_school_1,Kỷ Yếu · 1 ảnh,Khung 1 ảnh 🖼️,Khung / sticker,1
+nws_t_halloween_1,Halloween · 1 ảnh,Khung 1 ảnh 🖼️,Khung / sticker,1
+nws_t_valentine_1,Valentine · 1 ảnh,Khung 1 ảnh 🖼️,Khung / sticker,1
+nws_t_travel_1,Du Lịch · 1 ảnh,Khung 1 ảnh 🖼️,Khung / sticker,1
+nws_t_ocean_1,Đại Dương · 1 ảnh,Khung 1 ảnh 🖼️,Khung / sticker,1
+nws_t_bear_1,Gấu Pastel · 1 ảnh,Khung 1 ảnh 🖼️,Khung / sticker,1
+nws_t_beach_2s,Biển Hè · 2 ảnh Đôi,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_sakura_2s,Hoa Anh Đào · 2 ảnh Đôi,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_galaxy_2s,Dải Ngân Hà · 2 ảnh Đôi,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_news_2s,Báo Cũ Retro · 2 ảnh Đôi,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_strawberry_2s,Sữa Dâu · 2 ảnh Đôi,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_cafe_2s,Cà Phê Chiều · 2 ảnh Đôi,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_school_2s,Kỷ Yếu · 2 ảnh Đôi,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_halloween_2s,Halloween · 2 ảnh Đôi,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_valentine_2s,Valentine · 2 ảnh Đôi,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_travel_2s,Du Lịch · 2 ảnh Đôi,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_ocean_2s,Đại Dương · 2 ảnh Đôi,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_bear_2s,Gấu Pastel · 2 ảnh Đôi,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_beach_2v,Biển Hè · 2 ảnh Chồng,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_sakura_2v,Hoa Anh Đào · 2 ảnh Chồng,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_galaxy_2v,Dải Ngân Hà · 2 ảnh Chồng,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_news_2v,Báo Cũ Retro · 2 ảnh Chồng,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_strawberry_2v,Sữa Dâu · 2 ảnh Chồng,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_cafe_2v,Cà Phê Chiều · 2 ảnh Chồng,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_school_2v,Kỷ Yếu · 2 ảnh Chồng,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_halloween_2v,Halloween · 2 ảnh Chồng,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_valentine_2v,Valentine · 2 ảnh Chồng,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_travel_2v,Du Lịch · 2 ảnh Chồng,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_ocean_2v,Đại Dương · 2 ảnh Chồng,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_bear_2v,Gấu Pastel · 2 ảnh Chồng,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_beach_2p,Biển Hè · 2 ảnh Polaroid,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_travel_2p,Du Lịch · 2 ảnh Polaroid,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_cafe_2p,Cà Phê Chiều · 2 ảnh Polaroid,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_sakura_2p,Hoa Anh Đào · 2 ảnh Polaroid,Photobooth 2 ảnh 📸,Photobooth,2
+nws_t_beach_3r,Biển Hè · 3 ảnh Ngang,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_sakura_3r,Hoa Anh Đào · 3 ảnh Ngang,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_galaxy_3r,Dải Ngân Hà · 3 ảnh Ngang,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_news_3r,Báo Cũ Retro · 3 ảnh Ngang,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_strawberry_3r,Sữa Dâu · 3 ảnh Ngang,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_cafe_3r,Cà Phê Chiều · 3 ảnh Ngang,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_school_3r,Kỷ Yếu · 3 ảnh Ngang,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_halloween_3r,Halloween · 3 ảnh Ngang,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_valentine_3r,Valentine · 3 ảnh Ngang,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_travel_3r,Du Lịch · 3 ảnh Ngang,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_ocean_3r,Đại Dương · 3 ảnh Ngang,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_bear_3r,Gấu Pastel · 3 ảnh Ngang,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_beach_3s,Biển Hè · 3 ảnh Dải,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_sakura_3s,Hoa Anh Đào · 3 ảnh Dải,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_galaxy_3s,Dải Ngân Hà · 3 ảnh Dải,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_news_3s,Báo Cũ Retro · 3 ảnh Dải,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_strawberry_3s,Sữa Dâu · 3 ảnh Dải,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_cafe_3s,Cà Phê Chiều · 3 ảnh Dải,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_school_3s,Kỷ Yếu · 3 ảnh Dải,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_halloween_3s,Halloween · 3 ảnh Dải,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_valentine_3s,Valentine · 3 ảnh Dải,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_travel_3s,Du Lịch · 3 ảnh Dải,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_ocean_3s,Đại Dương · 3 ảnh Dải,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_bear_3s,Gấu Pastel · 3 ảnh Dải,Photobooth 3 ảnh 📸,Photobooth,3
+nws_t_beach_4,Biển Hè · 4 ảnh,Photobooth 4 ảnh 📸,Photobooth,4
+nws_t_sakura_4,Hoa Anh Đào · 4 ảnh,Photobooth 4 ảnh 📸,Photobooth,4
+nws_t_galaxy_4,Dải Ngân Hà · 4 ảnh,Photobooth 4 ảnh 📸,Photobooth,4
+nws_t_news_4,Báo Cũ Retro · 4 ảnh,Photobooth 4 ảnh 📸,Photobooth,4
+nws_t_strawberry_4,Sữa Dâu · 4 ảnh,Photobooth 4 ảnh 📸,Photobooth,4
+nws_t_cafe_4,Cà Phê Chiều · 4 ảnh,Photobooth 4 ảnh 📸,Photobooth,4
+nws_t_school_4,Kỷ Yếu · 4 ảnh,Photobooth 4 ảnh 📸,Photobooth,4
+nws_t_halloween_4,Halloween · 4 ảnh,Photobooth 4 ảnh 📸,Photobooth,4
+nws_t_valentine_4,Valentine · 4 ảnh,Photobooth 4 ảnh 📸,Photobooth,4
+nws_t_travel_4,Du Lịch · 4 ảnh,Photobooth 4 ảnh 📸,Photobooth,4
+nws_t_ocean_4,Đại Dương · 4 ảnh,Photobooth 4 ảnh 📸,Photobooth,4
+nws_t_bear_4,Gấu Pastel · 4 ảnh,Photobooth 4 ảnh 📸,Photobooth,4
+cf_cuios_widget_aura,CUIOS Widget Aura · 1 ảnh,Khung 1 ảnh 🖼️,Khung / sticker,1
+cf_cuios_widget_gold,CUIOS Widget Gold · 1 ảnh,Khung 1 ảnh 🖼️,Khung / sticker,1
+cf_cuios_widget_rose,CUIOS Widget Rose · 1 ảnh,Khung 1 ảnh 🖼️,Khung / sticker,1
+nws_c_noel_argyle,Thẻ Thông Noel,BST Noel 🎄,Photobooth,2
+nws_c_noel_navy,Đêm Xanh Giáng Sinh,BST Noel 🎄,Khung / sticker,1
+nws_c_noel_candy,Kẹo Gậy Sọc Đỏ,BST Noel 🎄,Khung / sticker,1
+nws_c_noel_snow,Đêm Tuyết,BST Noel 🎄,Photobooth,3
+nws_c_noel_card,Cùng Đón Giáng Sinh,BST Noel 🎄,Photobooth,4
+nws_c_noel_kraft,Bánh Gừng Kraft,BST Noel 🎄,Photobooth,2
+nws_c_tet_roof,Tết Mái Ngói,BST Tết Đinh Mùi 🐐,Khung / sticker,1
+nws_c_tet_lantern,Đèn Lồng Đỏ,BST Tết Đinh Mùi 🐐,Photobooth,2
+nws_c_tet_2027,Đón Xuân 2027,BST Tết Đinh Mùi 🐐,Photobooth,3
+nws_c_tet_blossom,Xuân Sum Vầy,BST Tết Đinh Mùi 🐐,Photobooth,4
+nws_c_tet_lixi,Lì Xì May Mắn,BST Tết Đinh Mùi 🐐,Khung / sticker,1
+nws_c_tet_firecracker,Pháo Hồng Đón Tết,BST Tết Đinh Mùi 🐐,Photobooth,2
+nws_c_le_teacher,Tri Ân Thầy Cô 20/11,Lễ lạt đồ đó 🎉,Khung / sticker,1
+nws_c_le_women,Ngày Của Nàng 8/3,Lễ lạt đồ đó 🎉,Photobooth,2
+nws_c_le_birthday,Happy Birthday,Lễ lạt đồ đó 🎉,Photobooth,4
+nws_c_le_valentine,Be My Valentine,Lễ lạt đồ đó 🎉,Photobooth,2
+nws_c_le_midautumn,Trung Thu Đoàn Viên,Lễ lạt đồ đó 🎉,Khung / sticker,1
+nws_c_le_graduation,Ngày Tốt Nghiệp,Lễ lạt đồ đó 🎉,Photobooth,3
+nws_c_quote_1,Đọc To Lên,Đọc To Lên 🔊,Khung / sticker,1
+nws_c_quote_2,Đọc To Lên,Đọc To Lên 🔊,Khung / sticker,1
+nws_c_quote_3,Đọc To Lên,Đọc To Lên 🔊,Khung / sticker,1
+nws_c_quote_4,Đọc To Lên,Đọc To Lên 🔊,Khung / sticker,1
+nws_c_quote_5,Đọc To Lên,Đọc To Lên 🔊,Khung / sticker,1
+nws_c_quote_6,Đọc To Lên,Đọc To Lên 🔊,Khung / sticker,1
+nws_c_quote_7,Đọc To Lên,Đọc To Lên 🔊,Khung / sticker,1
+nws_c_quote_8,Đọc To Lên,Đọc To Lên 🔊,Khung / sticker,1
+nws_c_quote_9,Đọc To Lên,Đọc To Lên 🔊,Khung / sticker,1
+nws_c_quote_10,Đọc To Lên,Đọc To Lên 🔊,Khung / sticker,1
+nws_c_noel_velvet,Mừng Đón Giáng Sinh,BST Noel 🎄,Photobooth,4
+nws_c_noel_felt,Cùng Nhau Đón Noel,BST Noel 🎄,Photobooth,3
+nws_c_noel_stripes,Sọc Nhung Đỏ,BST Noel 🎄,Khung / sticker,1
+nws_c_noel_pine,Cành Thông Lấp Lánh,BST Noel 🎄,Khung / sticker,1
+nws_c_noel_grid2,Christmas Frame,BST Noel 🎄,Photobooth,2
+nws_c_noel_grid3,Christmas Frame Caro,BST Noel 🎄,Photobooth,3
+nws_c_noel_merry,Merry Christmas Đỏ,BST Noel 🎄,Photobooth,2
+nws_c_vip_ngoaile,Ngoại lệ,BST Ngoại lệ 👑,Khung / sticker,1
+nws_c_vip_duo,Ngoại lệ · Đôi,BST Ngoại lệ 👑,Photobooth,2
+nws_c_vip_trio,Ngoại lệ · 3 Tấm,BST Ngoại lệ 👑,Photobooth,3
+nws_c_vip_quad,Ngoại lệ · 4 Tấm,BST Ngoại lệ 👑,Photobooth,4
+nws_c_vip_pearl,Ngoại lệ · Ngọc Trai,BST Ngoại lệ 👑,Khung / sticker,1
+nws_c_vip_heart,Ngoại lệ · Trái Tim,BST Ngoại lệ 👑,Khung / sticker,1
+nws_c_tet_roofart,Tết Đinh Mùi An Khang,BST Tết Đinh Mùi 🐐,Khung / sticker,1
+nws_c_tet_dinhmui,Chúc Mừng Năm Mới,BST Tết Đinh Mùi 🐐,Photobooth,2
+nws_c_tet_goat,Linh Dê Đón Xuân,BST Tết Đinh Mùi 🐐,Photobooth,3
+nws_c_tet_roof4,Xuân Sum Vầy Mái Ngói,BST Tết Đinh Mùi 🐐,Photobooth,4
+nws_c_tet_chuc,Xuân Phúc Lộc Đầy Nhà,BST Tết Đinh Mùi 🐐,Khung / sticker,1
+nws_c_tet_hoiuc,Một ngàn chín trăm hồi đó,BST Tết Đinh Mùi 🐐,Khung / sticker,1
+nws_c_tet_oantuxi,Oẳn tù xì,BST Tết Đinh Mùi 🐐,Khung / sticker,1
+nws_c_tet_zo,Một hai ba zô,BST Tết Đinh Mùi 🐐,Khung / sticker,1
+nws_c_tet_happy,Háp pi liu dia,BST Tết Đinh Mùi 🐐,Photobooth,2
+nws_c_tet_giausang,Giàu sang sung túc,BST Tết Đinh Mùi 🐐,Khung / sticker,1
+nws_c_le_bday4,Happy Birthday,Lễ lạt đồ đó 🎉,Photobooth,4
+nws_c_le_nhagiao,Nhà giáo Việt Nam,Lễ lạt đồ đó 🎉,Khung / sticker,1
+nws_c_le_mensred,Quốc tế Nam giới,Lễ lạt đồ đó 🎉,Khung / sticker,1
+nws_c_le_thayco,Ngày của thầy cô,Lễ lạt đồ đó 🎉,Khung / sticker,1
+nws_c_le_mensgreen,International Men's Day,Lễ lạt đồ đó 🎉,Khung / sticker,1
+nws_c_le_vanhoa,Ngày lễ mới nè,Lễ lạt đồ đó 🎉,Khung / sticker,1
+nws_c_le_kyquansan,Kỳ Quan San,Lễ lạt đồ đó 🎉,Khung / sticker,1
+nws_c_le_val142,Valentine 14/2,Lễ lạt đồ đó 🎉,Photobooth,2
+nws_c_le_white143,White Day 14/3,Lễ lạt đồ đó 🎉,Khung / sticker,1
+nws_c_le_tn304,Thống Nhất 30/4,Lễ lạt đồ đó 🎉,Khung / sticker,1
+nws_c_le_ld15,Lao Động 1/5,Lễ lạt đồ đó 🎉,Photobooth,2
+nws_c_le_tn16,Thiếu Nhi 1/6,Lễ lạt đồ đó 🎉,Photobooth,3
+nws_c_le_trungthu,Trung Thu Rằm Tháng Tám,Lễ lạt đồ đó 🎉,Khung / sticker,1
+nws_c_le_kg59,Khai Giảng 5/9,Lễ lạt đồ đó 🎉,Khung / sticker,1
+nws_c_le_pn2010,Phụ Nữ Việt Nam 20/10,Lễ lạt đồ đó 🎉,Photobooth,2
+nws_c_le_gs2412,Đêm Giáng Sinh 24/12,Lễ lạt đồ đó 🎉,Photobooth,4
+nws_c_le_ny11,Năm Mới 1/1,Lễ lạt đồ đó 🎉,Khung / sticker,1
+nws_c_vui_khung,Cỡ này mới chịu,Rạp xiếc trung ương 🤡,Khung / sticker,1
+nws_c_vui_cobap,Cái zì zay trời,Rạp xiếc trung ương 🤡,Khung / sticker,1
+nws_c_vui_khi1,Cosplay khỉ đê,Rạp xiếc trung ương 🤡,Khung / sticker,1
+nws_c_vui_khi2,Làm tí khỉ nữa đê,Rạp xiếc trung ương 🤡,Khung / sticker,1
+nws_c_vui_khi3,Lỡ rồi thì cho chót,Rạp xiếc trung ương 🤡,Khung / sticker,1
+nws_c_vui_dungsai,Đúng sai biết liền,Rạp xiếc trung ương 🤡,Photobooth,2
+nws_c_vui_baki,Siêu Bá Khí,Rạp xiếc trung ương 🤡,Khung / sticker,1
+nws_c_vui_game,Phai Phai,Rạp xiếc trung ương 🤡,Photobooth,4
+nws_c_vui_baki2,Bá Khí V2,Rạp xiếc trung ương 🤡,Khung / sticker,1
+nws_c_beo_moonkitty,Moonlit Kitty,Bánh bèo nhào zô 🐽,Khung / sticker,1
+nws_c_beo_whale,Sleepy Whale,Bánh bèo nhào zô 🐽,Khung / sticker,1
+nws_c_beo_bunnybow,Bunny's Pink Bow,Bánh bèo nhào zô 🐽,Khung / sticker,1
+nws_c_beo_batwink,Bat Kitty Wink,Bánh bèo nhào zô 🐽,Khung / sticker,1
+nws_c_beo_whale2,Whale of Love,Bánh bèo nhào zô 🐽,Photobooth,2
+nws_c_beo_ocean,Ocean Playdate,Bánh bèo nhào zô 🐽,Photobooth,2
+nws_c_beo_bunnybear,Bunny & Bear,Bánh bèo nhào zô 🐽,Photobooth,2
+nws_c_beo_sunshine,Little Sunshine,Bánh bèo nhào zô 🐽,Photobooth,3
+nws_c_beo_sweeties,Pastel Sweeties,Bánh bèo nhào zô 🐽,Photobooth,4
+nws_c_beo_phat1,Cho Tui Phát,Bánh bèo nhào zô 🐽,Photobooth,4
+nws_c_beo_phat2,Cho Tui Phát,Bánh bèo nhào zô 🐽,Photobooth,4
+nws_c_beo_phat3,Cho Tui Phát,Bánh bèo nhào zô 🐽,Photobooth,4
+nws_c_aes_phone,Blue Phone Diary,Aesthetic ✨,Photobooth,3
+nws_c_aes_navystar,Navy Stars,Aesthetic ✨,Photobooth,3
+nws_c_aes_catgrass,Mèo Nằm Cỏ,Aesthetic ✨,Photobooth,3
+nws_c_aes_bw1975,Since 1975,Aesthetic ✨,Photobooth,2
+nws_c_aes_selflove,Self Love,Aesthetic ✨,Khung / sticker,1
+nws_c_aes_butterfly,Polaroid Nơ Đỏ,Aesthetic ✨,Photobooth,2
+nws_c_aes_denim,Denim Polka,Aesthetic ✨,Photobooth,2
+nws_c_vin_lips,Locket Gold Lips,Vintage 📼,Photobooth,4
+nws_c_vin_happy,Polaroid Happy,Vintage 📼,Photobooth,4
+nws_c_vin_memory,Memory,Vintage 📼,Photobooth,3
+nws_c_vin_saigon,Saigon Memory Wall,Vintage 📼,Photobooth,3
+nws_c_vin_plaid,Blue Plaid,Vintage 📼,Photobooth,3
+nws_c_vin_stars,Red Stars,Vintage 📼,Photobooth,3
+nws_c_vin_cowboy,Cowboy Vibes,Vintage 📼,Photobooth,3
+nws_c_vin_babygirl,Babygirl Strip,Vintage 📼,Photobooth,3
+nws_c_vin_vinyl,Red Vinyl,Vintage 📼,Photobooth,3
+cf_than_tuong_rose,Rosé · Forever with BLINK · 4 ảnh,BST Thần tượng ⭐,Photobooth,4
+cf_than_tuong_sonk,Sơn.K chứ hông phải Kay · 2 ảnh,BST Thần tượng ⭐,Photobooth,2
+cf_than_tuong_sontung,King Of Vpop · 4 ảnh,BST Thần tượng ⭐,Photobooth,4
+cf_than_tuong_suga,SUGA · D-DAY · 4 ảnh,BST Thần tượng ⭐,Photobooth,4
+cf_than_tuong_v,V · Winter Bear · 4 ảnh,BST Thần tượng ⭐,Photobooth,4
+cf_tuoi_tho_cars_2,Đường đua tia chớp · 2 ảnh,BST Tuổi thơ 📺,Photobooth,2
+cf_tuoi_tho_chuoi_2,B1 gọi B2 · 2 ảnh,BST Tuổi thơ 📺,Photobooth,2
+cf_tuoi_tho_conan_2,Vụ án lúc nửa đêm · 2 ảnh,BST Tuổi thơ 📺,Photobooth,2
+cf_tuoi_tho_doraemon_1,Cánh cửa đến tuổi thơ · 1 ảnh,BST Tuổi thơ 📺,Khung / sticker,1
+cf_tuoi_tho_elsa_4,Phép màu băng tuyết · 4 ảnh,BST Tuổi thơ 📺,Photobooth,4
+cf_tuoi_tho_oggy_3,Tôi theo phe gián · 3 ảnh,BST Tuổi thơ 📺,Photobooth,3
+cf_tuoi_tho_one_piece_2,Ra khơi tìm kho báu · 2 ảnh,BST Tuổi thơ 📺,Photobooth,2
+cf_tuoi_tho_pokemon_2,Bắt lấy Pikachu · 2 ảnh,BST Tuổi thơ 📺,Photobooth,2
+cf_tuoi_tho_pororo_3,Hẹn nhau ở xứ tuyết · 3 ảnh,BST Tuổi thơ 📺,Photobooth,3
+cf_tuoi_tho_shin_2_may,Trên những đám mây · 2 ảnh,BST Tuổi thơ 📺,Photobooth,2
+cf_aesthetic_03_red_tv_3slots,Tivi đỏ ký ức · 3 ảnh,Aesthetic ✨,Photobooth,3
+cf_aesthetic_07_snoopy_navy_2slots,Snoopy · Đêm xanh · 2 ảnh,Aesthetic ✨,Photobooth,2
+cf_aesthetic_08_spiderman_2slots,Spider-Man · Comic · 2 ảnh,Aesthetic ✨,Photobooth,2
+cf_cute_03_hello_kitty,Hello Kitty · Nơ hồng · 1 ảnh,Bánh bèo nhào zô 🐽,Khung / sticker,1
+cf_cute_04_kuromi_purple,Kuromi · Tím mộng mơ · 1 ảnh,Bánh bèo nhào zô 🐽,Khung / sticker,1
+cf_cute_10_locket_yellow_4slots,Cho Locket phát · Vàng · 4 ảnh,Bánh bèo nhào zô 🐽,Photobooth,4
+cf_locket_01_pink_purple_4slots,Locket · Hồng tím · 4 ảnh,Locket 💛,Photobooth,4
+cf_locket_02_y2k_neon_4slots,Locket · Y2K Neon · 4 ảnh,Locket 💛,Photobooth,4
+cf_meme_01_museum_frame,Cỡ này mới chịu · Bản gốc · 1 ảnh,Rạp xiếc trung ương 🤡,Khung / sticker,1
+cf_meme_02_bodybuilder_face,Cái zì zay trời · Bản gốc · 1 ảnh,Rạp xiếc trung ương 🤡,Khung / sticker,1
+cf_meme_06_drake_2slots,Drake · Đúng sai biết liền · 2 ảnh,Rạp xiếc trung ương 🤡,Photobooth,2
+cf_meme_07_sieu_ba_khi_smoke,Siêu Bá Khí · Khói tím · 1 ảnh,Rạp xiếc trung ương 🤡,Khung / sticker,1
+cf_meme_08_free_fire_4slots,Phai Phai · Bản gốc · 4 ảnh,Rạp xiếc trung ương 🤡,Photobooth,4
+cf_meme_09_sieu_ba_khi_flame,Siêu Bá Khí · Lửa tím · 1 ảnh,Rạp xiếc trung ương 🤡,Khung / sticker,1
+cf_tuoi_tho_spongebob_2,Hẹn ở Bikini Bottom · 2 ảnh,BST Tuổi thơ 📺,Photobooth,2
+cf_tuoi_tho_tom_jerry_1,Đuổi nhau cả ngày · 1 ảnh,BST Tuổi thơ 📺,Khung / sticker,1
+cf_than_tuong_blackpink,BLACKPINK · Born Pink · 4 ảnh,BST Thần tượng ⭐,Photobooth,4
+cf_than_tuong_bts,BTS · Borahae · 4 ảnh,BST Thần tượng ⭐,Photobooth,4
+cf_than_tuong_hieuthuhai,Hái Thứ Hiếu · 4 ảnh,BST Thần tượng ⭐,Photobooth,4
+cf_than_tuong_j97,J97 · Hoa hướng dương · 4 ảnh,BST Thần tượng ⭐,Photobooth,4
+cf_than_tuong_jennie,Jennie · Ruby · 4 ảnh,BST Thần tượng ⭐,Photobooth,4
+cf_than_tuong_jhope,J-Hope · Sunshine · 4 ảnh,BST Thần tượng ⭐,Photobooth,4
+cf_than_tuong_jimin,Jimin · Moonlight · 4 ảnh,BST Thần tượng ⭐,Photobooth,4
+cf_than_tuong_jin,Jin · The Astronaut · 4 ảnh,BST Thần tượng ⭐,Photobooth,4
+cf_than_tuong_jisoo,Jisoo · Flower · 4 ảnh,BST Thần tượng ⭐,Photobooth,4
+cf_than_tuong_jungkook,Jungkook · Golden · 4 ảnh,BST Thần tượng ⭐,Photobooth,4
+cf_than_tuong_lisa,Lisa · Lalisa · 4 ảnh,BST Thần tượng ⭐,Photobooth,4
+cf_than_tuong_messi,Messi Legendary · 4 ảnh,BST Thần tượng ⭐,Photobooth,4
+cf_than_tuong_neymar,Neymar Legendary · 4 ảnh,BST Thần tượng ⭐,Photobooth,4
+cf_than_tuong_rm,RM · Namjooning · 4 ảnh,BST Thần tượng ⭐,Photobooth,4
+cf_than_tuong_ronaldo,Ronaldo Legendary · 4 ảnh,BST Thần tượng ⭐,Photobooth,4
+nws_cam_disposable,Disposable,Camera Filter 📷,Thuật toán cục bộ,1
+nws_cam_ccd,CCD,Camera Filter 📷,Thuật toán cục bộ,1
+nws_cam_digicam,Digicam Y2K,Camera Filter 📷,Thuật toán cục bộ,1
+nws_cam_retro70,Retro 70s,Camera Filter 📷,Thuật toán cục bộ,1
+nws_cam_polaroid,Polaroid Fade,Camera Filter 📷,Thuật toán cục bộ,1
+nws_cam_film_warm,Film Vàng,Camera Filter 📷,Thuật toán cục bộ,1
+nws_cam_film_green,Film Xanh,Camera Filter 📷,Thuật toán cục bộ,1
+nws_cam_cinematic,Điện Ảnh,Camera Filter 📷,Thuật toán cục bộ,1
+nws_cam_sepia,Sepia Xưa,Camera Filter 📷,Thuật toán cục bộ,1
+nws_cam_vhs,VHS,Camera Filter 📷,Thuật toán cục bộ,1
+nws_cam_lomo,Lomo,Camera Filter 📷,Thuật toán cục bộ,1
+nws_cam_cross,Cross Process,Camera Filter 📷,Thuật toán cục bộ,1
+nws_cam_pastel,Pastel Dịu,Camera Filter 📷,Thuật toán cục bộ,1
+nws_cam_matte,Matte,Camera Filter 📷,Thuật toán cục bộ,1
+nws_cam_bright,Trong Trẻo,Camera Filter 📷,Thuật toán cục bộ,1
+nws_cam_moody,Moody,Camera Filter 📷,Thuật toán cục bộ,1
+nws_cam_infrared,Hồng Infrared,Camera Filter 📷,Thuật toán cục bộ,1
+nws_cam_nightflash,Flash Đêm,Camera Filter 📷,Thuật toán cục bộ,1
+nws_st_portrait,Chân Dung Studio,Studio AI ✨,AI tạo sinh,1
+nws_st_clay,Búp Bê Đất Sét,Studio AI ✨,AI tạo sinh,1
+nws_st_oil,Sơn Dầu,Studio AI ✨,AI tạo sinh,1
+nws_st_3d_toon,Hoạt Hình 3D,Studio AI ✨,AI tạo sinh,1
+nws_st_chibi,Chibi,Studio AI ✨,AI tạo sinh,1
+nws_st_popart,Pop Art,Studio AI ✨,AI tạo sinh,1
+nws_st_ukiyoe,Tranh Khắc Gỗ Nhật,Studio AI ✨,AI tạo sinh,1
+nws_st_figurine,Mô Hình Figure,Studio AI ✨,AI tạo sinh,1
+nws_st_plush,Búp Bê Len,Studio AI ✨,AI tạo sinh,1
+nws_st_papercut,Giấy Cắt Lớp,Studio AI ✨,AI tạo sinh,1
+nws_st_sticker,Sticker Dễ Thương,Studio AI ✨,AI tạo sinh,1
+nws_st_korean_profile,Ảnh Profile Hàn,Studio AI ✨,AI tạo sinh,1
+nws_st_yearbook,Kỷ Yếu 90s,Studio AI ✨,AI tạo sinh,1
+nws_st_bw_studio,Studio Đen Trắng,Studio AI ✨,AI tạo sinh,1
+nws_st_renaissance,Tranh Phục Hưng,Studio AI ✨,AI tạo sinh,1
+nws_st_ink,Thủy Mặc,Studio AI ✨,AI tạo sinh,1
+nws_pet_puppy,Cún Con Bên Cạnh,AI · Chụp cùng thú cưng 🐾,AI tạo sinh,1
+nws_pet_kitten_arms,Ôm Mèo Con,AI · Chụp cùng thú cưng 🐾,AI tạo sinh,1
+nws_pet_bunny,Thỏ Trắng,AI · Chụp cùng thú cưng 🐾,AI tạo sinh,1
+nws_pet_hamster,Hamster,AI · Chụp cùng thú cưng 🐾,AI tạo sinh,1
+nws_pet_teddy,Gấu Bông,AI · Chụp cùng thú cưng 🐾,AI tạo sinh,1
+nws_pet_corgi,Corgi,AI · Chụp cùng thú cưng 🐾,AI tạo sinh,1
+nws_pet_shiba,Shiba,AI · Chụp cùng thú cưng 🐾,AI tạo sinh,1
+nws_pet_golden,Golden Retriever,AI · Chụp cùng thú cưng 🐾,AI tạo sinh,1
+nws_pet_parrot,Vẹt Màu,AI · Chụp cùng thú cưng 🐾,AI tạo sinh,1
+nws_pet_duckling,Vịt Con,AI · Chụp cùng thú cưng 🐾,AI tạo sinh,1
+nws_pet_panda,Gấu Trúc Con,AI · Chụp cùng thú cưng 🐾,AI tạo sinh,1
+nws_pet_hedgehog,Nhím Con,AI · Chụp cùng thú cưng 🐾,AI tạo sinh,1
+nws_pet_fox,Cáo Con,AI · Chụp cùng thú cưng 🐾,AI tạo sinh,1
+nws_pet_penguin,Chim Cánh Cụt,AI · Chụp cùng thú cưng 🐾,AI tạo sinh,1
+nws_sc_supercar,Lái Siêu Xe,AI · Ghép cảnh Hot 🔥,AI tạo sinh,1
+nws_sc_jet,Chuyên Cơ Riêng,AI · Ghép cảnh Hot 🔥,AI tạo sinh,1
+nws_sc_paris,Check-in Paris,AI · Ghép cảnh Hot 🔥,AI tạo sinh,1
+nws_sc_tokyo,Đêm Tokyo,AI · Ghép cảnh Hot 🔥,AI tạo sinh,1
+nws_sc_seoul,Seoul,AI · Ghép cảnh Hot 🔥,AI tạo sinh,1
+nws_sc_beach,Biển Nhiệt Đới,AI · Ghép cảnh Hot 🔥,AI tạo sinh,1
+nws_sc_snow_mountain,Núi Tuyết,AI · Ghép cảnh Hot 🔥,AI tạo sinh,1
+nws_sc_sunset,Hoàng Hôn,AI · Ghép cảnh Hot 🔥,AI tạo sinh,1
+nws_sc_halong,Vịnh Hạ Long,AI · Ghép cảnh Hot 🔥,AI tạo sinh,1
+nws_sc_hoian,Phố Cổ Hội An,AI · Ghép cảnh Hot 🔥,AI tạo sinh,1
+nws_sc_dalat,Đà Lạt Rừng Thông,AI · Ghép cảnh Hot 🔥,AI tạo sinh,1
+nws_sc_newyork,New York,AI · Ghép cảnh Hot 🔥,AI tạo sinh,1
+nws_sc_santorini,Santorini,AI · Ghép cảnh Hot 🔥,AI tạo sinh,1
+nws_sc_sakura,Hoa Anh Đào Kyoto,AI · Ghép cảnh Hot 🔥,AI tạo sinh,1
+nws_sc_desert,Sa Mạc,AI · Ghép cảnh Hot 🔥,AI tạo sinh,1
+nws_sc_swiss,Thụy Sĩ,AI · Ghép cảnh Hot 🔥,AI tạo sinh,1
+nws_sc_venice,Venice,AI · Ghép cảnh Hot 🔥,AI tạo sinh,1
+nws_sc_yacht,Du Thuyền,AI · Ghép cảnh Hot 🔥,AI tạo sinh,1
+nws_sc_sunflower,Cánh Đồng Hướng Dương,AI · Ghép cảnh Hot 🔥,AI tạo sinh,1
+nws_sc_lavender,Đồi Oải Hương,AI · Ghép cảnh Hot 🔥,AI tạo sinh,1
+nws_sc_saigon,Sài Gòn Về Đêm,AI · Ghép cảnh Hot 🔥,AI tạo sinh,1
+nws_art_flowers,Hoa Nở Quanh Người,AI · Nghệ thuật 🎨,AI tạo sinh,1
+nws_boi_dode,Hôm Nay Đỏ Hay Đen?,Bói Toán 🔮,Thuật toán cục bộ,1
+nws_boi_nenky,Nay Nên Hay Kỵ?,Bói Toán 🔮,Thuật toán cục bộ,1
+nws_boi_tinhduyen,Đường Tình Duyên Hôm Nay,Bói Toán 🔮,Thuật toán cục bộ,1
+nws_boi_vutru,Hôm Nay Vũ Trụ Nói Gì?,Bói Toán 🔮,Thuật toán cục bộ,1
+nws_boi_que,Xem Quẻ Hôm Nay,Bói Toán 🔮,Thuật toán cục bộ,1
+nws_boi_tarot,Rút Bài Tarot,Bói Toán 🔮,Thuật toán cục bộ,1
+nws_boi_cung,Cung Hoàng Đạo May Mắn,Bói Toán 🔮,Thuật toán cục bộ,1
+nws_boi_tienbac,Vận Tài Lộc Hôm Nay,Bói Toán 🔮,Thuật toán cục bộ,1
+nws_boi_kieptruoc,Kiếp Trước Bạn Là,Bói Toán 🔮,Thuật toán cục bộ,1
+nws_boi_tuonglai,10 Năm Nữa Bạn Sẽ,Bói Toán 🔮,Thuật toán cục bộ,1
+nws_boi_nguoiyeu,Người Yêu Tương Lai,Bói Toán 🔮,Thuật toán cục bộ,1
+nws_boi_thicu,Vận Thi Cử,Bói Toán 🔮,Thuật toán cục bộ,1
+nws_boi_angi,Hôm Nay Ăn Gì?,Bói Toán 🔮,Thuật toán cục bộ,1
+nws_boi_convat,Hôm Nay Bạn Là Con Gì?,Bói Toán 🔮,Thuật toán cục bộ,1
+nws_boi_crush,Crush Nghĩ Gì Về Bạn?,Bói Toán 🔮,Thuật toán cục bộ,1
+nws_boi_cokhong,Có Hay Không?,Bói Toán 🔮,Thuật toán cục bộ,1
+nws_boi_nangluong,Pin Năng Lượng Hôm Nay,Bói Toán 🔮,Thuật toán cục bộ,1
+nws_giai_bai,Giải Bài Tập,Giải Bài Tập 📚,AI đọc bài tập,1
