@@ -458,3 +458,19 @@ def test_compose_queue_cancellation_frees_place_and_fifo_resumes(client, monkeyp
         appmod._release(local=True)
 
     asyncio.run(scenario())
+
+
+def test_result_head_matches_get(client):
+    from urllib.parse import urlsplit
+    response = client.post("/v1/images/edit", headers=AUTH,
+                           json={"imageUrl": IMG, "prompt": "make it a watercolor"})
+    assert response.status_code == 200, response.text
+    path = urlsplit(response.json()["outputUrl"]).path
+    head = client.head(path)
+    got = client.get(path)
+    assert head.status_code == got.status_code == 200
+    assert head.content == b""
+    assert head.headers["content-type"] == got.headers["content-type"] == "image/png"
+    assert int(head.headers["content-length"]) == len(got.content)
+    assert head.headers["cache-control"] == "no-store"
+    assert client.head("/images/" + "z" * 48 + ".png").status_code == 404

@@ -290,8 +290,8 @@ async def home():
         "<p>No photos or personal data are stored beyond short-lived generated results.</p>")
 
 
-@app.get("/images/{name}")
-async def get_image(name: str):
+@app.api_route("/images/{name}", methods=["GET", "HEAD"])
+async def get_image(name: str, request: Request):
     trace = hashlib.sha256(name.encode()).hexdigest()[:16]
     await run_in_threadpool(_maybe_cleanup)
     try:
@@ -302,9 +302,10 @@ async def get_image(name: str):
         log.info("result_missing trace=%s", trace)
         return _err(404, "image_not_found", "The image does not exist or has expired.")
     data, mime = result
-    log.info("result_read trace=%s bytes=%d", trace, len(data))
-    return Response(data, media_type=mime, headers={
-        "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"})
+    log.info("result_read trace=%s method=%s bytes=%d", trace, request.method, len(data))
+    headers = {"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff",
+               "Content-Length": str(len(data))}
+    return Response(b"" if request.method == "HEAD" else data, media_type=mime, headers=headers)
 
 
 @app.get("/v1/diagnostics/models")
@@ -360,6 +361,8 @@ async def images_edit(request: Request):
             filename = await run_in_threadpool(store.save, out, "image/png")
         finally:
             _release(local=local)
+        trace = hashlib.sha256(filename.encode()).hexdigest()[:16]
+        log.info("edit_ready trace=%s bytes=%d", trace, len(out))
         return JSONResponse({"outputUrl": f"{_origin(request)}/images/{filename}",
                              "expiresInSeconds": IMAGE_TTL,
                              "processing": processing,
