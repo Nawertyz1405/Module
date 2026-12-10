@@ -310,3 +310,12 @@ Khoá mềm trên máy: script `nawstore-user.js` đọc username của chính t
 | Chẩn đoán thêm `ask=self/other/none`, `n=` số username, `k=` tên khoá id (không ghi giá trị) | PASS | tests/node/exclusive.test.mjs (42/42) |
 | Lỗi bộ lọc lúc 16:34–16:41 | Nguyên nhân: hết lượt AI miễn phí trong ngày (`server_provider_rate_limited`) | trang trạng thái trên iPhone |
 | Trên iPhone | NOT TESTED | chờ ảnh trang trạng thái sau khi cập nhật |
+
+## r36 — tách phần áp bộ lọc ra module riêng
+
+| Hạng mục | Kết quả | Bằng chứng |
+|---|---|---|
+| iPhone: bộ lọc Camera, khung 1 ảnh, Bói Toán đều báo "Không thể áp dụng bộ lọc" | FAIL trên iPhone | Render trả 200 nhưng iPhone không tải ảnh kết quả (không có GET /images từ máy) → nghi Locket không nhận dạng câu trả lời của module |
+| `module/nawstore-locket.module`: bỏ luật generateFilteredImage; giữ Gold, menu, trang trạng thái, nhận username | PASS (test) | tests/node/catalog.test.mjs |
+| `module/nawstore-filters.module` (mới): chỉ luật generateFilteredImage → nawstore-ai-client.js | PASS (test) | luật giống hệt bản cũ |
+| Trên iPhone | NOT TESTED | |
