@@ -30,11 +30,60 @@
   "name": "Mộng Pastel",
   "status": "QUOTA"
  },
+ "nws_boi_angi": {
+  "date": "2026-12-10",
+  "engine": "local",
+  "ms": 4644,
+  "name": "Hôm Nay Ăn Gì?",
+  "status": "PASS"
+ },
+ "nws_boi_cokhong": {
+  "date": "2026-12-10",
+  "engine": "local",
+  "ms": 4921,
+  "name": "Có Hay Không?",
+  "status": "PASS"
+ },
+ "nws_boi_convat": {
+  "date": "2026-12-10",
+  "engine": "local",
+  "ms": 4736,
+  "name": "Hôm Nay Bạn Là Con Gì?",
+  "status": "PASS"
+ },
+ "nws_boi_crush": {
+  "date": "2026-12-10",
+  "engine": "local",
+  "ms": 4631,
+  "name": "Crush Nghĩ Gì Về Bạn?",
+  "status": "PASS"
+ },
+ "nws_boi_cung": {
+  "date": "2026-12-10",
+  "engine": "local",
+  "ms": 4754,
+  "name": "Cung Hoàng Đạo May Mắn",
+  "status": "PASS"
+ },
  "nws_boi_dode": {
   "date": "2026-12-10",
   "engine": "local",
   "ms": 9815,
   "name": "Hôm Nay Đỏ Hay Đen?",
+  "status": "PASS"
+ },
+ "nws_boi_kieptruoc": {
+  "date": "2026-12-10",
+  "engine": "local",
+  "ms": 4858,
+  "name": "Kiếp Trước Bạn Là",
+  "status": "PASS"
+ },
+ "nws_boi_nangluong": {
+  "date": "2026-12-10",
+  "engine": "local",
+  "ms": 4937,
+  "name": "Pin Năng Lượng Hôm Nay",
   "status": "PASS"
  },
  "nws_boi_nenky": {
@@ -44,6 +93,13 @@
   "name": "Nay Nên Hay Kỵ?",
   "status": "PASS"
  },
+ "nws_boi_nguoiyeu": {
+  "date": "2026-12-10",
+  "engine": "local",
+  "ms": 4979,
+  "name": "Người Yêu Tương Lai",
+  "status": "PASS"
+ },
  "nws_boi_que": {
   "date": "2026-12-10",
   "engine": "local",
@@ -51,11 +107,39 @@
   "name": "Xem Quẻ Hôm Nay",
   "status": "PASS"
  },
+ "nws_boi_tarot": {
+  "date": "2026-12-10",
+  "engine": "local",
+  "ms": 5358,
+  "name": "Rút Bài Tarot",
+  "status": "PASS"
+ },
+ "nws_boi_thicu": {
+  "date": "2026-12-10",
+  "engine": "local",
+  "ms": 5585,
+  "name": "Vận Thi Cử",
+  "status": "PASS"
+ },
+ "nws_boi_tienbac": {
+  "date": "2026-12-10",
+  "engine": "local",
+  "ms": 4985,
+  "name": "Vận Tài Lộc Hôm Nay",
+  "status": "PASS"
+ },
  "nws_boi_tinhduyen": {
   "date": "2026-12-10",
   "engine": "local",
   "ms": 8545,
   "name": "Đường Tình Duyên Hôm Nay",
+  "status": "PASS"
+ },
+ "nws_boi_tuonglai": {
+  "date": "2026-12-10",
+  "engine": "local",
+  "ms": 5420,
+  "name": "10 Năm Nữa Bạn Sẽ",
   "status": "PASS"
  },
  "nws_boi_vutru": {

@@ -274,3 +274,11 @@ Khoá mềm trên máy: script `nawstore-user.js` đọc username của chính t
 | Đáp án LaTeX (\sqrt, \frac, ^2) đổi sang ký tự √ ² / | PASS | tests/python/test_fortune.py |
 | Độ chính xác với đề tiếng Việt / trắc nghiệm chụp bằng điện thoại | NOT TESTED | chưa có ảnh đề thật trên host được phép |
 | Trên iPhone | NOT TESTED | |
+
+## r32 — thêm 12 kiểu Bói Toán (tổng 17)
+
+| Hạng mục | Kết quả | Bằng chứng |
+|---|---|---|
+| Rút Bài Tarot, Cung Hoàng Đạo May Mắn, Vận Tài Lộc, Kiếp Trước Bạn Là, 10 Năm Nữa Bạn Sẽ, Người Yêu Tương Lai, Vận Thi Cử, Hôm Nay Ăn Gì?, Hôm Nay Bạn Là Con Gì?, Crush Nghĩ Gì Về Bạn?, Có Hay Không?, Pin Năng Lượng — xử lý trên server, không gọi AI; thẻ màu hồng (tình yêu), tím (vũ trụ), xanh-vàng (tiền/thi) | PASS 12/12 trên Render | tools/filter_status.json (processing "filter", ảnh khác ảnh gốc), docs/boi_toan_them_preview.jpg |
+| sync 553 filter / 35 nhóm, Node 40/40, pytest 88 | PASS | |
+| Trên iPhone | NOT TESTED | |
