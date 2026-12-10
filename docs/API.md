@@ -36,9 +36,9 @@ Response `200`:
 ```
 
 ### `POST /v1/images/compose` — frame / Photobooth
-Request (one source photo, reused across slots):
+Request (one photo for a one-slot frame):
 ```json
-{"presetId":"photobooth_4cut","imageUrl":"https://firebasestorage.googleapis.com/.../p.jpg"}
+{"presetId":"frame_classic_pb","imageUrl":"https://firebasestorage.googleapis.com/.../p.jpg"}
 ```
 Request (four distinct photos for a 4-slot preset):
 ```json
@@ -46,10 +46,9 @@ Request (four distinct photos for a 4-slot preset):
 ```
 Response `200`:
 ```json
-{"outputUrl":"https://.../images/<48hex>.png","expiresInSeconds":900,"sourceImageCount":1,"slotCount":4}
+{"outputUrl":"https://.../images/<48hex>.png","expiresInSeconds":900,"sourceImageCount":4,"slotCount":4}
 ```
-`sourceImageCount` is the real number of input photos; a single source filling 4
-slots is reported honestly (`sourceImageCount:1, slotCount:4`), not as 4 captures.
+Submit exactly one photo per slot, in capture order. A count mismatch returns HTTP 400 with `invalid_source_count` before any image download.
 
 ### `GET /images/{name}`
 Serves a generated image until it expires, then `404 image_not_found`.

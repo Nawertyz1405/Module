@@ -12,20 +12,12 @@ def _img(color, size=(500, 700)):
     return buf.getvalue(), "image/png"
 
 
-def test_single_source_fills_four_slots():
-    out, mime, meta = compose_images([_img((220, 30, 30))], "photobooth_4cut")
-    assert mime == "image/png"
-    assert meta == {"sourceImageCount": 1, "slotCount": 4}
-    with Image.open(io.BytesIO(out)) as im:
-        assert im.format == "PNG"
-        # the red source colour must appear inside each slot region
-        import json
-        pres = json.load(open("assets/filters/render-presets.json"))
-        slots = pres["presets"]["photobooth_4cut"]["slots"]
-        rgb = im.convert("RGB")
-        for (x, y, w, h) in slots:
-            r, g, b = rgb.getpixel((x + w // 2, y + h // 2))
-            assert r > 150 and g < 120 and b < 120, (x, y, (r, g, b))
+def test_single_source_cannot_fill_multi_slot_frame():
+    import pytest
+    for preset in ("nws_pb2_film", "nws_pb3_film", "photobooth_4cut"):
+        with pytest.raises(CompositionError) as error:
+            compose_images([_img((220, 30, 30))], preset)
+        assert error.value.code == "invalid_source_count"
 
 
 def test_four_sources_distinct_slots():
@@ -59,7 +51,7 @@ def test_every_nawstore_preset_composes_real_pixels():
     assert len([k for k in ids if not k.startswith(("nws_sk_", "nws_c_"))]) == 192  # 27 hand-drawn + 165 theme designs
     assert len([k for k in ids if k.startswith("nws_c_")]) == 105  # Locket Gold by Naw collections + Ngoại lệ
     for pid in ids:
-        out, mime, meta = compose_images([_img((20, 40, 230))], pid)
+        out, mime, meta = compose_images([_img((20, 40, 230))] * len(pres[pid]["slots"]), pid)
         assert meta["slotCount"] == len(pres[pid]["slots"]), pid
         with Image.open(io.BytesIO(out)) as im:
             rgb = im.convert("RGB")
@@ -131,3 +123,20 @@ def test_thirty_or_more_presets_per_photo_count():
     pres = json.load(open("assets/filters/render-presets.json"))["presets"]
     counts = Counter(len(p["slots"]) for p in pres.values())
     assert all(counts[n] >= 30 for n in (1, 2, 3, 4)), counts
+
+
+def test_slanted_messi_windows_keep_all_four_photos():
+    import cv2
+    import json
+    import numpy as np
+    preset_id = "cf_than_tuong_messi"
+    preset = json.loads(open("assets/filters/render-presets.json").read())["presets"][preset_id]
+    colors = [(210, 20, 15), (25, 200, 20), (15, 20, 190), (200, 200, 20)]
+    data, _, _ = compose_images([_img(c) for c in colors], preset_id)
+    with Image.open(preset["asset"]) as overlay, Image.open(io.BytesIO(data)) as output:
+        alpha = np.asarray(overlay.getchannel("A"))
+        pixels = np.asarray(output.convert("RGB"))
+        _, labels, stats, _ = cv2.connectedComponentsWithStats((alpha < 255).astype("uint8"), connectivity=4)
+        for slot, color in zip(preset["slots"], colors):
+            label = next(i for i, stat in enumerate(stats) if list(stat[:4]) == slot)
+            assert np.all(pixels[(labels == label) & (alpha == 0)] == color)

@@ -70,6 +70,7 @@ class Preset:
     asset: Path
     size: tuple[int, int]
     slots: tuple[tuple[int, int, int, int], ...]
+    overlapping_bounds: bool
 
 
 def _dimensions(value):
@@ -109,6 +110,7 @@ def _load_preset(preset_id, manifest_path=None, asset_root=None):
         if not isinstance(asset, str) or not ASSET_PATH.fullmatch(asset):
             raise ValueError()
         checked_slots = []
+        overlapping_bounds = False
         for slot in slots:
             if (not isinstance(slot, list) or len(slot) != 4
                     or any(type(part) is not int for part in slot)):
@@ -116,10 +118,10 @@ def _load_preset(preset_id, manifest_path=None, asset_root=None):
             x, y, width, height = slot
             if x < 0 or y < 0 or width <= 0 or height <= 0 or x + width > size[0] or y + height > size[1]:
                 raise ValueError()
-            # Overlapping slots would silently obscure one of the source photos.
+            # Slanted photo windows may have intersecting bounding boxes.
             if any(x < bx + bw and bx < x + width and y < by + bh and by < y + height
                    for bx, by, bw, bh in checked_slots):
-                raise ValueError()
+                overlapping_bounds = True
             checked_slots.append(tuple(slot))
         root = Path(asset_root or DEFAULT_ASSET_ROOT).resolve()
         asset_path = (root / Path(asset).name).resolve()
@@ -127,7 +129,7 @@ def _load_preset(preset_id, manifest_path=None, asset_root=None):
             raise ValueError()
         if asset_path.stat().st_size > MAX_IMAGE_BYTES:
             raise ValueError()
-        return Preset(asset_path, tuple(size), tuple(checked_slots))
+        return Preset(asset_path, tuple(size), tuple(checked_slots), overlapping_bounds)
     except CompositionError:
         raise
     except (ValueError, TypeError, KeyError, OSError, OverflowError):
@@ -137,8 +139,8 @@ def _load_preset(preset_id, manifest_path=None, asset_root=None):
 def validate_composition_request(preset_id, source_count, *, manifest_path=None, asset_root=None):
     """Validate local preset/count before any source DNS lookup or download."""
     preset = _load_preset(preset_id, manifest_path, asset_root)
-    if type(source_count) is not int or source_count not in (1, len(preset.slots)):
-        _fail(400, "invalid_source_count", "Provide one source photo, or one photo per slot (2, 3 or 4).")
+    if type(source_count) is not int or source_count != len(preset.slots):
+        _fail(400, "invalid_source_count", "Provide exactly one source photo per slot.")
     return preset
 
 
@@ -165,6 +167,23 @@ def _decode(data, mime, *, overlay=False):
                     oriented.close()
 
 
+def _window_masks(alpha, slots):
+    import cv2
+    import numpy as np
+
+    _, labels, stats, _ = cv2.connectedComponentsWithStats(
+        (np.asarray(alpha) < 255).astype("uint8"), connectivity=4)
+    windows = {tuple(row[:4]): index for index, row in enumerate(stats) if index}
+    if len(set(slots)) != len(slots) or any(slot not in windows for slot in slots):
+        raise ValueError("Overlapping bounds must identify separate transparent windows")
+    masks = []
+    for slot in slots:
+        x, y, width, height = slot
+        region = labels[y:y + height, x:x + width]
+        masks.append(Image.fromarray((region == windows[slot]).astype("uint8") * 255))
+    return masks
+
+
 class _BoundedOutput(io.BytesIO):
     def write(self, value):
         if self.tell() + len(value) > MAX_IMAGE_BYTES:
@@ -173,24 +192,22 @@ class _BoundedOutput(io.BytesIO):
 
 
 def compose_images(images, preset_id, *, manifest_path=None, asset_root=None):
-    """Return a real PNG composite and truthful source/slot counts.
-
-    A single source is deliberately reused in every slot. Four inputs preserve
-    their order and fill the four slots independently; this does not manufacture
-    additional captures or apply an AI effect.
-    """
+    """Compose the submitted photos in slot order without filling missing captures."""
     if Image is None:
         _fail(503, "composition_unavailable", "The local image composer is unavailable.")
     if not isinstance(images, list) or not 1 <= len(images) <= 4:
-        _fail(400, "invalid_source_count", "Provide one source photo, or one photo per slot (2, 3 or 4).")
+        _fail(400, "invalid_source_count", "Provide exactly one source photo per slot.")
     preset = validate_composition_request(preset_id, len(images), manifest_path=manifest_path, asset_root=asset_root)
     overlay = None
+    masks = []
     try:
         overlay = _decode(preset.asset.read_bytes(), "image/png", overlay=True)
         if overlay.size != preset.size:
             raise ValueError()
         alpha = overlay.getchannel("A")
         try:
+            if preset.overlapping_bounds:
+                masks = _window_masks(alpha, preset.slots)
             if any(alpha.crop((x, y, x + w, y + h)).getextrema()[0] == 255 for x, y, w, h in preset.slots):
                 raise ValueError()
         finally:
@@ -209,17 +226,18 @@ def compose_images(images, preset_id, *, manifest_path=None, asset_root=None):
             except Exception:
                 _fail(415, "invalid_image", "The source must be a valid PNG, JPEG or WebP image.")
             try:
-                slots = preset.slots if len(images) == 1 else (preset.slots[source_index],)
+                x, y, width, height = preset.slots[source_index]
                 faces = find_faces(source)
-                for x, y, width, height in slots:
-                    # Place the crop so the faces (with headroom) stay inside the slot;
-                    # without a face, bias it toward the top as before.
-                    fitted = ImageOps.fit(source, (width, height), method=Image.Resampling.LANCZOS,
-                                          centering=centering(source.size, (width, height), faces))
-                    try:
-                        canvas.alpha_composite(fitted, (x, y))
-                    finally:
-                        fitted.close()
+                # Place the crop so the faces (with headroom) stay inside the slot;
+                # without a face, bias it toward the top as before.
+                fitted = ImageOps.fit(source, (width, height), method=Image.Resampling.LANCZOS,
+                                      centering=centering(source.size, (width, height), faces))
+                try:
+                    if masks:
+                        fitted.putalpha(Image.composite(fitted.getchannel("A"), Image.new("L", fitted.size), masks[source_index]))
+                    canvas.alpha_composite(fitted, (x, y))
+                finally:
+                    fitted.close()
             finally:
                 source.close()
         canvas.alpha_composite(overlay)
@@ -233,5 +251,7 @@ def compose_images(images, preset_id, *, manifest_path=None, asset_root=None):
             _fail(413, "composition_too_large", "The composed image exceeds the output size limit.")
         return generated, "image/png", {"sourceImageCount": len(images), "slotCount": len(preset.slots)}
     finally:
+        for mask in masks:
+            mask.close()
         canvas.close()
         overlay.close()

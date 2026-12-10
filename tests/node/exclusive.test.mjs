@@ -86,8 +86,7 @@ function jwt(claims) {
   return b({ alg: "RS256" }) + "." + b(claims) + ".sig";
 }
 
-function user(body, { uid = "U1", reqBody = null } = {}) {
-  const kv = {};
+function user(body, { uid = "U1", reqBody = null, kv = {} } = {}) {
   let done = null;
   const env = {
     $request: { url: "https://api.locketcamera.com/fetchUserV2", headers: { Authorization: "Bearer " + jwt({ user_id: uid }) }, body: reqBody ? JSON.stringify(reqBody) : "" },
@@ -129,4 +128,17 @@ test("user script: a friend lookup never stores a username, even a single one", 
   assert.equal(kv.nawstore_username, undefined);
   assert.equal(kv.nawstore_user_diag, "/fetchUserV2:no_match:ask=other:n=1:k=none");
   assert.ok(!kv.nawstore_user_diag.includes("friend"));
+});
+
+test("account change clears the old photos and refuses a mismatched profile", () => {
+  const kv = user({ uid: "U1", username: " @NAWertyz " });
+  assert.equal(kv.nawstore_username, "nawertyz");
+  kv.nawstore_pb_session = "previous photos";
+  kv.nawstore_ai_last = "previous result";
+  user({ uid: "F9", username: "hiimi" }, { uid: "U2", reqBody: { uid: "U2" }, kv });
+  assert.equal(kv.nawstore_username, "");
+  assert.equal(kv.nawstore_pb_session, "");
+  assert.equal(kv.nawstore_ai_last, "");
+  user({ uid: "U2", username: "@HIIMI" }, { uid: "U2", kv });
+  assert.equal(kv.nawstore_username, "hiimi");
 });

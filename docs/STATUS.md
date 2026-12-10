@@ -342,3 +342,7 @@ Khoá mềm trên máy: script `nawstore-user.js` đọc username của chính t
 | Mỗi lần trả về: `etag` mới (nawstore-<time>-<rand>), `state=UPDATE`, header `Cache-Control: no-store`, bỏ ETag/Last-Modified/Cache-Control gốc | PASS (test) | tests/node/catalog.test.mjs: 2 lần chạy ra 2 etag khác nhau, có no-store, bỏ validator |
 | Vẫn 1 module duy nhất (có luật áp bộ lọc) như r35 | PASS | |
 | Trên iPhone | NOT TESTED | |
+
+## Kiểm thử nhánh riêng ngày 10/12/2026
+
+Xem [kết quả Photobooth, kiểm thử tải, phạm vi và các bước nghiệm thu trên iPhone](QA-2026-12-10.md).
