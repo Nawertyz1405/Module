@@ -66,12 +66,15 @@ function client(username) {
     setTimeout: () => 0, clearTimeout: () => {}, console,
   };
   new Function(...Object.keys(env), read("scripts/nawstore-ai-client.js"))(...Object.values(env));
-  return { posted, out: JSON.parse(done.response.body).result.outputUrl };
+  return { posted, kv, out: JSON.parse(done.response.body).result.outputUrl };
 }
 
-test("client: allowed account composes on the backend", () => {
-  const { posted } = client("hiimi");
-  assert.ok(posted && JSON.parse(posted.body).presetId === ID);
+test("client: allowed account is not locked — records a pending selection (Plan B)", () => {
+  const { posted, kv, out } = client("hiimi");
+  assert.equal(posted, null, "Plan B: no backend call at selection time");
+  assert.ok(!out.endsWith("/assets/booth/locked.jpg"), "allowed account must not get the locked card");
+  assert.ok(out.includes("firebasestorage"), "preview is the user's own photo: " + out);
+  assert.ok(kv.nawstore_pending, "a pending selection was recorded for the upload hook");
 });
 
 test("client: other accounts get the locked card, backend never called", () => {

@@ -5,6 +5,7 @@ request is made. These assert the HTTP contract the Shadowrocket client relies
 on: status codes, error codes, output URL shape, and real pixel output.
 """
 import importlib
+import base64
 import io
 import os
 
@@ -474,3 +475,41 @@ def test_result_head_matches_get(client):
     assert int(head.headers["content-length"]) == len(got.content)
     assert head.headers["cache-control"] == "no-store"
     assert client.head("/images/" + "z" * 48 + ".png").status_code == 404
+
+
+# --- POST /v1/images/process (apply-on-send, Plan B) ---------------------------
+
+def test_process_local_filter_returns_jpeg(client):
+    r = client.post("/v1/images/process", headers={**AUTH, "X-Naw-Effect": "golden_hour"},
+                    content=_jpeg_bytes())
+    assert r.status_code == 200, r.text
+    assert r.headers["content-type"] == "image/jpeg"
+    assert r.headers["cache-control"] == "no-store"
+    with Image.open(io.BytesIO(r.content)) as im:
+        assert im.format == "JPEG" and im.width > 0
+
+
+def test_process_ai_prompt_returns_jpeg(client):
+    prompt = base64.b64encode("biến thành tranh anime".encode("utf-8")).decode()
+    r = client.post("/v1/images/process", headers={**AUTH, "X-Naw-Prompt": prompt},
+                    content=_jpeg_bytes())
+    assert r.status_code == 200, r.text
+    assert r.headers["content-type"] == "image/jpeg"
+
+
+def test_process_requires_effect_or_prompt(client):
+    r = client.post("/v1/images/process", headers=AUTH, content=_jpeg_bytes())
+    assert r.status_code == 400
+    assert r.json()["error"]["code"] == "invalid_input"
+
+
+def test_process_requires_auth(client):
+    r = client.post("/v1/images/process", headers={"X-Naw-Effect": "golden_hour"}, content=_jpeg_bytes())
+    assert r.status_code == 401
+
+
+def test_process_rejects_non_image(client):
+    r = client.post("/v1/images/process", headers={**AUTH, "X-Naw-Effect": "golden_hour"},
+                    content=b"this is not an image")
+    assert r.status_code == 415
+    assert r.json()["error"]["code"] == "invalid_image"

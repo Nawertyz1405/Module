@@ -51,6 +51,8 @@
             success: "Backend đã trả ảnh AI mới. Kiểm tra ảnh trong Locket.",
             filter_success: "Đã áp dụng bộ lọc miễn phí (xử lý thuật toán, không phải AI tạo sinh).",
             passthrough: "Chế độ bắt tín hiệu đang BẬT: yêu cầu đã cho đi thẳng tới Locket để ghi lại định dạng thật.",
+            pending_edit: "Đã ghi nhận bộ lọc bạn chọn. Bộ lọc sẽ được áp dụng khi bạn ĐĂNG ảnh.",
+            pending_compose: "Đã chọn khung Photobooth (ghép nhiều ảnh) — tính năng này đang được làm ở bước sau.",
             runtime_error: "Script gặp lỗi khi xử lý yêu cầu ảnh."
         };
         try {
@@ -93,6 +95,11 @@
             (catalogOk ? "Đã chạy cấu hình r13 (tổng mục / số khung tải lên): " + escapeHtml(catalogVersion) + ""
                        : "Chưa ghi nhận. Cập nhật module rồi đóng/mở lại Locket.") + '</div>' +
             '<div class="card"><b>Lần xử lý gần nhất:</b><br>' + diagnosticText() + '</div>' +
+            '<div class="card"><b>Áp bộ lọc khi đăng (Plan B):</b><br>' +
+            (read("nawstore_upload_last")
+                ? "Lần gửi gần nhất: <code>" + escapeHtml(read("nawstore_upload_last")) + "</code>"
+                : "Chưa ghi nhận lần đăng nào. Chọn bộ lọc rồi chụp và ĐĂNG để thử.") +
+            '<br><small>swapped = đã thay ảnh đã lọc · no-pending = đăng thường (không lọc) · backend-… = lỗi backend.</small></div>' +
             probeCard() +
             '<div class="card"><b>Tài khoản Locket (khung Ngoại lệ):</b><br>' +
             (read("nawstore_username") ? "@" + escapeHtml(read("nawstore_username")) : "Chưa nhận ra username. Mở Locket, vào trang cá nhân rồi quay lại.") +

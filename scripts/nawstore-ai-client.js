@@ -1140,106 +1140,26 @@
             }
         }
         if (!composing && inputs.imageUrls) return pass("input", "composition_required");
-        if (composing && inputs.urls.length > selected.slotCount) return pass("input", "image_count_mismatch");
-        // Multi-shot Photobooth: a frame with N slots collects N separate photos.
-        // Shots 1..N-1 answer with a progress card ("Đã chụp K/N - ấn X để chụp tiếp");
-        // the last shot composes all of them. Only the photo URLs Locket itself created
-        // are kept, on this phone, for at most 10 minutes. No image data is stored.
-        var boothShot = null;
-        if (composing && selected.slotCount > 1 && inputs.urls.length === 1) {
-            var shotUrl = inputs.urls[0], now = Date.now(), shots = [];
-            try {
-                var done = JSON.parse($persistentStore.read("nawstore_ai_last") || "null");
-                // Locket retried the final shot: give back the finished frame.
-                if (done && done.s === shotUrl && done.p === selected.presetId && now - done.t < 300000 &&
-                    typeof done.u === "string" && httpsUrl(done.u, false)) {
-                    diagnostic("result", "duplicate_reused");
-                    return finish(nativeResponse(done.u));
-                }
-            } catch (ignoredDone) {}
-            try {
-                var session = JSON.parse($persistentStore.read("nawstore_pb_session") || "null");
-                if (session && session.p === selected.presetId && Array.isArray(session.u) && now - session.t < 600000) {
-                    shots = session.u.filter(function (u) { return typeof u === "string" && !!httpsUrl(u, true); }).slice(0, selected.slotCount - 1);
-                }
-            } catch (ignoredSession) {}
-            if (shots.indexOf(shotUrl) === -1) shots.push(shotUrl);
-            if (shots.length < selected.slotCount) {
-                try { $persistentStore.write(JSON.stringify({ p: selected.presetId, u: shots, t: now }), "nawstore_pb_session"); } catch (ignoredSave) {}
-                diagnostic("result", "booth_shot_" + shots.length + "_of_" + selected.slotCount);
-                return finish(nativeResponse(BOOTH_CARDS + "shot_" + shots.length + "_of_" + selected.slotCount + ".jpg"));
-            }
-            try { $persistentStore.write("", "nawstore_pb_session"); } catch (ignoredClear) {}
-            boothShot = shotUrl;
-            inputs = { imageUrls: shots, urls: shots };
-        }
-        var backendBody = composing ? { presetId: selected.presetId } : { prompt: selected.prompt };
-        if (!composing && selected.effectId) backendBody.effectId = selected.effectId;
-        if (inputs.imageUrls) backendBody.imageUrls = inputs.imageUrls;
-        else backendBody.imageUrl = inputs.imageUrl;
-
-        // Duplicate guard: the same request (same photo + same effect) within 5 minutes
-        // reuses the previous result instead of spending AI quota again. Only the
-        // request fingerprint and the temporary result URL are stored - no image, no token.
-        var fingerprint = String(djb2(JSON.stringify(backendBody)));
+        // === Plan B (apply-on-send) ===
+        // Processing no longer happens here: Locket rejects any response we synthesize
+        // for generateFilteredImage. Instead we RECORD which effect the user picked and
+        // answer with the user's OWN photo URL (already on a trusted Locket host), so
+        // the app shows a preview without the "cannot apply filter" error. When the user
+        // posts, nawstore-upload.js sends the captured photo's bytes to the backend and
+        // swaps in the filtered image. Nothing is processed or stored at selection time.
+        var primaryUrl = inputs.imageUrl || (inputs.urls && inputs.urls[0]) || "";
+        if (!primaryUrl || !httpsUrl(primaryUrl, true)) return pass("input", "image_missing");
         try {
-            var previous = JSON.parse($persistentStore.read("nawstore_ai_last") || "null");
-            if (previous && previous.k === fingerprint && typeof previous.u === "string" &&
-                Date.now() - previous.t < 300000 && httpsUrl(previous.u, false)) {
-                diagnostic("result", "duplicate_reused");
-                return finish(nativeResponse(previous.u));
-            }
-        } catch (ignoredPrevious) {}
-
-        // HTTP client timeout is in seconds. The backend answers within ~40s; the
-        // local guard stays just below the module's 60 seconds.
-        watchdog = setTimeout(function () { pass("backend", "timeout"); }, 57000);
-        diagnostic("backend", "started");
-        $httpClient.post({
-            url: endpoint.origin + (composing ? "/v1/images/compose" : "/v1/images/edit"),
-            headers: { "Authorization": "Bearer " + token, "Content-Type": "application/json" },
-            body: JSON.stringify(backendBody),
-            timeout: 56,
-            "auto-redirect": false,
-            "auto-cookie": false
-        }, function (error, response, data) {
-            if (finished) return;
-            try {
-                if (error) return pass("backend", "transport_error");
-                if (!response || Number(response.status || response.statusCode) !== 200) {
-                    // Record an allowlisted backend error code only; never persist response bodies, keys or image URLs.
-                    var detailCode = "http_error";
-                    try {
-                        var errorPayload = typeof data === "string" && data.length < 4096 ? JSON.parse(data) : null;
-                        var errorCode = errorPayload && errorPayload.error && errorPayload.error.code;
-                        var safeCodes = ["image_dns_failed","unsafe_image_host","unsafe_image_url","image_download_failed","unsupported_image","invalid_image","provider_unavailable","provider_rate_limited","generation_blocked","provider_rejected_request","invalid_provider_response","invalid_generated_image","not_configured","unauthorized","invalid_content_type","invalid_request","request_too_large","invalid_json","invalid_input","backend_busy","backend_rate_limited","internal_error","not_found","invalid_composition","unsupported_composition"];
-                        if (typeof errorCode === "string" && safeCodes.indexOf(errorCode) !== -1) detailCode = "server_" + errorCode;
-                    } catch (ignoredErrorResponse) {}
-                    return pass("backend", detailCode);
-                }
-                if (typeof data !== "string" || data.length > 65536) return pass("backend", "invalid_response");
-                var result;
-                try { result = JSON.parse(data); } catch (invalidResponse) { return pass("backend", "invalid_response"); }
-                var outputUrl = record(result) ? result.outputUrl : "";
-                var output = httpsUrl(outputUrl, false);
-                if (!output || output.origin !== endpoint.origin) return pass("backend", "invalid_output");
-                if (!/^\/images\/[A-Za-z0-9_-]{24,128}\.(?:png|jpe?g|webp)$/.test(output.path)) return pass("backend", "invalid_output");
-                for (var i = 0; i < inputs.urls.length; i++) {
-                    var input = httpsUrl(inputs.urls[i], true);
-                    if (output.origin === input.origin && output.path === input.path.split("?")[0]) return pass("backend", "unchanged_output");
-                }
-                if (composing) {
-                    if (result.sourceImageCount !== inputs.urls.length || result.slotCount !== selected.slotCount ||
-                        typeof result.expiresInSeconds !== "number" || result.expiresInSeconds <= 0 ||
-                        result.expiresInSeconds % 1 !== 0) return pass("backend", "invalid_response");
-                    diagnostic("result", result.sourceImageCount === 1 && result.slotCount > 1 ? "composition_single_source" : "composition_success");
-                } else diagnostic("result", result.processing === "filter" ? "filter_success" : "success");
-                try { $persistentStore.write(JSON.stringify({ k: fingerprint, u: outputUrl, t: Date.now(), s: boothShot, p: selected.presetId || null }), "nawstore_ai_last"); } catch (ignoredWrite) {}
-                return finish(nativeResponse(outputUrl));
-            } catch (error) {
-                return pass("backend", "invalid_response");
-            }
-        });
+            $persistentStore.write(JSON.stringify({
+                k: composing ? "compose" : "edit",
+                e: (!composing && selected.effectId) ? String(selected.effectId).slice(0, 100) : "",
+                p: (!composing && selected.prompt) ? String(selected.prompt).slice(0, 4000) : "",
+                preset: composing ? String(selected.presetId).slice(0, 100) : "",
+                ts: Date.now()
+            }), "nawstore_pending");
+        } catch (ignoredPending) {}
+        diagnostic("result", composing ? "pending_compose" : "pending_edit");
+        return finish(nativeResponse(primaryUrl));
     } catch (error) {
         return pass("request", "runtime_error");
     }
