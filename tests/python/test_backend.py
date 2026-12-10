@@ -389,3 +389,19 @@ def test_local_budget_does_not_consume_ai_budget(client, monkeypatch):
     with pytest.raises(appmod.ApiError) as error:
         appmod._rate_gate()
     assert error.value.code == "backend_rate_limited"
+
+
+def test_photobooth_still_available_when_ai_budget_exhausted(client, monkeypatch):
+    monkeypatch.setattr(appmod, "RATE_LIMIT", 1)
+    monkeypatch.setattr(appmod, "LOCAL_RATE_LIMIT", 2)
+    appmod._rate_gate()
+    appmod._release()
+    for _ in range(2):
+        response = client.post("/v1/images/compose", headers=AUTH,
+                               json={"presetId": "photobooth_4cut", "imageUrl": IMG})
+        assert response.status_code == 200, response.text
+        assert response.json()["slotCount"] == 4
+    response = client.post("/v1/images/compose", headers=AUTH,
+                           json={"presetId": "photobooth_4cut", "imageUrl": IMG})
+    assert response.status_code == 429
+    assert response.json()["error"]["code"] == "backend_rate_limited"
