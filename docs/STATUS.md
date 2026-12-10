@@ -232,3 +232,12 @@ Khoá mềm trên máy: script `nawstore-user.js` đọc username của chính t
 | sync 473 filter / 28 nhóm, Node 40/40, pytest 82 | PASS | |
 | Ghép thật trên Render cho 13 khung mới | PASS 13/13 | POST /v1/images/compose 200, 1000x1000, mỗi ô khớp ảnh nguồn theo thứ tự (sai khác ≤ 2.8/255) |
 | Trên iPhone | NOT TESTED | |
+
+## r28 — nhóm "Khung gốc 🖼️": khung do chủ cung cấp (đã có phép tác giả)
+
+| Hạng mục | Kết quả | Bằng chứng |
+|---|---|---|
+| Polaroid Nơ Đỏ: tự dò 2 ô tối → trong suốt, xoá huy hiệu app góc dưới phải, thêm chữ ký | PASS (test ghép cục bộ) | tools/naw_import.py, tools/frames_src/goc/polaroid_do.png |
+| sync 474 filter / 29 nhóm, Node 40/40 | PASS | |
+| Ghép thật trên Render | (chờ deploy) | |
+| Trên iPhone | NOT TESTED | |

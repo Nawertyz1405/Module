@@ -7904,6 +7904,28 @@
           380
         ]
       ]
+    },
+    "nws_c_goc_polaroiddo": {
+      "kind": "photobooth",
+      "asset": "assets/filters/fc8effbc2bac248a7c0704fbf397eb09376ffc06a998b1c5a8c582b72319e168.png",
+      "size": [
+        1000,
+        1000
+      ],
+      "slots": [
+        [
+          37,
+          224,
+          423,
+          434
+        ],
+        [
+          530,
+          219,
+          434,
+          444
+        ]
+      ]
     }
   },
   "aliases": {

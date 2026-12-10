@@ -1,7 +1,7 @@
 {
-  "total": 338,
+  "total": 339,
   "counts": {
-    "already_transparent": 337,
+    "already_transparent": 338,
     "repaired": 0,
     "review": 1,
     "error": 0
@@ -1631,6 +1631,35 @@
           "status": "already_transparent",
           "alpha_before": 0.8341,
           "alpha_after": 0.8341
+        }
+      ]
+    },
+    {
+      "id": "nws_c_goc_polaroiddo",
+      "asset": "assets/filters/fc8effbc2bac248a7c0704fbf397eb09376ffc06a998b1c5a8c582b72319e168.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            37,
+            224,
+            423,
+            434
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9854,
+          "alpha_after": 0.9854
+        },
+        {
+          "slot": [
+            530,
+            219,
+            434,
+            444
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9621,
+          "alpha_after": 0.9621
         }
       ]
     },

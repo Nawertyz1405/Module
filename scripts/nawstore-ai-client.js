@@ -793,6 +793,7 @@
         "nws_c_beo_phat1": 4,
         "nws_c_beo_phat2": 4,
         "nws_c_beo_phat3": 4,
+        "nws_c_goc_polaroiddo": 2,
         "nws_c_quote_1": 1,
         "nws_c_quote_2": 1,
         "nws_c_quote_3": 1,
