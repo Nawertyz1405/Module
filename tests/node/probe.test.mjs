@@ -75,6 +75,32 @@ test("probe records response status + Content-Type + key shape, never values", (
   assert.ok(!rec.includes("abc"), "md5 VALUE must never be stored");
 });
 
+test("probe safe-values: keeps status numbers + short codes, redacts URLs/tokens/blobs", () => {
+  const body = JSON.stringify({ result: {
+    status: 429,
+    errors: ["rate_limited"],
+    url: "https://cdn.example.com/out.png",
+    token: "Bearer abc.def.ghi",
+    blob: "A".repeat(60),
+    ok: true,
+    long: "x".repeat(140),
+  } });
+  const { kv } = runProbe(
+    { status: 200, headers: { "Content-Type": "application/json" }, body },
+    { nawstore_probe: "1" }
+  );
+  const vals = kv.nawstore_ai_probe_vals || "";
+  assert.ok(vals.includes("result.status=429"), vals);          // numbers kept
+  assert.ok(vals.includes("result.ok=true"), vals);             // booleans kept
+  assert.ok(vals.includes('result.errors[0]="rate_limited"'), vals); // short code kept
+  assert.ok(vals.includes("result.url=<url>"), vals);           // URL redacted
+  assert.ok(!vals.includes("cdn.example.com"), "URL value must not leak");
+  assert.ok(vals.includes("result.token=<redacted>"), vals);    // token redacted
+  assert.ok(!vals.includes("abc.def.ghi"), "token value must not leak");
+  assert.ok(/result\.blob=<blob:\d+>/.test(vals), vals);        // base64-ish redacted
+  assert.ok(/result\.long=<str:140>/.test(vals), vals);         // long string redacted
+});
+
 test("probe does nothing while capture is OFF", () => {
   const { doneValue, kv } = runProbe(
     { status: 200, headers: { "Content-Type": "application/json" }, body: '{"result":{"url":"https://x/y.png"}}' },

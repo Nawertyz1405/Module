@@ -66,12 +66,14 @@
         var on = read("nawstore_probe") === "1";
         var req = read("nawstore_ai_probe_req");
         var res = read("nawstore_ai_probe");
+        var vals = read("nawstore_ai_probe_vals");
         var html = '<div class="card"><b>Chế độ bắt tín hiệu (chẩn đoán định dạng):</b> ' +
             (on ? '<b style="color:#146c2e">ĐANG BẬT</b>' : 'đang tắt') + '<br>' +
             '<small>Dùng để sửa lỗi "Không thể áp dụng bộ lọc". Khi BẬT, module cho yêu cầu đi thẳng tới Locket (bộ lọc NawStore tạm ngưng) và chỉ ghi lại <i>cấu trúc</i> dữ liệu, không lưu ảnh/URL/token.</small><br>' +
             '<a href="?probe=on">Bật</a> &nbsp;·&nbsp; <a href="?probe=off">Tắt + xoá dữ liệu</a>';
         if (req) html += '<br><br><b>Request thật:</b><br><code>' + escapeHtml(req) + '</code>';
         if (res) html += '<br><br><b>Response thật:</b><br><code>' + escapeHtml(res) + '</code>';
+        if (vals) html += '<br><br><b>Giá trị (an toàn):</b><br><code>' + escapeHtml(vals) + '</code>';
         if (on && !res) html += '<br><br><small>Chưa bắt được response. Hãy mở Locket, áp dụng MỘT bộ lọc có sẵn của Locket, rồi tải lại trang này.</small>';
         return html + '</div>';
     }
@@ -118,6 +120,7 @@
                 $persistentStore.write("", "nawstore_probe");
                 $persistentStore.write("", "nawstore_ai_probe");
                 $persistentStore.write("", "nawstore_ai_probe_req");
+                $persistentStore.write("", "nawstore_ai_probe_vals");
             }
         } catch (ignoredToggle) {}
         return $done(page());

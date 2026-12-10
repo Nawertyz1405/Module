@@ -1071,14 +1071,22 @@
     }
 
     function nativeResponse(outputUrl) {
-        var urls = { outputUrl: outputUrl, output_url: outputUrl, url: outputUrl, imageUrl: outputUrl, image_url: outputUrl };
+        // Match Locket's real callable envelope, captured on-device:
+        //   {result:{errors:[...], status:number, <image url field>}}
+        // Success = empty errors + status 200. We supply every common image-url
+        // field name so whichever one the app reads resolves to our output.
         return {
             response: {
                 status: 200,
                 headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
                 body: JSON.stringify({ result: {
-                    outputUrl: outputUrl, output_url: outputUrl, url: outputUrl,
-                    imageUrl: outputUrl, image_url: outputUrl, status: 200, data: urls
+                    status: 200,
+                    errors: [],
+                    url: outputUrl, imageUrl: outputUrl, image_url: outputUrl,
+                    outputUrl: outputUrl, output_url: outputUrl,
+                    resultUrl: outputUrl, result_url: outputUrl,
+                    filteredImageUrl: outputUrl, filtered_image_url: outputUrl,
+                    mediaUrl: outputUrl, media_url: outputUrl
                 } })
             }
         };
