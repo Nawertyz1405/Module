@@ -432,7 +432,8 @@ def _group_idols(cat: dict, presets: dict) -> None:
     """Keep imported idol frames in their own collection."""
     prefix = "cf_than_tuong_"
     order = ("bts", "rm", "jin", "suga", "jhope", "jimin", "v", "jungkook",
-             "ronaldo", "messi", "sonk", "hieuthuhai", "sontung")
+             "blackpink", "jisoo", "jennie", "rose", "lisa",
+             "ronaldo", "messi", "neymar", "sonk", "hieuthuhai", "sontung", "j97")
     present = {f["id"] for f in cat["filters"]
                if f["id"].startswith(prefix) and f["id"] in presets["presets"]}
     members = [prefix + key for key in order if prefix + key in present]
