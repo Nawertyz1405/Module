@@ -1049,6 +1049,27 @@
         return { code: hasId ? "unknown_preset" : "prompt_missing" };
     }
 
+    // Capture helper: describe a value's SHAPE only (key names + value types),
+    // never any value, so no photo, URL or token is ever recorded. Bounded depth.
+    function probeSchema(v, depth) {
+        var t = v === null ? "null" : (Object.prototype.toString.call(v) === "[object Array]" ? "array" : typeof v);
+        if (t === "object") {
+            if (depth <= 0) return "{...}";
+            var out = [], keys = [];
+            for (var k in v) { if (Object.prototype.hasOwnProperty.call(v, k)) keys.push(k); }
+            for (var i = 0; i < keys.length && i < 30; i++) {
+                out.push(String(keys[i]).slice(0, 40) + ":" + probeSchema(v[keys[i]], depth - 1));
+            }
+            return "{" + out.join(",") + "}";
+        }
+        if (t === "array") {
+            if (!v.length) return "[]";
+            if (depth <= 0) return "[..]";
+            return "[" + v.length + "x " + probeSchema(v[0], depth - 1) + "]";
+        }
+        return t; // string / number / boolean / null — TYPE ONLY, never the value
+    }
+
     function nativeResponse(outputUrl) {
         var urls = { outputUrl: outputUrl, output_url: outputUrl, url: outputUrl, imageUrl: outputUrl, image_url: outputUrl };
         return {
@@ -1070,6 +1091,21 @@
         if ($request.method && String($request.method).toUpperCase() !== "POST") return pass("request", "unsupported_method");
         if (typeof $request.body !== "string" || !$request.body || $request.body.length > 65536) return pass("request", "invalid_body");
         if (typeof $persistentStore === "undefined" || typeof $persistentStore.read !== "function") return pass("configuration", "store_unavailable");
+
+        // === One-time capture mode (read-only). When the status page turns probe on,
+        // let the REAL Locket request go to Locket's own server untouched, and record
+        // ONLY the request shape (key names + value types) so the real response shape
+        // can be captured by nawstore-ai-probe.js. No value, photo, URL or token is kept. ===
+        try {
+            if (String($persistentStore.read("nawstore_probe") || "") === "1") {
+                try {
+                    var probeBody = JSON.parse($request.body);
+                    $persistentStore.write(String(probeSchema(probeBody, 5)).slice(0, 800), "nawstore_ai_probe_req");
+                } catch (ignoredProbeReq) {}
+                diagnostic("probe", "passthrough");
+                return finish({});
+            }
+        } catch (ignoredProbe) {}
         if (typeof $httpClient === "undefined" || typeof $httpClient.post !== "function" || typeof setTimeout !== "function") return pass("configuration", "runtime_unavailable");
 
         // NawStore: backend URL and app token are baked in. Users configure nothing.

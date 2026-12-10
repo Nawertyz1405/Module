@@ -50,6 +50,7 @@
             server_unknown_preset: "Khung/Photobooth này chưa được backend hỗ trợ.",
             success: "Backend đã trả ảnh AI mới. Kiểm tra ảnh trong Locket.",
             filter_success: "Đã áp dụng bộ lọc miễn phí (xử lý thuật toán, không phải AI tạo sinh).",
+            passthrough: "Chế độ bắt tín hiệu đang BẬT: yêu cầu đã cho đi thẳng tới Locket để ghi lại định dạng thật.",
             runtime_error: "Script gặp lỗi khi xử lý yêu cầu ảnh."
         };
         try {
@@ -59,6 +60,20 @@
             }
         } catch (e) {}
         return "Chưa ghi nhận yêu cầu tạo ảnh. Mở Locket và chọn một hiệu ứng để thử.";
+    }
+
+    function probeCard() {
+        var on = read("nawstore_probe") === "1";
+        var req = read("nawstore_ai_probe_req");
+        var res = read("nawstore_ai_probe");
+        var html = '<div class="card"><b>Chế độ bắt tín hiệu (chẩn đoán định dạng):</b> ' +
+            (on ? '<b style="color:#146c2e">ĐANG BẬT</b>' : 'đang tắt') + '<br>' +
+            '<small>Dùng để sửa lỗi "Không thể áp dụng bộ lọc". Khi BẬT, module cho yêu cầu đi thẳng tới Locket (bộ lọc NawStore tạm ngưng) và chỉ ghi lại <i>cấu trúc</i> dữ liệu, không lưu ảnh/URL/token.</small><br>' +
+            '<a href="?probe=on">Bật</a> &nbsp;·&nbsp; <a href="?probe=off">Tắt + xoá dữ liệu</a>';
+        if (req) html += '<br><br><b>Request thật:</b><br><code>' + escapeHtml(req) + '</code>';
+        if (res) html += '<br><br><b>Response thật:</b><br><code>' + escapeHtml(res) + '</code>';
+        if (on && !res) html += '<br><br><small>Chưa bắt được response. Hãy mở Locket, áp dụng MỘT bộ lọc có sẵn của Locket, rồi tải lại trang này.</small>';
+        return html + '</div>';
     }
 
     function page() {
@@ -76,6 +91,7 @@
             (catalogOk ? "Đã chạy cấu hình r13 (tổng mục / số khung tải lên): " + escapeHtml(catalogVersion) + ""
                        : "Chưa ghi nhận. Cập nhật module rồi đóng/mở lại Locket.") + '</div>' +
             '<div class="card"><b>Lần xử lý gần nhất:</b><br>' + diagnosticText() + '</div>' +
+            probeCard() +
             '<div class="card"><b>Tài khoản Locket (khung Ngoại lệ):</b><br>' +
             (read("nawstore_username") ? "@" + escapeHtml(read("nawstore_username")) : "Chưa nhận ra username. Mở Locket, vào trang cá nhân rồi quay lại.") +
             '<br><small>Chẩn đoán: <code>' + escapeHtml(read("nawstore_user_diag") || "chưa có") + '</code> · username chỉ lưu trên máy này.</small></div>' +
@@ -91,7 +107,19 @@
 
     try {
         if (typeof $response !== "undefined" || typeof $request === "undefined" || !$request) return $done({});
-        if (!/^http:\/\/nawstore-locket\.invalid(?::80)?(\/[^?#]*)?(?:\?[^#]*)?$/.test(String($request.url || ""))) return $done({});
+        var url = String($request.url || "");
+        if (!/^http:\/\/nawstore-locket\.invalid(?::80)?(\/[^?#]*)?(?:\?[^#]*)?$/.test(url)) return $done({});
+        // Capture-mode toggle (read-only diagnostic for the "cannot apply filter" error).
+        try {
+            var query = url.split("?")[1] || "";
+            if (/(?:^|&)probe=on(?:&|$)/.test(query)) {
+                $persistentStore.write("1", "nawstore_probe");
+            } else if (/(?:^|&)probe=off(?:&|$)/.test(query)) {
+                $persistentStore.write("", "nawstore_probe");
+                $persistentStore.write("", "nawstore_ai_probe");
+                $persistentStore.write("", "nawstore_ai_probe_req");
+            }
+        } catch (ignoredToggle) {}
         return $done(page());
     } catch (e) {
         return $done({ response: { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" },
