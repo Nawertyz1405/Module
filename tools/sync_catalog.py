@@ -459,6 +459,52 @@ def _group_idols(cat: dict, presets: dict) -> None:
     cat["pickerIds"] = members + [x for x in cat["pickerIds"] if x not in ids]
 
 
+
+# Explicit groups for original frames supplied by the owner.
+OWNER_FRAME_GROUPS = (
+    ("group_banh_beo", "Bánh bèo nhào zô 🐽",
+     ("cute_03_hello_kitty", "cute_04_kuromi_purple", "cute_10_locket_yellow_4slots")),
+    ("group_locket", "Locket 💛",
+     ("locket_01_pink_purple_4slots", "locket_02_y2k_neon_4slots")),
+    ("group_aesthetic", "Aesthetic ✨",
+     ("aesthetic_03_red_tv_3slots", "aesthetic_07_snoopy_navy_2slots",
+      "aesthetic_08_spiderman_2slots")),
+    ("group_hai_huoc", "Rạp xiếc trung ương 🤡",
+     ("meme_01_museum_frame", "meme_02_bodybuilder_face", "meme_06_drake_2slots",
+      "meme_07_sieu_ba_khi_smoke", "meme_08_free_fire_4slots",
+      "meme_09_sieu_ba_khi_flame")),
+)
+
+
+def _group_owner_frames(cat: dict, presets: dict) -> None:
+    """Route available imported originals without changing other frame entries."""
+    groups = cat["groups"]
+    template = next((g for g in groups if g["id"] == "group_photobooth"), None)
+    if template is None:
+        return
+    present = {f["id"] for f in cat["filters"] if f["id"] in presets["presets"]}
+    for gid, title, filenames in OWNER_FRAME_GROUPS:
+        members = ["cf_" + name for name in filenames if "cf_" + name in present]
+        if not members:
+            continue
+        ids = set(members)
+        target = next((g for g in groups if g["id"] == gid), None)
+        for g in groups:
+            for k in ("filterIds", "filter_ids"):
+                if k in g:
+                    g[k] = [x for x in g[k] if x not in ids]
+        if target is None:
+            target = copy.deepcopy(template)
+            target.update({"id": gid, "title": {"en": title, "vi": title},
+                           "filterIds": [], "filter_ids": []})
+            at = next((i + 1 for i, g in enumerate(groups) if g["id"] == "group_banh_beo"), len(groups))
+            groups.insert(at, target)
+        merged = list(dict.fromkeys(target.get("filterIds", target.get("filter_ids", [])) + members))
+        target["filterIds"] = merged
+        target["filter_ids"] = list(merged)
+        cat["pickerIds"] = list(dict.fromkeys(cat["pickerIds"] + members))
+
+
 def main() -> None:
     cat = json.loads(CATALOG.read_text(encoding="utf-8"))
     template = next(f for f in cat["filters"] if f["id"] == "stk_golden_hour")
@@ -585,6 +631,7 @@ def main() -> None:
     _prioritize_huyhoang(cat, presets)
     _group_childhood(cat, presets)
     _group_idols(cat, presets)
+    _group_owner_frames(cat, presets)
     locked = _locked_tiles(cat)
     CATALOG.write_text(json.dumps(cat, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
