@@ -1,4 +1,4 @@
-#!name=NawStore Bộ lọc (thử nghiệm) 2026.12.10-r37
+#!name=NawStore Bộ lọc (thử nghiệm) 2026.12.10-r38
 #!desc=Chỉ phần ÁP bộ lọc, khung, Photobooth, Bói Toán, Giải Bài Tập của NawStore. Dùng kèm module "NawStore Locket" (menu nằm ở đó). Đang thử nghiệm: trên iPhone Locket vẫn báo "Không thể áp dụng bộ lọc"; tắt module này nếu không cần.
 #!author=NawStore
 #!homepage=https://github.com/nguyenngan1405/Locket-Gold
@@ -7,7 +7,7 @@
 
 [Script]
 # Intercept generateFilteredImage and call the NawStore backend (backend URL and app token are baked into the client).
-nawstore_ai = type=http-request,pattern=^https?:\/\/(?:us-central1-locket-4252a\.cloudfunctions\.net|api\.locketcamera\.com)\/generateFilteredImage\/?(?:\?[^#]*)?$,script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-ai-client.js?v=nawstore-20261210-37,requires-body=true,max-size=-1,timeout=60
+nawstore_ai = type=http-request,pattern=^https?:\/\/(?:us-central1-locket-4252a\.cloudfunctions\.net|api\.locketcamera\.com)\/generateFilteredImage\/?(?:\?[^#]*)?$,script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-ai-client.js?v=nawstore-20261210-38,requires-body=true,max-size=-1,timeout=60
 
 [MITM]
 hostname = %APPEND% api.locketcamera.com, us-central1-locket-4252a.cloudfunctions.net

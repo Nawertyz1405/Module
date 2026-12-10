@@ -1,4 +1,4 @@
-#!name=NawStore Locket 2026.12.10-r37
+#!name=NawStore Locket 2026.12.10-r38
 #!desc=NawStore Locket: Gold, video 60s, menu bộ lọc/khung, khung Ngoại lệ, trang trạng thái. KHÔNG áp bộ lọc: phần đó nằm ở module riêng "NawStore Bộ lọc (thử nghiệm)".
 #!author=NawStore
 #!homepage=https://github.com/nguyenngan1405/Locket-Gold
@@ -32,22 +32,22 @@ FINAL,DIRECT
 
 [Script]
 # 1) Firebase Remote Config: drop conditional cache headers on the request.
-nawstore_fb_header = type=http-request,pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+,script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-firebase-header.js?v=nawstore-20261210-37,timeout=10
+nawstore_fb_header = type=http-request,pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+,script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-firebase-header.js?v=nawstore-20261210-38,timeout=10
 
 # 2) RevenueCat: clear ETag on the request.
-nawstore_rc_header = type=http-request,pattern=^https?:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers),script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-rc-header.js?v=nawstore-20261210-37,timeout=30
+nawstore_rc_header = type=http-request,pattern=^https?:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers),script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-rc-header.js?v=nawstore-20261210-38,timeout=30
 
 # 3) RevenueCat: grant Locket Gold entitlement in the receipts/subscribers response.
-nawstore_rc = type=http-response,pattern=^https?:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$),script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-rc.js?v=nawstore-20261210-37,requires-body=true,max-size=-1,timeout=60
+nawstore_rc = type=http-response,pattern=^https?:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$),script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-rc.js?v=nawstore-20261210-38,requires-body=true,max-size=-1,timeout=60
 
 # 4) Firebase Remote Config: inject Gold gates, 60s video + audio, filter catalog and captions.
-nawstore_config = type=http-response,pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+,script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-config.js?v=nawstore-20261210-37,requires-body=true,max-size=-1,timeout=60
+nawstore_config = type=http-response,pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+,script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-config.js?v=nawstore-20261210-38,requires-body=true,max-size=-1,timeout=60
 
 # 5) On-device status page: open http://nawstore-locket.invalid/ in a browser.
-nawstore_status = type=http-request,pattern=^http:\/\/nawstore-locket\.invalid(?:\/|$),script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-status.js?v=nawstore-20261210-37,requires-body=false,max-size=8192,timeout=10
+nawstore_status = type=http-request,pattern=^http:\/\/nawstore-locket\.invalid(?:\/|$),script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-status.js?v=nawstore-20261210-38,requires-body=false,max-size=-1,timeout=10
 
 # 6) "Ngoại lệ" frame: remember this phone's own Locket username (read-only, stays on the phone).
-nawstore_user = type=http-response,pattern=^https?:\/\/(?:api\.locketcamera\.com|us-central1-locket-4252a\.cloudfunctions\.net)\/[A-Za-z0-9_]*[Uu]ser[A-Za-z0-9_]*\/?(?:\?[^#]*)?$,script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-user.js?v=nawstore-20261210-37,requires-body=true,max-size=2097152,timeout=10
+nawstore_user = type=http-response,pattern=^https?:\/\/(?:api\.locketcamera\.com|us-central1-locket-4252a\.cloudfunctions\.net)\/[A-Za-z0-9_]*[Uu]ser[A-Za-z0-9_]*\/?(?:\?[^#]*)?$,script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-user.js?v=nawstore-20261210-38,requires-body=true,max-size=2097152,timeout=10
 
 [Host]
 nawstore-locket.invalid = 198.18.0.1

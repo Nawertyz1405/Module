@@ -1,11 +1,11 @@
-#!name=NawStore Chẩn đoán bộ lọc 2026.12.10-r37
+#!name=NawStore Chẩn đoán bộ lọc 2026.12.10-r38
 #!desc=CHỈ để dò lỗi. Không chặn, không sửa gì: bộ lọc vẫn do Locket xử lý. Ghi lại CẤU TRÚC yêu cầu và câu trả lời của Locket (tên trường, kiểu dữ liệu, tên miền link ảnh; không ghi link, ảnh hay token) và hiện trên http://nawstore-locket.invalid/. TẮT module "NawStore Bộ lọc" khi dùng module này.
 #!author=NawStore
 #!homepage=https://github.com/nguyenngan1405/Locket-Gold
 
 [Script]
-nawstore_diag_req = type=http-request,pattern=^https?:\/\/(?:us-central1-locket-4252a\.cloudfunctions\.net|api\.locketcamera\.com)\/generateFilteredImage\/?(?:\?[^#]*)?$,script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-diag.js?v=nawstore-20261210-37,requires-body=true,max-size=-1,timeout=10
-nawstore_diag_resp = type=http-response,pattern=^https?:\/\/(?:us-central1-locket-4252a\.cloudfunctions\.net|api\.locketcamera\.com)\/generateFilteredImage\/?(?:\?[^#]*)?$,script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-diag.js?v=nawstore-20261210-37,requires-body=true,max-size=-1,timeout=10
+nawstore_diag_req = type=http-request,pattern=^https?:\/\/(?:us-central1-locket-4252a\.cloudfunctions\.net|api\.locketcamera\.com)\/generateFilteredImage\/?(?:\?[^#]*)?$,script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-diag.js?v=nawstore-20261210-38,requires-body=true,max-size=-1,timeout=10
+nawstore_diag_resp = type=http-response,pattern=^https?:\/\/(?:us-central1-locket-4252a\.cloudfunctions\.net|api\.locketcamera\.com)\/generateFilteredImage\/?(?:\?[^#]*)?$,script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-diag.js?v=nawstore-20261210-38,requires-body=true,max-size=-1,timeout=10
 
 [MITM]
 hostname = %APPEND% api.locketcamera.com, us-central1-locket-4252a.cloudfunctions.net

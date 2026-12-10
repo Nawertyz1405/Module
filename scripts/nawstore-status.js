@@ -65,7 +65,9 @@
         var raw = read(key);
         if (!raw) return '<div class="card"><b>' + title + ':</b> chưa có. Bật module "NawStore Chẩn đoán bộ lọc", tắt module "NawStore Bộ lọc", rồi áp một bộ lọc trong Locket.</div>';
         var text = raw;
-        try { text = JSON.stringify(JSON.parse(raw), null, 1); } catch (e) {}
+        try { text = JSON.stringify(JSON.parse(raw)); } catch (e) {}
+        // Keep the whole page well under Shadowrocket's script body limits.
+        if (text.length > 1500) text = text.slice(0, 1500) + " …(cắt bớt)";
         return '<div class="card"><b>' + title + ':</b><pre>' + escapeHtml(text) + '</pre></div>';
     }
 

@@ -91,3 +91,13 @@ test("diagnostic module only observes generateFilteredImage and changes nothing 
   assert.ok(!/\[(Rule|Header Rewrite|URL Rewrite|Map Local)\]/.test(mod));
   assert.ok(!mod.includes("nawstore-ai-client"));
 });
+
+test("status page stays under 8 KB even with large diagnostics (Shadowrocket blanked a 10.7 KB page)", () => {
+  const big = JSON.stringify({ side: "response", shape: { json: Object.fromEntries(Array.from({ length: 200 }, (_, i) => ["field_" + i, "url(firebasestorage.googleapis.com)"])) } }).slice(0, 6000);
+  const kv = { nawstore_diag_request: big, nawstore_diag_response: big, nawstore_username: "nawertyz",
+    LOCKET_AI_CATALOG_VERSION: "r13:526:0", nawstore_user_diag: "/fetchUserV2:no_match:ask=other:n=1:k=uid",
+    LOCKET_AI_STATUS: JSON.stringify({ stage: "result", code: "filter_success", timestamp: "2026-12-10T10:09:36.951Z" }) };
+  const { done } = run("scripts/nawstore-status.js", { request: { url: "http://nawstore-locket.invalid/", headers: {} } }, kv);
+  assert.ok(Buffer.byteLength(done.response.body) < 8192, Buffer.byteLength(done.response.body) + " bytes");
+  assert.ok(!/^nawstore_status .*max-size=\d/m.test(read("module/nawstore-locket.module")), "no size cap on the status rule");
+});
