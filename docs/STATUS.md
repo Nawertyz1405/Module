@@ -260,5 +260,5 @@ Khoá mềm trên máy: script `nawstore-user.js` đọc username của chính t
 | Xoá "anhtu4n" trong chính file ảnh (vintage_01 ×2, vintage_03, tet_04, christmas_4), vẽ lại nền và ghi LOCKETGOLDBYNAW / "by naw" | PASS (kiểm tra bằng ảnh cắt cận) | tools/frames_src/ |
 | Nhà giáo Việt Nam xanh (ảnh phủ kín, chữ đè lên ảnh) thay bản vẽ lại nws_c_le_thayco | PASS (test ghép cục bộ) | tools/frames_src/extra/frame_04_nha_giao_20_11_blue.png |
 | sync 489 filter / 30 nhóm, Node 40/40, pytest 82 | PASS | |
-| Ghép thật trên Render | (chờ deploy) | |
+| Ghép thật trên Render cho 5 khung đổi | PASS 5/5 | POST /v1/images/compose 200; khung ngoài ô khớp repo (0.0); Nhà giáo xanh: ảnh phủ kín, so ở 760062 điểm khung trong suốt lệch 0.26/255 (bài so vùng giữa báo 57 vì chữ đè lên ảnh — đã xem ảnh trả về) |
 | Trên iPhone | NOT TESTED | |
