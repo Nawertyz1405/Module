@@ -8,13 +8,13 @@ import math
 import random
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 from naw_noel2 import (ANTON, DANCING, INTER, VIBES, F, drop_shadow, noise, paste_shadowed, sign, text_layer,
                        textured, window)
 from naw_le2 import T, glow, rotated_poly, star_poly
 
-GROUP = ("group_hai_huoc", "Hài hước 🤪")
+GROUP = ("group_hai_huoc", "Rạp xiếc trung ương 🤡")
 SKIN = (238, 196, 160, 255)
 LINE = (40, 30, 26, 255)
 
@@ -406,6 +406,46 @@ def vui_game():
     return "photobooth", (W, H), sl, img
 
 
+def vui_baki2():
+    """'Bá Khí V2': black canvas, violet flame border, sticker-style 'Siêu Bá Khí' in the corner."""
+    W, H = 1000, 1000
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    edge = np.minimum(np.minimum(xx, W - 1 - xx), np.minimum(yy, H - 1 - yy))
+    n1 = np.asarray(noise((W, H), 961, 30, 8), np.float32) / 255
+    n2 = np.asarray(noise((W, H), 962, 8, 2), np.float32) / 255
+    # flames reach further in at the bottom right, where the lettering sits
+    reach = 70 + 90 * n1 + 40 * np.clip((xx + yy - 1200) / 600, 0, 1) * 3
+    flame = np.clip((reach - edge) / 40, 0, 1)
+    t = np.clip(n2 * 1.4 - 0.2, 0, 1)[..., None]
+    col = np.array([120, 40, 220]) * (1 - t) + np.array([250, 140, 250]) * t
+    streak = (np.sin((xx * 0.7 + yy * 0.5) / 9 + n1 * 12) > 0.6)[..., None]
+    col = np.where(streak, col * 0.45, col)
+    arr = np.zeros((H, W, 4), np.float32)
+    arr[..., :3] = col
+    arr[..., 3] = 255
+    img = Image.fromarray(arr.astype(np.uint8))
+    fl = Image.fromarray((flame * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.5))
+    black = Image.new("RGBA", (W, H), (6, 2, 10, 255))
+    black.alpha_composite(Image.merge("RGBA", (*img.split()[:3], fl)))
+    img = black
+    glow(img, (700, 520, 1050, 1050), (220, 120, 255, 150), 50, "ellipse")
+    m = Image.new("L", (W, H), 0)
+    m.paste(Image.fromarray(((flame < 0.05) * 255).astype(np.uint8)), (0, 0))
+    m = m.filter(ImageFilter.MinFilter(9))
+    k = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(k).ellipse((660, 560, 1100, 1100), fill=255)
+    m = ImageChops.subtract(m, k)
+    window(img, [])
+    img.putalpha(ImageChops.subtract(img.getchannel("A"), m))
+    box = m.getbbox()
+    fs = F(DANCING, 96, "Bold")
+    for txt, y in (("Siêu", 680), ("Bá", 780), ("Khí", 880)):
+        T(img, (840, y), txt, fs, (20, 10, 20, 255), stroke=12, sfill=(255, 255, 255, 255))
+        T(img, (840, y), txt, fs, (20, 10, 20, 255), stroke=3, sfill=(200, 120, 255, 255))
+    sign(img, (W / 2, 990), (240, 210, 255, 220), 11)
+    return "frame", (W, H), [[box[0], box[1], box[2] - box[0], box[3] - box[1]]], img
+
+
 VUI = [
     ("khung", "Cỡ này mới chịu", ["#345CA0", "#E6B446"], vui_khung),
     ("cobap", "Cái zì zay trời", ["#141010", "#D6965F"], vui_cobap),
@@ -415,4 +455,5 @@ VUI = [
     ("dungsai", "Đúng sai biết liền", ["#F6CE46", "#E63C14"], vui_dungsai),
     ("baki", "Siêu Bá Khí", ["#9646DC", "#F082B4"], vui_baki),
     ("game", "Phai Phai", ["#100606", "#FA821E"], vui_game),
+    ("baki2", "Bá Khí V2", ["#06020A", "#B45AF0"], vui_baki2),
 ]

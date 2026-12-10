@@ -1,7 +1,7 @@
 {
-  "total": 325,
+  "total": 338,
   "counts": {
-    "already_transparent": 324,
+    "already_transparent": 337,
     "repaired": 0,
     "review": 1,
     "error": 0
@@ -1228,6 +1228,409 @@
           "status": "already_transparent",
           "alpha_before": 0.9994,
           "alpha_after": 0.9994
+        }
+      ]
+    },
+    {
+      "id": "nws_c_beo_batwink",
+      "asset": "assets/filters/79b56c1076cade80c26aaa4b147cde4815069f50a17ac584e363051516a34250.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            55,
+            90,
+            890,
+            835
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.862,
+          "alpha_after": 0.862
+        }
+      ]
+    },
+    {
+      "id": "nws_c_beo_bunnybear",
+      "asset": "assets/filters/5635324dd33918db87c99f33fe18ad14c31a1f61a6cf7ed273b5d1bbbe84662b.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            40,
+            165,
+            450,
+            785
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9805,
+          "alpha_after": 0.9805
+        },
+        {
+          "slot": [
+            555,
+            110,
+            405,
+            840
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9367,
+          "alpha_after": 0.9367
+        }
+      ]
+    },
+    {
+      "id": "nws_c_beo_bunnybow",
+      "asset": "assets/filters/19b0177f8dc9b372fc3cd45c1c828d50feb2b5a2b06f9875700445eaa996fc4e.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            60,
+            70,
+            880,
+            865
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.8917,
+          "alpha_after": 0.8917
+        }
+      ]
+    },
+    {
+      "id": "nws_c_beo_moonkitty",
+      "asset": "assets/filters/39d228223bac2640f08e7067cd852ea137c7ef689c698e8ad9240db2949a2c23.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            75,
+            95,
+            850,
+            820
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.8699,
+          "alpha_after": 0.8699
+        }
+      ]
+    },
+    {
+      "id": "nws_c_beo_ocean",
+      "asset": "assets/filters/18e5e92900b3999588da9506c6a5c11e75379adff84c5ad8b4ec4a791f03f133.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            30,
+            110,
+            470,
+            590
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.8561,
+          "alpha_after": 0.8561
+        },
+        {
+          "slot": [
+            500,
+            300,
+            470,
+            610
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.8567,
+          "alpha_after": 0.8567
+        }
+      ]
+    },
+    {
+      "id": "nws_c_beo_phat1",
+      "asset": "assets/filters/72abc273be342069040c058bb1b5c9f6d13875527349cdc9ed3d1f083dd2e0c9.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            70,
+            145,
+            455,
+            390
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.8934,
+          "alpha_after": 0.8934
+        },
+        {
+          "slot": [
+            555,
+            145,
+            375,
+            390
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9219,
+          "alpha_after": 0.9219
+        },
+        {
+          "slot": [
+            65,
+            570,
+            460,
+            405
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9258,
+          "alpha_after": 0.9258
+        },
+        {
+          "slot": [
+            555,
+            570,
+            375,
+            405
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9401,
+          "alpha_after": 0.9401
+        }
+      ]
+    },
+    {
+      "id": "nws_c_beo_phat2",
+      "asset": "assets/filters/5c3213cfdc6d41d8ea26f0b6649936bfe4f6239816f3986eb5a7149be57cc0e7.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            70,
+            145,
+            455,
+            390
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.8934,
+          "alpha_after": 0.8934
+        },
+        {
+          "slot": [
+            555,
+            145,
+            375,
+            390
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9219,
+          "alpha_after": 0.9219
+        },
+        {
+          "slot": [
+            65,
+            570,
+            460,
+            405
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.8911,
+          "alpha_after": 0.8911
+        },
+        {
+          "slot": [
+            555,
+            570,
+            375,
+            405
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9401,
+          "alpha_after": 0.9401
+        }
+      ]
+    },
+    {
+      "id": "nws_c_beo_phat3",
+      "asset": "assets/filters/e489ea13aefdc074d060f23a2244524648f629122a9f80f1b45f4dd1d1914791.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            60,
+            150,
+            460,
+            380
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.8981,
+          "alpha_after": 0.8981
+        },
+        {
+          "slot": [
+            560,
+            150,
+            400,
+            380
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9535,
+          "alpha_after": 0.9535
+        },
+        {
+          "slot": [
+            65,
+            570,
+            460,
+            400
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.7419,
+          "alpha_after": 0.7419
+        },
+        {
+          "slot": [
+            570,
+            580,
+            400,
+            380
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.834,
+          "alpha_after": 0.834
+        }
+      ]
+    },
+    {
+      "id": "nws_c_beo_sunshine",
+      "asset": "assets/filters/c759acd8b45691d3cd287894c8abac4175397b9019c4eb27ed6d0771af5ded31.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            55,
+            105,
+            470,
+            790
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9977,
+          "alpha_after": 0.9977
+        },
+        {
+          "slot": [
+            570,
+            105,
+            375,
+            375
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9963,
+          "alpha_after": 0.9963
+        },
+        {
+          "slot": [
+            570,
+            525,
+            375,
+            370
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9963,
+          "alpha_after": 0.9963
+        }
+      ]
+    },
+    {
+      "id": "nws_c_beo_sweeties",
+      "asset": "assets/filters/61a2907e82286922ed8ddb34d49204c206a7a1d88443d3d0f3427c4386bbe516.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            45,
+            45,
+            410,
+            410
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.8092,
+          "alpha_after": 0.8092
+        },
+        {
+          "slot": [
+            545,
+            45,
+            410,
+            410
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.7922,
+          "alpha_after": 0.7922
+        },
+        {
+          "slot": [
+            45,
+            545,
+            410,
+            410
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.8104,
+          "alpha_after": 0.8104
+        },
+        {
+          "slot": [
+            545,
+            545,
+            410,
+            410
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.774,
+          "alpha_after": 0.774
+        }
+      ]
+    },
+    {
+      "id": "nws_c_beo_whale",
+      "asset": "assets/filters/3836ca57df440a04cc26832c5721298c2f8b4d1fdcfd9690affaa4f1178af973.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            75,
+            80,
+            855,
+            845
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9022,
+          "alpha_after": 0.9022
+        }
+      ]
+    },
+    {
+      "id": "nws_c_beo_whale2",
+      "asset": "assets/filters/913044f20f3f3fe7c44d97759aea4512181544ecb939217b7eba5f86b64177cc.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            55,
+            55,
+            890,
+            415
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.8642,
+          "alpha_after": 0.8642
+        },
+        {
+          "slot": [
+            55,
+            535,
+            890,
+            410
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.8341,
+          "alpha_after": 0.8341
         }
       ]
     },
@@ -3064,6 +3467,24 @@
           "status": "already_transparent",
           "alpha_before": 0.6852,
           "alpha_after": 0.6852
+        }
+      ]
+    },
+    {
+      "id": "nws_c_vui_baki2",
+      "asset": "assets/filters/4171201af9052987edd28faa4767945e2797fd7c5a2be23b38fdcaca2df66fad.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            99,
+            100,
+            800,
+            787
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.8095,
+          "alpha_after": 0.8095
         }
       ]
     },

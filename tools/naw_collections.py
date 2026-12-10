@@ -14,6 +14,7 @@ from naw_vip import GROUP as VIP_GROUP, VIP
 from naw_tet2 import TET2
 from naw_le2 import LE2
 from naw_vui import GROUP as VUI_GROUP, VUI
+from naw_beo import GROUP as BEO_GROUP, BEO
 
 SANS = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 SANS_REG = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
@@ -594,6 +595,7 @@ COLLECTIONS = [
         ("graduation", "Ngày Tốt Nghiệp", ["#141E3C", "#FAD25A"], le_graduation),
     ]),
     (VUI_GROUP[0], VUI_GROUP[1], "vui", VUI),
+    (BEO_GROUP[0], BEO_GROUP[1], "beo", BEO),
     ("group_doc_to_len", "Đọc To Lên 🔊", "quote", [
         (str(i + 1), "Đọc To Lên", ["#181818", "#F5F5F5"] if QUOTES[i][1] == "dark" else ["#FAF8F4", "#181818"], quote(i))
         for i in range(len(QUOTES))

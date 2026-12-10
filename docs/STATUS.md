@@ -209,3 +209,26 @@ Khoá mềm trên máy: script `nawstore-user.js` đọc username của chính t
 | sync_catalog xoá preset nws_c_* không còn trong code | PASS | tools/sync_catalog.py |
 | Ghép thật trên Render cho 6 khung đổi id/mới | PASS 6/6 | POST /v1/images/compose 200, đúng kích thước, ô ảnh khớp ảnh nguồn (Giàu sang có chữ đè lên ảnh nên sai khác 25/255, dưới ngưỡng 40) |
 | Trên iPhone | NOT TESTED | |
+
+## Sửa lỗi mặt bị che (khung ngang) — commit 2d879a0
+
+| Hạng mục | Kết quả | Bằng chứng |
+|---|---|---|
+| Cắt ảnh theo vị trí mặt (YuNet, chạy trên server, không lưu ảnh) | PASS (test cục bộ + 4 test pytest) | backend/facecrop.py, tests/python/test_facecrop.py |
+| Trên iPhone | NOT TESTED | |
+
+## r25 — Lễ lạt đồ đó 🎉 (17 khung mới) · r26 — Rạp xiếc trung ương 🤡 (8 khung)
+
+| Hạng mục | Kết quả | Bằng chứng |
+|---|---|---|
+| Ghép thật trên Render: 17 khung lễ + 8 khung hài + 3 khung Tết | PASS 28/28 | POST /v1/images/compose 200, đúng kích thước, mỗi ô khớp ảnh nguồn (cắt theo mặt) |
+| Trên iPhone | NOT TESTED | |
+
+## r27 — "Bá Khí V2" + nhóm mới "Bánh bèo nhào zô 🐽" (12 khung)
+
+| Hạng mục | Kết quả | Bằng chứng |
+|---|---|---|
+| Vẽ lại bằng code, không dùng nhân vật có bản quyền (Hello Kitty → thỏ nơ hồng, Kuromi → mèo dơi), không logo Locket | PASS (test ghép cục bộ) | tools/naw_beo.py, tools/naw_vui.py |
+| sync 473 filter / 28 nhóm, Node 40/40, pytest 82 | PASS | |
+| Ghép thật trên Render cho 13 khung mới | (xem dòng dưới) | |
+| Trên iPhone | NOT TESTED | |
