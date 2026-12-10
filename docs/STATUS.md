@@ -320,18 +320,9 @@ Khoá mềm trên máy: script `nawstore-user.js` đọc username của chính t
 | `module/nawstore-filters.module` (mới): chỉ luật generateFilteredImage → nawstore-ai-client.js | PASS (test) | luật giống hệt bản cũ |
 | Trên iPhone | NOT TESTED | |
 
-## r37 — module "NawStore Chẩn đoán bộ lọc"
+## Quay về r36 (theo yêu cầu)
 
 | Hạng mục | Kết quả | Bằng chứng |
 |---|---|---|
-| `module/nawstore-diag.module` + `scripts/nawstore-diag.js`: không chặn, không sửa; ghi cấu trúc yêu cầu/câu trả lời generateFilteredImage thật của Locket (tên trường, kiểu, độ dài, tên miền link; giá trị chỉ cho status/code/error/message) | PASS (test) | tests/node/diag.test.mjs: không lưu đường dẫn link, token, uid, prompt |
-| Trang trạng thái hiện 2 mục chẩn đoán (đã escape HTML) | PASS (test) | |
-| Thu cấu trúc thật trên iPhone | NOT TESTED | chờ người dùng bật module chẩn đoán |
-
-## r38 — sửa trang trạng thái trắng
-
-| Hạng mục | Kết quả | Bằng chứng |
-|---|---|---|
-| iPhone: http://nawstore-locket.invalid/ hiện trang trắng sau r37 | Nguyên nhân: trang có dữ liệu chẩn đoán dài ~10,7 KB > giới hạn `max-size=8192` của luật | đo bằng Node |
-| Bỏ giới hạn kích thước luật trang trạng thái; mỗi mục chẩn đoán hiển thị tối đa 1500 ký tự; trang xấu nhất 5,9 KB | PASS (test) | tests/node/diag.test.mjs |
-| Trên iPhone | NOT TESTED | |
+| r37 (module chẩn đoán) và r38 (sửa trang trạng thái): trên iPhone trang http://nawstore-locket.invalid/ vẫn trắng sau khi cập nhật r38 | FAIL trên iPhone, nguyên nhân chưa rõ | ảnh chụp người dùng |
+| Hoàn tác r37 + r38: module, scripts, tests giống hệt r36 (bbfec11) | Đã làm | `git diff bbfec11 -- module scripts tests` rỗng |

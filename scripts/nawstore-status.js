@@ -61,16 +61,6 @@
         return "Chưa ghi nhận yêu cầu tạo ảnh. Mở Locket và chọn một hiệu ứng để thử.";
     }
 
-    function diagCard(key, title) {
-        var raw = read(key);
-        if (!raw) return '<div class="card"><b>' + title + ':</b> chưa có. Bật module "NawStore Chẩn đoán bộ lọc", tắt module "NawStore Bộ lọc", rồi áp một bộ lọc trong Locket.</div>';
-        var text = raw;
-        try { text = JSON.stringify(JSON.parse(raw)); } catch (e) {}
-        // Keep the whole page well under Shadowrocket's script body limits.
-        if (text.length > 1500) text = text.slice(0, 1500) + " …(cắt bớt)";
-        return '<div class="card"><b>' + title + ':</b><pre>' + escapeHtml(text) + '</pre></div>';
-    }
-
     function page() {
         var catalogVersion = read("LOCKET_AI_CATALOG_VERSION");
         var catalogOk = /^r13:\d+:\d+$/.test(catalogVersion);
@@ -79,7 +69,7 @@
             '<title>NawStore Locket</title><style>body{font:16px system-ui;margin:0;background:#faf7f0;color:#25241f}' +
             'main{max-width:560px;margin:36px auto;padding:22px}h1{font-size:26px}' +
             '.card{padding:14px;border-radius:12px;background:#ede8da;margin:12px 0;line-height:1.5}' +
-            'code{background:#e0d8c4;padding:2px 6px;border-radius:6px;word-break:break-all}pre{white-space:pre-wrap;word-break:break-all;font-size:12px;background:#e0d8c4;padding:8px;border-radius:8px}</style>' +
+            'code{background:#e0d8c4;padding:2px 6px;border-radius:6px;word-break:break-all}</style>' +
             '<main><h1>NawStore Locket 💛</h1>' +
             '<div class="card"><b>Backend:</b><br><code>' + escapeHtml(BACKEND) + '</code></div>' +
             '<div class="card"><b>Danh mục:</b> ' +
@@ -89,8 +79,6 @@
             '<div class="card"><b>Tài khoản Locket (khung Ngoại lệ):</b><br>' +
             (read("nawstore_username") ? "@" + escapeHtml(read("nawstore_username")) : "Chưa nhận ra username. Mở Locket, vào trang cá nhân rồi quay lại.") +
             '<br><small>Chẩn đoán: <code>' + escapeHtml(read("nawstore_user_diag") || "chưa có") + '</code> · username chỉ lưu trên máy này.</small></div>' +
-            diagCard("nawstore_diag_request", "Chẩn đoán: yêu cầu Locket gửi đi") +
-            diagCard("nawstore_diag_response", "Chẩn đoán: câu trả lời Locket nhận") +
             '<div class="card">Không cần nhập gì. Backend và app token đã tích hợp sẵn. ' +
             'Trang này chỉ hiển thị trạng thái, không lưu khóa, token hay ảnh.</div>' +
             '</main></html>';
