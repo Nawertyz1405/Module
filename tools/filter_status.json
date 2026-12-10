@@ -1,17 +1,17 @@
 {
  "nws_art_comic": {
   "code": "provider_rate_limited",
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "engine": "ai",
-  "ms": 4343,
+  "ms": 3606,
   "name": "Truyện Tranh",
   "status": "QUOTA"
  },
  "nws_art_fantasy": {
   "code": "provider_rate_limited",
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "engine": "ai",
-  "ms": 6176,
+  "ms": 3471,
   "name": "Fantasy Phép Thuật",
   "status": "QUOTA"
  },
@@ -24,9 +24,9 @@
  },
  "nws_art_pastel_dream": {
   "code": "provider_rate_limited",
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "engine": "ai",
-  "ms": 4770,
+  "ms": 4491,
   "name": "Mộng Pastel",
   "status": "QUOTA"
  },

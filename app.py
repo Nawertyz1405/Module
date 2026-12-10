@@ -55,7 +55,7 @@ IMAGE_MODELS = [m.strip() for m in os.getenv(
 IMAGE_MODEL = ",".join(IMAGE_MODELS)
 # Giải Bài Tập reads the exercise with a text model (tried in order on quota errors).
 TEXT_MODELS = [m.strip() for m in os.getenv(
-    "GEMINI_TEXT_MODEL", "gemini-2.5-flash,gemini-flash-latest,gemini-2.5-flash-lite").split(",") if m.strip()]
+    "GEMINI_TEXT_MODEL", "gemini-3.5-flash-lite,gemini-3.5-flash,gemini-flash-latest").split(",") if m.strip()]
 CF_ACCOUNT_ID = os.getenv("CF_ACCOUNT_ID", "").strip().lower()
 CF_API_TOKEN = os.getenv("CF_API_TOKEN", "").strip()
 CF_IMAGE_MODEL = os.getenv("CF_IMAGE_MODEL", "@cf/black-forest-labs/flux-2-klein-4b").strip()
