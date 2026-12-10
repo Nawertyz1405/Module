@@ -18,6 +18,8 @@ from pathlib import Path
 
 from PIL import Image
 
+from .facecrop import centering, find_faces
+
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "assets" / "filters" / "catalog.json"
 PRESETS = ROOT / "assets" / "filters" / "render-presets.json"
@@ -113,7 +115,9 @@ def render_draft(png: bytes, entry: dict) -> bytes:
     canvas = Image.new("RGBA", overlay.size, (255, 255, 255, 255))
     for (data, _), (x, y, w, h) in zip(sample_photos(len(entry["slots"])), entry["slots"]):
         with Image.open(io.BytesIO(data)) as src:
-            fitted = ImageOps.fit(src.convert("RGBA"), (w, h), method=Image.Resampling.LANCZOS, centering=(0.5, 0.22))
+            rgba = src.convert("RGBA")
+            fitted = ImageOps.fit(rgba, (w, h), method=Image.Resampling.LANCZOS,
+                                  centering=centering(rgba.size, (w, h), find_faces(rgba)))
         canvas.alpha_composite(fitted, (x, y))
     canvas.alpha_composite(overlay)
     buf = io.BytesIO()

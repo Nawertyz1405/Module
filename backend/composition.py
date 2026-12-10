@@ -13,6 +13,8 @@ from pathlib import Path
 import re
 import warnings
 
+from .facecrop import centering, find_faces
+
 try:
     from PIL import Image, ImageOps
 except ImportError:  # Keep health and the independent AI route available.
@@ -208,11 +210,12 @@ def compose_images(images, preset_id, *, manifest_path=None, asset_root=None):
                 _fail(415, "invalid_image", "The source must be a valid PNG, JPEG or WebP image.")
             try:
                 slots = preset.slots if len(images) == 1 else (preset.slots[source_index],)
+                faces = find_faces(source)
                 for x, y, width, height in slots:
-                    # Bias the crop toward the top so faces/heads are kept when a
-                    # tall selfie is fitted into a wide slot.
+                    # Place the crop so the faces (with headroom) stay inside the slot;
+                    # without a face, bias it toward the top as before.
                     fitted = ImageOps.fit(source, (width, height), method=Image.Resampling.LANCZOS,
-                                          centering=(0.5, 0.22))
+                                          centering=centering(source.size, (width, height), faces))
                     try:
                         canvas.alpha_composite(fitted, (x, y))
                     finally:
