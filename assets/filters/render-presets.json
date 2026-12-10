@@ -8334,6 +8334,402 @@
           234
         ]
       ]
+    },
+    "cf_than_tuong_rose": {
+      "kind": "photobooth",
+      "asset": "assets/filters/7aabde6e2abd8d0c716c723ead095cc3138f786bbfd46867554892ca0fdbb331.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "slots": [
+        [
+          194,
+          244,
+          292,
+          298
+        ],
+        [
+          539,
+          244,
+          291,
+          302
+        ],
+        [
+          191,
+          585,
+          294,
+          322
+        ],
+        [
+          539,
+          585,
+          291,
+          322
+        ]
+      ]
+    },
+    "cf_than_tuong_sonk": {
+      "kind": "photobooth",
+      "asset": "assets/filters/492adf345fab2d72f00930dba068514301b198f0fac3fd868073499b691a3c77.png",
+      "size": [
+        1080,
+        1080
+      ],
+      "slots": [
+        [
+          41,
+          97,
+          481,
+          681
+        ],
+        [
+          552,
+          151,
+          506,
+          319
+        ]
+      ]
+    },
+    "cf_than_tuong_sontung": {
+      "kind": "photobooth",
+      "asset": "assets/filters/59fcfa5756f5c0dc035d26f4bafa40598d271eac2cd38efd8a9b603da93da356.png",
+      "size": [
+        1080,
+        1080
+      ],
+      "slots": [
+        [
+          566,
+          260,
+          324,
+          321
+        ],
+        [
+          200,
+          262,
+          314,
+          319
+        ],
+        [
+          204,
+          614,
+          310,
+          340
+        ],
+        [
+          566,
+          614,
+          311,
+          340
+        ]
+      ]
+    },
+    "cf_than_tuong_suga": {
+      "kind": "photobooth",
+      "asset": "assets/filters/85c685affc1b1eea35c16b92b12ce5faa8b480200ba339ea5c2feb4ad27fef91.png",
+      "size": [
+        1080,
+        1080
+      ],
+      "slots": [
+        [
+          207,
+          262,
+          303,
+          308
+        ],
+        [
+          570,
+          261,
+          303,
+          309
+        ],
+        [
+          206,
+          621,
+          304,
+          334
+        ],
+        [
+          570,
+          621,
+          303,
+          334
+        ]
+      ]
+    },
+    "cf_than_tuong_v": {
+      "kind": "photobooth",
+      "asset": "assets/filters/e1ba648c1546a8ad5f7f8821c792a995450a63c6791e1591da7b2c36f4f2e924.png",
+      "size": [
+        1080,
+        1080
+      ],
+      "slots": [
+        [
+          207,
+          258,
+          302,
+          311
+        ],
+        [
+          571,
+          258,
+          302,
+          311
+        ],
+        [
+          207,
+          619,
+          302,
+          335
+        ],
+        [
+          571,
+          619,
+          302,
+          335
+        ]
+      ]
+    },
+    "cf_tuoi_tho_cars_2": {
+      "kind": "photobooth",
+      "asset": "assets/filters/d4160ce8598396e0bbed81265df65ab07e7d6ba0ac8ee35b9a5bc44515960156.png",
+      "size": [
+        1080,
+        1080
+      ],
+      "slots": [
+        [
+          253,
+          281,
+          588,
+          285
+        ],
+        [
+          248,
+          592,
+          593,
+          289
+        ]
+      ]
+    },
+    "cf_tuoi_tho_chuoi_2": {
+      "kind": "photobooth",
+      "asset": "assets/filters/176c884ebaaf2e8e60f74e38a84344f4f17b3e8c94d0e8fb327de8ca67edf07a.png",
+      "size": [
+        1080,
+        1080
+      ],
+      "slots": [
+        [
+          75,
+          241,
+          451,
+          615
+        ],
+        [
+          552,
+          261,
+          448,
+          595
+        ]
+      ]
+    },
+    "cf_tuoi_tho_conan_2": {
+      "kind": "photobooth",
+      "asset": "assets/filters/340f60b3796140b7bd35533a720bdc8d53b60ee4d1f1b51f9fdf003571cc9d0c.png",
+      "size": [
+        1080,
+        1080
+      ],
+      "slots": [
+        [
+          218,
+          372,
+          305,
+          505
+        ],
+        [
+          548,
+          372,
+          309,
+          505
+        ]
+      ]
+    },
+    "cf_tuoi_tho_doraemon_1": {
+      "kind": "frame",
+      "asset": "assets/filters/e7b4acfa635540172d2dff7f5c3069e17322820e2482c86679ad86d1a7ca26cc.png",
+      "size": [
+        1080,
+        1080
+      ],
+      "slots": [
+        [
+          232,
+          184,
+          588,
+          727
+        ]
+      ]
+    },
+    "cf_tuoi_tho_elsa_4": {
+      "kind": "photobooth",
+      "asset": "assets/filters/3ba135d53c7f45f1d3c8b5a736e57a8841dc8fb6891f7c7cf996ebfc43cc380e.png",
+      "size": [
+        1080,
+        1080
+      ],
+      "slots": [
+        [
+          129,
+          123,
+          399,
+          323
+        ],
+        [
+          559,
+          123,
+          395,
+          323
+        ],
+        [
+          129,
+          474,
+          399,
+          343
+        ],
+        [
+          559,
+          474,
+          394,
+          343
+        ]
+      ]
+    },
+    "cf_tuoi_tho_oggy_3": {
+      "kind": "photobooth",
+      "asset": "assets/filters/ab7734d57c7e221bbff14be50456823270be059d8ded98e0455e3862a9e76e63.png",
+      "size": [
+        1080,
+        1080
+      ],
+      "slots": [
+        [
+          200,
+          31,
+          670,
+          296
+        ],
+        [
+          152,
+          363,
+          777,
+          290
+        ],
+        [
+          155,
+          686,
+          794,
+          290
+        ]
+      ]
+    },
+    "cf_tuoi_tho_one_piece_2": {
+      "kind": "photobooth",
+      "asset": "assets/filters/012ed6e151ba77e985d12f12d881c577eafa653f3138ac2bcc283478e6a519f6.png",
+      "size": [
+        1080,
+        1080
+      ],
+      "slots": [
+        [
+          223,
+          377,
+          304,
+          505
+        ],
+        [
+          548,
+          377,
+          309,
+          509
+        ]
+      ]
+    },
+    "cf_tuoi_tho_pokemon_2": {
+      "kind": "photobooth",
+      "asset": "assets/filters/6f30b82a1e3799333723aca779102a737b2f09ad748993694821fe2ebcd2a7cc.png",
+      "size": [
+        1080,
+        1080
+      ],
+      "slots": [
+        [
+          214,
+          359,
+          304,
+          523
+        ],
+        [
+          543,
+          359,
+          309,
+          541
+        ]
+      ]
+    },
+    "cf_tuoi_tho_pororo_3": {
+      "kind": "photobooth",
+      "asset": "assets/filters/445ee0ecdcb996e860ea9583b7e6afc831cd35ea753e4c0694e20bbb11bafcb2.png",
+      "size": [
+        1080,
+        1080
+      ],
+      "slots": [
+        [
+          100,
+          356,
+          272,
+          327
+        ],
+        [
+          395,
+          355,
+          281,
+          329
+        ],
+        [
+          699,
+          356,
+          274,
+          328
+        ]
+      ]
+    },
+    "cf_tuoi_tho_shin_2_may": {
+      "kind": "photobooth",
+      "asset": "assets/filters/1a062e5c9f293a5ebb1a92c48df3df12d186cd0c73907356e721c58a90e13ebe.png",
+      "size": [
+        1080,
+        1080
+      ],
+      "slots": [
+        [
+          32,
+          133,
+          499,
+          868
+        ],
+        [
+          550,
+          136,
+          500,
+          863
+        ]
+      ]
     }
   },
   "aliases": {
