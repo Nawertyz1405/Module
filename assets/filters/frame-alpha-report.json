@@ -1,7 +1,7 @@
 {
-  "total": 300,
+  "total": 317,
   "counts": {
-    "already_transparent": 299,
+    "already_transparent": 316,
     "repaired": 0,
     "review": 1,
     "error": 0
@@ -1232,6 +1232,57 @@
       ]
     },
     {
+      "id": "nws_c_le_bday4",
+      "asset": "assets/filters/575cb1d052cfa1926cf03e812dc1afa5468620990d190e0c53a85a45a839ec45.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            150,
+            40,
+            420,
+            420
+          ],
+          "status": "already_transparent",
+          "alpha_before": 1.0,
+          "alpha_after": 1.0
+        },
+        {
+          "slot": [
+            592,
+            40,
+            270,
+            270
+          ],
+          "status": "already_transparent",
+          "alpha_before": 1.0,
+          "alpha_after": 1.0
+        },
+        {
+          "slot": [
+            592,
+            325,
+            270,
+            270
+          ],
+          "status": "already_transparent",
+          "alpha_before": 1.0,
+          "alpha_after": 1.0
+        },
+        {
+          "slot": [
+            150,
+            480,
+            270,
+            270
+          ],
+          "status": "already_transparent",
+          "alpha_before": 1.0,
+          "alpha_after": 1.0
+        }
+      ]
+    },
+    {
       "id": "nws_c_le_birthday",
       "asset": "assets/filters/f5876e87aff9fc6b8d022cab1b2640da3e617968d1c291c7613e08b54cb6d5c2.png",
       "status": "already_transparent",
@@ -1323,6 +1374,158 @@
       ]
     },
     {
+      "id": "nws_c_le_gs2412",
+      "asset": "assets/filters/3a5004fc56f9090b8326a5d0b0cf8825821b02bda7eeafaf7ade71c845cd6156.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            110,
+            230,
+            370,
+            340
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9501,
+          "alpha_after": 0.9501
+        },
+        {
+          "slot": [
+            520,
+            230,
+            370,
+            340
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9491,
+          "alpha_after": 0.9491
+        },
+        {
+          "slot": [
+            110,
+            610,
+            370,
+            340
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9596,
+          "alpha_after": 0.9596
+        },
+        {
+          "slot": [
+            520,
+            610,
+            370,
+            340
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.95,
+          "alpha_after": 0.95
+        }
+      ]
+    },
+    {
+      "id": "nws_c_le_kg59",
+      "asset": "assets/filters/88ccb410adae8319a0f23985d11788757070be4d0733ee1c564f8ab9f285d929.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            150,
+            250,
+            760,
+            600
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9945,
+          "alpha_after": 0.9945
+        }
+      ]
+    },
+    {
+      "id": "nws_c_le_kyquansan",
+      "asset": "assets/filters/41209af1229ce48884a45b9359e0d996acd573ddfec7b06d03a301a0e9e48c10.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            270,
+            280,
+            546,
+            506
+          ],
+          "status": "already_transparent",
+          "alpha_before": 1.0,
+          "alpha_after": 1.0
+        }
+      ]
+    },
+    {
+      "id": "nws_c_le_ld15",
+      "asset": "assets/filters/51b1c41c75c8a6de04fd14aa2d58921b808b641104b7e24e86957aed74efd640.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            70,
+            300,
+            420,
+            620
+          ],
+          "status": "already_transparent",
+          "alpha_before": 1.0,
+          "alpha_after": 1.0
+        },
+        {
+          "slot": [
+            510,
+            300,
+            420,
+            620
+          ],
+          "status": "already_transparent",
+          "alpha_before": 1.0,
+          "alpha_after": 1.0
+        }
+      ]
+    },
+    {
+      "id": "nws_c_le_mensgreen",
+      "asset": "assets/filters/ae7cdf3bc440f3981f6590f3e264fcb9557d5fbd1840c614e15b6515488205a1.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            315,
+            124,
+            685,
+            876
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9736,
+          "alpha_after": 0.9736
+        }
+      ]
+    },
+    {
+      "id": "nws_c_le_mensred",
+      "asset": "assets/filters/2f0bbc575c3742c2707863c1b66e91f747eca49d43dfb2b061bb66eb73a8e639.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            118,
+            275,
+            790,
+            520
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9275,
+          "alpha_after": 0.9275
+        }
+      ]
+    },
+    {
       "id": "nws_c_le_midautumn",
       "asset": "assets/filters/a0ac06543cf2993ba41e7e6b08a27f3eaedb6ad71d1851cbb85359a54fe08eb3.png",
       "status": "already_transparent",
@@ -1341,6 +1544,71 @@
       ]
     },
     {
+      "id": "nws_c_le_nhagiao",
+      "asset": "assets/filters/b73f4cd4896a8840110fb95a98a2ec5218a5156445286462c7d3d32db44fe7b6.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            115,
+            345,
+            845,
+            445
+          ],
+          "status": "already_transparent",
+          "alpha_before": 1.0,
+          "alpha_after": 1.0
+        }
+      ]
+    },
+    {
+      "id": "nws_c_le_ny11",
+      "asset": "assets/filters/d2df1a1ab3032088f2c5bd15553f6c0d15d48983c1bb2131ce35e80c4ff4ec23.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            90,
+            400,
+            820,
+            560
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9988,
+          "alpha_after": 0.9988
+        }
+      ]
+    },
+    {
+      "id": "nws_c_le_pn2010",
+      "asset": "assets/filters/550e4f682438d99284d91b6c52e5c659a7ce3b4ad18e74d926a36f6b8dac9230.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            90,
+            290,
+            390,
+            600
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9307,
+          "alpha_after": 0.9307
+        },
+        {
+          "slot": [
+            520,
+            290,
+            390,
+            600
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9307,
+          "alpha_after": 0.9307
+        }
+      ]
+    },
+    {
       "id": "nws_c_le_teacher",
       "asset": "assets/filters/cc09ea71e73ef3c2794ccd3e4d6e07c1eaabe132eaa9ddad77a8cbc67b25debb.png",
       "status": "already_transparent",
@@ -1355,6 +1623,129 @@
           "status": "already_transparent",
           "alpha_before": 1.0,
           "alpha_after": 1.0
+        }
+      ]
+    },
+    {
+      "id": "nws_c_le_thayco",
+      "asset": "assets/filters/d15b7fd58112736eb19dbeccd14e596cffa7d002f541fe7fc121d1f15afaa596.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            30,
+            30,
+            940,
+            640
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9446,
+          "alpha_after": 0.9446
+        }
+      ]
+    },
+    {
+      "id": "nws_c_le_tn16",
+      "asset": "assets/filters/f1fad672cd7fc3f77b61038db4120ae069bc1f283bf8768c7f91e44d823bd8ec.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            70,
+            260,
+            420,
+            420
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.9996,
+          "alpha_after": 0.9996
+        },
+        {
+          "slot": [
+            510,
+            260,
+            420,
+            420
+          ],
+          "status": "already_transparent",
+          "alpha_before": 1.0,
+          "alpha_after": 1.0
+        },
+        {
+          "slot": [
+            70,
+            720,
+            860,
+            420
+          ],
+          "status": "already_transparent",
+          "alpha_before": 1.0,
+          "alpha_after": 1.0
+        }
+      ]
+    },
+    {
+      "id": "nws_c_le_tn304",
+      "asset": "assets/filters/e9094c2efac077df632a80f1b96e3dd04eee9ccff82510a3384cc035c17fdc01.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            90,
+            310,
+            820,
+            640
+          ],
+          "status": "already_transparent",
+          "alpha_before": 1.0,
+          "alpha_after": 1.0
+        }
+      ]
+    },
+    {
+      "id": "nws_c_le_trungthu",
+      "asset": "assets/filters/41b6d6c8dbb79b3cc6214e04ce9c9428ac61c3993aecbc2ad6a45e75ebd9d203.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            160,
+            220,
+            680,
+            680
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.7817,
+          "alpha_after": 0.7817
+        }
+      ]
+    },
+    {
+      "id": "nws_c_le_val142",
+      "asset": "assets/filters/f3bb04d8609d4005350e9e35a6861a46d1db12f5991afa6eac0e6a365e4807f2.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            70,
+            230,
+            400,
+            470
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.8192,
+          "alpha_after": 0.8192
+        },
+        {
+          "slot": [
+            530,
+            330,
+            400,
+            470
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.8519,
+          "alpha_after": 0.8519
         }
       ]
     },
@@ -1384,6 +1775,42 @@
           "status": "already_transparent",
           "alpha_before": 1.0,
           "alpha_after": 1.0
+        }
+      ]
+    },
+    {
+      "id": "nws_c_le_vanhoa",
+      "asset": "assets/filters/4c04d877958033c33487f957c3ec24bd312c438224a95f9195f4939e9bf46f14.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            300,
+            0,
+            700,
+            1000
+          ],
+          "status": "already_transparent",
+          "alpha_before": 1.0,
+          "alpha_after": 1.0
+        }
+      ]
+    },
+    {
+      "id": "nws_c_le_white143",
+      "asset": "assets/filters/a0ca690ec2efbb203e9cee56ddbf7491b14c3c3cb96e6ba507aabc30ee6a4adf.png",
+      "status": "already_transparent",
+      "slots": [
+        {
+          "slot": [
+            110,
+            270,
+            780,
+            640
+          ],
+          "status": "already_transparent",
+          "alpha_before": 0.998,
+          "alpha_after": 0.998
         }
       ]
     },

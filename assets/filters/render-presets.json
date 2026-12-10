@@ -7104,6 +7104,344 @@
           1000
         ]
       ]
+    },
+    "nws_c_le_bday4": {
+      "kind": "photobooth",
+      "asset": "assets/filters/575cb1d052cfa1926cf03e812dc1afa5468620990d190e0c53a85a45a839ec45.png",
+      "size": [
+        1000,
+        1000
+      ],
+      "slots": [
+        [
+          150,
+          40,
+          420,
+          420
+        ],
+        [
+          592,
+          40,
+          270,
+          270
+        ],
+        [
+          592,
+          325,
+          270,
+          270
+        ],
+        [
+          150,
+          480,
+          270,
+          270
+        ]
+      ]
+    },
+    "nws_c_le_nhagiao": {
+      "kind": "frame",
+      "asset": "assets/filters/b73f4cd4896a8840110fb95a98a2ec5218a5156445286462c7d3d32db44fe7b6.png",
+      "size": [
+        1000,
+        1000
+      ],
+      "slots": [
+        [
+          115,
+          345,
+          845,
+          445
+        ]
+      ]
+    },
+    "nws_c_le_mensred": {
+      "kind": "frame",
+      "asset": "assets/filters/2f0bbc575c3742c2707863c1b66e91f747eca49d43dfb2b061bb66eb73a8e639.png",
+      "size": [
+        1000,
+        1000
+      ],
+      "slots": [
+        [
+          118,
+          275,
+          790,
+          520
+        ]
+      ]
+    },
+    "nws_c_le_thayco": {
+      "kind": "frame",
+      "asset": "assets/filters/d15b7fd58112736eb19dbeccd14e596cffa7d002f541fe7fc121d1f15afaa596.png",
+      "size": [
+        1000,
+        1000
+      ],
+      "slots": [
+        [
+          30,
+          30,
+          940,
+          640
+        ]
+      ]
+    },
+    "nws_c_le_mensgreen": {
+      "kind": "frame",
+      "asset": "assets/filters/ae7cdf3bc440f3981f6590f3e264fcb9557d5fbd1840c614e15b6515488205a1.png",
+      "size": [
+        1000,
+        1000
+      ],
+      "slots": [
+        [
+          315,
+          124,
+          685,
+          876
+        ]
+      ]
+    },
+    "nws_c_le_vanhoa": {
+      "kind": "frame",
+      "asset": "assets/filters/4c04d877958033c33487f957c3ec24bd312c438224a95f9195f4939e9bf46f14.png",
+      "size": [
+        1000,
+        1000
+      ],
+      "slots": [
+        [
+          300,
+          0,
+          700,
+          1000
+        ]
+      ]
+    },
+    "nws_c_le_kyquansan": {
+      "kind": "frame",
+      "asset": "assets/filters/41209af1229ce48884a45b9359e0d996acd573ddfec7b06d03a301a0e9e48c10.png",
+      "size": [
+        1000,
+        1000
+      ],
+      "slots": [
+        [
+          270,
+          280,
+          546,
+          506
+        ]
+      ]
+    },
+    "nws_c_le_val142": {
+      "kind": "photobooth",
+      "asset": "assets/filters/f3bb04d8609d4005350e9e35a6861a46d1db12f5991afa6eac0e6a365e4807f2.png",
+      "size": [
+        1000,
+        1000
+      ],
+      "slots": [
+        [
+          70,
+          230,
+          400,
+          470
+        ],
+        [
+          530,
+          330,
+          400,
+          470
+        ]
+      ]
+    },
+    "nws_c_le_white143": {
+      "kind": "frame",
+      "asset": "assets/filters/a0ca690ec2efbb203e9cee56ddbf7491b14c3c3cb96e6ba507aabc30ee6a4adf.png",
+      "size": [
+        1000,
+        1100
+      ],
+      "slots": [
+        [
+          110,
+          270,
+          780,
+          640
+        ]
+      ]
+    },
+    "nws_c_le_tn304": {
+      "kind": "frame",
+      "asset": "assets/filters/e9094c2efac077df632a80f1b96e3dd04eee9ccff82510a3384cc035c17fdc01.png",
+      "size": [
+        1000,
+        1150
+      ],
+      "slots": [
+        [
+          90,
+          310,
+          820,
+          640
+        ]
+      ]
+    },
+    "nws_c_le_ld15": {
+      "kind": "photobooth",
+      "asset": "assets/filters/51b1c41c75c8a6de04fd14aa2d58921b808b641104b7e24e86957aed74efd640.png",
+      "size": [
+        1000,
+        1150
+      ],
+      "slots": [
+        [
+          70,
+          300,
+          420,
+          620
+        ],
+        [
+          510,
+          300,
+          420,
+          620
+        ]
+      ]
+    },
+    "nws_c_le_tn16": {
+      "kind": "photobooth",
+      "asset": "assets/filters/f1fad672cd7fc3f77b61038db4120ae069bc1f283bf8768c7f91e44d823bd8ec.png",
+      "size": [
+        1000,
+        1250
+      ],
+      "slots": [
+        [
+          70,
+          260,
+          420,
+          420
+        ],
+        [
+          510,
+          260,
+          420,
+          420
+        ],
+        [
+          70,
+          720,
+          860,
+          420
+        ]
+      ]
+    },
+    "nws_c_le_trungthu": {
+      "kind": "frame",
+      "asset": "assets/filters/41b6d6c8dbb79b3cc6214e04ce9c9428ac61c3993aecbc2ad6a45e75ebd9d203.png",
+      "size": [
+        1000,
+        1150
+      ],
+      "slots": [
+        [
+          160,
+          220,
+          680,
+          680
+        ]
+      ]
+    },
+    "nws_c_le_kg59": {
+      "kind": "frame",
+      "asset": "assets/filters/88ccb410adae8319a0f23985d11788757070be4d0733ee1c564f8ab9f285d929.png",
+      "size": [
+        1000,
+        1150
+      ],
+      "slots": [
+        [
+          150,
+          250,
+          760,
+          600
+        ]
+      ]
+    },
+    "nws_c_le_pn2010": {
+      "kind": "photobooth",
+      "asset": "assets/filters/550e4f682438d99284d91b6c52e5c659a7ce3b4ad18e74d926a36f6b8dac9230.png",
+      "size": [
+        1000,
+        1150
+      ],
+      "slots": [
+        [
+          90,
+          290,
+          390,
+          600
+        ],
+        [
+          520,
+          290,
+          390,
+          600
+        ]
+      ]
+    },
+    "nws_c_le_gs2412": {
+      "kind": "photobooth",
+      "asset": "assets/filters/3a5004fc56f9090b8326a5d0b0cf8825821b02bda7eeafaf7ade71c845cd6156.png",
+      "size": [
+        1000,
+        1100
+      ],
+      "slots": [
+        [
+          110,
+          230,
+          370,
+          340
+        ],
+        [
+          520,
+          230,
+          370,
+          340
+        ],
+        [
+          110,
+          610,
+          370,
+          340
+        ],
+        [
+          520,
+          610,
+          370,
+          340
+        ]
+      ]
+    },
+    "nws_c_le_ny11": {
+      "kind": "frame",
+      "asset": "assets/filters/d2df1a1ab3032088f2c5bd15553f6c0d15d48983c1bb2131ce35e80c4ff4ec23.png",
+      "size": [
+        1000,
+        1150
+      ],
+      "slots": [
+        [
+          90,
+          400,
+          820,
+          560
+        ]
+      ]
     }
   },
   "aliases": {
