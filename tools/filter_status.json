@@ -30,6 +30,41 @@
   "name": "Mộng Pastel",
   "status": "QUOTA"
  },
+ "nws_boi_dode": {
+  "date": "2026-12-10",
+  "engine": "local",
+  "ms": 9815,
+  "name": "Hôm Nay Đỏ Hay Đen?",
+  "status": "PASS"
+ },
+ "nws_boi_nenky": {
+  "date": "2026-12-10",
+  "engine": "local",
+  "ms": 8262,
+  "name": "Nay Nên Hay Kỵ?",
+  "status": "PASS"
+ },
+ "nws_boi_que": {
+  "date": "2026-12-10",
+  "engine": "local",
+  "ms": 8354,
+  "name": "Xem Quẻ Hôm Nay",
+  "status": "PASS"
+ },
+ "nws_boi_tinhduyen": {
+  "date": "2026-12-10",
+  "engine": "local",
+  "ms": 8545,
+  "name": "Đường Tình Duyên Hôm Nay",
+  "status": "PASS"
+ },
+ "nws_boi_vutru": {
+  "date": "2026-12-10",
+  "engine": "local",
+  "ms": 8270,
+  "name": "Hôm Nay Vũ Trụ Nói Gì?",
+  "status": "PASS"
+ },
  "nws_cam_bright": {
   "date": "2026-12-09",
   "engine": "local",
@@ -155,6 +190,14 @@
   "ms": 1387,
   "name": "VHS",
   "status": "PASS"
+ },
+ "nws_giai_bai": {
+  "code": "provider_rejected_request",
+  "date": "2026-12-10",
+  "engine": "ai",
+  "ms": 2781,
+  "name": "Giải Bài Tập",
+  "status": "ERROR"
  },
  "nws_pet_bunny": {
   "date": "2026-12-09",

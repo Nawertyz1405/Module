@@ -55,7 +55,7 @@ IMAGE_MODELS = [m.strip() for m in os.getenv(
 IMAGE_MODEL = ",".join(IMAGE_MODELS)
 # Giải Bài Tập reads the exercise with a text model (tried in order on quota errors).
 TEXT_MODELS = [m.strip() for m in os.getenv(
-    "GEMINI_TEXT_MODEL", "gemini-2.5-flash,gemini-2.0-flash,gemini-2.5-flash-lite").split(",") if m.strip()]
+    "GEMINI_TEXT_MODEL", "gemini-2.5-flash,gemini-flash-latest,gemini-2.5-flash-lite").split(",") if m.strip()]
 CF_ACCOUNT_ID = os.getenv("CF_ACCOUNT_ID", "").strip().lower()
 CF_API_TOKEN = os.getenv("CF_API_TOKEN", "").strip()
 CF_IMAGE_MODEL = os.getenv("CF_IMAGE_MODEL", "@cf/black-forest-labs/flux-2-klein-4b").strip()
@@ -336,7 +336,7 @@ def _budget(deadline: float) -> float:
 
 def _homework(data: bytes, mime: str, deadline: float) -> bytes:
     """Read the exercise in the photo with a Gemini text model and draw the answers on it."""
-    last = None
+    last, errors = None, []
     for model in TEXT_MODELS:
         try:
             text = gemini.ask_json(API_KEY, model, (data, mime), fortune.HOMEWORK_PROMPT, timeout=_budget(deadline))
@@ -344,13 +344,14 @@ def _homework(data: bytes, mime: str, deadline: float) -> bytes:
             return fortune.homework_card(data, result)
         except gemini.ProviderError as e:
             last = e
+            errors.append(str(e)[:300])  # provider text only; the key is never part of it
             if e.code == "generation_blocked":
                 break
         except fortune.FortuneError:
             raise ApiError(502, "invalid_provider_response", "The answer could not be read.")
     code = last.code if last else "provider_unavailable"
     status = {"provider_rate_limited": 429, "generation_blocked": 422}.get(code, 502)
-    raise ApiError(status, code, "Giải Bài Tập is unavailable right now.")
+    raise ApiError(status, code, ("Giải Bài Tập is unavailable right now. " + " | ".join(errors))[:900])
 
 
 def _do_edit(image_url: str, prompt: str, local_effect: str | None) -> tuple[bytes, str]:
