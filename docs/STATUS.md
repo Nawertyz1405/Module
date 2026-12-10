@@ -239,5 +239,5 @@ Khoá mềm trên máy: script `nawstore-user.js` đọc username của chính t
 |---|---|---|
 | Polaroid Nơ Đỏ: tự dò 2 ô tối → trong suốt, xoá huy hiệu app góc dưới phải, thêm chữ ký | PASS (test ghép cục bộ) | tools/naw_import.py, tools/frames_src/goc/polaroid_do.png |
 | sync 474 filter / 29 nhóm, Node 40/40 | PASS | |
-| Ghép thật trên Render | (chờ deploy) | |
+| Ghép thật trên Render | PASS 1/1 | POST /v1/images/compose 200, 1000x1000, 2 ô khớp ảnh nguồn theo thứ tự |
 | Trên iPhone | NOT TESTED | |
