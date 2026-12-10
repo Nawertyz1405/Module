@@ -427,6 +427,37 @@ def _group_childhood(cat: dict, presets: dict) -> None:
     cat["pickerIds"] = members + cat["pickerIds"]
 
 
+
+def _group_idols(cat: dict, presets: dict) -> None:
+    """Keep imported idol frames in their own collection."""
+    prefix = "cf_than_tuong_"
+    order = ("bts", "rm", "jin", "suga", "jhope", "jimin", "v", "jungkook",
+             "ronaldo", "messi", "sonk", "hieuthuhai", "sontung")
+    present = {f["id"] for f in cat["filters"]
+               if f["id"].startswith(prefix) and f["id"] in presets["presets"]}
+    members = [prefix + key for key in order if prefix + key in present]
+    members += sorted(present - set(members))
+    groups = [g for g in cat["groups"] if g["id"] != "group_than_tuong"]
+    template = next((g for g in groups if g["id"] == "group_photobooth"), None)
+    if not members or template is None:
+        cat["groups"] = groups
+        return
+    ids = set(members)
+    for g in groups:
+        for k in ("filterIds", "filter_ids"):
+            if k in g:
+                g[k] = [x for x in g[k] if x not in ids]
+    g = copy.deepcopy(template)
+    title = "BST Thần tượng ⭐"
+    g.update({"id": "group_than_tuong", "title": {"en": title, "vi": title},
+              "filterIds": members, "filter_ids": members})
+    at = next((i + 1 for i, item in enumerate(groups) if item["id"] == "group_tuoi_tho"),
+              next((i + 1 for i, item in enumerate(groups) if item["id"] == "group_le_lat"), len(groups)))
+    groups.insert(at, g)
+    cat["groups"] = groups
+    cat["pickerIds"] = members + [x for x in cat["pickerIds"] if x not in ids]
+
+
 def main() -> None:
     cat = json.loads(CATALOG.read_text(encoding="utf-8"))
     template = next(f for f in cat["filters"] if f["id"] == "stk_golden_hour")
@@ -552,6 +583,7 @@ def main() -> None:
     _icons_and_groups(cat, presets)
     _prioritize_huyhoang(cat, presets)
     _group_childhood(cat, presets)
+    _group_idols(cat, presets)
     locked = _locked_tiles(cat)
     CATALOG.write_text(json.dumps(cat, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
