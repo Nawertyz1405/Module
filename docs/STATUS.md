@@ -230,5 +230,5 @@ Khoá mềm trên máy: script `nawstore-user.js` đọc username của chính t
 |---|---|---|
 | Vẽ lại bằng code, không dùng nhân vật có bản quyền (Hello Kitty → thỏ nơ hồng, Kuromi → mèo dơi), không logo Locket | PASS (test ghép cục bộ) | tools/naw_beo.py, tools/naw_vui.py |
 | sync 473 filter / 28 nhóm, Node 40/40, pytest 82 | PASS | |
-| Ghép thật trên Render cho 13 khung mới | (xem dòng dưới) | |
+| Ghép thật trên Render cho 13 khung mới | PASS 13/13 | POST /v1/images/compose 200, 1000x1000, mỗi ô khớp ảnh nguồn theo thứ tự (sai khác ≤ 2.8/255) |
 | Trên iPhone | NOT TESTED | |
