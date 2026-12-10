@@ -681,6 +681,29 @@ async def studio_test(request: Request):
         return _studio_err(ApiError(500, "internal_error", "The Studio test failed."))
 
 
+@app.post("/studio/api/delivery-test")
+async def studio_delivery_test(request: Request):
+    """Synthetic image only: check the real result store without user photos or AI."""
+    try:
+        _studio_auth(request)
+        _rate_gate(local=True)
+        try:
+            buf = BytesIO()
+            Image.new("RGB", (320, 320), (30, 160, 210)).save(buf, format="PNG")
+            data = buf.getvalue()
+            filename = await run_in_threadpool(store.save, data, "image/png")
+        finally:
+            _release(local=True)
+        log.info("studio_delivery_ready trace=%s bytes=%d",
+                 hashlib.sha256(filename.encode()).hexdigest()[:16], len(data))
+        return JSONResponse({"path": "/images/" + filename, "bytes": len(data),
+                             "width": 320, "height": 320}, headers=STUDIO_HEADERS)
+    except ApiError as e:
+        return _studio_err(e)
+    except Exception:
+        return _studio_err(ApiError(503, "storage_unavailable", "Synthetic image storage failed."))
+
+
 @app.post("/studio/api/draft")
 async def studio_draft(request: Request):
     try:

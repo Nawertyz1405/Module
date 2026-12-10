@@ -113,3 +113,22 @@ def test_draft_catches_opaque_slot_overlap_and_duplicate_id(client):
     errs = " ".join(r.json()["errors"])
     assert not r.json()["ok"]
     assert "đã tồn tại" in errs and "chồng" in errs and "trong suốt" in errs
+
+
+def test_delivery_diagnostic_auth_and_real_store(client, monkeypatch, tmp_path):
+    from backend.storage import FileImageStore
+    monkeypatch.setattr(appmod, "store", FileImageStore(tmp_path))
+    appmod._local_times.clear()
+    appmod._ai_in_flight = 0
+    denied = client.post("/studio/api/delivery-test", json={})
+    assert denied.status_code == 401
+    response = client.post("/studio/api/delivery-test", headers=ADMIN, json={})
+    assert response.status_code == 200, response.text
+    body = response.json()
+    head = client.head(body["path"])
+    result = client.get(body["path"])
+    assert head.status_code == result.status_code == 200
+    assert int(head.headers["content-length"]) == body["bytes"] == len(result.content)
+    with Image.open(io.BytesIO(result.content)) as img:
+        assert img.size == (320, 320)
+        assert img.getpixel((0, 0)) == (30, 160, 210)
