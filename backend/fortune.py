@@ -197,7 +197,7 @@ HOMEWORK_PROMPT = (
     '{"found": true|false, "answers": [{"q": "1", "a": "C"}], "summary": "..."} . '
     "found=false nếu ảnh không có đề bài rõ ràng. Với trắc nghiệm, a chỉ là chữ cái đáp án. "
     "Với bài tự luận, a là kết quả cuối ngắn gọn (tối đa 40 ký tự). Tối đa 12 câu, đúng thứ tự trong đề. "
-    "summary: một câu tiếng Việt ngắn (tối đa 60 ký tự) về đề. Không bịa câu hỏi không có trong ảnh. "
+    "summary: một câu tiếng Việt CÓ DẤU đầy đủ, ngắn (tối đa 60 ký tự) về đề. Không bịa câu hỏi không có trong ảnh. "
     "Viết công thức bằng ký tự thường như √, ², ³, ×, ÷, π, ≤, ≥, ≠, a/b; không dùng LaTeX hay dấu $."
 )
 
