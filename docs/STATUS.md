@@ -326,3 +326,10 @@ Khoá mềm trên máy: script `nawstore-user.js` đọc username của chính t
 |---|---|---|
 | r37 (module chẩn đoán) và r38 (sửa trang trạng thái): trên iPhone trang http://nawstore-locket.invalid/ vẫn trắng sau khi cập nhật r38 | FAIL trên iPhone, nguyên nhân chưa rõ | ảnh chụp người dùng |
 | Hoàn tác r37 + r38: module, scripts, tests giống hệt r36 (bbfec11) | Đã làm | `git diff bbfec11 -- module scripts tests` rỗng |
+
+## Quay về r35 (theo yêu cầu)
+
+| Hạng mục | Kết quả | Bằng chứng |
+|---|---|---|
+| Bỏ việc tách module (r36): một module duy nhất `nawstore-locket.module` có lại luật áp bộ lọc generateFilteredImage; xoá `nawstore-filters.module` | Đã làm | `git diff a077022 -- module scripts tests` rỗng |
+| Lỗi "Không thể áp dụng bộ lọc" trên iPhone | CHƯA SỬA | |

@@ -82,18 +82,6 @@ test("module file references only NawStore repo + backend", () => {
   assert.ok(mod.includes("naw-locket-photobooth.onrender.com"));
 });
 
-test("main module no longer applies filters; the separate filter module only does that", () => {
-  const main = readFileSync(root + "module/nawstore-locket.module", "utf8");
-  const filt = readFileSync(root + "module/nawstore-filters.module", "utf8");
-  assert.ok(!main.includes("generateFilteredImage") && !main.includes("nawstore-ai-client.js"));
-  const rules = filt.split("\n").filter((l) => /^[a-z_]+ = type=/.test(l));
-  assert.equal(rules.length, 1);
-  assert.ok(rules[0].startsWith("nawstore_ai = type=http-request") && rules[0].includes("generateFilteredImage"));
-  assert.ok(filt.includes("nguyenngan1405/Locket-Gold") && !filt.includes("anhtu4nn") && !filt.includes("nghhoag05-art"));
-  const ver = (m) => m.match(/^#!name=.* (\S+)$/m)[1];
-  assert.equal(ver(main), ver(filt), "both modules carry the same revision");
-});
-
 test("Remote Config output stays small enough for Locket (filter list sent once)", () => {
   const src = readFileSync(root + "scripts/nawstore-config.js", "utf8");
   let out = null;
