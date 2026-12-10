@@ -39,3 +39,21 @@ def test_bad_model_text_is_an_error():
     except fortune.FortuneError:
         return
     raise AssertionError("expected FortuneError")
+
+
+def test_latex_answers_become_plain_symbols():
+    _plain, parse_answers = fortune._plain, fortune.parse_answers
+    cases = {
+        r"x + 4\sqrt{3x} + 12": "x + 4√(3x) + 12",
+        r"$\frac{1}{2}$": "1/2",
+        r"\dfrac{x+1}{3}": "(x+1)/3",
+        r"x^2 + y^{10}": "x² + y¹⁰",
+        r"a \leq b \cdot c": "a ≤ b · c",
+        r"\sqrt{\frac{1}{4}}": "√(1/4)",
+        r"\left(x+1\right)^2": "(x+1)²",
+        "C": "C",
+    }
+    for src, want in cases.items():
+        assert _plain(src) == want, src
+    r = parse_answers('{"found": true, "answers": [{"q": "1", "a": "x + 4\\\\sqrt{3x} + 12"}], "summary": "Rút gọn"}')
+    assert r["answers"] == [("1", "x + 4√(3x) + 12")]

@@ -197,8 +197,31 @@ HOMEWORK_PROMPT = (
     '{"found": true|false, "answers": [{"q": "1", "a": "C"}], "summary": "..."} . '
     "found=false nếu ảnh không có đề bài rõ ràng. Với trắc nghiệm, a chỉ là chữ cái đáp án. "
     "Với bài tự luận, a là kết quả cuối ngắn gọn (tối đa 40 ký tự). Tối đa 12 câu, đúng thứ tự trong đề. "
-    "summary: một câu tiếng Việt ngắn (tối đa 60 ký tự) về đề. Không bịa câu hỏi không có trong ảnh."
+    "summary: một câu tiếng Việt ngắn (tối đa 60 ký tự) về đề. Không bịa câu hỏi không có trong ảnh. "
+    "Viết công thức bằng ký tự thường như √, ², ³, ×, ÷, π, ≤, ≥, ≠, a/b; không dùng LaTeX hay dấu $."
 )
+
+_SUP = str.maketrans("0123456789n+-", "⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ⁺⁻")
+_SYMBOLS = {r"\\left": "", r"\\right": "", r"\\cdot": "·", r"\\times": "×", r"\\div": "÷", r"\\pi": "π",
+            r"\\leq?": "≤", r"\\geq?": "≥", r"\\neq?": "≠", r"\\pm": "±", r"\\infty": "∞", r"\\circ": "°"}
+
+
+def _group(s: str) -> str:
+    return s if re.fullmatch(r"[0-9.,]+|[A-Za-z]|√?\(.*\)", s) else f"({s})"
+
+
+def _plain(text: str) -> str:
+    """Turn the bits of LaTeX a model sometimes writes anyway into characters the card font draws."""
+    t = text.replace("$", "")
+    for _ in range(3):  # nested \sqrt / \frac
+        t = re.sub(r"\\d?frac\{([^{}]*)\}\{([^{}]*)\}", lambda m: f"{_group(m[1])}/{_group(m[2])}", t)
+        t = re.sub(r"\\sqrt\{([^{}]*)\}", lambda m: "√" + _group(m[1]), t)
+    t = re.sub(r"\\sqrt\s*(\w)", r"√\1", t)
+    for k, v in _SYMBOLS.items():
+        t = re.sub(k + r"(?![a-zA-Z])", v, t)
+    t = re.sub(r"\^\{([0-9n+-]+)\}|\^([0-9n])", lambda m: (m[1] or m[2]).translate(_SUP), t)
+    t = re.sub(r"\\[a-zA-Z]+", "", t).replace("\\", "").replace("{", "").replace("}", "")
+    return re.sub(r"\s+", " ", t).strip()
 
 
 def parse_answers(text: str) -> dict:
@@ -212,11 +235,11 @@ def parse_answers(text: str) -> dict:
     items = []
     for it in (obj.get("answers") or [])[:12]:
         if isinstance(it, dict):
-            q, a = str(it.get("q", "")).strip()[:6], str(it.get("a", "")).strip()[:40]
+            q, a = _plain(str(it.get("q", "")))[:6], _plain(str(it.get("a", "")))[:40]
             if a:
                 items.append((q, a))
     return {"found": bool(obj.get("found")) and bool(items), "answers": items,
-            "summary": str(obj.get("summary") or "").strip()[:60]}
+            "summary": _plain(str(obj.get("summary") or ""))[:60]}
 
 
 def homework_card(data: bytes, result: dict) -> bytes:
