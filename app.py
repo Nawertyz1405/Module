@@ -67,6 +67,7 @@ ALLOWED_HOSTS = tuple(h.strip().lower() for h in os.getenv(
 DATA_DIR = os.getenv("DATA_DIR", "/tmp/nawstore-generated")
 IMAGE_TTL = _int_env("IMAGE_TTL_SECONDS", 900, 60, 86400)
 RATE_LIMIT = _int_env("RATE_LIMIT_PER_MINUTE", 6, 1, 120)
+LOCAL_RATE_LIMIT = _int_env("LOCAL_RATE_LIMIT_PER_MINUTE", 30, 1, 120)
 MAX_CONCURRENT = _int_env("MAX_CONCURRENT", 2, 1, 8)
 MAX_BODY_BYTES = 32 * 1024
 MAX_IMAGE_BYTES = 10 * MIB
@@ -79,7 +80,9 @@ DOWNLOAD_TIMEOUT = _int_env("DOWNLOAD_TIMEOUT_MS", 8000, 1000, 15000) / 1000
 store = FileImageStore(DATA_DIR, IMAGE_TTL)
 _state_lock = threading.Lock()
 _times: deque[float] = deque()
+_local_times: deque[float] = deque()
 _in_flight = 0
+_ai_in_flight = 0
 _last_cleanup = 0.0
 
 app = FastAPI(title="NawStore Locket Backend", docs_url=None, redoc_url=None)
@@ -138,24 +141,32 @@ def _check_auth(request: Request):
         raise ApiError(401, "unauthorized", "A valid access token is required.")
 
 
-def _rate_gate():
-    global _in_flight
+def _rate_gate(*, local=False):
+    global _in_flight, _ai_in_flight
     with _state_lock:
-        if _in_flight >= MAX_CONCURRENT:
+        # Preserve a shared hard resource ceiling; when there are at least two
+        # slots, AI cannot occupy every slot and starve local image composition.
+        if _in_flight >= MAX_CONCURRENT or (not local and _ai_in_flight >= max(1, MAX_CONCURRENT - 1)):
             raise ApiError(429, "backend_busy", "Another image is being processed. Try again shortly.")
-        now = time.time()
-        while _times and now - _times[0] >= 60:
-            _times.popleft()
-        if len(_times) >= RATE_LIMIT:
+        times = _local_times if local else _times
+        limit = LOCAL_RATE_LIMIT if local else RATE_LIMIT
+        now = time.monotonic()
+        while times and now - times[0] >= 60:
+            times.popleft()
+        if len(times) >= limit:
             raise ApiError(429, "backend_rate_limited", "The per-minute request limit was reached.")
-        _times.append(now)
+        times.append(now)
         _in_flight += 1
+        if not local:
+            _ai_in_flight += 1
 
 
-def _release():
-    global _in_flight
+def _release(*, local=False):
+    global _in_flight, _ai_in_flight
     with _state_lock:
         _in_flight = max(0, _in_flight - 1)
+        if not local:
+            _ai_in_flight = max(0, _ai_in_flight - 1)
 
 
 def _maybe_cleanup():
@@ -283,7 +294,7 @@ async def images_edit(request: Request):
             raise ApiError(503, "not_configured", "Giải Bài Tập needs the Gemini key on the backend.")
         if not local and not homework and not generative_available():
             raise ApiError(503, "not_configured", "No generative provider is configured for this effect.")
-        _rate_gate()
+        _rate_gate(local=local)
         try:
             text = prompt.strip()
             if not local and not homework and looks.is_custom(text, effect_id):
@@ -291,7 +302,7 @@ async def images_edit(request: Request):
             out, processing = await run_in_threadpool(_do_edit, image_url, text,
                                                       effect_id if local or homework else None)
         finally:
-            _release()
+            _release(local=local)
         filename = store.save(out, "image/png")
         return JSONResponse({"outputUrl": f"{_origin(request)}/images/{filename}",
                              "expiresInSeconds": IMAGE_TTL,
@@ -427,11 +438,11 @@ async def images_compose(request: Request):
             validate_composition_request(preset_id, len(source_urls))
         except CompositionError as e:
             raise ApiError(e.status, e.code if e.code in _COMPOSE_CODES else "invalid_composition", e.message)
-        _rate_gate()
+        _rate_gate(local=True)
         try:
             out, meta = await run_in_threadpool(_do_compose, source_urls, preset_id)
         finally:
-            _release()
+            _release(local=True)
         filename = store.save(out, "image/png")
         return JSONResponse({"outputUrl": f"{_origin(request)}/images/{filename}",
                              "expiresInSeconds": IMAGE_TTL,
