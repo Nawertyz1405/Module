@@ -1097,15 +1097,14 @@
         if (typeof $request.url !== "string" || !endpointPattern.test($request.url)) return finish({});
         diagnostic("request", "received");
         if ($request.method && String($request.method).toUpperCase() !== "POST") return pass("request", "unsupported_method");
-        if (typeof $request.body !== "string" || !$request.body || $request.body.length > 65536) return pass("request", "invalid_body");
-        if (typeof $persistentStore === "undefined" || typeof $persistentStore.read !== "function") return pass("configuration", "store_unavailable");
 
         // === One-time capture mode (read-only). When the status page turns probe on,
         // let the REAL Locket request go to Locket's own server untouched, and record
         // ONLY the request shape (key names + value types) so the real response shape
         // can be captured by nawstore-ai-probe.js. No value, photo, URL or token is kept. ===
         try {
-            if (String($persistentStore.read("nawstore_probe") || "") === "1") {
+            if (typeof $persistentStore !== "undefined" && typeof $persistentStore.read === "function" &&
+                String($persistentStore.read("nawstore_probe") || "") === "1") {
                 try {
                     var probeBody = JSON.parse($request.body);
                     $persistentStore.write(String(probeSchema(probeBody, 5)).slice(0, 800), "nawstore_ai_probe_req");
@@ -1114,7 +1113,11 @@
                 return finish({});
             }
         } catch (ignoredProbe) {}
-        if (typeof $httpClient === "undefined" || typeof $httpClient.post !== "function" || typeof setTimeout !== "function") return pass("configuration", "runtime_unavailable");
+        // No $httpClient / setTimeout requirement: a request URL rewrite needs neither.
+        // The working reference forwards with nothing but $done({url, headers}); requiring
+        // those APIs (left over from the old backend-call design) made this script bail out
+        // to a passthrough in request contexts that do not expose them — so the filter
+        // request never reached the backend and Locket showed "Không thể áp dụng bộ lọc".
 
         // NawStore: backend URL and app token are baked in. Users configure nothing.
         // The app token is a lightweight gate, NOT a secret. Real protection is the

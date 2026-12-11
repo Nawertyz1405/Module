@@ -137,6 +137,24 @@ test("capture (probe) mode passes the request through to Locket and does not rew
   assert.equal(diag.code, "passthrough");
 });
 
+test("rewrites even when $httpClient and setTimeout are absent (real http-request context)", () => {
+  // Shadowrocket's http-request script context need not expose $httpClient or setTimeout.
+  // The rewrite must not depend on them (that leftover guard was the bug that passed the
+  // request straight to Locket, so it never reached the backend).
+  let doneValue = null;
+  const kv = {};
+  const sandbox = {
+    $request: { url: AI_URL, method: "POST", body: JSON.stringify({ imageUrl: PHOTO, filterId: "golden_hour" }), headers: {} },
+    $persistentStore: { read: (k) => kv[k] || "", write: (v, k) => { kv[k] = v; return true; } },
+    $done: (v) => { doneValue = v; }, console,
+    // deliberately NO $httpClient, NO setTimeout, NO clearTimeout
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(SRC, sandbox);
+  assert.equal(doneValue.url, TARGET, "forwarded despite missing $httpClient/setTimeout");
+  assert.equal(doneValue.headers.Host, BACKEND_HOST);
+});
+
 test("GET requests are not rewritten (only POST carries a filter body)", () => {
   let doneValue = null;
   const kv = {};
