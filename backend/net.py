@@ -18,8 +18,6 @@ DEFAULT_HOSTS = (
     "firebasestorage.googleapis.com",
     "storage.googleapis.com",
     "cdn.locketcamera.com",
-    # Entries starting with "." also allow every subdomain (Locket / Firebase storage
-    # can hand out bucket-style hosts such as <bucket>.storage.googleapis.com).
     ".storage.googleapis.com",
     ".firebasestorage.app",
     ".appspot.com",
@@ -147,7 +145,7 @@ def download_image(url: ValidatedUrl, *, max_bytes: int = 10 * MIB, timeout: flo
             return data, ctype
         except DownloadError:
             raise
-        except Exception as e:  # try next address
+        except Exception as e:
             last_err = e
             continue
     raise DownloadError("image_download_failed", str(last_err) if last_err else "download failed")

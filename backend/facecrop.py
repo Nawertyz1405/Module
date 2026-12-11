@@ -36,7 +36,7 @@ def find_faces(image):
     if faces is None or len(faces) == 0:
         return None
     big = max(f[2] * f[3] for f in faces)
-    keep = [f for f in faces if f[2] * f[3] >= big * 0.15]  # ignore tiny background faces
+    keep = [f for f in faces if f[2] * f[3] >= big * 0.15]
     x0 = max(0.0, min(f[0] for f in keep) / w)
     y0 = max(0.0, min(f[1] for f in keep) / h)
     x1 = min(1.0, max(f[0] + f[2] for f in keep) / w)
@@ -60,8 +60,8 @@ def centering(src_size, slot_size, faces):
         cx = min(1.0, max(0.0, ((x0 + x1) / 2 - w / 2) / ex))
     cy = FALLBACK[1]
     if ey > 1:
-        top = (y0 + y1) / 2 - 0.42 * h          # face centre a little above the middle
-        top = min(top, y0 - 0.45 * fh)          # room for hair above the face box
-        top = max(top, y1 + 0.15 * fh - h)      # and keep the chin in
+        top = (y0 + y1) / 2 - 0.42 * h
+        top = min(top, y0 - 0.45 * fh)
+        top = max(top, y1 + 0.15 * fh - h)
         cy = min(1.0, max(0.0, top / ey))
     return (cx, cy)

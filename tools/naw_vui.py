@@ -34,7 +34,7 @@ def layer(size):
 
 def wall(size, base, seed, light=True):
     img = textured(size, base, seed, 0.05, 2, 1)
-    if light:  # warm sunlight band
+    if light:
         m = Image.new("L", size, 0)
         w, h = size
         ImageDraw.Draw(m).polygon([(-100, h * 0.35), (w * 0.55, -100), (w * 0.85, -100), (-100, h * 0.75)], fill=110)
@@ -53,24 +53,23 @@ def polaroid(img, outer, slot, paper=(250, 250, 248)):
     img.alpha_composite(p)
 
 
-# ------------------------------------------------------------------ cartoons
 def mover(flip=False):
     """Cartoon art handler in a black polo, squatting and holding something up (400x900)."""
     im, d = layer((400, 900))
     jeans, dark, boot, glove = (70, 110, 170, 255), (24, 24, 26, 255), (190, 120, 60, 255), (250, 250, 250, 255)
-    d.polygon([(150, 520), (250, 520), (300, 690), (250, 830), (190, 830), (225, 700), (170, 600)], fill=jeans)  # front leg
-    d.polygon([(130, 520), (200, 540), (150, 690), (110, 840), (55, 840), (95, 690)], fill=(60, 96, 150, 255))   # back leg
+    d.polygon([(150, 520), (250, 520), (300, 690), (250, 830), (190, 830), (225, 700), (170, 600)], fill=jeans)
+    d.polygon([(130, 520), (200, 540), (150, 690), (110, 840), (55, 840), (95, 690)], fill=(60, 96, 150, 255))
     d.rounded_rectangle((180, 815, 300, 860), 16, fill=boot)
     d.rounded_rectangle((40, 825, 150, 870), 16, fill=boot)
-    d.polygon([(110, 300), (260, 270), (280, 540), (120, 560)], fill=dark)  # torso, leaning in
-    d.polygon([(240, 300), (330, 230), (360, 255), (270, 345)], fill=dark)  # upper arm up
+    d.polygon([(110, 300), (260, 270), (280, 540), (120, 560)], fill=dark)
+    d.polygon([(240, 300), (330, 230), (360, 255), (270, 345)], fill=dark)
     d.line((345, 245, 385, 150), fill=SKIN, width=26)
     d.ellipse((365, 110, 405, 160), fill=glove)
-    d.line((250, 470, 330, 560), fill=dark, width=34)                     # lower arm down
+    d.line((250, 470, 330, 560), fill=dark, width=34)
     d.line((330, 560, 370, 640), fill=SKIN, width=24)
     d.ellipse((350, 625, 395, 675), fill=glove)
-    d.ellipse((150, 160, 270, 290), fill=SKIN)                             # head
-    d.chord((145, 150, 275, 250), 180, 360, fill=(150, 100, 50, 255))      # hair
+    d.ellipse((150, 160, 270, 290), fill=SKIN)
+    d.chord((145, 150, 275, 250), 180, 360, fill=(150, 100, 50, 255))
     d.ellipse((230, 210, 246, 226), fill=LINE)
     d.line((220, 255, 250, 250), fill=LINE, width=4)
     if flip:
@@ -85,15 +84,15 @@ def monkey(size, face="wink", seed=0):
     fur = rng.choice([(150, 110, 70), (170, 130, 80), (130, 100, 60)])
     furc, mask = fur + (255,), (240, 200, 180, 255)
     dark = tuple(int(c * 0.6) for c in fur) + (255,)
-    d.ellipse((40, 330, 460, 640), fill=furc)                              # shoulders
+    d.ellipse((40, 330, 460, 640), fill=furc)
     d.ellipse((40, 150, 130, 260), fill=furc)
     d.ellipse((370, 150, 460, 260), fill=furc)
     d.ellipse((62, 175, 110, 235), fill=mask)
     d.ellipse((390, 175, 438, 235), fill=mask)
-    d.ellipse((90, 40, 410, 400), fill=furc)                               # head
-    d.ellipse((130, 130, 260, 270), fill=mask)                             # eye patches
+    d.ellipse((90, 40, 410, 400), fill=furc)
+    d.ellipse((130, 130, 260, 270), fill=mask)
     d.ellipse((240, 130, 370, 270), fill=mask)
-    d.ellipse((160, 210, 340, 380), fill=mask)                             # muzzle
+    d.ellipse((160, 210, 340, 380), fill=mask)
     d.line((150, 125, 240, 140), fill=dark, width=10)
     d.line((260, 140, 350, 125), fill=dark, width=10)
     def eye(cx, cy, open_=True, big=False):
@@ -145,7 +144,6 @@ def hand(kind, size, skin=SKIN, sleeve=(240, 90, 30, 255)):
     return im.resize(size, Image.LANCZOS)
 
 
-# ------------------------------------------------------------------ frames
 def vui_khung():
     """'Cỡ này mới chịu': a huge gilded frame carried by two cartoon art handlers."""
     W, H = 1000, 1000
@@ -160,7 +158,7 @@ def vui_khung():
         o = 8 + k * 11
         fd.rectangle((210 + o, 15 + o, 830 - o, 860 - o), outline=c + (255,), width=9)
     rng = random.Random(3)
-    for x in range(230, 820, 18):  # beading
+    for x in range(230, 820, 18):
         for y in (36, 838):
             fd.ellipse((x - 5, y - 5, x + 5, y + 5), fill=(255, 226, 130, 255))
     for y in range(40, 840, 18):
@@ -186,22 +184,22 @@ def vui_cobap():
     cx, cy, rx, ry = 540, 330, 150, 175
     body, d = layer((W, H))
     tan, shade, hi = (214, 150, 96, 255), (170, 110, 66, 255), (240, 190, 140, 255)
-    d.polygon([(470, 470), (610, 470), (630, 580), (450, 580)], fill=shade)               # neck
+    d.polygon([(470, 470), (610, 470), (630, 580), (450, 580)], fill=shade)
     d.polygon([(120, 1000), (150, 640), (330, 560), (750, 560), (930, 640), (960, 1000)], fill=tan)
-    for x0 in (150, 760):                                                                  # delts
+    for x0 in (150, 760):
         d.ellipse((x0 - 40, 560, x0 + 170, 800), fill=tan, outline=shade, width=6)
         d.ellipse((x0 + 10, 590, x0 + 90, 660), fill=hi)
-    d.ellipse((290, 620, 545, 820), fill=tan, outline=shade, width=8)                     # pecs
+    d.ellipse((290, 620, 545, 820), fill=tan, outline=shade, width=8)
     d.ellipse((535, 620, 790, 820), fill=tan, outline=shade, width=8)
     d.ellipse((340, 650, 430, 700), fill=hi)
     d.ellipse((590, 650, 680, 700), fill=hi)
     d.line((540, 640, 540, 1000), fill=shade, width=8)
     for y in (860, 930):
         d.line((440, y, 640, y), fill=shade, width=6)
-    d.polygon([(400, 560), (450, 560), (620, 1000), (560, 1000)], fill=(20, 20, 20, 255))  # tank straps
+    d.polygon([(400, 560), (450, 560), (620, 1000), (560, 1000)], fill=(20, 20, 20, 255))
     d.polygon([(640, 560), (690, 560), (520, 1000), (470, 1000)], fill=(20, 20, 20, 255))
-    d.ellipse((cx - rx - 22, cy - ry - 10, cx + rx + 22, cy + ry + 30), fill=tan)         # head outline
-    d.chord((cx - rx - 30, cy - ry - 120, cx + rx + 30, cy + 10), 180, 360, fill=(22, 22, 26, 255))  # bandana
+    d.ellipse((cx - rx - 22, cy - ry - 10, cx + rx + 22, cy + ry + 30), fill=tan)
+    d.chord((cx - rx - 30, cy - ry - 120, cx + rx + 30, cy + 10), 180, 360, fill=(22, 22, 26, 255))
     d.polygon([(cx + rx + 10, cy - 60), (cx + rx + 80, cy - 10), (cx + rx + 40, cy + 20)], fill=(22, 22, 26, 255))
     img.alpha_composite(body)
     d = ImageDraw.Draw(img)
@@ -266,7 +264,7 @@ def vui_khi3():
     paste_shadowed(img, monkey((560, 560), "laugh", 6), (430, 200), (6, 10), 10, 0.4)
     d = ImageDraw.Draw(img)
     d.rectangle((0, 940, W, H), fill=(200, 150, 90, 255))
-    for k in range(5):  # flower behind the ear
+    for k in range(5):
         a = k * 2 * math.pi / 5
         d.ellipse((620 + 22 * math.cos(a) - 18, 330 + 22 * math.sin(a) - 18, 620 + 22 * math.cos(a) + 18,
                    330 + 22 * math.sin(a) + 18), fill=(245, 150, 160, 255))
@@ -335,7 +333,7 @@ def vui_baki():
     lay.putalpha(rim.filter(ImageFilter.GaussianBlur(18)).point(lambda v: int(v * 0.8)))
     img.alpha_composite(lay)
     window(img, [poly])
-    for x, y, r in ((170, 130, 1.0),):  # lens flare
+    for x, y, r in ((170, 130, 1.0),):
         glow(img, (x - 120, y - 120, x + 120, y + 120), (255, 240, 255, 160), 40, "ellipse")
         d = ImageDraw.Draw(img)
         for ang in range(0, 180, 45):
@@ -378,11 +376,10 @@ def vui_game():
     glow(img, (90, 130, 960, 890), (255, 120, 20, 90), 30)
     img.alpha_composite(hud)
     d = ImageDraw.Draw(img)
-    d.polygon(star_poly(525, 515, 95, 0.55, 6), fill=(255, 150, 40, 255))   # emblem
+    d.polygon(star_poly(525, 515, 95, 0.55, 6), fill=(255, 150, 40, 255))
     d.polygon([(470, 455), (580, 455), (580, 540), (525, 590), (470, 540)], fill=(40, 16, 10, 255),
               outline=(255, 200, 90, 255))
     T(img, (525, 515), "N", F(ANTON, 80), (255, 190, 60, 255))
-    # airdrop: plane, crate and two parachutes
     d.polygon(rotated_poly([(-110, -10), (100, -10), (120, 0), (100, 10), (-110, 10)], 525, 40, -6), fill=(200, 200, 200, 255))
     d.polygon(rotated_poly([(-10, -8), (-50, -60), (-30, -60), (20, -8)], 525, 40, -6), fill=(170, 170, 170, 255))
     d.polygon(rotated_poly([(-10, 8), (-50, 60), (-30, 60), (20, 8)], 525, 40, -6), fill=(170, 170, 170, 255))
@@ -413,7 +410,6 @@ def vui_baki2():
     edge = np.minimum(np.minimum(xx, W - 1 - xx), np.minimum(yy, H - 1 - yy))
     n1 = np.asarray(noise((W, H), 961, 30, 8), np.float32) / 255
     n2 = np.asarray(noise((W, H), 962, 8, 2), np.float32) / 255
-    # flames reach further in at the bottom right, where the lettering sits
     reach = 70 + 90 * n1 + 40 * np.clip((xx + yy - 1200) / 600, 0, 1) * 3
     flame = np.clip((reach - edge) / 40, 0, 1)
     t = np.clip(n2 * 1.4 - 0.2, 0, 1)[..., None]

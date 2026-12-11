@@ -16,9 +16,8 @@ import cv2
 import numpy as np
 from PIL import Image, ImageOps
 
-MAX_SIDE = 1080  # Locket shows ~1080 px; more pixels only cost time
+MAX_SIDE = 1080
 
-# effectId (canonical prompt key used by the client) -> function name
 LOCAL_FILTERS = {
     "watercolor_art": "watercolor",
     "golden_hour": "golden_hour",
@@ -30,13 +29,11 @@ LOCAL_FILTERS = {
     "cutesy": "cutesy",
     "sweet_hearts": "sweet_hearts",
     "love_bug": "love_bug",
-    # NawStore originals (free, unlimited)
     "nws_film_vintage": "film_vintage",
     "nws_bw_noir": "bw_noir",
     "nws_pencil_sketch": "pencil_sketch",
     "nws_neon_glow": "neon_glow",
     "nws_snow_fall": "snow_fall",
-    # NawStore Camera Filters (free, local): disposable / CCD / digicam looks
     "nws_cam_disposable": "cam_disposable",
     "nws_cam_ccd": "cam_ccd",
     "nws_cam_digicam": "cam_digicam",
@@ -62,7 +59,6 @@ class FilterError(Exception):
     pass
 
 
-# ----------------------------------------------------------------- helpers
 def _load(data: bytes) -> np.ndarray:
     with Image.open(io.BytesIO(data)) as im:
         if im.width * im.height > 25_000_000:
@@ -73,7 +69,6 @@ def _load(data: bytes) -> np.ndarray:
 
 
 def _png(bgr: np.ndarray) -> bytes:
-    # Intermediate only (re-encoded to JPEG for Locket): favour speed over size.
     ok, buf = cv2.imencode(".png", bgr, [cv2.IMWRITE_PNG_COMPRESSION, 1])
     if not ok:
         raise FilterError("encode failed")
@@ -131,7 +126,6 @@ def _hearts(img, rng, count, palette, min_frac, max_frac, alpha, edges_only=True
     for _ in range(count):
         s = int(short * rng.uniform(min_frac, max_frac))
         if edges_only:
-            # keep the centre (usually the face) clear
             side = rng.integers(4)
             cx = int(rng.uniform(0, w)) if side < 2 else int(rng.choice([rng.uniform(0, w * .22), rng.uniform(w * .78, w)]))
             cy = int(rng.choice([rng.uniform(0, h * .2), rng.uniform(h * .8, h)])) if side < 2 else int(rng.uniform(0, h))
@@ -155,22 +149,20 @@ def _half_res(fn, img):
     return cv2.resize(fn(small), (w, h), interpolation=cv2.INTER_LINEAR)
 
 
-# ----------------------------------------------------------------- filters
 def watercolor(img):
     smooth = cv2.bilateralFilter(img, 9, 60, 60)
     styl = _half_res(lambda im: cv2.stylization(im, sigma_s=30, sigma_r=0.45), smooth)
     gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
     edges = cv2.Canny(cv2.GaussianBlur(gray, (5, 5), 0), 60, 140)
     edges = cv2.GaussianBlur(edges, (0, 0), 1.5).astype(np.float32) / 255
-    out = styl.astype(np.float32) * (1 - 0.25 * edges[..., None])  # faint pigment rims
+    out = styl.astype(np.float32) * (1 - 0.25 * edges[..., None])
     hsv = cv2.cvtColor(np.clip(out, 0, 255).astype(np.uint8), cv2.COLOR_BGR2HSV).astype(np.float32)
     hsv[..., 1] *= 1.15
     out = cv2.cvtColor(np.clip(hsv, 0, 255).astype(np.uint8), cv2.COLOR_HSV2BGR).astype(np.float32)
-    # paper texture
     rng = _rng(img, "paper")
     noise = cv2.GaussianBlur(rng.normal(0, 1, img.shape[:2]).astype(np.float32), (0, 0), 1.2)
     out += noise[..., None] * 6
-    out = out * 0.92 + 255 * 0.08  # lighter, washed pigment
+    out = out * 0.92 + 255 * 0.08
     return np.clip(out, 0, 255).astype(np.uint8)
 
 
@@ -181,7 +173,6 @@ def golden_hour(img):
     g = g * 1.04 + 8
     b = b * 0.82
     out = cv2.merge([b, g, r])
-    # soft glow from upper side, like low sun
     h, w = img.shape[:2]
     y, x = np.ogrid[:h, :w]
     glow = np.exp(-(((x - w * 0.78) / (w * 0.6)) ** 2 + ((y - h * 0.12) / (h * 0.55)) ** 2))
@@ -196,10 +187,8 @@ def pixel_blocks(img):
     h, w = img.shape[:2]
     block = max(8, min(h, w) // 48)
     small = cv2.resize(img, (max(1, w // block), max(1, h // block)), interpolation=cv2.INTER_AREA)
-    # limited palette like voxel textures
     small = (small // 32) * 32 + 16
     out = cv2.resize(small, (w, h), interpolation=cv2.INTER_NEAREST)
-    # bevel each block for a 3D cube feel
     yy, xx = np.mgrid[:h, :w]
     bx, by = xx % block, yy % block
     light = (bx < 2) | (by < 2)
@@ -215,12 +204,12 @@ def cartoon(img):
         for _ in range(4):
             im = cv2.bilateralFilter(im, 9, 40, 9)
         return im
-    color = _half_res(_smooth, img)  # flat colour regions survive the downscale; edges stay full-res
+    color = _half_res(_smooth, img)
     data = color.reshape(-1, 3).astype(np.float32)
     criteria = (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 12, 1.0)
     cv2.setRNGSeed(7)
     _, labels, centers = cv2.kmeans(data[::4], 10, None, criteria, 2, cv2.KMEANS_PP_CENTERS)
-    centers = np.clip(centers * np.array([1.05, 1.08, 1.12]) + 6, 0, 255)  # brighter, saturated "game" colours
+    centers = np.clip(centers * np.array([1.05, 1.08, 1.12]) + 6, 0, 255)
     d = ((data[:, None, :] - centers[None]) ** 2).sum(-1)
     quant = centers[d.argmin(1)].reshape(img.shape).astype(np.uint8)
     gray = cv2.medianBlur(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY), 7)
@@ -231,7 +220,7 @@ def cartoon(img):
 def disco(img):
     rng = _rng(img, "disco")
     h, w = img.shape[:2]
-    out = (img.astype(np.float32) * 0.62).astype(np.uint8)  # dim the room
+    out = (img.astype(np.float32) * 0.62).astype(np.uint8)
     light = np.zeros_like(img)
     palette = [(255, 60, 60), (60, 255, 90), (255, 90, 60), (200, 70, 255), (60, 200, 255), (255, 255, 80)]
     for i in range(34):
@@ -240,8 +229,8 @@ def disco(img):
         spot = np.zeros_like(img)
         cv2.circle(spot, pt, r, palette[rng.integers(len(palette))], -1, cv2.LINE_AA)
         light = cv2.add(light, (spot * (0.85 if i % 4 else 0.35)).astype(np.uint8))
-    for _ in range(5):  # beams from the top
-        left = rng.random() < 0.5  # beams sweep down the sides, not across the face
+    for _ in range(5):
+        left = rng.random() < 0.5
         x0 = int(rng.uniform(0, w * .3) if left else rng.uniform(w * .7, w))
         x1 = int(rng.uniform(-w * .3, w * .1) if left else rng.uniform(w * .9, w * 1.3))
         pts = np.array([[x0 - 6, 0], [x0 + 6, 0], [x1 + 60, h], [x1 - 60, h]], np.int32)
@@ -258,22 +247,19 @@ def underwater(img):
     b, g, r = cv2.split(f)
     out = cv2.merge([b * 0.95 + 40, g * 0.95 + 22, r * 0.55])
     h, w = img.shape[:2]
-    # gentle wave refraction
     yy, xx = np.mgrid[:h, :w].astype(np.float32)
     amp = min(h, w) / 160
     mapx = xx + amp * np.sin(yy / (h / 18))
     mapy = yy + amp * np.cos(xx / (w / 14))
     out = cv2.remap(np.clip(out, 0, 255).astype(np.uint8), mapx, mapy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-    # caustic light ripples from the surface
     rng = _rng(img, "water")
     caustic = np.zeros((h, w), np.float32)
     for _ in range(7):
         fx, fy, ph = rng.uniform(4, 11), rng.uniform(4, 11), rng.uniform(0, 6.28)
         caustic += np.sin(xx / w * fx * 6.28 + ph) * np.sin(yy / h * fy * 6.28 + ph * 1.3)
     caustic = np.clip(caustic / 7, 0, 1) ** 3
-    caustic *= np.clip(1.2 - yy / h, 0, 1)  # brighter near the top
+    caustic *= np.clip(1.2 - yy / h, 0, 1)
     out = np.clip(out + caustic[..., None] * np.array([90, 110, 60], np.float32), 0, 255).astype(np.uint8)
-    # floating bubbles
     for _ in range(18):
         r = int(min(h, w) * rng.uniform(0.006, 0.02))
         cv2.circle(out, (int(rng.uniform(0, w)), int(rng.uniform(0, h))), r, (235, 240, 220), 1, cv2.LINE_AA)
@@ -283,7 +269,7 @@ def underwater(img):
 def fireworks(img):
     rng = _rng(img, "fireworks")
     h, w = img.shape[:2]
-    out = (img.astype(np.float32) * 0.6).astype(np.uint8)  # night-time exposure
+    out = (img.astype(np.float32) * 0.6).astype(np.uint8)
     light = np.zeros_like(img)
     palette = [(80, 80, 255), (80, 220, 255), (255, 120, 80), (120, 255, 140), (255, 120, 255), (90, 255, 255)]
     for _ in range(5):
@@ -298,14 +284,13 @@ def fireworks(img):
             cv2.circle(light, (x1, y1), 3, (255, 255, 255), -1, cv2.LINE_AA)
     glow = cv2.GaussianBlur(light, (0, 0), min(h, w) / 90)
     out = _screen(out, cv2.add(light, glow))
-    # colourful reflected light on the subject
     tint = cv2.GaussianBlur(glow, (0, 0), min(h, w) / 12)
     return _screen(out, (tint * 0.6).astype(np.uint8))
 
 
 def cutesy(img):
     f = img.astype(np.float32)
-    pastel = f * 0.85 + np.array([235, 215, 250], np.float32) * 0.15  # soft pink-lavender wash
+    pastel = f * 0.85 + np.array([235, 215, 250], np.float32) * 0.15
     out = cv2.addWeighted(np.clip(pastel, 0, 255).astype(np.uint8), 0.85,
                           cv2.GaussianBlur(np.clip(pastel, 0, 255).astype(np.uint8), (0, 0), 6), 0.15, 8)
     rng = _rng(img, "cutesy")
@@ -338,10 +323,10 @@ def love_bug(img):
 def film_vintage(img):
     """Faded 35mm film: lifted blacks, warm highlights, grain, light leak."""
     f = img.astype(np.float32) / 255
-    f = 0.08 + f * 0.86  # lifted blacks, softened whites
+    f = 0.08 + f * 0.86
     b, g, r = cv2.split(f)
     r = np.clip(r * 1.06 + 0.02, 0, 1)
-    b = np.clip(b * 0.9 + 0.04, 0, 1)  # teal shadows / warm highlights
+    b = np.clip(b * 0.9 + 0.04, 0, 1)
     out = cv2.merge([b, g, r]) * 255
     h, w = img.shape[:2]
     y, x = np.ogrid[:h, :w]
@@ -358,7 +343,7 @@ def bw_noir(img):
     gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
     clahe = cv2.createCLAHE(clipLimit=2.4, tileGridSize=(8, 8))
     g = clahe.apply(gray).astype(np.float32) / 255
-    g = 1 / (1 + np.exp(-(g - 0.5) * 7))  # S-curve
+    g = 1 / (1 + np.exp(-(g - 0.5) * 7))
     g = (g - g.min()) / max(1e-6, g.max() - g.min())
     rng = _rng(img, "noir")
     g = g * 255 + cv2.GaussianBlur(rng.normal(0, 1, g.shape).astype(np.float32), (0, 0), 0.6) * 6
@@ -373,12 +358,12 @@ def pencil_sketch(img):
     blur = cv2.GaussianBlur(inv, (0, 0), max(2, min(img.shape[:2]) / 120))
     sketch = cv2.divide(gray, 255 - blur, scale=256)
     sketch = cv2.normalize(sketch, None, 0, 255, cv2.NORM_MINMAX).astype(np.float32)
-    sketch = 255 - (255 - sketch) * 1.35  # darker strokes
+    sketch = 255 - (255 - sketch) * 1.35
     rng = _rng(img, "paper")
     paper = cv2.GaussianBlur(rng.normal(0, 1, sketch.shape).astype(np.float32), (0, 0), 1.0) * 5
     out = np.clip(sketch + paper, 0, 255).astype(np.uint8)
     out = cv2.cvtColor(out, cv2.COLOR_GRAY2BGR).astype(np.float32)
-    out = out * np.array([0.93, 0.97, 1.0], np.float32)  # warm paper tone
+    out = out * np.array([0.93, 0.97, 1.0], np.float32)
     return np.clip(out, 0, 255).astype(np.uint8)
 
 
@@ -389,7 +374,7 @@ def neon_glow(img):
     edges = cv2.Canny(gray, 50, 130)
     edges = cv2.dilate(edges, np.ones((2, 2), np.uint8)).astype(np.float32) / 255
     yy, xx = np.mgrid[:h, :w].astype(np.float32)
-    t = (xx / w + yy / h) / 2  # pink -> cyan gradient across the frame
+    t = (xx / w + yy / h) / 2
     color = np.stack([255 * t + 200 * (1 - t), 230 * t + 40 * (1 - t), 40 * t + 255 * (1 - t)], -1)
     lines = (color * edges[..., None]).astype(np.uint8)
     glow = cv2.GaussianBlur(lines, (0, 0), min(h, w) / 120)
@@ -417,7 +402,6 @@ def snow_fall(img):
     return np.clip(out, 0, 255).astype(np.uint8)
 
 
-# ------------------------------------------------------------ camera looks
 def _f(img):
     return img.astype(np.float32) / 255
 
@@ -476,7 +460,7 @@ def cam_disposable(img):
     f = _f(img)
     h, w = f.shape[:2]
     f = f * np.array([0.88, 1.0, 1.1], np.float32) + np.array([0.0, 0.02, 0.04], np.float32)
-    f = np.clip(f + _radial(h, w, r=0.55)[..., None] * 0.18, 0, 1)  # flash fall-off
+    f = np.clip(f + _radial(h, w, r=0.55)[..., None] * 0.18, 0, 1)
     f = _contrast(_sat(f, 1.15), 1.12)
     f = _grain(img, f, "disposable", 0.045)
     return _date_stamp(_vignette(_u8(f), 0.9))

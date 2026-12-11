@@ -17,8 +17,8 @@ os.environ.setdefault("GEMINI_API_KEY", "test-key")
 os.environ.setdefault("APP_ACCESS_TOKEN", "test-token-abcdefghijklmnop")
 os.environ.setdefault("DATA_DIR", "/tmp/nawstore-test-generated")
 
-import app as appmod  # noqa: E402
-from backend import net, gemini  # noqa: E402
+import app as appmod
+from backend import net, gemini
 
 AUTH = {"Authorization": "Bearer " + os.environ["APP_ACCESS_TOKEN"]}
 IMG = "https://firebasestorage.googleapis.com/v0/b/x/o/photo.jpg?alt=media"
@@ -48,7 +48,6 @@ def client(monkeypatch):
     monkeypatch.setattr(net, "validate_input_url", lambda url, hosts, timeout=3: _FakeUrl(url))
     monkeypatch.setattr(net, "download_image", lambda url, **k: (_jpeg_bytes(), "image/jpeg"))
     monkeypatch.setattr(gemini, "edit_image", lambda *a, **k: (_png_bytes((10, 220, 90)), "image/png"))
-    # Reset shared rate-limit / concurrency state so tests are independent.
     appmod._times.clear()
     appmod._local_times.clear()
     appmod._in_flight = 0
@@ -71,12 +70,10 @@ def test_edit_happy_path(client):
     import re
     m = re.search(r"/images/([A-Za-z0-9_-]{24,128}\.png)$", body["outputUrl"])
     assert m, body["outputUrl"]
-    # the generated image is served and is a real PNG
     got = client.get("/images/" + m.group(1))
     assert got.status_code == 200 and got.headers["content-type"] == "image/png"
     with Image.open(io.BytesIO(got.content)) as im:
         assert im.format == "PNG" and im.size[0] > 0
-    # md5 of the exact served bytes, so callers can keep a moment's md5 field in step
     import base64 as _b64, hashlib as _hl
     assert body["bytes"] == len(got.content)
     assert body["md5Hex"] == _hl.md5(got.content).hexdigest()
@@ -186,10 +183,6 @@ def test_method_not_allowed(client):
     assert r.status_code == 405
 
 
-# --------------------------------------------- /generateFilteredImage (307 target)
-# Locket re-POSTs its own generateFilteredImage body here after the client's 307.
-# Success is a Firebase-callable envelope: HTTP 200, status 200 inside result, with
-# the output URL under many aliases. Failure is HTTP 200 with an error status inside.
 GFI = "/generateFilteredImage?k=" + os.environ["APP_ACCESS_TOKEN"]
 
 
@@ -200,7 +193,6 @@ def _gfi_ok(r):
     import re
     for f in ("outputUrl", "url", "imageUrl", "image_url", "mediaUrl"):
         assert re.search(r"/images/[A-Za-z0-9_-]{24,128}\.jpg$", res[f]), (f, res[f])
-    # every alias points at the same hosted image, and data mirrors it
     assert len({res[f] for f in ("outputUrl", "url", "imageUrl")}) == 1
     assert res["data"]["url"] == res["url"]
     return res["url"].rsplit("/", 1)[-1]
@@ -218,7 +210,6 @@ def test_gfi_missing_token(client):
 
 
 def test_gfi_local_filter(client):
-    # data-wrapped body, snake_case fields — exactly what Locket's callable sends.
     r = client.post(GFI, json={"data": {"image_url": IMG, "filter_id": "golden_hour"}})
     name = _gfi_ok(r)
     got = client.get("/images/" + name)
@@ -226,7 +217,6 @@ def test_gfi_local_filter(client):
 
 
 def test_gfi_streaming_callable_gets_sse(client):
-    # Locket calls the callable with Accept: text/event-stream; answer with one SSE result event.
     r = client.post(GFI, json={"data": {"image_url": IMG, "filter_id": "golden_hour"}},
                     headers={"Accept": "text/event-stream"})
     assert r.status_code == 200, r.text
@@ -243,24 +233,21 @@ def test_gfi_fortune(client):
 
 
 def test_gfi_ai_effect_via_prompt(client):
-    # No local id: a free-form prompt drives the (mocked) generative provider.
     r = client.post(GFI, json={"data": {"image_url": IMG, "prompt": "make it a watercolor painting"}})
     _gfi_ok(r)
 
 
 def test_gfi_unwrapped_body(client):
-    # Some callers send the fields at the top level, not under "data".
     r = client.post(GFI, json={"imageUrl": IMG, "filterId": "nws_bw_noir"})
     _gfi_ok(r)
 
 
 def test_gfi_photobooth_four_sources(client):
     r = client.post(GFI, json={"data": {"image_urls": [IMG, IMG, IMG, IMG], "filter_id": "photobooth_4cut"}})
-    res = _gfi_ok(r)  # noqa: F841
+    res = _gfi_ok(r)
 
 
 def test_gfi_photobooth_single_photo_fills_every_slot(client):
-    # Locket's camera sends ONE image_url even for a Photobooth layout (Locket's data.image_url).
     for preset in ("photobooth_4cut", "nws_pb2_couple"):
         r = client.post(GFI, json={"data": {"image_url": IMG, "filter_id": preset, "prompt": preset}})
         _gfi_ok(r)
@@ -279,8 +266,6 @@ def _shot(client, n, fid="photobooth_4cut", d=BOOTH):
 
 
 def test_booth_multi_shot_cards_then_composed_frame(client):
-    # 4-photo layout: one photo per capture. Shots 1-3 get the "Đã chụp k/4" card,
-    # the 4th returns the composed frame.
     for k in (1, 2, 3):
         out = _shot(client, k)
         assert out.endswith(f"/booth/shot_{k}_of_4.jpg"), out
@@ -288,16 +273,14 @@ def test_booth_multi_shot_cards_then_composed_frame(client):
         assert card.status_code == 200 and card.headers["content-type"] == "image/jpeg"
     final = _shot(client, 4)
     assert "/images/" in final and final.endswith(".jpg")
-    # swiping back to the frame on the same last photo re-shows that result
     assert _shot(client, 4) == final
-    # the next capture starts a new session
     assert _shot(client, 5).endswith("/booth/shot_1_of_4.jpg")
 
 
 def test_booth_same_photo_again_does_not_count_twice(client):
     d = GFI + "&d=" + "cd" * 16
     assert _shot(client, 1, d=d).endswith("shot_1_of_4.jpg")
-    assert _shot(client, 1, d=d).endswith("shot_1_of_4.jpg")  # swipe over filters on the same photo
+    assert _shot(client, 1, d=d).endswith("shot_1_of_4.jpg")
     assert _shot(client, 2, d=d).endswith("shot_2_of_4.jpg")
 
 
@@ -305,7 +288,6 @@ def test_booth_switching_frame_restarts(client):
     d = GFI + "&d=" + "ef" * 16
     assert _shot(client, 1, d=d).endswith("shot_1_of_4.jpg")
     assert _shot(client, 2, d=d).endswith("shot_2_of_4.jpg")
-    # picked another frame mid-session: start over from 1
     assert _shot(client, 3, fid="nws_pb2_couple", d=d).endswith("shot_1_of_2.jpg")
     assert "/images/" in _shot(client, 4, fid="nws_pb2_couple", d=d)
 
@@ -383,7 +365,7 @@ def test_local_filter_runs_without_provider(client, monkeypatch):
     def must_not_call(*a, **k):
         raise AssertionError("Gemini must not be called for a local filter")
     monkeypatch.setattr(gemini, "edit_image", must_not_call)
-    monkeypatch.setattr(appmod, "API_KEY", "")  # works even with no AI key
+    monkeypatch.setattr(appmod, "API_KEY", "")
     r = client.post("/v1/images/edit", headers=AUTH,
                     json={"imageUrl": IMG, "prompt": "watercolor", "effectId": "watercolor_art"})
     assert r.status_code == 200, r.text
@@ -413,8 +395,7 @@ def test_invalid_effect_id_rejected(client):
     assert r.status_code == 400 and r.json()["error"]["code"] == "invalid_input"
 
 
-# ---------------------------------------------------------------- Cloudflare
-from backend import cloudflare  # noqa: E402
+from backend import cloudflare
 
 CF_ACC = "0123456789abcdef0123456789abcdef"
 
@@ -596,7 +577,6 @@ def test_high_local_rate_budget_can_be_configured(client, monkeypatch, limit):
     assert appmod._int_env("LOCAL_RATE_LIMIT_PER_MINUTE", 30, 1, 1000) == limit
     monkeypatch.setattr(appmod, "LOCAL_RATE_LIMIT", limit)
     monkeypatch.setattr(appmod.time, "monotonic", lambda: 100.0)
-    # This exercises only admission accounting, not image-processing throughput.
     for _ in range(limit):
         appmod._rate_gate(local=True)
         appmod._release(local=True)
@@ -648,7 +628,6 @@ def test_result_head_matches_get(client):
     assert client.head("/images/" + "z" * 48 + ".png").status_code == 404
 
 
-# --- POST /v1/images/process (apply-on-send, Plan B) ---------------------------
 
 def test_process_local_filter_returns_jpeg(client):
     r = client.post("/v1/images/process", headers={**AUTH, "X-Naw-Effect": "golden_hour"},

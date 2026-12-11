@@ -18,10 +18,6 @@ from emoji_icons import render as _emoji
 from nawstore_frames import (_blossom, _bow, _bunny, _gradient, _heart, _kitten, _lantern, _puppy, _punch,
                              _snowflake, _star, _text, _bear, _font)
 
-# ----------------------------------------------------------------- layouts
-# name -> (count, canvas size, slots, label)
-# Square 1200x1200 so every frame fits Locket's 1:1 photo without being cropped.
-# Top ~250px is kept for the title, bottom ~120px for the footer; slots live between.
 LAYOUTS = {
     "1": (1, (1200, 1200), [[170, 250, 860, 800]], ""),
     "2s": (2, (1200, 1200), [[120, 320, 450, 680], [630, 320, 450, 680]], "Đôi"),
@@ -29,8 +25,6 @@ LAYOUTS = {
     "2p": (2, (1200, 1200), [[130, 270, 460, 540], [610, 430, 460, 540]], "Polaroid"),
     "3r": (3, (1200, 1200), [[190, 250, 820, 230], [190, 510, 820, 230], [190, 770, 820, 230]], "Hàng"),
     "3s": (3, (1200, 1200), [[95, 360, 315, 500], [445, 360, 315, 500], [795, 360, 315, 500]], "Bộ 3"),
-    # Collage layouts: photos of different sizes, staggered. Six distinct arrangements
-    # so 3-photo frames never all look the same.
     "3a": (3, (1200, 1200), [[80, 275, 540, 430], [660, 460, 430, 360], [160, 740, 410, 330]], "So le"),
     "3b": (3, (1200, 1200), [[85, 275, 360, 300], [560, 520, 530, 530], [85, 640, 400, 335]], "Lệch"),
     "3c": (3, (1200, 1200), [[90, 275, 470, 380], [640, 275, 470, 380], [90, 710, 1020, 360]], "2 trên 1 dưới"),
@@ -69,9 +63,6 @@ def _confetti(d, cx, cy, s, fill, rng):
     d.polygon([(cx - dx, cy - dy - 4), (cx + dx, cy + dy - 4), (cx + dx, cy + dy + 4), (cx - dx, cy - dy + 4)], fill=fill)
 
 
-# ------------------------------------------------------------------ themes
-# key: (Vietnamese name, bg top, bg bottom, title colour, sub colour, slot border, radius,
-#       title, subtitle, sfSymbol, decor)
 THEMES = {
     "korea": ("Seoul Mood", (247, 240, 233), (240, 226, 220), (92, 74, 66), (150, 128, 118), (255, 255, 255),
               8, "seoul day", "today  ·  us  ·  memories", "camera.macro", "korea"),
@@ -168,8 +159,6 @@ def _decorate(img, key, size, slots, seed):
         _scatter(rng, size, slots, 40, pad, lambda x, y, s: d.ellipse((x - 1.6 * s, y - 1.6 * s, x + 1.6 * s, y + 1.6 * s), fill=(210, 170, 90, 200)))
 
 
-# ---------------------------------------------------------------- stickers
-# Die-cut emoji stickers (Noto Color Emoji, OFL): white outline + soft shadow.
 STICKERS = {
     "korea": "🎀📷🫧☁️🌷✨💌",
     "coquette": "🎀🍓💗🦢🌸🍰💌",
@@ -228,7 +217,7 @@ def _place(img, e, cx, cy, px, angle):
 def _pattern(img, key, size, zones=(), backing=None):
     layer = Image.new("RGBA", size, (0, 0, 0, 0))
     _pattern_on(layer, key, size)
-    if backing is not None:  # calm, solid label areas so titles stay readable
+    if backing is not None:
         m = ImageDraw.Draw(layer)
         for x, y, zw, zh in zones:
             m.rounded_rectangle((x, y, x + zw, y + zh), 28, fill=(0, 0, 0, 0))
@@ -247,28 +236,28 @@ def _pattern_on(img, key, size):
     key = PATTERN_ALIAS.get(key, key)
     d = ImageDraw.Draw(img)
     w, h = size
-    if key in ("coquette", "matcha"):  # gingham
+    if key in ("coquette", "matcha"):
         col = (255, 255, 255, 70) if key == "coquette" else (255, 255, 255, 80)
         for x in range(0, w, 60):
             d.rectangle((x, 0, x + 29, h), fill=col)
         for y in range(0, h, 60):
             d.rectangle((0, y, w, y + 29), fill=col)
-    elif key == "korea":  # grid paper
+    elif key == "korea":
         for x in range(0, w, 40):
             d.line((x, 0, x, h), fill=(200, 180, 170, 60), width=1)
         for y in range(0, h, 40):
             d.line((0, y, w, y), fill=(200, 180, 170, 60), width=1)
-    elif key == "y2k":  # checker
+    elif key == "y2k":
         for y in range(0, h, 80):
             for x in range(0, w, 80):
                 if (x // 80 + y // 80) % 2:
                     d.rectangle((x, y, x + 79, y + 79), fill=(255, 255, 255, 45))
-    elif key in ("pet", "birthday", "bestie"):  # polka dots
+    elif key in ("pet", "birthday", "bestie"):
         col = {"pet": (214, 170, 120, 50), "birthday": (255, 170, 120, 60), "bestie": (255, 255, 255, 90)}[key]
         for j, y in enumerate(range(20, h, 70)):
             for x in range(20 + (35 if j % 2 else 0), w, 70):
                 d.ellipse((x - 9, y - 9, x + 9, y + 9), fill=col)
-    elif key == "noel":  # candy stripes
+    elif key == "noel":
         for x in range(-h, w, 90):
             d.polygon([(x, 0), (x + 30, 0), (x + 30 + h, h), (x + h, h)], fill=(255, 255, 255, 18))
     elif key == "love":
@@ -286,7 +275,6 @@ def _stickers(img, key, size, slots, zones, seed):
     w, h = size
     placed = []
     sparse = key in ("film", "gold")
-    # corner stickers: alternate top-left / bottom-right corners of the slots
     for i, (x, y, sw, sh) in enumerate(slots):
         if sparse and i % 2:
             continue
@@ -298,7 +286,6 @@ def _stickers(img, key, size, slots, zones, seed):
                                                      for zx, zy, zw, zh in zones)), corners[0])
         _place(img, pack[i % len(pack)], corner[0], corner[1], px, rng.uniform(-18, 18))
         placed.append((corner[0], corner[1], px))
-    # margin stickers
     n = 3 if sparse else (6 if w < 800 else 9)
     tries = 0
     while n and tries < 400:
@@ -359,7 +346,6 @@ def _builder(key, layout):
     title_y = max(60, top_slot // 2 - (12 if sub and not narrow else 0))
     bottom_edge = max(y + sh for _, y, _, sh in slots) + (80 if layout == "2p" else 0)
     foot = (bottom_edge + h) / 2
-    # Keep decorations off the text, exactly like they are kept off the photos.
     text_zones = [[int(w * .08), int(title_y - 50), int(w * .84), 130 if sub and not narrow else 100],
                   [int(w * .15), int(foot - 26), int(w * .7), 52]]
     title_size = _fit(title, int(w * (0.62 if key in ("tet", "pet", "love", "coquette", "bestie") else 0.8)), 44 if narrow else 66, decor not in ("film", "stars"))
@@ -376,7 +362,7 @@ def _builder(key, layout):
             _punch(img, slots, radius=radius)
         elif decor == "film":
             _punch(img, slots, radius=radius)
-        elif layout == "2p":  # polaroid cards: wide white bottom edge
+        elif layout == "2p":
             d = ImageDraw.Draw(img, "RGBA")
             for x, y, sw, sh in slots:
                 d.rectangle((x - 18, y - 18, x + sw + 18, y + sh + 80), fill=(255, 255, 255, 255))
@@ -396,15 +382,13 @@ def _builder(key, layout):
     return build
 
 
-PLAN = {  # which layouts each theme gets
+PLAN = {
     "1": list(THEMES),
     "2s": list(THEMES),
     "2v": list(THEMES),
     "2p": ["korea", "coquette", "y2k", "love", "fan", "beach", "travel", "cafe", "sakura"],
     "4": list(THEMES),
 }
-# Every 3-photo frame is a staggered collage. Each theme gets two DIFFERENT arrangements,
-# and the pair rotates across themes, so all six layouts appear and no two 3-frames match.
 _V3 = ["3a", "3b", "3c", "3d", "3e", "3f"]
 for _i, _k in enumerate(THEMES):
     for _v in dict.fromkeys([_V3[_i % 6], _V3[(_i + 3) % 6]]):

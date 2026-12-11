@@ -83,7 +83,7 @@ def filters_list(local_ids) -> list:
                         "group": (g.get("title") or {}).get("vi", g["id"]),
                         "engine": "local" if fid in local_ids else "ai",
                         "status": st.get("status", "BASE"), "ms": st.get("ms"), "date": st.get("date")})
-    for fid, st in status.items():  # library effects not in the menu yet (not PASS)
+    for fid, st in status.items():
         if fid not in names:
             out.append({"id": fid, "name": st.get("name", fid), "group": "Chưa bật (chưa PASS)",
                         "engine": st.get("engine", "ai"), "status": st.get("status"), "ms": st.get("ms"),

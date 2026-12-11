@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Live-test filter library effects against the real Render backend.
 
 Writes one result per effect to tools/filter_status.json:
@@ -31,7 +30,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-import filter_library as LIB  # noqa: E402
+import filter_library as LIB
 
 STATUS = ROOT / "tools" / "filter_status.json"
 CLIENT = ROOT / "scripts" / "nawstore-client.js"
@@ -111,17 +110,17 @@ def main():
         for attempt in range(3):
             try:
                 res = test_one(fid, prompt, local, token, source, hashes[source], a.out)
-            except Exception as e:  # network trouble: record, keep going
+            except Exception as e:
                 res = {"status": "ERROR", "code": type(e).__name__, "date": dt.date.today().isoformat()}
             if res.get("code") not in ("backend_rate_limited", "backend_busy"):
                 break
-            time.sleep(65)  # NawStore's own per-minute limit: wait for the window to reset
+            time.sleep(65)
         status[fid] = {"name": name, **res}
         STATUS.write_text(json.dumps(status, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
         print(f"{res['status']:7} {fid:28} {res.get('ms', '-'):>6}ms {res.get('code', '')}", flush=True)
         if res["status"] == "QUOTA":
             quota_hits += 1
-            if quota_hits >= 3:  # never retry blindly on 429: stop and try another day
+            if quota_hits >= 3:
                 print("Free AI quota is used up for today; stopping.")
                 break
         else:

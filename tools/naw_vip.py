@@ -29,12 +29,11 @@ def vip_ngoaile():
     img = velvet((W, H), (34, 30, 26), (6, 6, 6), 777, (0.35, 0.25))
     rng = random.Random(9)
     d = ImageDraw.Draw(img)
-    for _ in range(84):  # gold dust
+    for _ in range(84):
         x, y, r = rng.uniform(0, W), rng.uniform(0, H), rng.uniform(1, 3)
         d.ellipse((x - r, y - r, x + r, y + r), fill=(230, 190, 110, rng.randrange(90, 220)))
     sl = [[210, 300, 780, 640]]
     x, y, w, h = sl[0]
-    # gold double frame around the photo
     m = Image.new("L", img.size, 0)
     md = ImageDraw.Draw(m)
     md.rectangle((x - 26, y - 26, x + w + 26, y + h + 26), fill=255)
@@ -43,13 +42,11 @@ def vip_ngoaile():
     md.rectangle((x - 3, y - 3, x + w + 3, y + h + 3), fill=0)
     drop_shadow(img, m, (0, 10), 12, 0.6)
     img.alpha_composite(gold_fill(m, (255, 240, 190), (214, 166, 80), (140, 92, 36)))
-    # corner diamonds
     cm = Image.new("L", img.size, 0)
     cd = ImageDraw.Draw(cm)
     for cx, cy in ((x - 20, y - 20), (x + w + 20, y - 20), (x - 20, y + h + 20), (x + w + 20, y + h + 20)):
         cd.polygon([(cx, cy - 24), (cx + 24, cy), (cx, cy + 24), (cx - 24, cy)], fill=255)
     img.alpha_composite(gold_fill(cm))
-    # crown + title
     km = Image.new("L", img.size, 0)
     crown(ImageDraw.Draw(km), W / 2, 80, 44, 255)
     img.alpha_composite(gold_fill(km))
@@ -66,7 +63,6 @@ def vip_ngoaile():
     return "frame", (W, H), sl, img
 
 
-# ---------------------------------------------------------------- shared pieces
 def black_bg(size, seed):
     img = velvet(size, (34, 30, 26), (6, 6, 6), seed, (0.35, 0.25))
     rng = random.Random(seed)
@@ -117,7 +113,6 @@ def rects(slots):
     return [[(x, y), (x + w, y), (x + w, y + h), (x, y + h)] for x, y, w, h in slots]
 
 
-# ---------------------------------------------------------------- more frames
 def vip_duo():
     W, H = 1000, 1000
     img = black_bg((W, H), 701)
@@ -134,7 +129,7 @@ def vip_trio():
     W, H = 1200, 1200
     img = black_bg((W, H), 702)
     header(img, 70)
-    sl = [[80, 560, 540, 500], [700, 290, 380, 320], [700, 650, 380, 360]]  # collage (trái lớn)
+    sl = [[80, 560, 540, 500], [700, 290, 380, 320], [700, 650, 380, 360]]
     for x, y, w, h in sl:
         gold_border(img, (x, y, x + w, y + h), 12, 4, 3)
     footer(img, 1075, 96)

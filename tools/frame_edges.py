@@ -1,7 +1,6 @@
 """Finish blank margins of approved source layouts without changing their windows."""
 from PIL import Image, ImageDraw, ImageFilter, ImageColor
 
-# Native 1080px sources. Each width is the exact solid margin, before resampling.
 BANDS = {
     "cars_2": (174, "#347dc9", "#ffcb37"),
     "conan_2": (176, "#243874", "#ffda72"),
@@ -16,7 +15,6 @@ BANDS = {
 
 
 def _border(width, color, accent):
-    # Draw in native coordinates. Crop at the outer edge to continue the pattern.
     strip = Image.new("RGBA", (width, 1080), color)
     pen = ImageDraw.Draw(strip)
     tint = tuple(round(v * .82 + 255 * .18) for v in ImageColor.getrgb(color))
@@ -45,7 +43,6 @@ def _border(width, color, accent):
 
 def finish_edges(name, image, slots):
     if name == "than_tuong_neymar" and image.size == (2160,2160):
-        # Only replace the stretched columns outside the original 1122:1402 artwork.
         margin = (2160 - round(2160*1122/1402)) // 2
         if all(x >= margin and x+w <= 2160-margin for x,y,w,h in slots):
             side = Image.new("RGBA", (margin,2160), "#151515")
@@ -66,11 +63,10 @@ def finish_edges(name, image, slots):
     work = image.transpose(Image.Transpose.TRANSPOSE) if horizontal else image.copy()
     for x in (0,1080-width):
         if work.crop((x,0,x+width,1080)).getcolors(1) is None:
-            return image  # The owner replaced the source with a finished design.
+            return image
     strip = _border(width, color, accent)
     work.paste(strip,(0,0))
     work.paste(strip.transpose(Image.Transpose.ROTATE_180),(1080-width,0))
-    # Enhance local contrast. Preserve transparency and antialiased contours.
     detail = work.filter(ImageFilter.UnsharpMask(radius=1.2, percent=55, threshold=4))
     detail.putalpha(work.getchannel("A"))
     return detail.transpose(Image.Transpose.TRANSPOSE) if horizontal else detail

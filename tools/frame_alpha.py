@@ -27,8 +27,6 @@ def normalize_image(image, slots):
         status = "already_transparent" if before >= .50 else "review"
         if before < .50:
             rgb = roi[:, :, :3]
-            # Do not erase detailed artwork or arbitrary dark pixels.
-            # Only repair a nearly solid placeholder covering most of its slot.
             masks = [(rgb.max(axis=2) <= 24), (rgb.min(axis=2) >= 245)]
             for mask in masks:
                 if float(mask.mean()) < .80:
@@ -47,7 +45,6 @@ def normalize_image(image, slots):
         after = float(np.mean(alpha < 24))
         details.append({"slot": [x, y, sw, sh], "status": status,
                         "alpha_before": round(before, 4), "alpha_after": round(after, 4)})
-    # Only alpha can change. Existing artwork outside the slots is untouched.
     assert np.array_equal(original[:, :, :3], rgba[:, :, :3])
     return Image.fromarray(rgba, "RGBA"), details, not np.array_equal(original, rgba)
 
@@ -66,7 +63,6 @@ def self_test():
     colored = Image.new("RGBA", (100, 100), (120, 40, 80, 255))
     _, info, changed = normalize_image(colored, [[20, 20, 60, 60]])
     assert not changed and info[0]["status"] == "review"
-    # Preserve a black decorative border outside a white placeholder.
     im = Image.new("RGBA", (100, 100), (0, 0, 0, 255))
     ImageDraw.Draw(im).rectangle((20, 20, 79, 79), fill=(255,255,255,255))
     out, info, changed = normalize_image(im, [[20, 20, 60, 60]])

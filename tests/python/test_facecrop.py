@@ -11,15 +11,14 @@ def test_no_face_falls_back():
 
 
 def test_head_room_kept_in_wide_slot():
-    # face box 30-50% down a tall photo, fitted into a very wide slot
     src, slot, face = (400, 600), (800, 300), (0.35, 0.30, 0.65, 0.50)
     cx, cy = centering(src, slot, face)
     s = max(slot[0] / src[0], slot[1] / src[1])
     rh = src[1] * s
     top = cy * (rh - slot[1])
     y0, y1 = face[1] * rh - top, face[3] * rh - top
-    assert y0 > 0 and y1 < slot[1]  # whole face inside
-    assert cx == 0.5  # no horizontal excess
+    assert y0 > 0 and y1 < slot[1]
+    assert cx == 0.5
 
 
 def test_face_off_centre_moves_crop_sideways():

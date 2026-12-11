@@ -31,7 +31,6 @@ def test_four_sources_distinct_slots():
         rgb = im.convert("RGB")
         for (x, y, w, h), expect in zip(slots, colors):
             px = rgb.getpixel((x + w // 2, y + h // 2))
-            # nearest expected colour channel dominates
             assert px.index(max(px)) == expect.index(max(expect)) or expect == (230, 220, 20)
 
 
@@ -48,8 +47,8 @@ def test_every_nawstore_preset_composes_real_pixels():
     import json
     pres = json.load(open("assets/filters/render-presets.json"))["presets"]
     ids = [k for k in pres if k.startswith("nws_")]
-    assert len([k for k in ids if not k.startswith(("nws_sk_", "nws_c_"))]) == 192  # 27 hand-drawn + 165 theme designs
-    assert len([k for k in ids if k.startswith("nws_c_")]) == 105  # Locket Gold by Naw collections + Ngoại lệ
+    assert len([k for k in ids if not k.startswith(("nws_sk_", "nws_c_"))]) == 192
+    assert len([k for k in ids if k.startswith("nws_c_")]) == 105
     for pid in ids:
         out, mime, meta = compose_images([_img((20, 40, 230))] * len(pres[pid]["slots"]), pid)
         assert meta["slotCount"] == len(pres[pid]["slots"]), pid
@@ -57,14 +56,12 @@ def test_every_nawstore_preset_composes_real_pixels():
             rgb = im.convert("RGB")
             assert rgb.size == tuple(pres[pid]["size"]), pid
             if pid.startswith("nws_sk_") or pres[pid]["slots"] == [[0, 0] + pres[pid]["size"]]:
-                # quick sticker: photo fills the canvas, the sticker sits on top of it
                 assert rgb.getpixel((5, 5))[2] > 180 and rgb.getpixel((5, 5))[0] < 80, pid
                 assert any(not (c[2] > 180 and c[0] < 80) for c in rgb.resize((40, 40)).getdata()), pid
                 continue
             for (x, y, w, h) in pres[pid]["slots"]:
                 r, g, b = rgb.getpixel((x + w // 2, y + h // 2))
                 assert b > 180 and r < 80, (pid, (r, g, b))
-            # the decorated border is not the source colour
             w0, h0 = pres[pid]["size"]
             outside = [p for p in ((5, h0 // 2), (5, h0 - 5), (w0 // 2, h0 - 5), (w0 - 5, h0 // 2), (5, 5))
                        if not any(x <= p[0] < x + w and y <= p[1] < y + h for x, y, w, h in pres[pid]["slots"])]
@@ -97,7 +94,7 @@ def test_three_sources_fill_three_slot_photobooth_in_order():
     pres = json.load(open("assets/filters/render-presets.json"))["presets"]
     colours = [(230, 20, 20), (20, 200, 20), (20, 20, 230)]
     three = [pid for pid, p in pres.items() if len(p["slots"]) == 3]
-    assert len([p for p in three if not p.startswith("cf_")]) == 77  # 58 + 19 collection designs (owner cf_* vary)
+    assert len([p for p in three if not p.startswith("cf_")]) == 77
     for pid in three:
         out, _, meta = compose_images([_img(c) for c in colours], pid)
         assert meta == {"sourceImageCount": 3, "slotCount": 3}, pid

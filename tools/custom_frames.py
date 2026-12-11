@@ -53,7 +53,7 @@ def detect_slots(img: Image.Image) -> list[list[int]]:
         x, y, sw, sh, area = (int(v) for v in stats[i])
         if area < 0.02 * w * h or sw < 80 or sh < 80:
             continue
-        if area < 0.7 * sw * sh:  # not window-like (e.g. a transparent outer background)
+        if area < 0.7 * sw * sh:
             continue
         if x == 0 and y == 0 and sw == w and sh == h:
             continue
@@ -63,8 +63,6 @@ def detect_slots(img: Image.Image) -> list[list[int]]:
 
 
 
-# These original overlays have non-rectangular or connected photo windows.
-# Coordinates describe the actual alpha regions, not a replacement image.
 OWNER_SLOT_OVERRIDES = {
     "aesthetic_08_spiderman_2slots.png": ((1000, 1000), [[337, 37, 385, 390], [163, 495, 402, 400]]),
     "meme_06_drake_2slots.png": ((1000, 1000), [[389, 0, 611, 500], [389, 500, 611, 500]]),
@@ -138,7 +136,7 @@ def load() -> dict:
         fid = _slug(path.stem)
         try:
             img = Image.open(path).convert("RGBA")
-        except Exception as e:  # noqa: BLE001
+        except Exception as e:
             print(f"custom_frames: skip {path.name}: not a PNG ({e})")
             continue
         if max(img.size) > MAX_SIDE:

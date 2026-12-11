@@ -50,7 +50,7 @@ class FileImageStore:
                     try:
                         os.chmod(handle.name, 0o600)
                     except OSError:
-                        pass  # Windows ACLs control local access instead.
+                        pass
                     handle.write(data)
                 stamp = self.now()
                 os.utime(self.directory / name, (stamp, stamp))

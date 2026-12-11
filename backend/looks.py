@@ -12,7 +12,6 @@ import unicodedata
 
 MAX_CUSTOM_LEN = 120
 
-# Longest phrases first so "kính râm" wins over "kính".
 GLOSSARY = sorted({
     "kính râm": "dark sunglasses",
     "kính mát": "dark sunglasses",

@@ -51,7 +51,6 @@ def sign(img, xy, fill, size=22, anchor="mm"):
     spaced(ImageDraw.Draw(img), xy, SIGN, F(INTER % "SemiBold", size), fill, size * 0.12, anchor)
 
 
-# ------------------------------------------------------------------ textures
 def noise(size, seed, scale=1.0, blur=0):
     rng = np.random.default_rng(seed)
     w, h = size
@@ -124,7 +123,6 @@ def paste_shadowed(img, layer, xy=(0, 0), off=(8, 12), blur=12, alpha=0.45):
     img.alpha_composite(full)
 
 
-# ------------------------------------------------------------------ shapes
 def quad(cx, cy, w, h, deg):
     a = math.radians(deg)
     ca, sa = math.cos(a), math.sin(a)
@@ -162,7 +160,6 @@ def polaroid_tilt(img, slot, deg, side=22, top=22, bottom=80, paper=(248, 246, 2
     """A polaroid rotated by deg whose photo window fits inside slot (x,y,w,h)."""
     x, y, w, h = slot
     a = math.radians(abs(deg))
-    # largest window of the slot's aspect that, rotated, fits the slot
     k = min(w / (w * math.cos(a) + h * math.sin(a)), h / (w * math.sin(a) + h * math.cos(a)))
     ww, hh = w * k - 2, h * k - 2
     cx, cy = x + w / 2, y + h / 2
@@ -186,10 +183,8 @@ def bow(size, color=(196, 22, 36), seed=0):
     dark = tuple(int(c * 0.62) for c in color) + (255,)
     base = color + (255,)
     light = tuple(min(255, int(c * 1.25 + 20)) for c in color) + (255,)
-    # tails
     d.polygon([(190, 150), (120, 290), (150, 280), (165, 298), (205, 160)], fill=dark)
     d.polygon([(210, 150), (285, 288), (255, 280), (240, 298), (195, 160)], fill=base)
-    # loops
     d.polygon([(200, 140), (40, 40), (20, 110), (40, 200), (200, 160)], fill=base)
     d.polygon([(200, 140), (360, 40), (380, 110), (360, 200), (200, 160)], fill=base)
     d.polygon([(200, 140), (60, 70), (50, 120), (200, 152)], fill=light)
@@ -272,7 +267,6 @@ def pine_background(size, seed):
         if layer == 0:
             lay = lay.filter(ImageFilter.GaussianBlur(3))
         img.alpha_composite(lay)
-    # warm fairy lights (bokeh) and falling snow
     glow = Image.new("RGBA", size, (0, 0, 0, 0))
     gd = ImageDraw.Draw(glow)
     for _ in range(22):
@@ -375,14 +369,12 @@ def wavy_ribbon(img, seed, color=(196, 28, 36), width=9):
             ln = math.hypot(nx, ny)
             pts.append((ax + (bx - ax) * t + nx / ln * off, ay + (by - ay) * t + ny / ln * off))
     d.line(pts, fill=color + (255,), width=width, joint="curve")
-    # little bow knot
     for dx in (-1, 1):
         d.ellipse((200 + dx * 46 - 40, 26, 200 + dx * 46 + 40, 80), outline=color + (255,), width=width)
     d.line((200, 54, 170, 130), fill=color + (255,), width=width)
     d.line((200, 54, 236, 120), fill=color + (255,), width=width)
 
 
-# ------------------------------------------------------------------ designs
 def noel_velvet():
     """Red velvet, 2x2 polaroid block, gold 'Mừng đón Giáng Sinh'."""
     W, H = 1000, 1000
@@ -605,7 +597,6 @@ def noel_merry():
     W, H = 1000, 1000
     img = velvet((W, H), (122, 8, 14), (74, 2, 6), 91, (0.3, 0.3))
     rng = random.Random(5)
-    # cream patterned wrapping-paper panel bottom right
     panel = textured((560, 640), (242, 226, 210), 92, 0.04)
     pd_ = ImageDraw.Draw(panel)
     for _ in range(26):

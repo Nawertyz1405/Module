@@ -11,7 +11,7 @@ os.environ.setdefault("GEMINI_API_KEY", "test-key")
 os.environ.setdefault("APP_ACCESS_TOKEN", "test-token-abcdefghijklmnop")
 os.environ.setdefault("DATA_DIR", "/tmp/nawstore-test-generated")
 
-import app as appmod  # noqa: E402
+import app as appmod
 
 PW = "studio-secret-0123456789"
 ADMIN = {"Authorization": "Bearer " + PW}

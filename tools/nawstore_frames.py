@@ -117,13 +117,10 @@ def _lantern(d, cx, top, w=70, h=90):
         d.line((x, top + h + 6, x, top + h + 40), fill=(240, 190, 50, 255), width=2)
 
 
-# ------------------------------------------------------------------ designs
-# Square 1200x1200 layouts so frames fit Locket's 1:1 photo (no crop).
-# Title lives in the top ~260px, footer in the bottom ~90px; slots sit between.
 SQ = 1200
 SQ4 = [[150, 300, 440, 370], [620, 300, 440, 370], [150, 710, 440, 370], [620, 710, 440, 370]]
 SQ2 = [[130, 320, 460, 640], [620, 320, 460, 640]]
-SQ3 = [[80, 275, 540, 430], [660, 460, 430, 360], [160, 740, 410, 330]]  # staggered collage (not plain rows)
+SQ3 = [[80, 275, 540, 430], [660, 460, 430, 360], [160, 740, 410, 330]]
 SQ1 = [[130, 300, 940, 800]]
 
 
@@ -168,7 +165,7 @@ def noel_4cut():
     slots = [list(s) for s in SQ4]
     img = _gradient((W, H), (16, 92, 52), (8, 52, 30))
     d = ImageDraw.Draw(img, "RGBA")
-    for k in range(0, 2 * (W + H), 40):  # candy-cane border
+    for k in range(0, 2 * (W + H), 40):
         col = (220, 30, 40, 255) if (k // 40) % 2 else (255, 255, 255, 255)
         if k < W:
             d.rectangle((k, 0, k + 40, 16), fill=col); d.rectangle((k, H - 16, k + 40, H), fill=col)
@@ -182,7 +179,7 @@ def noel_4cut():
         x, y = rng.uniform(20, W - 20), rng.uniform(20, H - 20)
         if any(sx - 4 < x < sx + sw + 4 and sy - 4 < y < sy + sh + 4 for sx, sy, sw, sh in slots):
             continue
-        if (y < 200 or y > H - 110) and 150 < x < W - 150:  # keep titles clean
+        if (y < 200 or y > H - 110) and 150 < x < W - 150:
             continue
         _snowflake(d, x, y, rng.uniform(7, 16), (255, 255, 255, int(rng.uniform(150, 255))), 2)
     _star(d, 90, 95, 40, (255, 210, 60, 255))
@@ -198,12 +195,12 @@ def pastel_hearts_4cut():
     slots = [list(s) for s in SQ4]
     img = _gradient((W, H), (255, 214, 231), (226, 214, 255))
     d = ImageDraw.Draw(img, "RGBA")
-    for x in range(0, W, 50):  # soft polka dots
+    for x in range(0, W, 50):
         for y in range(0, H, 50):
             if (x // 50 + y // 50) % 2 == 0:
                 d.ellipse((x + 20, y + 20, x + 28, y + 28), fill=(255, 255, 255, 120))
     sh = [[x - 20, y - 20, w + 40, h + 90] for x, y, w, h in slots]
-    for x, y, w, h in sh:  # polaroid cards with shadow
+    for x, y, w, h in sh:
         shadow = Image.new("RGBA", img.size, (0, 0, 0, 0))
         ImageDraw.Draw(shadow).rounded_rectangle((x + 8, y + 12, x + w + 8, y + h + 12), 10, fill=(120, 60, 120, 60))
         img.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(8)))
@@ -225,13 +222,13 @@ def pastel_hearts_4cut():
 
 def polaroid_frame():
     W, H = SQ, SQ
-    slots = [[120, 110, 960, 830]]  # big photo, wide caption border below (polaroid look)
+    slots = [[120, 110, 960, 830]]
     img = _gradient((W, H), (253, 251, 245), (244, 240, 230))
     _punch(img, slots, radius=4)
     _text(img, (W / 2, H - 150), "LOCKETGOLDBYNAW ♡", 58, (60, 60, 70, 255), serif=True)
     _text(img, (W / 2, H - 75), "a little moment • 2026", 30, (140, 135, 125, 255))
     d = ImageDraw.Draw(img, "RGBA")
-    d.polygon([(W / 2 - 100, 18), (W / 2 + 100, 18), (W / 2 + 110, 96), (W / 2 - 110, 96)], fill=(250, 230, 150, 190))  # washi tape
+    d.polygon([(W / 2 - 100, 18), (W / 2 + 100, 18), (W / 2 + 110, 96), (W / 2 - 110, 96)], fill=(250, 230, 150, 190))
     return "frame", (W, H), slots, img
 
 
@@ -269,7 +266,7 @@ def noel_frame():
         if (y < sy0 - 10 or y > H - 120) and 160 < x < W - 160:
             continue
         _snowflake(d, x, y, rng.uniform(8, 18), (255, 255, 255, int(rng.uniform(160, 255))), 2)
-    for k, x in enumerate(range(sx0 + 40, sx0 + sw0 - 20, 130)):  # string of lights over the photo edge
+    for k, x in enumerate(range(sx0 + 40, sx0 + sw0 - 20, 130)):
         col = [(255, 80, 80, 255), (255, 215, 60, 255), (90, 200, 255, 255)][k % 3]
         d.ellipse((x - 14, sy0 - 10, x + 14, sy0 + 20), fill=col)
     d.line((sx0 - 10, sy0 - 3, sx0 + sw0 + 10, sy0 - 3), fill=(30, 30, 30, 255), width=3)
@@ -433,7 +430,7 @@ def scrapbook_4cut():
     for _ in range(140):
         x, y = rng.uniform(0, W), rng.uniform(0, H)
         d.ellipse((x, y, x + 2, y + 2), fill=(180, 165, 140, 90))
-    for (x, y, w, h) in slots:  # taped ripped-paper cards, slightly rotated
+    for (x, y, w, h) in slots:
         card = Image.new("RGBA", (w + 60, h + 60), (0, 0, 0, 0))
         cd = ImageDraw.Draw(card)
         cd.rectangle((20, 20, w + 40, h + 40), fill=(255, 253, 248, 255))
@@ -482,7 +479,6 @@ def kitty_pastel_2cut():
     _dots(d, (W, H), 58, (255, 255, 255, 120), 5)
     _punch(img, slots, radius=24, border=(255, 255, 255, 255), pad=12, shadow=True)
     d = ImageDraw.Draw(img, "RGBA")
-    # kittens sit in the top margin, fully clear of the photo slots
     _kitten(d, 180, 258, 50)
     _kitten(d, W - 180, 258, 50, (255, 235, 220, 255))
     for cx in (W / 2 - 40, W / 2 + 40):
@@ -547,7 +543,7 @@ def birthday_4cut():
             continue
         a = rng.uniform(0, 6.28)
         d.line((x, y, x + 14 * math.cos(a), y + 14 * math.sin(a)), fill=pal[rng.randint(0, 4)] + (255,), width=5)
-    for i, x in enumerate(range(150, W - 120, 150)):  # bunting flags along the top
+    for i, x in enumerate(range(150, W - 120, 150)):
         col = pal[i % 5]
         d.polygon([(x - 45, 220), (x + 45, 220), (x, 280)], fill=col + (255,))
     d.line((90, 223, W - 90, 223), fill=(150, 120, 90, 255), width=3)
@@ -599,7 +595,6 @@ def teddy_4cut():
     _dots(d, (W, H), 58, (255, 255, 255, 110), 5)
     _punch(img, slots, radius=20, border=(255, 255, 255, 255), pad=10, shadow=True)
     d = ImageDraw.Draw(img, "RGBA")
-    # bears sit in the top margin and in the gap between the two rows, clear of photos
     _bear(d, 180, 258, 48)
     _bear(d, W - 180, 258, 48, (225, 180, 140, 255))
     _bear(d, W / 2, 690, 34, (210, 165, 120, 255))
@@ -616,7 +611,6 @@ def bunny_frame():
     _dots(d, (W, H), 56, (255, 255, 255, 120), 5)
     _punch(img, slots, radius=20, border=(255, 255, 255, 255), pad=14, shadow=True)
     d = ImageDraw.Draw(img, "RGBA")
-    # bunnies peek in the top margin, above the photo
     _bunny(d, 230, 285, 52)
     _bunny(d, W - 230, 285, 52, (255, 248, 240, 255), (180, 160, 190, 255), (210, 220, 255, 255))
     for cx in (175, W - 175):
@@ -634,7 +628,6 @@ def puppy_2cut():
     _dots(d, (W, H), 58, (255, 255, 255, 110), 5)
     _punch(img, slots, radius=24, border=(255, 255, 255, 255), pad=12, shadow=True)
     d = ImageDraw.Draw(img, "RGBA")
-    # puppies sit in the top margin, fully clear of the photo slots
     _puppy(d, 180, 258, 48)
     _puppy(d, W - 180, 258, 48, (225, 200, 170, 255))
     for cx in (W / 2 - 40, W / 2 + 40):
@@ -644,11 +637,7 @@ def puppy_2cut():
     return "photobooth", (W, H), slots, img
 
 
-# ---------------------------------------------------------------- 3-photo booths
-# Square 1200x1200: title in the top margin, 3 wide strips, footer at the bottom.
 _ROWS3 = [list(r) for r in SQ3]
-# Six distinct 3-photo collage arrangements (shared with photobooth_themes) so no two 3-cut
-# frames share a layout. Each builder below picks a different one.
 COLL3 = [
     [[80, 275, 540, 430], [660, 460, 430, 360], [160, 740, 410, 330]],
     [[85, 275, 360, 300], [560, 520, 530, 530], [85, 640, 400, 335]],
@@ -684,7 +673,7 @@ def cyber_3cut():
         d.line((x, 0, x, H), fill=(0, 240, 255, 28), width=1)
     for y in range(0, H, 50):
         d.line((0, y, W, y), fill=(255, 0, 200, 22), width=1)
-    for x, y, w, h in rows:  # neon double outline
+    for x, y, w, h in rows:
         d.rounded_rectangle((x - 16, y - 16, x + w + 16, y + h + 16), 18, outline=(255, 40, 210, 255), width=4)
         d.rounded_rectangle((x - 8, y - 8, x + w + 8, y + h + 8), 12, outline=(0, 240, 255, 255), width=4)
     _punch(img, rows, radius=8)
@@ -699,7 +688,7 @@ def matcha_3cut():
     img = _gradient((W, H), (238, 244, 222), (214, 230, 196))
     d = ImageDraw.Draw(img, "RGBA")
     rng = random.Random(33)
-    for _ in range(26):  # little leaves in the margins
+    for _ in range(26):
         x, y = rng.choice([rng.uniform(10, 70), rng.uniform(W - 70, W - 10)]), rng.uniform(300, H - 80)
         r = rng.uniform(10, 18)
         d.ellipse((x - r, y - r / 2, x + r, y + r / 2), fill=(120, 160, 90, 200))
@@ -718,7 +707,7 @@ def coquette_3cut():
     _dots(d, (W, H), 44, (255, 255, 255, 150), r=4)
     _punch(img, rows, radius=26, border=(255, 255, 255, 255), pad=12, shadow=True)
     d = ImageDraw.Draw(img, "RGBA")
-    for x, y, w, h in rows:  # bows sit in the gap above each photo
+    for x, y, w, h in rows:
         _bow(d, x + w / 2, y - 24, 22, (236, 110, 150, 255))
     _text(img, (W / 2, 150), "coquette", 80, (214, 84, 132, 255), serif=True)
     _text(img, (W / 2, H - 55), "♡  LOCKETGOLDBYNAW  ♡", 30, (214, 84, 132, 255))
@@ -755,7 +744,6 @@ def gold_naw_3cut():
     return "photobooth", (W, H), [list(r) for r in rows], img
 
 
-# id -> (catalog name, colors, sfSymbol, builder)
 DESIGNS = {
     "nws_pb_film_strip": ("Film 4 Cut", ["#18181B", "#F5F0E6"], "film.stack", film_strip),
     "nws_pb_tet": ("Photobooth Tết", ["#C41420", "#F0BE3C"], "square.grid.2x2", tet_4cut),

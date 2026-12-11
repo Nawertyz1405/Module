@@ -42,7 +42,6 @@ from backend.storage import FileImageStore, image_type
 MIB = 1024 * 1024
 MAX_PIXELS = 25_000_000
 
-# ----------------------------------------------------------------------- config
 def _int_env(name, default, lo, hi):
     v = os.getenv(name, "")
     if not v:
@@ -58,7 +57,6 @@ API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
 IMAGE_MODELS = [m.strip() for m in os.getenv(
     "GEMINI_IMAGE_MODEL", "gemini-2.5-flash-image").split(",") if m.strip()]
 IMAGE_MODEL = ",".join(IMAGE_MODELS)
-# Giải Bài Tập reads the exercise with a text model (tried in order on quota errors).
 TEXT_MODELS = [m.strip() for m in os.getenv(
     "GEMINI_TEXT_MODEL", "gemini-3.5-flash-lite,gemini-3.5-flash,gemini-flash-latest").split(",") if m.strip()]
 CF_ACCOUNT_ID = os.getenv("CF_ACCOUNT_ID", "").strip().lower()
@@ -77,8 +75,6 @@ MAX_CONCURRENT = _int_env("MAX_CONCURRENT", 2, 1, 8)
 MAX_BODY_BYTES = 32 * 1024
 MAX_IMAGE_BYTES = 10 * MIB
 PROVIDER_TIMEOUT = _int_env("PROVIDER_TIMEOUT_MS", 30000, 1000, 110000) / 1000
-# Whole-request budget for the AI provider chain. The iPhone client waits 55s,
-# so the backend must answer (success or a clear error) well before that.
 EDIT_DEADLINE = _int_env("EDIT_DEADLINE_MS", 40000, 5000, 110000) / 1000
 DOWNLOAD_TIMEOUT = _int_env("DOWNLOAD_TIMEOUT_MS", 8000, 1000, 15000) / 1000
 
@@ -172,8 +168,6 @@ def _check_auth(request: Request):
 def _rate_gate(*, local=False):
     global _in_flight, _ai_in_flight
     with _state_lock:
-        # Preserve a shared hard resource ceiling; when there are at least two
-        # slots, AI cannot occupy every slot and starve local image composition.
         if _in_flight >= MAX_CONCURRENT or (not local and _ai_in_flight >= max(1, MAX_CONCURRENT - 1)):
             raise ApiError(429, "backend_busy", "Another image is being processed. Try again shortly.")
         times = _local_times if local else _times
@@ -190,7 +184,6 @@ def _rate_gate(*, local=False):
 
 
 async def _admit_compose():
-    # One FIFO per server process. Keep waiting requests off the worker threads.
     if len(_compose_waiters) >= COMPOSE_QUEUE_SIZE:
         raise ApiError(429, "queue_full", "The composition queue is full.")
     ticket = object()
@@ -264,7 +257,6 @@ async def _read_json(request: Request, limit=MAX_BODY_BYTES) -> dict:
     return body
 
 
-# ----------------------------------------------------------------------- routes
 @app.get("/health")
 async def health():
     return JSONResponse({
@@ -344,7 +336,7 @@ async def images_edit(request: Request):
         if (not isinstance(image_url, str) or not image_url or len(image_url) > 4096
                 or not isinstance(prompt, str) or not prompt.strip() or len(prompt) > 16384):
             raise ApiError(400, "invalid_input", "Provide imageUrl and a non-empty prompt (<=16384 chars).")
-        prompt = prompt.strip()[:4000]  # Locket's own templates can be long; providers get a bounded prompt
+        prompt = prompt.strip()[:4000]
         if effect_id is not None and (not isinstance(effect_id, str) or not EFFECT_ID_RE.fullmatch(effect_id)):
             raise ApiError(400, "invalid_input", "effectId must be a lowercase identifier.")
         local = effect_id in filters.LOCAL_FILTERS or effect_id in fortune.FORTUNE_EFFECTS
@@ -357,7 +349,7 @@ async def images_edit(request: Request):
         try:
             text = prompt.strip()
             if not local and not homework and looks.is_custom(text, effect_id):
-                text = looks.wrap(text)  # user-typed "Tạo diện mạo" (AI02)
+                text = looks.wrap(text)
             out, processing = await run_in_threadpool(_do_edit, image_url, text,
                                                       effect_id if local or homework else None)
             filename = await run_in_threadpool(store.save, out, "image/png")
@@ -370,8 +362,6 @@ async def images_edit(request: Request):
                              "expiresInSeconds": IMAGE_TTL,
                              "processing": processing,
                              "effectId": effect_id,
-                             # md5 of the exact bytes served at outputUrl, so a caller can
-                             # keep an upstream integrity field (e.g. a moment's md5) in step.
                              "md5": base64.b64encode(digest).decode("ascii"),
                              "md5Hex": digest.hex(),
                              "bytes": len(out)},
@@ -501,7 +491,7 @@ def _homework(data: bytes, mime: str, deadline: float) -> bytes:
             return fortune.homework_card(data, result)
         except gemini.ProviderError as e:
             last = e
-            errors.append(str(e)[:300])  # provider text only; the key is never part of it
+            errors.append(str(e)[:300])
             if e.code == "generation_blocked":
                 break
         except fortune.FortuneError:
@@ -533,8 +523,6 @@ def _edit_bytes(data: bytes, mime: str, prompt: str, local_effect: str | None,
             return filters.apply(local_effect, data), "filter"
         except filters.FilterError:
             raise ApiError(415, "invalid_image", "The source photo could not be processed.")
-    # Free Cloudflare first, then each GEMINI_IMAGE_MODEL in order, moving on
-    # when one is out of quota or unavailable. A safety block is final.
     attempts = []
     if "cloudflare" in providers():
         attempts.append(lambda: cloudflare.edit_image(
@@ -612,8 +600,6 @@ _COMPOSE_CODES = {"unknown_preset", "invalid_source_count", "composition_unavail
 
 def _do_compose(source_urls, preset_id):
     images = []
-    # Only reuse identical URLs within this one authenticated request.
-    # No shared cache of user photos or signed URLs.
     def fetch(u):
         try:
             url = net.validate_input_url(u, ALLOWED_HOSTS, timeout=min(3, DOWNLOAD_TIMEOUT))
@@ -627,7 +613,7 @@ def _do_compose(source_urls, preset_id):
     unique = list(dict.fromkeys(source_urls))
     if len(unique) == 1:
         downloaded = {unique[0]: fetch(unique[0])}
-    else:  # multi-shot Photobooth: fetch the photos in parallel
+    else:
         with ThreadPoolExecutor(max_workers=len(unique)) as pool:
             downloaded = dict(zip(unique, pool.map(fetch, unique)))
     for u in source_urls:
@@ -644,16 +630,9 @@ def _compose_bytes(images, preset_id):
         raise ApiError(e.status, code, e.message)
     if mime != "image/png":
         raise ApiError(502, "invalid_generated_image", "Composer returned an unexpected format.")
-    return generated, meta  # The composer already emits a bounded, metadata-free PNG.
+    return generated, meta
 
 
-# ------------------------------------------------- generateFilteredImage (307 target)
-# Locket's app calls generateFilteredImage (a Firebase callable) when a filter is used.
-# The Shadowrocket client 307-redirects that call here with the ORIGINAL request body,
-# which already contains the uploaded photo URL(s) and the chosen filter. We apply the
-# effect (local filter / fortune / AI) or compose a frame/Photobooth, host the result,
-# and return a Firebase-callable success envelope the app renders as a live preview —
-# so the posted photo is the filtered one, with no "cannot apply filter" error.
 _GFI_IMG_FIELDS = ("image_url", "imageUrl", "inputUrl", "input_url", "url", "downloadUrl", "download_url")
 _GFI_ARR_FIELDS = ("image_urls", "imageUrls", "inputUrls", "input_urls")
 _GFI_ID_FIELDS = ("filter_id", "filterId", "effectId", "effect_id")
@@ -661,28 +640,19 @@ _GFI_PROMPT_FIELDS = ("prompt", "text_prompt", "instruction")
 
 
 def _gfi_envelope(url: str) -> dict:
-    # Mirror the working reference's success envelope exactly (no "errors" field on
-    # success — some clients reject its mere presence): result holds the image URL under
-    # several aliases plus a nested data object, with status 200.
     urls = {"outputUrl": url, "output_url": url, "url": url, "imageUrl": url, "image_url": url,
             "filteredImageUrl": url, "filtered_image_url": url, "resultUrl": url, "result_url": url,
             "mediaUrl": url, "media_url": url}
     return {"result": {"status": 200, **urls, "data": dict(urls)}}
 
 
-# ---- Multi-shot Photobooth sessions ------------------------------------------------
-# Locket sends ONE photo per capture. For an N-photo layout the user captures N times:
-# shots 1..N-1 return a "Đã chụp k/N — ấn X để chụp tiếp" card, the N-th shot returns the
-# composed frame. Picking a different frame mid-session starts over. Keyed by a random
-# per-phone id (?d=) chosen by the Shadowrocket client; not tied to any account.
-# Only the photo URLs are held, in memory, for at most BOOTH_TTL; never logged or stored.
 BOOTH_TTL = 15 * 60
 BOOTH_MAX = 2000
 BOOTH_CARD_DIR = Path(__file__).resolve().parent / "assets" / "booth"
 BOOTH_ID_RE = re.compile(r"[a-f0-9]{16,64}")
 _booth_lock = threading.Lock()
-_booth: dict = {}   # d -> {"fid", "urls", "ts"}
-_booth_done: dict = {}  # d -> {"fid", "last", "url", "ts"}  (re-show the result on swipe-back)
+_booth: dict = {}
+_booth_done: dict = {}
 
 
 def _booth_prune(now: float) -> None:
@@ -704,7 +674,7 @@ def _booth_step(d: str, fid: str, url: str, slots: int):
             return "done", done["url"]
         sess = _booth.get(d)
         if not sess or sess["fid"] != fid:
-            sess = {"fid": fid, "urls": [], "ts": now}  # new frame -> start over
+            sess = {"fid": fid, "urls": [], "ts": now}
             _booth[d] = sess
         if url not in sess["urls"]:
             sess["urls"].append(url)
@@ -736,9 +706,6 @@ def _gfi_reply(request: Request, url: str):
 
 
 def _wants_stream(request: Request) -> bool:
-    # Locket calls generateFilteredImage as a STREAMING Firebase callable
-    # (Accept: text/event-stream). It then only accepts an SSE body whose final
-    # event is {"result": ...}; a plain JSON body makes it show "cannot apply filter".
     return "text/event-stream" in request.headers.get("accept", "").lower()
 
 
@@ -752,8 +719,6 @@ def _gfi_sse(result: dict) -> Response:
 async def generate_filtered_image(request: Request):
     arrival = time.monotonic()
     try:
-        # Query-token gate: a cross-origin 307 cannot carry a Bearer header, so the
-        # client appends ?k=<token> to the redirect target.
         if ACCESS_TOKEN:
             if not hmac.compare_digest(request.query_params.get("k", ""), ACCESS_TOKEN):
                 raise ApiError(401, "unauthorized", "A valid access token is required.")
@@ -814,7 +779,6 @@ async def generate_filtered_image(request: Request):
                         raise ApiError(e.status, e.code, e.message)
                     d = (request.query_params.get("d") or "").lower()
                     if BOOTH_ID_RE.fullmatch(d):
-                        # Multi-shot capture: one photo per capture, card until the last one.
                         step, value = _booth_step(d, effect, source_urls[0], slots)
                         if step == "card":
                             log.info("booth_progress shot=%d of=%d effect=%s", value, slots, effect[:60])
@@ -825,7 +789,7 @@ async def generate_filtered_image(request: Request):
                         booth_session = (d, source_urls[0])
                         source_urls = value
                     else:
-                        source_urls = source_urls * slots  # old client without a session id
+                        source_urls = source_urls * slots
                     is_compose = True
                 elif e.code != "unknown_preset":
                     raise ApiError(e.status, e.code if e.code in _COMPOSE_CODES else "invalid_composition", e.message)
@@ -867,9 +831,6 @@ async def generate_filtered_image(request: Request):
             _booth_finish(booth_session[0], effect, booth_session[1], url)
         return _gfi_reply(request, url)
     except ApiError as e:
-        # Firebase-callable error envelope (HTTP 200, status inside result) so the app
-        # surfaces a clean failure instead of a transport error. Log only the code and
-        # the effect id (a catalog id), never URLs, photos or tokens.
         log.info("gfi_error code=%s status=%s effect=%s", e.code, e.status,
                  (locals().get("effect") or "-")[:60])
         return JSONResponse({"result": {"status": e.status, "errors": [e.code]}},
@@ -879,8 +840,6 @@ async def generate_filtered_image(request: Request):
                             headers={"Cache-Control": "no-store"})
 
 
-# ----------------------------------------------------------------- NawStore Studio
-# Admin-only. Disabled unless STUDIO_ADMIN_TOKEN (>= 16 chars) is set on Render.
 STUDIO_TOKEN = os.getenv("STUDIO_ADMIN_TOKEN", "")
 STUDIO_MAX_BODY = 24 * MIB
 STUDIO_PAGE = Path(__file__).resolve().parent / "static" / "studio.html"
@@ -999,7 +958,7 @@ async def studio_test(request: Request):
             out = await run_in_threadpool(_studio_test, body)
         finally:
             _release(local=local)
-        return Response(out, media_type="image/png", headers=STUDIO_HEADERS)  # never stored
+        return Response(out, media_type="image/png", headers=STUDIO_HEADERS)
     except ApiError as e:
         return _studio_err(e)
     except Exception:

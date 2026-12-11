@@ -148,7 +148,6 @@ def wrap(d, text, fnt, width):
     return lines + [cur]
 
 
-# ----------------------------------------------------------------- BST Noel
 def noel_argyle():
     W, H = 1000, 1000
     slots = [[450, 170, 470, 330], [420, 560, 470, 330]]
@@ -163,7 +162,6 @@ def noel_argyle():
     spaced(d, (620, 105), "PHOTOBOOTH", F(INTER % "SemiBold", 34), (255, 255, 255, 255), 9)
     polaroid(img, slots[0], bottom=40)
     polaroid(img, slots[1], bottom=40)
-    # felt Christmas-tree tag
     tag = Image.new("RGBA", (360, 520), (0, 0, 0, 0))
     td = ImageDraw.Draw(tag)
     tiers = [(180, 30, 110, 150), (180, 120, 150, 260), (180, 230, 175, 400)]
@@ -217,7 +215,6 @@ def noel_candy():
     for i in range(-H, W + H, 70):
         d.polygon([(i, 0), (i + 35, 0), (i + 35 - H * 0.35, H), (i - H * 0.35, H)], fill=(200, 26, 40, 255))
     d.rounded_rectangle((130, 300, 1070, 990), 30, fill=(255, 255, 255, 255))
-    # garland of ornaments
     d.arc((40, -140, 1160, 260), 20, 160, fill=(30, 110, 60, 255), width=14)
     for k, col in enumerate([(214, 30, 40, 255), (240, 190, 60, 255), (30, 120, 70, 255), (60, 110, 200, 255),
                              (214, 30, 40, 255), (240, 190, 60, 255), (30, 120, 70, 255)]):
@@ -232,7 +229,7 @@ def noel_candy():
 
 def noel_snow():
     W, H = 1200, 1200
-    slots = [[80, 275, 540, 430], [660, 460, 430, 360], [160, 740, 410, 330]]  # staggered collage
+    slots = [[80, 275, 540, 430], [660, 460, 430, 360], [160, 740, 410, 330]]
     img = grad((W, H), (14, 26, 70), (40, 70, 130))
     d = ImageDraw.Draw(img)
     rng = random.Random(7)
@@ -280,7 +277,7 @@ def noel_kraft():
     for s in slots:
         x, y, w, h = s
         d.rounded_rectangle((x - 22, y - 22, x + w + 22, y + h + 22), 26, fill=(120, 70, 36, 255))
-        for k in range(0, w + 40, 26):  # icing dots
+        for k in range(0, w + 40, 26):
             for yy in (y - 11, y + h + 11):
                 d.ellipse((x - 10 + k - 5, yy - 5, x - 10 + k + 5, yy + 5), fill=(255, 255, 255, 255))
     d.text((W / 2, 150), "Ginger Christmas", font=F(SCRIPT, 68), fill=(255, 255, 255, 255), anchor="mm")
@@ -291,13 +288,12 @@ def noel_kraft():
     return "photobooth", (W, H), slots, img
 
 
-# ------------------------------------------------------- BST Tết Đinh Mùi 2027
 def tet_roof():
     W, H = 1000, 1000
     slots = [[300, 330, 620, 460]]
     img = Image.new("RGBA", (W, H), (248, 236, 214, 255))
     d = ImageDraw.Draw(img)
-    for row in range(5):  # roof tiles
+    for row in range(5):
         y = 40 + row * 34
         for i in range(-1, 22):
             x = i * 52 + (26 if row % 2 else 0)
@@ -333,13 +329,13 @@ def tet_lantern():
 
 def tet_2027():
     W, H = 1200, 1200
-    slots = [[75, 290, 420, 360], [545, 275, 480, 400], [300, 710, 560, 350]]  # collage (giữa)
+    slots = [[75, 290, 420, 360], [545, 275, 480, 400], [300, 710, 560, 350]]
     img = Image.new("RGBA", (W, H), (250, 240, 222, 255))
     d = ImageDraw.Draw(img)
     d.text((70, 150), "2027", font=F(SERIF, 120), fill=(200, 30, 36, 255), anchor="lm")
     d.text((W - 70, 125), "HAPPY", font=F(SANS, 30), fill=(200, 30, 36, 255), anchor="rm")
     d.text((W - 70, 165), "NEW YEAR", font=F(SANS, 30), fill=(200, 30, 36, 255), anchor="rm")
-    for cx, cy, sx, sy in ((0, H, 1, -1), (W, H, -1, -1)):  # stepped corner motifs
+    for cx, cy, sx, sy in ((0, H, 1, -1), (W, H, -1, -1)):
         for k in range(4):
             d.rectangle(sorted((cx, cx + sx * (40 + k * 28)))[:1] + sorted((cy, cy + sy * (140 - k * 28)))[:1] +
                         sorted((cx, cx + sx * (40 + k * 28)))[1:] + sorted((cy, cy + sy * (140 - k * 28)))[1:],
@@ -409,7 +405,6 @@ def tet_firecracker():
     return "photobooth", (W, H), slots, img
 
 
-# ------------------------------------------------------------------ Lễ lạt
 def le_teacher():
     W, H = 1200, 1200
     slots = [[180, 330, 840, 600]]
@@ -507,7 +502,7 @@ def le_midautumn():
     img.paste(Image.new("RGBA", (W, H), (255, 220, 120, 255)), (0, 0), glow.filter(ImageFilter.GaussianBlur(40)))
     d = ImageDraw.Draw(img)
     d.ellipse((860, 60, 1100, 300), fill=(255, 226, 140, 255))
-    star(d, 170, 180, 60, (230, 40, 40, 255), 5, 0.45)  # star lantern
+    star(d, 170, 180, 60, (230, 40, 40, 255), 5, 0.45)
     d.line((170, 0, 170, 120), fill=(250, 200, 90, 255), width=3)
     lantern(d, 350, 30, 46, (250, 140, 40, 255))
     d.text((W / 2 - 40, 290), "Trung Thu Đoàn Viên", font=F(SCRIPT, 56), fill=(255, 226, 150, 255), anchor="mm")
@@ -519,7 +514,7 @@ def le_midautumn():
 
 def le_graduation():
     W, H = 1200, 1200
-    slots = [[90, 275, 470, 380], [640, 275, 470, 380], [90, 710, 1020, 360]]  # collage (2 trên 1 dưới)
+    slots = [[90, 275, 470, 380], [640, 275, 470, 380], [90, 710, 1020, 360]]
     img = Image.new("RGBA", (W, H), (20, 30, 60, 255))
     d = ImageDraw.Draw(img)
     d.polygon([(600, 60), (740, 110), (600, 160), (460, 110)], fill=(250, 210, 90, 255))
@@ -534,7 +529,6 @@ def le_graduation():
     return "photobooth", (W, H), slots, img
 
 
-# ----------------------------------------------------------------- Đọc To Lên
 QUOTES = [
     ("Hôm nay cũng phải thật xinh.", "light"),
     ("Vui là chính, xinh là phụ.", "dark"),
@@ -605,7 +599,6 @@ COLLECTIONS = [
     ]),
 ]
 
-# the owner's original artwork replaces the redrawn version, keeping its id
 COLLECTIONS = [
     (_g, _t, _k, [(n, l, c, REPLACE.get(_k, {}).get(n, b)) for n, l, c, b in _items])
     for _g, _t, _k, _items in COLLECTIONS

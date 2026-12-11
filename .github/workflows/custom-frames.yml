@@ -1,5 +1,3 @@
-# Adds the PNG frames in custom_frames/ to the Locket menu and render presets.
-# Runs when custom_frames/ changes on main (or by hand from the Actions tab).
 name: custom-frames
 
 on:

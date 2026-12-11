@@ -49,13 +49,11 @@ def roof(size, seed, curl=True):
         t = max(0.0, x / w)
         return h * 0.78 - (h * 0.62 * t ** 2.6 if curl else 0)
     ridge = lambda x: eave(x) - h * 0.75
-    # dark underside / beam
     top = [(x, eave(x)) for x in range(-20, w + 21, 8)]
     d.polygon(top + [(x, y + h * 0.16) for x, y in reversed(top)], fill=(66, 46, 34, 255))
     for x, y in top[::9]:
         d.rectangle((x - 16, y + h * 0.1, x + 16, y + h * 0.22), fill=(104, 76, 56, 255), outline=(40, 28, 20, 255), width=3)
     d.line(top, fill=(36, 24, 18, 255), width=4)
-    # gaps between barrels
     d.polygon([(x, ridge(x)) for x in range(-20, w + 21, 8)] + list(reversed(top)), fill=(92, 30, 24, 255))
     step = 56
     for i in range(-1, int(w / step) + 2):
@@ -64,13 +62,13 @@ def roof(size, seed, curl=True):
         col = Image.new("RGBA", (step - 6, int(y1 - y0) + 20), (0, 0, 0, 0))
         cd = ImageDraw.Draw(col)
         cw = col.width
-        for k in range(cw):  # cylindrical shading
+        for k in range(cw):
             t = abs(k - cw / 2) / (cw / 2)
             c = (int(190 - 70 * t ** 2), int(70 - 30 * t ** 2), int(54 - 24 * t ** 2), 255)
             cd.line((k, 0, k, col.height), fill=c)
-        for yy in range(int(rng.uniform(0, 40)), col.height, 46):  # overlapping tile seams
+        for yy in range(int(rng.uniform(0, 40)), col.height, 46):
             cd.arc((0, yy - 10, cw, yy + 14), 0, 180, fill=(70, 22, 18, 255), width=3)
-        for _ in range(30):  # ink hatching
+        for _ in range(30):
             hx, hy = rng.uniform(0, cw * 0.3), rng.uniform(0, col.height)
             cd.line((hx, hy, hx + 3, hy + 10), fill=(90, 26, 20, 255), width=2)
         mask = Image.new("L", col.size, 0)
@@ -153,7 +151,6 @@ def grunge(img, seed, amount=0.18):
     return Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
 
 
-# ---------------------------------------------------------------------- Tết
 def tet_roofart():
     W, H = 1000, 1000
     img = textured((W, H), CREAM, 301, 0.05, 1, 0.5)
@@ -216,18 +213,16 @@ def goat_emblem(img, cx, cy, r):
     gold = (246, 200, 110, 255)
     d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=RED + (255,))
     d.ellipse((cx - r * 0.9, cy - r * 0.9, cx + r * 0.9, cy + r * 0.9), outline=gold, width=max(3, int(r * 0.04)))
-    # horns
     for s in (-1, 1):
         d.arc((cx + s * r * 0.12 - r * 0.45, cy - r * 0.62, cx + s * r * 0.12 + r * 0.45, cy + r * 0.2),
               200 if s < 0 else 250, 290 if s < 0 else 340, fill=gold, width=int(r * 0.12))
-    # face
     d.polygon([(cx - r * 0.28, cy - r * 0.2), (cx + r * 0.28, cy - r * 0.2), (cx + r * 0.12, cy + r * 0.45),
                (cx - r * 0.12, cy + r * 0.45)], fill=gold)
-    for s in (-1, 1):  # ears
+    for s in (-1, 1):
         d.polygon([(cx + s * r * 0.26, cy - r * 0.15), (cx + s * r * 0.62, cy - r * 0.05), (cx + s * r * 0.3, cy + r * 0.05)],
                   fill=gold)
         d.ellipse((cx + s * r * 0.13 - r * 0.05, cy - r * 0.05, cx + s * r * 0.13 + r * 0.05, cy + r * 0.05), fill=RED + (255,))
-    d.polygon([(cx - r * 0.08, cy + r * 0.45), (cx + r * 0.08, cy + r * 0.45), (cx, cy + r * 0.7)], fill=gold)  # beard
+    d.polygon([(cx - r * 0.08, cy + r * 0.45), (cx + r * 0.08, cy + r * 0.45), (cx, cy + r * 0.7)], fill=gold)
     d.text((cx, cy + r * 0.78), "MÙI", font=F(OSWALD, r * 0.2, "Bold"), fill=gold, anchor="mm")
 
 
@@ -237,7 +232,7 @@ def tet_goat():
     d = ImageDraw.Draw(img)
     sl = [[110, 130, 780, 320], [110, 470, 440, 430], [570, 470, 320, 430]]
     x, y, w, h = sl[1]
-    cut = [(x, y), (x + w, y), (x + w, y + h), (x + 170, y + h), (x, y + h - 170)]  # chamfered corner
+    cut = [(x, y), (x + w, y), (x + w, y + h), (x + 170, y + h), (x, y + h - 170)]
     window(img, [rects([sl[0]])[0], cut, rects([sl[2]])[0]])
     d = ImageDraw.Draw(img)
     d.text((70, 10), "2027", font=F(ANTON, 130), fill=(200, 36, 40, 255), anchor="la")
@@ -254,13 +249,11 @@ def tet_roof4():
     img = textured((W, H), (246, 232, 224), 304, 0.04)
     d = ImageDraw.Draw(img)
     sl = [[100, 110, 395, 395], [505, 110, 395, 395], [100, 515, 395, 395], [505, 515, 395, 395]]
-    # soft clouds at the bottom
     for k in range(6):
         d.arc((k * 200 - 100, 920, k * 200 + 140, 1040), 180, 360, fill=(232, 170, 150, 255), width=4)
     window(img, rects(sl))
     img.alpha_composite(roof((W + 100, 230), 7, curl=False), (-50, -100))
     d = ImageDraw.Draw(img)
-    # centre emblem
     d.ellipse((410, 430, 590, 610), fill=(250, 240, 230, 255), outline=DEEP + (255,), width=3)
     d.text((500, 470), "TẾT", font=F(PLAYFAIR, 40), fill=DEEP + (255,), anchor="mm")
     d.text((500, 515), "ĐINH MÙI", font=F(PLAYFAIR, 30), fill=DEEP + (255,), anchor="mm")
@@ -270,18 +263,17 @@ def tet_roof4():
     return "photobooth", (W, H), sl, img
 
 
-# ---------------------------------------------------------------- Hồi Ức Xưa
 def peony_fabric(size, seed):
     """Red 'chăn con công' style floral fabric: big peonies, leaves, clouds."""
     w, h = size
     img = textured(size, (200, 28, 36), seed, 0.06)
     d = ImageDraw.Draw(img)
     rng = random.Random(seed)
-    for _ in range(int(w * h / 26000)):  # clouds
+    for _ in range(int(w * h / 26000)):
         x, y = rng.uniform(0, w), rng.uniform(0, h)
         for k in range(3):
             d.arc((x + k * 22 - 30, y - 18, x + k * 22 + 10, y + 18), 180, 360, fill=(250, 214, 200, 255), width=4)
-    for _ in range(int(w * h / 9000)):  # leaves
+    for _ in range(int(w * h / 9000)):
         x, y, a = rng.uniform(0, w), rng.uniform(0, h), rng.uniform(0, math.pi * 2)
         L = rng.uniform(50, 90)
         pts = [(x, y), (x + L * math.cos(a + 0.35), y + L * math.sin(a + 0.35)), (x + L * 1.6 * math.cos(a), y + L * 1.6 * math.sin(a)),
@@ -433,7 +425,7 @@ def xua_zo():
     p = Image.new("RGBA", (380, 600), (0, 0, 0, 0))
     pd = ImageDraw.Draw(p)
     pd.rectangle((0, 0, 380, 600), fill=(232, 160, 80, 255))
-    for k in range(18):  # sunburst
+    for k in range(18):
         a0, a1 = k * 20, k * 20 + 10
         pd.pieslice((-400, -100, 780, 1080), a0, a1, fill=(244, 184, 100, 255))
     pd.rounded_rectangle((24, 140, 356, 470), 30, fill=(44, 110, 120, 255))
@@ -475,7 +467,6 @@ XUA = [
 ]
 
 
-# ------------------------------------------------------------- more Tết fun
 def band(img, box, color, seed):
     b = textured((box[2] - box[0], box[3] - box[1]), color, seed, 0.08, 1.2, 0.6)
     img.alpha_composite(grunge(b, seed + 1, 0.15), box[:2])
@@ -529,23 +520,23 @@ def meditating_cow(size):
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     white, brown, pink, line = (250, 248, 244, 255), (150, 84, 44, 255), (236, 170, 170, 255), (80, 50, 30, 255)
-    d.ellipse((60, 300, 340, 410), fill=white, outline=line, width=4)  # crossed legs
+    d.ellipse((60, 300, 340, 410), fill=white, outline=line, width=4)
     d.arc((90, 320, 210, 400), 200, 340, fill=line, width=4)
     d.arc((190, 320, 310, 400), 200, 340, fill=line, width=4)
-    d.rounded_rectangle((120, 150, 280, 350), 60, fill=white, outline=line, width=4)  # body
+    d.rounded_rectangle((120, 150, 280, 350), 60, fill=white, outline=line, width=4)
     d.ellipse((130, 170, 190, 240), fill=brown)
     d.ellipse((220, 250, 270, 300), fill=brown)
-    for s in (-1, 1):  # arms resting on knees, palms up
+    for s in (-1, 1):
         x0 = 200 + s * 80
         d.line((x0, 190, x0 + s * 70, 300), fill=line, width=26)
         d.line((x0, 190, x0 + s * 70, 300), fill=white, width=18)
         d.ellipse((x0 + s * 70 - 18, 292, x0 + s * 70 + 18, 318), fill=white, outline=line, width=4)
-    d.ellipse((140, 30, 260, 170), fill=white, outline=line, width=4)  # head
+    d.ellipse((140, 30, 260, 170), fill=white, outline=line, width=4)
     d.ellipse((150, 40, 200, 100), fill=brown)
     for s in (-1, 1):
-        d.ellipse((200 + s * 85 - 34, 70, 200 + s * 85 + 34, 100), fill=brown, outline=line, width=3)  # ears
+        d.ellipse((200 + s * 85 - 34, 70, 200 + s * 85 + 34, 100), fill=brown, outline=line, width=3)
         d.arc((200 + s * 40 - 22, 8, 200 + s * 40 + 22, 52), 180 if s < 0 else 270, 270 if s < 0 else 360, fill=(230, 220, 200, 255), width=8)
-        d.line((200 + s * 22, 98, 200 + s * 38, 98), fill=line, width=4)  # calm closed eyes
+        d.line((200 + s * 22, 98, 200 + s * 38, 98), fill=line, width=4)
     d.ellipse((165, 120, 235, 165), fill=pink, outline=line, width=3)
     d.ellipse((185, 135, 193, 145), fill=line)
     d.ellipse((207, 135, 215, 145), fill=line)

@@ -37,10 +37,10 @@ def to_square(build, S=2160):
         img = img.resize((nw, nh), Image.LANCZOS)
         canvas = Image.new("RGBA", (S, S), (0, 0, 0, 0))
         ox, oy = (S - nw) // 2, (S - nh) // 2
-        if ox > 0:  # extend left/right edge columns into the side margins
+        if ox > 0:
             canvas.alpha_composite(img.crop((0, 0, 1, nh)).resize((ox, nh)), (0, oy))
             canvas.alpha_composite(img.crop((nw - 1, 0, nw, nh)).resize((S - nw - ox, nh)), (ox + nw, oy))
-        if oy > 0:  # extend top/bottom edge rows into the vertical margins
+        if oy > 0:
             canvas.alpha_composite(img.crop((0, 0, nw, 1)).resize((nw, oy)), (ox, 0))
             canvas.alpha_composite(img.crop((0, nh - 1, nw, nh)).resize((nw, S - nh - oy)), (ox, oy + nh))
         canvas.alpha_composite(img, (ox, oy))
@@ -226,7 +226,6 @@ def confetti(d, rng, box, n, colours, avoid=()):
             d.ellipse((x - r, y - r, x + r, y + r), fill=c)
 
 
-# ======================================================= reference layouts
 def le_bday4():
     """Denim backdrop, white card, four black windows, 'HAPPY Birthday' and a little plane."""
     W, H = 1000, 1000
@@ -291,14 +290,12 @@ def le_nhagiao():
            "Cảm ơn thầy cô vì những cống hiến tận tụy và đầy cảm hứng"]
     for i, line in enumerate(msg):
         T(img, (540, 840 + i * 32), line, F(INTER % "Medium", 21), (150, 84, 30, 255))
-    # push pin
     pin = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     pd = ImageDraw.Draw(pin)
     pd.ellipse((60, 270, 150, 350), fill=(60, 150, 40, 255))
     pd.ellipse((78, 262, 140, 318), fill=(110, 200, 70, 255))
     pd.ellipse((92, 270, 112, 288), fill=(200, 240, 170, 255))
     paste_shadowed(img, pin, (0, 0), (-14, 12), 8, 0.45)
-    # pen
     pen = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     pd = ImageDraw.Draw(pen)
     pd.polygon(rotated_poly([(-200, -16), (170, -16), (170, 16), (-200, 16)], 860, 930, -24), fill=(70, 74, 82, 255))
@@ -453,14 +450,12 @@ def le_kyquansan():
               fill=(226, 206, 160, 255))
     for x, h in ((30, 260), (90, 300), (150, 240), (40, 200)):
         pine(d, x, 640 if h > 210 else 700, h)
-    # swing
     d.line((40, 820, 70, 680, 100, 820), fill=(120, 80, 40, 255), width=7)
     d.line((140, 820, 170, 680, 200, 820), fill=(120, 80, 40, 255), width=7)
     d.line((70, 680, 170, 680), fill=(120, 80, 40, 255), width=8)
     d.line((105, 682, 105, 770), fill=(90, 60, 30, 255), width=2)
     d.line((135, 682, 135, 770), fill=(90, 60, 30, 255), width=2)
     d.rectangle((98, 768, 142, 778), fill=(140, 90, 40, 255))
-    # tent and campfire
     d.polygon([(840, 520), (990, 520), (930, 400)], fill=(240, 120, 30, 255))
     d.polygon([(900, 520), (930, 400), (950, 520)], fill=(200, 80, 20, 255))
     d.polygon([(910, 520), (930, 450), (940, 520)], fill=(60, 40, 30, 255))
@@ -472,7 +467,6 @@ def le_kyquansan():
     d = ImageDraw.Draw(img)
     d.polygon([(880, 590), (900, 520), (920, 590)], fill=(250, 120, 30, 255))
     d.polygon([(890, 590), (900, 545), (910, 590)], fill=(255, 220, 80, 255))
-    # rhododendron
     rng = random.Random(4)
     for _ in range(14):
         x, y = rng.uniform(880, 1000), rng.uniform(260, 380)
@@ -483,7 +477,6 @@ def le_kyquansan():
             a = k * 2 * math.pi / 5
             d.ellipse((x + 9 * math.cos(a) - 8, y + 9 * math.sin(a) - 8, x + 9 * math.cos(a) + 8,
                        y + 9 * math.sin(a) + 8), fill=(220, 50, 60, 255))
-    # card
     card = Image.new("L", (W, H), 0)
     ImageDraw.Draw(card).rounded_rectangle((232, 245, 852, 940), 22, fill=255)
     drop_shadow(img, card, (6, 12), 14, 0.5)
@@ -500,14 +493,12 @@ def le_kyquansan():
     sl = [[270, 280, 546, 506]]
     T(img, (580, 858), "Kỳ Quan San", F(DANCING, 96, "Bold"), (226, 86, 30, 255), stroke=4, sfill=(110, 50, 20, 255))
     T(img, (580, 918), "Biển mây đại ngàn", F(INTER % "Medium", 28), (60, 40, 30, 255))
-    # summit marker
     mk = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     md = ImageDraw.Draw(mk)
     md.polygon([(160, 990), (250, 790), (300, 990)], fill=(200, 205, 212, 255))
     md.polygon([(250, 790), (300, 990), (340, 960)], fill=(150, 156, 166, 255))
     md.text((232, 905), "KỲ QUAN SAN", font=F(OSWALD, 20, "Bold"), fill=(40, 40, 40, 255), anchor="mm")
     md.text((232, 930), "3046M", font=F(OSWALD, 20, "Bold"), fill=(40, 40, 40, 255), anchor="mm")
-    # backpack, map, compass, bowl
     md.rounded_rectangle((330, 900, 420, 1000), 22, fill=(200, 130, 50, 255))
     md.rounded_rectangle((345, 940, 405, 990), 10, fill=(170, 100, 30, 255))
     md.polygon([(560, 950), (690, 940), (700, 1000), (550, 1000)], fill=(220, 220, 190, 255))
@@ -520,7 +511,6 @@ def le_kyquansan():
     for x in (830, 870, 910):
         md.ellipse((x - 14, 905, x + 14, 925), fill=(200, 70, 50, 255))
     paste_shadowed(img, mk, (0, 0), (4, 8), 6, 0.35)
-    # strap
     d = ImageDraw.Draw(img)
     d.rectangle((495, 0, 590, 140), fill=(100, 96, 90, 255))
     d.rectangle((505, 0, 580, 130), fill=(130, 124, 116, 255))
@@ -536,7 +526,6 @@ def le_kyquansan():
     return "frame", (W, H), sl, img
 
 
-# ======================================================= holiday frames
 def gingham(size, base, line, step=40):
     img = Image.new("RGBA", size, base + (255,))
     lay = Image.new("RGBA", size, (0, 0, 0, 0))
@@ -609,7 +598,7 @@ def le_white143():
     cols = [(150, 200, 240, 255), (250, 190, 210, 255), (200, 180, 240, 255), (250, 230, 150, 255)]
     for i, (x, y, deg) in enumerate(((90, 1000, 20), (250, 1040, -15), (760, 1010, 10), (920, 1050, -30), (930, 140, 25), (70, 150, -20))):
         candy(d, x, y, 26, deg, cols[i % 4])
-    for _ in range(8):  # marshmallows
+    for _ in range(8):
         x, y = rng.uniform(380, 640), rng.uniform(990, 1060)
         d.rounded_rectangle((x - 22, y - 18, x + 22, y + 18), 12, fill=(255, 250, 252, 255), outline=(230, 220, 230, 255), width=2)
     window(img, [[(x, y), (x + w, y), (x + w, y + h), (x, y + h)] for x, y, w, h in sl])
@@ -795,7 +784,7 @@ def le_trungthu():
     for i, (x, r, col) in enumerate(((110, 60, (230, 50, 40, 255)), (880, 50, (250, 150, 40, 255)), (200, 34, (240, 200, 60, 255)), (800, 30, (230, 60, 90, 255)))):
         star_lantern(img, x, (150, 120, 80, 90)[i] + r, r, col)
     d = ImageDraw.Draw(img)
-    for x0, y0 in ((40, 900), (760, 930)):  # golden clouds
+    for x0, y0 in ((40, 900), (760, 930)):
         for k in range(3):
             d.arc((x0 + k * 60, y0, x0 + k * 60 + 80, y0 + 70), 180, 360, fill=(240, 200, 90, 255), width=6)
         d.line((x0, y0 + 35, x0 + 200, y0 + 35), fill=(240, 200, 90, 255), width=6)
@@ -836,7 +825,6 @@ def le_kg59():
         ImageDraw.Draw(tape).polygon(quad(cx, cy, 150, 44, deg), fill=(240, 220, 140, 170))
         img.alpha_composite(tape)
     d = ImageDraw.Draw(img)
-    # pencil
     pen = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     pd = ImageDraw.Draw(pen)
     pd.polygon(rotated_poly([(-220, -18), (160, -18), (160, 18), (-220, 18)], 380, 990, -8), fill=(250, 196, 40, 255))
@@ -900,7 +888,7 @@ def le_gs2412():
     window(img, rects(sl))
     d = ImageDraw.Draw(img)
     rng = random.Random(1224)
-    for x, y, w, h in sl:  # snow on the sills
+    for x, y, w, h in sl:
         pts = [(x - 10, y + h + 10)]
         for k in range(0, w + 21, 15):
             pts.append((x - 10 + k, y + h - rng.uniform(6, 20)))
@@ -908,7 +896,7 @@ def le_gs2412():
         d.polygon(pts, fill=(250, 252, 255, 255))
         for cx, cy in ((x + 22, y + 22), (x + w - 22, y + 22)):
             snowflake(d, cx, cy, 16, (240, 246, 255, 220), 2)
-    for k in range(-2, 52):  # garland
+    for k in range(-2, 52):
         x = k * 20
         y = 196 + 22 * math.sin(k / 3)
         for j in range(4):
@@ -986,5 +974,4 @@ _LE2 = [
     ("ny11", "Năm Mới 1/1", ["#080A1E", "#FFD66E"], le_ny11),
 ]
 
-# every Lễ lạt frame is squared 1:1 so Locket's 1:1 crop never clips it
 LE2 = [(n, l, c, to_square(b)) for n, l, c, b in _LE2]

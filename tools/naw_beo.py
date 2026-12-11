@@ -18,7 +18,6 @@ INK = (92, 60, 54, 255)
 WHITE = (255, 255, 255, 255)
 
 
-# ------------------------------------------------------------------ windows
 def cut(img, mask, outline=None, width=5, outline2=None):
     """Make mask (L, 255 = photo) transparent; optional outline ring(s) around it."""
     if outline2:
@@ -91,7 +90,6 @@ def wavy_mask(size, rect, amp=10, period=60, m=None):
     return m
 
 
-# ------------------------------------------------------------------ stickers
 def sticker(img, layer, xy, border=8, shadow=True):
     """Paste a drawn element with a white die-cut border."""
     full = Image.new("RGBA", img.size, (0, 0, 0, 0))
@@ -285,7 +283,6 @@ def single_scallop(W, H, base, line, light, rect, seed):
     return img
 
 
-# ------------------------------------------------------------------ frames
 def beo_moonkitty():
     W = H = 1000
     base, line = (226, 212, 248), (150, 110, 200, 255)
@@ -352,7 +349,7 @@ def beo_bunnybow():
     img.alpha_composite(critter("bunny", "smile", (250, 250), bow=pink), (20, 760))
     d.line((280, 870, 320, 840), fill=pink, width=7)
     d.line((285, 900, 330, 890), fill=pink, width=7)
-    paw, pd = canvas(120, 120)  # paw print
+    paw, pd = canvas(120, 120)
     pd.ellipse((25, 45, 95, 110), fill=WHITE, outline=line, width=4)
     pd.ellipse((40, 60, 80, 100), fill=pink)
     for x, y in ((15, 25), (45, 8), (75, 25)):
@@ -474,7 +471,7 @@ def beo_ocean():
     m = tilted_mask((W, H), sl[1], -2.5, m=m)
     cut(img, m, (120, 180, 235, 255), 3, WHITE)
     d = ImageDraw.Draw(img)
-    for i in range(5):  # palm leaves
+    for i in range(5):
         a = math.radians(-10 + i * 22)
         d.polygon([(0, 0), (190 * math.cos(a) - 20 * math.sin(a), 190 * math.sin(a) + 20 * math.cos(a)),
                    (210 * math.cos(a), 210 * math.sin(a))], fill=(110, 190, 80, 255))
@@ -596,13 +593,13 @@ def beo_sweeties4():
     for x, y in ((535, 200), (965, 200), (535, 380)):
         cute_star(d, x, y, 20, (252, 214, 90, 255), blue)
     img.alpha_composite(ribbon((200, 170, 240, 255), (140, 110)), (10, 510))
-    for x in (50, 110):  # tulips
+    for x in (50, 110):
         d.line((x, 980, x, 920), fill=(100, 170, 90, 255), width=6)
         d.ellipse((x - 26, 880, x + 26, 935), fill=(250, 150, 170, 255), outline=lil, width=3)
     img.alpha_composite(critter("puppy", "wink", (140, 140)), (340, 860))
     for x, y in ((470, 750), (470, 880)):
         heart(d, x, y, 1.3, (196, 170, 236, 255), lil)
-    for k in (0, 1):  # cherries
+    for k in (0, 1):
         d.ellipse((540 + k * 40, 570, 576 + k * 40, 606), fill=(232, 70, 80, 255))
     d.line((558, 570, 585, 530, 598, 570), fill=(90, 150, 60, 255), width=4)
     img.alpha_composite(critter("bear", "wink", (140, 140), col=(220, 170, 120, 255), ear=(190, 130, 90, 255)), (840, 510))
@@ -667,7 +664,7 @@ def chophat(theme):
     bubbly(img, (W / 2, 110), "booth", 66, face, rim, 12)
     for x in (330, 670):
         heart(d, x, 55, 2.0, face, rim)
-    st, sd = canvas(260, 170)  # center sticker
+    st, sd = canvas(260, 170)
     sd.rounded_rectangle((10, 10, 250, 160), 60, fill=(60, 30, 30, 255))
     st_img = st
     T(st_img, (110, 45), "Cho", F(INTER % "Black", 40), WHITE)

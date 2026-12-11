@@ -19,7 +19,7 @@ FONTS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ANTON = os.path.join(FONTS, "Anton-Regular.ttf")
 OSWALD = os.path.join(FONTS, "Oswald.ttf")
 DANCING = os.path.join(FONTS, "DancingScript.ttf")
-MAX_SIDE = 1080  # Locket shows ~1080 px; more pixels only cost time
+MAX_SIDE = 1080
 HOMEWORK_ID = "nws_giai_bai"
 
 
@@ -41,7 +41,6 @@ def _pick(seq):
     return seq[secrets.randbelow(len(seq))]
 
 
-# ------------------------------------------------------------------ readings
 DO_DEN = [
     ("ĐỎ RỰC", "Làm gì cũng thuận, cứ mạnh dạn lên!"),
     ("ĐỎ AU", "Vận may đang tới, nhớ nắm lấy nha"),
@@ -189,7 +188,6 @@ FORTUNE_EFFECTS = ("nws_boi_dode", "nws_boi_nenky", "nws_boi_tinhduyen", "nws_bo
                    "nws_boi_tarot", "nws_boi_cung", "nws_boi_tienbac", "nws_boi_kieptruoc", "nws_boi_tuonglai",
                    "nws_boi_nguoiyeu", "nws_boi_thicu", "nws_boi_angi", "nws_boi_convat", "nws_boi_crush",
                    "nws_boi_cokhong", "nws_boi_nangluong")
-# card colours: (top, bottom, edge, title/headline, text)
 THEMES = {
     "fortune": ((92, 14, 30), (40, 6, 20), (232, 190, 96), (250, 214, 120), (255, 240, 225)),
     "love": ((190, 40, 100), (110, 14, 60), (255, 200, 220), (255, 225, 236), (255, 244, 248)),
@@ -203,7 +201,6 @@ EFFECT_THEME = {"nws_boi_tinhduyen": "love", "nws_boi_nguoiyeu": "love", "nws_bo
                 "nws_boi_tienbac": "money", "nws_boi_thicu": "money"}
 
 
-# ------------------------------------------------------------------ drawing
 def _load(data: bytes) -> Image.Image:
     try:
         with Image.open(io.BytesIO(data)) as im:
@@ -233,8 +230,6 @@ def _wrap(draw, text, font, width):
 
 def _card(photo: Image.Image, title: str, headline: str, lines: list[str], *, theme: str) -> bytes:
     W, H = photo.size
-    # Compact card: Locket overlays the filter-name pill over the bottom ~13% of the
-    # photo, so the card stays smaller and ends above that band (see y0 below).
     s = W / 1000 * 0.78
     cw = int(W * 0.74)
     pad = int(34 * s)
@@ -248,7 +243,6 @@ def _card(photo: Image.Image, title: str, headline: str, lines: list[str], *, th
     lh, hh = int(50 * s), int(fh.size * 1.12)
     ch = pad + int(52 * s) + hh * len(heads) + int(14 * s) + lh * len(body) + int(40 * s) + pad
     ch = min(ch, int(H * 0.7))
-    # Bottom edge at 84% of the height: clear of Locket's filter-name pill.
     x0, y0 = (W - cw) // 2, max(int(H * 0.04), int(H * 0.84) - ch)
     top, bot, edge, gold, ink = THEMES.get(theme, THEMES["fortune"])
     card = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
@@ -263,7 +257,7 @@ def _card(photo: Image.Image, title: str, headline: str, lines: list[str], *, th
     d = ImageDraw.Draw(card)
     d.rounded_rectangle((4 * s, 4 * s, cw - 4 * s, ch - 4 * s), r, outline=edge + (255,), width=max(2, int(4 * s)))
     if theme != "homework":
-        for cx in (pad + 10 * s, cw - pad - 10 * s):  # little coins in the top corners
+        for cx in (pad + 10 * s, cw - pad - 10 * s):
             rr = 16 * s
             d.ellipse((cx - rr, pad - rr + 8 * s, cx + rr, pad + rr + 8 * s), outline=gold + (255,), width=max(2, int(3 * s)))
             d.rectangle((cx - 5 * s, pad + 3 * s, cx + 5 * s, pad + 13 * s), outline=gold + (255,), width=max(1, int(2 * s)))
@@ -287,7 +281,7 @@ def _card(photo: Image.Image, title: str, headline: str, lines: list[str], *, th
     out.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(14 * s)))
     out.alpha_composite(card, (x0, y0))
     buf = io.BytesIO()
-    out.convert("RGB").save(buf, format="PNG", compress_level=1)  # intermediate; JPEG for Locket
+    out.convert("RGB").save(buf, format="PNG", compress_level=1)
     return buf.getvalue()
 
 
@@ -296,7 +290,6 @@ def fortune(effect_id: str, data: bytes) -> bytes:
     return _card(_load(data), title, head, lines, theme=EFFECT_THEME.get(effect_id, "fortune"))
 
 
-# ------------------------------------------------------------------ homework
 HOMEWORK_PROMPT = (
     "Bạn là gia sư. Ảnh có thể chứa một đề bài hoặc bài tập (trắc nghiệm, toán, tiếng Anh, ...). "
     "Hãy đọc đề và giải. Chỉ trả về JSON đúng dạng: "
@@ -319,7 +312,7 @@ def _group(s: str) -> str:
 def _plain(text: str) -> str:
     """Turn the bits of LaTeX a model sometimes writes anyway into characters the card font draws."""
     t = text.replace("$", "")
-    for _ in range(3):  # nested \sqrt / \frac
+    for _ in range(3):
         t = re.sub(r"\\d?frac\{([^{}]*)\}\{([^{}]*)\}", lambda m: f"{_group(m[1])}/{_group(m[2])}", t)
         t = re.sub(r"\\sqrt\{([^{}]*)\}", lambda m: "√" + _group(m[1]), t)
     t = re.sub(r"\\sqrt\s*(\w)", r"√\1", t)
@@ -354,7 +347,7 @@ def homework_card(data: bytes, result: dict) -> bytes:
         return _card(photo, "Giải Bài Tập", "CHƯA THẤY ĐỀ", ["Chụp rõ đề bài rồi thử lại nhé"], theme="homework")
     items = result["answers"]
     short = all(len(a) <= 3 for _, a in items)
-    if short:  # multiple choice: "1-C  2-B  3-A" packed in rows of four
+    if short:
         chips = [f"{q}-{a}" if q else a for q, a in items]
         lines = ["   ".join(chips[i:i + 4]) for i in range(0, len(chips), 4)]
     else:

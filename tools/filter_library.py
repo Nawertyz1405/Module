@@ -26,7 +26,7 @@ def _scene(place: str) -> str:
             f"matching light, perspective and shadows, as a real travel photo. {KEEP_FACE}")
 
 
-CAMERA = [  # all local, free
+CAMERA = [
     ("nws_cam_disposable", "Disposable", ["#F59E0B", "#78350F"], "camera", "Disposable film camera look with flash, grain and date stamp."),
     ("nws_cam_ccd", "CCD", ["#22D3EE", "#E0F2FE"], "camera.aperture", "Early 2000s CCD compact camera look."),
     ("nws_cam_digicam", "Digicam Y2K", ["#EC4899", "#FDE68A"], "camera.fill", "Y2K digital camera look with flash and date stamp."),
@@ -207,7 +207,6 @@ LOOKS = [
      "Put a fresh flower crown of small pink and white blossoms on the person's head. " + KEEP),
 ]
 
-# Bói Toán: local, free, a random reading drawn on a card (backend/fortune.py).
 FORTUNE = [
     ("nws_boi_dode", "Hôm Nay Đỏ Hay Đen?", ["#7A0E1E", "#FAD678"], "dice",
      "Fortune card: is today a red (lucky) or black (unlucky) day."),
@@ -244,7 +243,6 @@ FORTUNE = [
     ("nws_boi_nangluong", "Pin Năng Lượng Hôm Nay", ["#5C0E1E", "#FAD678"], "battery.100",
      "Fortune card: today's energy battery level and a tip."),
 ]
-# Giải Bài Tập: a Gemini text model reads the exercise in the photo; answers drawn on a card.
 HOMEWORK = [
     ("nws_giai_bai", "Giải Bài Tập", ["#166534", "#DCFCE7"], "checkmark.seal",
      "Homework helper: read the exercise in the photo and show the answers."),
@@ -253,7 +251,6 @@ LOCAL_IDS = {e[0] for e in CAMERA + FORTUNE}
 
 NEW = CAMERA + STUDIO + PETS + SCENES + ART + LOOKS + FORTUNE + HOMEWORK
 
-# Six groups of the specification. Existing effects are reused where they fit.
 GROUPS = [
     ("group_studio_ai", "Studio AI ✨",
      ["stk_watercolor_art", "nws_anime_style", "nws_pencil_sketch", "stk_minecraft"] + [e[0] for e in STUDIO]),

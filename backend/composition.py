@@ -17,7 +17,7 @@ from .facecrop import centering, find_faces
 
 try:
     from PIL import Image, ImageOps
-except ImportError:  # Keep health and the independent AI route available.
+except ImportError:
     Image = ImageOps = None
 
 
@@ -38,7 +38,6 @@ CANONICAL_PRESET_IDS = frozenset((
     "khung_nh_shin_chan_vi_n_m_nh", "khung_anh_o_kitty_v_sao",
     "khung_xanh_v_tay_sao_v_ng", "sinh_nh_t_hello_kitty_ho_i_c",
     "pb_single_y2k_silver_holo", "pb_single_denim_ripped", "pb_single_film_nostalgia",
-    # NawStore originals (tools/nawstore_frames.py)
     "nws_pb_film_strip", "nws_pb_tet", "nws_pb_noel", "nws_pb_bestie",
     "nws_frame_polaroid", "nws_frame_tet", "nws_frame_noel",
     "nws_pb2_couple", "nws_pb2_film", "nws_pb2_sky",
@@ -48,8 +47,6 @@ CANONICAL_PRESET_IDS = frozenset((
     "nws_pb_teddy", "nws_frame_bunny", "nws_pb2_puppy", "nws_pb3_film", "nws_pb3_cyber", "nws_pb3_matcha",
     "nws_pb3_coquette", "nws_pb3_seoul", "nws_pb3_gold",
 ))
-# NawStore theme library (tools/themes.py): nws_t_<theme>_<layout>
-# plus owner-added frames from custom_frames/ (tools/custom_frames.py): cf_<name>
 THEME_PRESET_ID = re.compile(r"nws_t_[a-z0-9]{2,12}_(?:1|2s|2v|2p|3r|3s|3[a-f]|4)|cf_[a-z0-9_]{2,60}|nws_sk_[a-z0-9]{2,20}|nws_c_[a-z]{2,8}_[a-z0-9]{1,20}")
 ASSET_PATH = re.compile(r"assets/filters/[a-f0-9]{64}\.png\Z")
 MIME_FORMAT = {"image/png": "PNG", "image/jpeg": "JPEG", "image/webp": "WEBP"}
@@ -118,7 +115,6 @@ def _load_preset(preset_id, manifest_path=None, asset_root=None):
             x, y, width, height = slot
             if x < 0 or y < 0 or width <= 0 or height <= 0 or x + width > size[0] or y + height > size[1]:
                 raise ValueError()
-            # Slanted photo windows may have intersecting bounding boxes.
             if any(x < bx + bw and bx < x + width and y < by + bh and by < y + height
                    for bx, by, bw, bh in checked_slots):
                 overlapping_bounds = True
@@ -158,7 +154,7 @@ def _decode(data, mime, *, overlay=False):
                 raise ValueError()
             check.verify()
         with Image.open(io.BytesIO(data), formats=(MIME_FORMAT[mime],)) as source:
-            source.load()  # Signature checks alone cannot establish valid pixels.
+            source.load()
             oriented = ImageOps.exif_transpose(source)
             try:
                 return oriented.convert("RGBA")
@@ -171,7 +167,6 @@ def _window_masks(alpha, slots):
     import cv2
     import numpy as np
 
-    # Use half opacity to ignore the faint halo left by Lanczos resizing.
     _, labels, stats, _ = cv2.connectedComponentsWithStats(
         (np.asarray(alpha) < 128).astype("uint8"), connectivity=4)
     windows, masks, used = [], [], set()
@@ -184,7 +179,6 @@ def _window_masks(alpha, slots):
         if (area < w*h*.4 or abs(left-x) > .15*w or abs(top-y) > .15*h
                 or abs(width-w) > .15*w or abs(height-h) > .15*h):
             raise ValueError("Window is inconsistent with the preset")
-        # Preserve the entire slanted window even if the saved box was trimmed.
         windows.append((left, top, width, height))
         region = labels[top:top+height, left:left+width]
         mask = (region == label).astype("uint8") * 255
@@ -239,8 +233,6 @@ def compose_images(images, preset_id, *, manifest_path=None, asset_root=None):
             try:
                 x, y, width, height = preset.slots[source_index]
                 faces = find_faces(source)
-                # Place the crop so the faces (with headroom) stay inside the slot;
-                # without a face, bias it toward the top as before.
                 fitted = ImageOps.fit(source, (width, height), method=Image.Resampling.LANCZOS,
                                       centering=centering(source.size, (width, height), faces))
                 try:
@@ -254,8 +246,6 @@ def compose_images(images, preset_id, *, manifest_path=None, asset_root=None):
         canvas.alpha_composite(overlay)
         try:
             with _BoundedOutput() as output:
-                # New canvas and explicit options exclude input EXIF, ICC, text,
-                # GPS and orientation metadata from the public output.
                 canvas.save(output, format="PNG", compress_level=1)
                 generated = output.getvalue()
         except Exception:

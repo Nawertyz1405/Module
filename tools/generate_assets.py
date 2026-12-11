@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Generate all NawStore filter assets (clean-room, no third-party artwork).
 
 Produces, under ``assets/filters``:
@@ -45,7 +44,7 @@ def _font(size: int, bold: bool = False):
 
 def _hex(color: str) -> tuple[int, int, int]:
     color = color.lstrip("#")[:6].ljust(6, "0")
-    return tuple(int(color[i:i + 2], 16) for i in (0, 2, 4))  # type: ignore[return-value]
+    return tuple(int(color[i:i + 2], 16) for i in (0, 2, 4))
 
 
 def _mix(a, b, t):
@@ -78,12 +77,10 @@ def _diagonal_gradient(size, colors):
     return img
 
 
-# --------------------------------------------------------------------------- icons
 def make_icon(path: Path, name: str, colors: list[str]) -> None:
     size = (240, 240)
     img = _diagonal_gradient(size, colors).convert("RGBA")
     draw = ImageDraw.Draw(img)
-    # soft vignette
     glow = Image.new("L", size, 0)
     gd = ImageDraw.Draw(glow)
     gd.ellipse((40, 30, 200, 190), fill=90)
@@ -92,7 +89,6 @@ def make_icon(path: Path, name: str, colors: list[str]) -> None:
     white.putalpha(glow)
     img = Image.alpha_composite(img, white)
     draw = ImageDraw.Draw(img)
-    # initials from the effect name
     letters = "".join(w[0] for w in name.split()[:2] if w[:1].isalpha()).upper() or "AI"
     f = _font(104, bold=True)
     tb = draw.textbbox((0, 0), letters, font=f)
@@ -107,7 +103,6 @@ def make_icon(path: Path, name: str, colors: list[str]) -> None:
     img.save(path, format="PNG")
 
 
-# --------------------------------------------------------------------------- frames
 def make_frame(path: Path, preset_id: str, size, slots, colors: list[str]) -> None:
     w, h = size
     seed = int(hashlib.sha256(preset_id.encode()).hexdigest(), 16)
@@ -117,24 +112,20 @@ def make_frame(path: Path, preset_id: str, size, slots, colors: list[str]) -> No
     ][seed % 5]
     top, bottom = _hex(palette[0]), _hex(palette[-1])
     board = _vertical_gradient((w, h), top, bottom).convert("RGBA")
-    # subtle paper texture lines
     tex = ImageDraw.Draw(board)
     for i in range(0, h, 26):
         tex.line([(0, i), (w, i)], fill=(255, 255, 255, 16), width=1)
     draw = ImageDraw.Draw(board)
     accent = _mix(top, (40, 40, 40), 0.35)
-    # punch transparent photo windows and draw a frame border around each
     for (x, y, sw, sh) in slots:
         pad = 10
         draw.rounded_rectangle((x - pad, y - pad, x + sw + pad, y + sh + pad),
                                radius=26, fill=(255, 255, 255, 235))
-        # clear the slot to full transparency
         for yy in range(y, y + sh):
             for xx in range(x, x + sw):
                 board.putpixel((xx, yy), (0, 0, 0, 0))
         draw.rounded_rectangle((x - pad, y - pad, x + sw + pad, y + sh + pad),
                                radius=26, outline=accent + (255,), width=4)
-    # title band
     label = preset_id.replace("_", " ").title()
     tf = _font(40, bold=True)
     bf = _font(30, bold=True)
@@ -156,7 +147,6 @@ def main() -> None:
         fn = p["asset"].split("/")[-1]
         frame_assets[fn] = (pid, p["size"], [tuple(s) for s in p["slots"]])
 
-    # colors per asset filename, pulled from the catalog entries
     colors_by_file: dict[str, list[str]] = {}
     name_by_file: dict[str, str] = {}
     for f in catalog["filters"]:

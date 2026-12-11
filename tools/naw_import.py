@@ -89,7 +89,7 @@ def _separate(boxes, comps):
             return boxes
         i, j = pair
         best = None
-        for axis in (0, 1):  # 0: vertical cut (x), 1: horizontal cut (y)
+        for axis in (0, 1):
             lo, hi = max(boxes[i][axis], boxes[j][axis]), min(boxes[i][axis + 2], boxes[j][axis + 2])
             first, second = (i, j) if boxes[i][axis] <= boxes[j][axis] else (j, i)
             for c in range(lo, hi + 1):
@@ -121,12 +121,11 @@ def load(folder, name, split=None, min_frac=0.015, signed=False, badge=True):
         want = re.search(r"(\d)(?:slots|_o)", name)
         want = int(want.group(1)) if want else (1 if "single" in name else None)
         if want and not split:
-            comps = comps[:want]  # anything else transparent is a stray hole, filled below
+            comps = comps[:want]
         if split:
             comps = _split(comps[0], split == "v") + comps[1:]
         comps = [c.astype(np.uint8) for c in comps]
         boxes = _separate([_box(c) for c in comps], comps)
-        # window pixels outside every slot would show nothing: fill them with the frame around
         inside = np.zeros((SIZE, SIZE), bool)
         for x0, y0, x1, y1 in boxes:
             inside[y0:y1, x0:x1] = True
@@ -136,7 +135,7 @@ def load(folder, name, split=None, min_frac=0.015, signed=False, badge=True):
             rgba = np.dstack([rgb, np.where(stray > 0, 255, rgba[..., 3]).astype(np.uint8)])
         img = Image.fromarray(rgba.astype(np.uint8), "RGBA")
         strip = np.asarray(img.convert("L").crop((380, 975, 620, 1000)), np.float32).mean()
-        if not signed:  # frames whose artwork already carries LOCKETGOLDBYNAW at the bottom
+        if not signed:
             sign(img, (SIZE / 2, SIZE - 12), (40, 20, 20, 190) if strip > 150 else (255, 245, 240, 200), 11)
         slots = sorted([[b[0], b[1], b[2] - b[0], b[3] - b[1]] for b in boxes], key=lambda s: (s[1] // 60, s[0]))
         return ("frame" if len(slots) == 1 else "photobooth"), (SIZE, SIZE), slots, img
@@ -147,7 +146,6 @@ def F(folder, name, **kw):
     return load(folder, name, **kw)
 
 
-# originals that replace a redrawn frame keep that frame's id
 NOEL = {
     "merry": F("christmas", "christmas_frame_1_polaroid_red.png"),
     "grid2": F("christmas", "christmas_frame_2_stripe_red.png"),

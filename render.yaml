@@ -1,7 +1,3 @@
-# Render Blueprint for the NawStore backend (free tier).
-# The live service on Render already exists; this documents its
-# configuration. Set GEMINI_API_KEY and APP_ACCESS_TOKEN as secret env vars in
-# the Render dashboard (sync: false keeps them out of git).
 services:
   - type: web
     name: naw-locket-photobooth

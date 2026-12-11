@@ -4,8 +4,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
-import custom_frames as C  # noqa: E402
-from backend import composition  # noqa: E402
+import custom_frames as C
+from backend import composition
 
 
 def _frame(slots, size=(1000, 1400)):

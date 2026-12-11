@@ -22,8 +22,6 @@ from .gemini import ProviderError, _no_redirect_opener
 CF_HOST = "api.cloudflare.com"
 ACCOUNT_RE = re.compile(r"[a-f0-9]{32}")
 MODEL_RE = re.compile(r"@cf/[a-z0-9._/-]{1,100}")
-# Neurons are billed per 512x512 tile, so the input is kept small to stretch
-# the free daily allocation. Sides are multiples of 16 as the model expects.
 MAX_SIDE = 768
 
 

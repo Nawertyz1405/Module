@@ -66,7 +66,6 @@ class R2ImageStore:
             body.close()
 
     def cleanup(self):
-        # Bucket lifecycle handles deletion; expired objects are never served.
         pass
 
     def close(self):
