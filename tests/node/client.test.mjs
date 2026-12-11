@@ -85,12 +85,27 @@ test("Locket's Authorization and cookies are stripped; backend auth is the ?k= t
   assert.equal(done.headers["X-Other"], "keep", "unrelated headers are preserved");
 });
 
-test("missing image → no rewrite, diagnostic image_missing, request passes through to Locket", () => {
-  const { posted, done, diag } = sel({ filterId: "stk_rose_flower" });
+test("a body without a recognizable image field STILL rewrites (backend extracts the source)", () => {
+  // The bug fix: never gate the rewrite on finding the photo URL ourselves. The working
+  // reference forwards unconditionally; the backend parses the body across Locket's variants.
+  const { posted, done, diag } = sel({ filterId: "stk_rose_flower", some_other_field: "x" });
   assert.equal(posted, null);
-  assert.equal(done.url, undefined, "no rewrite without an input image");
-  assert.ok(done && Object.keys(done).length === 0, "passthrough: $done({})");
-  assert.equal(diag.code, "image_missing");
+  assertRewritten(done);
+  assert.equal(diag.code, "redirect");
+});
+
+test("an unparseable body still rewrites (forward unconditionally, like the reference)", () => {
+  let doneValue = null;
+  const kv = {};
+  const sandbox = {
+    $request: { url: AI_URL, method: "POST", body: "{not json", headers: {} },
+    $persistentStore: { read: (k) => kv[k] || "", write: (v, k) => { kv[k] = v; return true; } },
+    $httpClient: { post: () => { throw new Error("must not call backend"); } },
+    $done: (v) => { doneValue = v; }, setTimeout: () => 0, clearTimeout: () => {}, console,
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(SRC, sandbox);
+  assert.equal(doneValue.url, TARGET, "even an unparseable body is forwarded");
 });
 
 test("a VIP-locked frame for a non-allowed account is blocked (no rewrite)", () => {

@@ -1123,11 +1123,13 @@
         var token = APP_TOKEN;
         if (!endpoint) return pass("configuration", "endpoint_invalid");
 
-        var body;
-        try { body = JSON.parse($request.body); } catch (invalidJson) { return pass("input", "invalid_json"); }
-        if (!record(body)) return pass("input", "invalid_json");
-        var inputs = readInputs(body);
-        if (inputs.code) return pass("input", inputs.code);
+        // Parse the body ONLY to read the chosen filter for the VIP gate. Never gate the
+        // rewrite on finding an image URL: the working reference forwards unconditionally
+        // and lets the backend extract the source URL(s) itself. Over-validating here was
+        // the bug — when the photo URL sat in a field we did not check, the request was
+        // passed straight to Locket, whose own server then returned "cannot apply filter".
+        var body = null;
+        try { body = JSON.parse($request.body); } catch (invalidJson) { body = null; }
         // Identify the chosen filter straight from the request. The backend resolves it
         // (local filter / fortune / AI / frame or Photobooth), so no prompt/preset map is
         // needed here — this works for every effect type the catalog defines.
