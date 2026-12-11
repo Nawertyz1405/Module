@@ -70,18 +70,19 @@ function client(username) {
   return { posted, kv, done, diag };
 }
 
-test("client: allowed account is not locked — the VIP frame redirects to the backend", () => {
+test("client: allowed account is not locked — the VIP frame rewrites to the backend", () => {
   const { posted, done, diag } = client("hiimi");
-  assert.equal(posted, null, "the client never calls the backend; it redirects");
-  assert.ok(done.response && done.response.status === 307, "allowed account gets a 307 redirect");
-  assert.equal(done.response.headers.Location, "https://naw-locket-photobooth.onrender.com/generateFilteredImage?k=17S2MZRblQU9OKoCNmNQebBdNwKxEozV");
+  assert.equal(posted, null, "the client never calls the backend; it rewrites the URL");
+  assert.equal(done.response, undefined, "no synthesized response");
+  assert.equal(done.url, "https://naw-locket-photobooth.onrender.com/generateFilteredImage?k=17S2MZRblQU9OKoCNmNQebBdNwKxEozV");
+  assert.equal(done.headers.Host, "naw-locket-photobooth.onrender.com");
   assert.equal(diag.code, "redirect");
 });
 
-test("client: other accounts are blocked — no redirect, backend never called", () => {
+test("client: other accounts are blocked — no rewrite, backend never called", () => {
   const { posted, done, diag } = client("someone");
   assert.equal(posted, null);
-  assert.ok(done && !done.response && Object.keys(done).length === 0, "passthrough so Locket shows its own notice");
+  assert.ok(done && !done.url && Object.keys(done).length === 0, "passthrough so Locket shows its own notice");
   assert.equal(diag.code, "locked_frame");
 });
 

@@ -1150,23 +1150,33 @@
             try { nawUser = String($persistentStore.read("nawstore_username") || "").toLowerCase(); } catch (ignoredUser) {}
             if (NAW_ALLOWED.indexOf(nawUser) === -1) { diagnostic("result", "locked_frame"); return finish({}); }
         }
-        // === 307 redirect (live apply) ===
-        // Locket re-sends this exact POST (the uploaded photo URL(s) + chosen filter) to
-        // our backend, which applies the effect / composes the frame and returns a
-        // Firebase-callable success envelope. The app then shows the filtered result live
-        // and posts it. We never synthesize the response (Locket rejects synthesized ones).
-        diagnostic("result", "redirect");
-        return finish({
-            response: {
-                status: 307,
-                headers: {
-                    "Location": endpoint.origin + "/generateFilteredImage?k=" + encodeURIComponent(token),
-                    "Cache-Control": "no-store",
-                    "Content-Length": "0"
-                },
-                body: ""
+        // === Request URL rewrite (live apply) ===
+        // Shadowrocket forwards this SAME POST (the uploaded photo URL(s) + chosen filter)
+        // to our backend and returns the backend's 200 envelope to Locket AS IF it were
+        // Locket's own response. This is a transparent internal rewrite ($done({url,...})),
+        // NOT an HTTP 307: Locket rejects a cross-origin redirect for its Firebase callable,
+        // which is what caused "Không thể áp dụng bộ lọc". The backend applies the effect /
+        // composes the frame and hosts the result.
+        var target = endpoint.origin + "/generateFilteredImage?k=" + encodeURIComponent(token);
+        // Render routes by Host, so the Host header must name our backend. We forward the
+        // request's other headers but STRIP Locket's credentials (Authorization/cookies):
+        // the backend authenticates with ?k=, never with the user's Locket login.
+        var fwdHeaders = {};
+        try {
+            var src = ($request && $request.headers) || {};
+            for (var hk in src) {
+                if (!Object.prototype.hasOwnProperty.call(src, hk)) continue;
+                var lk = String(hk).toLowerCase();
+                if (lk === "authorization" || lk === "cookie" || lk === "host" ||
+                    lk === "content-length" || lk === "if-none-match" || lk === "if-modified-since") continue;
+                fwdHeaders[hk] = src[hk];
             }
-        });
+        } catch (ignoredHeaders) {}
+        var backendHost = endpoint.origin.replace(/^https:\/\//, "");
+        fwdHeaders["Host"] = backendHost;
+        fwdHeaders["Content-Type"] = "application/json";
+        diagnostic("result", "redirect");
+        return finish({ url: target, headers: fwdHeaders });
     } catch (error) {
         return pass("request", "runtime_error");
     }
