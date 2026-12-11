@@ -245,7 +245,7 @@ def compose_images(images, preset_id, *, manifest_path=None, asset_root=None):
             with _BoundedOutput() as output:
                 # New canvas and explicit options exclude input EXIF, ICC, text,
                 # GPS and orientation metadata from the public output.
-                canvas.save(output, format="PNG")
+                canvas.save(output, format="PNG", compress_level=1)
                 generated = output.getvalue()
         except Exception:
             _fail(413, "composition_too_large", "The composed image exceeds the output size limit.")

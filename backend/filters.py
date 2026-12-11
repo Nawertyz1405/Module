@@ -16,7 +16,7 @@ import cv2
 import numpy as np
 from PIL import Image, ImageOps
 
-MAX_SIDE = 1600
+MAX_SIDE = 1080  # Locket shows ~1080 px; more pixels only cost time
 
 # effectId (canonical prompt key used by the client) -> function name
 LOCAL_FILTERS = {
@@ -73,7 +73,8 @@ def _load(data: bytes) -> np.ndarray:
 
 
 def _png(bgr: np.ndarray) -> bytes:
-    ok, buf = cv2.imencode(".png", bgr)
+    # Intermediate only (re-encoded to JPEG for Locket): favour speed over size.
+    ok, buf = cv2.imencode(".png", bgr, [cv2.IMWRITE_PNG_COMPRESSION, 1])
     if not ok:
         raise FilterError("encode failed")
     return buf.tobytes()
@@ -147,10 +148,17 @@ def _off_centre(rng, w, h, top_only=False):
     return int(x), int(y)
 
 
+def _half_res(fn, img):
+    """Run a slow, smooth-looking operation at half size and scale back (≈4x faster)."""
+    h, w = img.shape[:2]
+    small = cv2.resize(img, (max(1, w // 2), max(1, h // 2)), interpolation=cv2.INTER_AREA)
+    return cv2.resize(fn(small), (w, h), interpolation=cv2.INTER_LINEAR)
+
+
 # ----------------------------------------------------------------- filters
 def watercolor(img):
     smooth = cv2.bilateralFilter(img, 9, 60, 60)
-    styl = cv2.stylization(smooth, sigma_s=60, sigma_r=0.45)
+    styl = _half_res(lambda im: cv2.stylization(im, sigma_s=30, sigma_r=0.45), smooth)
     gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
     edges = cv2.Canny(cv2.GaussianBlur(gray, (5, 5), 0), 60, 140)
     edges = cv2.GaussianBlur(edges, (0, 0), 1.5).astype(np.float32) / 255
@@ -203,9 +211,11 @@ def pixel_blocks(img):
 
 
 def cartoon(img):
-    color = img
-    for _ in range(4):
-        color = cv2.bilateralFilter(color, 9, 40, 9)
+    def _smooth(im):
+        for _ in range(4):
+            im = cv2.bilateralFilter(im, 9, 40, 9)
+        return im
+    color = _half_res(_smooth, img)  # flat colour regions survive the downscale; edges stay full-res
     data = color.reshape(-1, 3).astype(np.float32)
     criteria = (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 12, 1.0)
     cv2.setRNGSeed(7)

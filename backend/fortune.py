@@ -19,7 +19,7 @@ FONTS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ANTON = os.path.join(FONTS, "Anton-Regular.ttf")
 OSWALD = os.path.join(FONTS, "Oswald.ttf")
 DANCING = os.path.join(FONTS, "DancingScript.ttf")
-MAX_SIDE = 1600
+MAX_SIDE = 1080  # Locket shows ~1080 px; more pixels only cost time
 HOMEWORK_ID = "nws_giai_bai"
 
 
@@ -287,7 +287,7 @@ def _card(photo: Image.Image, title: str, headline: str, lines: list[str], *, th
     out.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(14 * s)))
     out.alpha_composite(card, (x0, y0))
     buf = io.BytesIO()
-    out.convert("RGB").save(buf, format="PNG", optimize=True)
+    out.convert("RGB").save(buf, format="PNG", compress_level=1)  # intermediate; JPEG for Locket
     return buf.getvalue()
 
 

@@ -259,6 +259,13 @@ def test_gfi_photobooth_four_sources(client):
     res = _gfi_ok(r)  # noqa: F841
 
 
+def test_gfi_photobooth_single_photo_fills_every_slot(client):
+    # Locket's camera sends ONE image_url even for a Photobooth layout (Locket's data.image_url).
+    for preset in ("photobooth_4cut", "nws_pb2_couple"):
+        r = client.post(GFI, json={"data": {"image_url": IMG, "filter_id": preset, "prompt": preset}})
+        _gfi_ok(r)
+
+
 def test_gfi_compose_single_frame(client):
     r = client.post(GFI, json={"data": {"image_url": IMG, "filter_id": "frame_classic_pb"}})
     _gfi_ok(r)

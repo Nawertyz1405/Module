@@ -728,7 +728,21 @@ async def generate_filtered_image(request: Request):
                 validate_composition_request(effect, len(source_urls))
                 is_compose = True
             except CompositionError as e:
-                if e.code != "unknown_preset":
+                if e.code == "invalid_source_count" and len(source_urls) == 1:
+                    # Locket's camera sends ONE photo for every filter, Photobooth included.
+                    # Fill each slot of a multi-photo layout with that photo instead of
+                    # refusing (it is downloaded once; _do_compose dedupes identical URLs).
+                    for n in (2, 3, 4):
+                        try:
+                            validate_composition_request(effect, n)
+                        except CompositionError:
+                            continue
+                        source_urls = source_urls * n
+                        is_compose = True
+                        break
+                    if not is_compose:
+                        raise ApiError(e.status, e.code, e.message)
+                elif e.code != "unknown_preset":
                     raise ApiError(e.status, e.code if e.code in _COMPOSE_CODES else "invalid_composition", e.message)
         if is_compose:
             await _admit_compose()
@@ -769,7 +783,10 @@ async def generate_filtered_image(request: Request):
         return JSONResponse(_gfi_envelope(url), headers={"Cache-Control": "no-store"})
     except ApiError as e:
         # Firebase-callable error envelope (HTTP 200, status inside result) so the app
-        # surfaces a clean failure instead of a transport error.
+        # surfaces a clean failure instead of a transport error. Log only the code and
+        # the effect id (a catalog id), never URLs, photos or tokens.
+        log.info("gfi_error code=%s status=%s effect=%s", e.code, e.status,
+                 (locals().get("effect") or "-")[:60])
         return JSONResponse({"result": {"status": e.status, "errors": [e.code]}},
                             headers={"Cache-Control": "no-store"})
     except Exception:
