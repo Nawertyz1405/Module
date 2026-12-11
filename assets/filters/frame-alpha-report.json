@@ -1119,47 +1119,47 @@
       "slots": [
         {
           "slot": [
-            49,
-            290,
-            491,
-            379
+            162,
+            248,
+            420,
+            324
           ],
           "status": "already_transparent",
-          "alpha_before": 0.9281,
-          "alpha_after": 0.9281
+          "alpha_before": 0.9274,
+          "alpha_after": 0.9274
         },
         {
           "slot": [
-            585,
-            290,
-            491,
-            379
+            621,
+            248,
+            420,
+            324
           ],
           "status": "already_transparent",
-          "alpha_before": 0.9178,
-          "alpha_after": 0.9178
+          "alpha_before": 0.9159,
+          "alpha_after": 0.9159
         },
         {
           "slot": [
-            48,
-            705,
-            492,
-            375
+            161,
+            603,
+            421,
+            321
           ],
           "status": "already_transparent",
-          "alpha_before": 0.9228,
-          "alpha_after": 0.9228
+          "alpha_before": 0.9217,
+          "alpha_after": 0.9217
         },
         {
           "slot": [
-            585,
-            705,
-            491,
-            375
+            621,
+            603,
+            420,
+            321
           ],
           "status": "already_transparent",
-          "alpha_before": 0.9916,
-          "alpha_after": 0.9916
+          "alpha_before": 0.9895,
+          "alpha_after": 0.9895
         }
       ]
     },
@@ -1870,388 +1870,388 @@
     },
     {
       "id": "cmt_locket",
-      "asset": "assets/filters/1c93dc1231c3e0fdf22d3f95f00070d3ecde8fcd63ba16750e50efd6dbef1d69.png",
+      "asset": "assets/filters/225d1e0174b261d5e5bcacaea1cc8167395ecd5bcac6a58aa72130b818c3e6c4.png",
       "status": "already_transparent",
       "slots": [
         {
           "slot": [
-            55,
-            65,
-            890,
-            1165
+            218,
+            56,
+            763,
+            999
           ],
           "status": "already_transparent",
-          "alpha_before": 0.9994,
-          "alpha_after": 0.9994
+          "alpha_before": 0.9957,
+          "alpha_after": 0.9957
         }
       ]
     },
     {
       "id": "frame_berry_days",
-      "asset": "assets/filters/cd35a1977b986b371b67af9f69631632e5f680b71c48edf96af84ca5698f92b5.png",
+      "asset": "assets/filters/0ff05df2eec48faa6a828fa72995bdf4df83afc5ee4621e3f10051d21e1d6d67.png",
       "status": "already_transparent",
       "slots": [
         {
           "slot": [
-            55,
-            70,
-            430,
-            570
+            218,
+            60,
+            369,
+            489
           ],
           "status": "already_transparent",
-          "alpha_before": 1.0,
-          "alpha_after": 1.0
+          "alpha_before": 0.9926,
+          "alpha_after": 0.9926
         },
         {
           "slot": [
-            515,
-            70,
-            430,
-            570
+            612,
+            60,
+            369,
+            489
           ],
           "status": "already_transparent",
-          "alpha_before": 1.0,
-          "alpha_after": 1.0
+          "alpha_before": 0.9926,
+          "alpha_after": 0.9926
         },
         {
           "slot": [
-            55,
-            670,
-            430,
-            570
+            218,
+            574,
+            369,
+            489
           ],
           "status": "already_transparent",
-          "alpha_before": 1.0,
-          "alpha_after": 1.0
+          "alpha_before": 0.9905,
+          "alpha_after": 0.9905
         },
         {
           "slot": [
-            515,
-            670,
-            430,
-            570
+            612,
+            574,
+            369,
+            489
           ],
           "status": "already_transparent",
-          "alpha_before": 1.0,
-          "alpha_after": 1.0
+          "alpha_before": 0.9905,
+          "alpha_after": 0.9905
         }
       ]
     },
     {
       "id": "frame_classic_pb",
-      "asset": "assets/filters/464bc95bca85801235b873c9b8e84407921e78ff94cd83bf1feebaabb4eb0a4f.png",
+      "asset": "assets/filters/a5a6dba8e3f69d8c0b8df201906094bb463a27bd21d19ad636409f1bf508cda7.png",
       "status": "already_transparent",
       "slots": [
         {
           "slot": [
-            55,
-            65,
-            890,
-            1165
+            218,
+            56,
+            763,
+            999
           ],
           "status": "already_transparent",
-          "alpha_before": 0.9994,
-          "alpha_after": 0.9994
+          "alpha_before": 0.9957,
+          "alpha_after": 0.9957
         }
       ]
     },
     {
       "id": "frame_happy_snap",
-      "asset": "assets/filters/eacdce6ee2b8aebfbaf9486a4b0e84088de64fdc6580450f957d8e833d7e721e.png",
+      "asset": "assets/filters/a3033ee31462bcc972a11d855807b6c2de1d3b6294f2d4d4ed6854fb124f8e12.png",
       "status": "already_transparent",
       "slots": [
         {
           "slot": [
-            55,
-            70,
-            430,
-            570
+            218,
+            60,
+            369,
+            489
           ],
           "status": "already_transparent",
-          "alpha_before": 1.0,
-          "alpha_after": 1.0
+          "alpha_before": 0.9926,
+          "alpha_after": 0.9926
         },
         {
           "slot": [
-            515,
-            70,
-            430,
-            570
+            612,
+            60,
+            369,
+            489
           ],
           "status": "already_transparent",
-          "alpha_before": 1.0,
-          "alpha_after": 1.0
+          "alpha_before": 0.9926,
+          "alpha_after": 0.9926
         },
         {
           "slot": [
-            55,
-            670,
-            430,
-            570
+            218,
+            574,
+            369,
+            489
           ],
           "status": "already_transparent",
-          "alpha_before": 1.0,
-          "alpha_after": 1.0
+          "alpha_before": 0.9905,
+          "alpha_after": 0.9905
         },
         {
           "slot": [
-            515,
-            670,
-            430,
-            570
+            612,
+            574,
+            369,
+            489
           ],
           "status": "already_transparent",
-          "alpha_before": 1.0,
-          "alpha_after": 1.0
+          "alpha_before": 0.9905,
+          "alpha_after": 0.9905
         }
       ]
     },
     {
       "id": "frame_sky_diary",
-      "asset": "assets/filters/90d5beb335191edee5c3162681e0ddcf36abcb27685f67264ded099046c19b88.png",
+      "asset": "assets/filters/6c70336a3aed70c98aff6e00fc9c3ff70cc28cf4b1a70fba558687637cc7dc67.png",
       "status": "already_transparent",
       "slots": [
         {
           "slot": [
-            55,
-            70,
-            430,
-            570
+            218,
+            60,
+            369,
+            489
           ],
           "status": "already_transparent",
-          "alpha_before": 1.0,
-          "alpha_after": 1.0
+          "alpha_before": 0.9926,
+          "alpha_after": 0.9926
         },
         {
           "slot": [
-            515,
-            70,
-            430,
-            570
+            612,
+            60,
+            369,
+            489
           ],
           "status": "already_transparent",
-          "alpha_before": 1.0,
-          "alpha_after": 1.0
+          "alpha_before": 0.9926,
+          "alpha_after": 0.9926
         },
         {
           "slot": [
-            55,
-            670,
-            430,
-            570
+            218,
+            574,
+            369,
+            489
           ],
           "status": "already_transparent",
-          "alpha_before": 1.0,
-          "alpha_after": 1.0
+          "alpha_before": 0.9905,
+          "alpha_after": 0.9905
         },
         {
           "slot": [
-            515,
-            670,
-            430,
-            570
+            612,
+            574,
+            369,
+            489
           ],
           "status": "already_transparent",
-          "alpha_before": 1.0,
-          "alpha_after": 1.0
+          "alpha_before": 0.9905,
+          "alpha_after": 0.9905
         }
       ]
     },
     {
       "id": "khung_anh_o_kitty_v_sao",
-      "asset": "assets/filters/b50cc37ebc26f57fec904a9ed0672753bb2d905eb70be7893e1e92517f228dee.png",
+      "asset": "assets/filters/ef11d6425fdd68a5d55de7b68a334c8ab6477262d091b4d64aba81731660ec89.png",
       "status": "already_transparent",
       "slots": [
         {
           "slot": [
-            55,
-            65,
-            890,
-            1165
+            218,
+            56,
+            763,
+            999
           ],
           "status": "already_transparent",
-          "alpha_before": 0.9994,
-          "alpha_after": 0.9994
+          "alpha_before": 0.9957,
+          "alpha_after": 0.9957
         }
       ]
     },
     {
       "id": "khung_hello_kitty_h_ng_pastel",
-      "asset": "assets/filters/2b59154490ce923d19205745a79f2579071673f865ec75786119508c84e087b2.png",
+      "asset": "assets/filters/fc85780ad1786bbfb3fdf22ac365573dbf38731b7c0ee7690763297acafdd11d.png",
       "status": "already_transparent",
       "slots": [
         {
           "slot": [
-            55,
-            65,
-            890,
-            1165
+            218,
+            56,
+            763,
+            999
           ],
           "status": "already_transparent",
-          "alpha_before": 0.9994,
-          "alpha_after": 0.9994
+          "alpha_before": 0.9957,
+          "alpha_after": 0.9957
         }
       ]
     },
     {
       "id": "khung_hello_kitty_pastel_ng_t_ng_o",
-      "asset": "assets/filters/f41d53c8d3ed927bd6f2e802fe71d2cd58d1f3c777b4ba4ef3964d6d456053c3.png",
+      "asset": "assets/filters/e2ab75876051e8ad45aad5f38653a72a291576516734de5ef7b19ff11ead430c.png",
       "status": "already_transparent",
       "slots": [
         {
           "slot": [
-            55,
-            65,
-            890,
-            1165
+            218,
+            56,
+            763,
+            999
           ],
           "status": "already_transparent",
-          "alpha_before": 0.9994,
-          "alpha_after": 0.9994
+          "alpha_before": 0.9957,
+          "alpha_after": 0.9957
         }
       ]
     },
     {
       "id": "khung_kh_ng_gian_xanh_pastel",
-      "asset": "assets/filters/374e1a31011190edd7adaf743c78ae2900a952e70e7b1888c0809399c94f750c.png",
+      "asset": "assets/filters/1e4351f7dd0d01dd19d002917102b2fed771e5a7c6887d5a27cbd92f73d3cf35.png",
       "status": "already_transparent",
       "slots": [
         {
           "slot": [
-            55,
-            65,
-            890,
-            1165
+            218,
+            56,
+            763,
+            999
           ],
           "status": "already_transparent",
-          "alpha_before": 0.9994,
-          "alpha_after": 0.9994
+          "alpha_before": 0.9957,
+          "alpha_after": 0.9957
         }
       ]
     },
     {
       "id": "khung_nh_hoa_pastel_vi_n_xanh_m_nh",
-      "asset": "assets/filters/74a24c35482ac6da93f9d2a287357ecf02bde0fb2b4e597f358ff3873eb4fa4a.png",
+      "asset": "assets/filters/22daa74a7d7a65d5d338c69bf0ef487173395d44b05becb9f37f9fd8236a20ab.png",
       "status": "already_transparent",
       "slots": [
         {
           "slot": [
-            55,
-            65,
-            890,
-            1165
+            218,
+            56,
+            763,
+            999
           ],
           "status": "already_transparent",
-          "alpha_before": 0.9994,
-          "alpha_after": 0.9994
+          "alpha_before": 0.9957,
+          "alpha_after": 0.9957
         }
       ]
     },
     {
       "id": "khung_nh_n_pastel_vi_n_ren",
-      "asset": "assets/filters/351234a29b21e9f340bc426fed99c2e2c6b5a720a3dc4dd8f471019b7e9f356a.png",
+      "asset": "assets/filters/ed8622ef5da3a4d5145152a57e9519ff346b529297141bbd6f35a6fa19a03d18.png",
       "status": "already_transparent",
       "slots": [
         {
           "slot": [
-            55,
-            65,
-            890,
-            1165
+            218,
+            56,
+            763,
+            999
           ],
           "status": "already_transparent",
-          "alpha_before": 0.9994,
-          "alpha_after": 0.9994
+          "alpha_before": 0.9957,
+          "alpha_after": 0.9957
         }
       ]
     },
     {
       "id": "khung_nh_pastel_vi_n_s_h_i_c_u",
-      "asset": "assets/filters/ddef19128cbc24e57f1d39be53d017d5f06688780bb2424d2e94f6ff5975744a.png",
+      "asset": "assets/filters/e81fd692a1827c8939569515d98234c137f1562b2ff3bf58d128ab455157bcb4.png",
       "status": "already_transparent",
       "slots": [
         {
           "slot": [
-            55,
-            65,
-            890,
-            1165
+            218,
+            56,
+            763,
+            999
           ],
           "status": "already_transparent",
-          "alpha_before": 0.9994,
-          "alpha_after": 0.9994
+          "alpha_before": 0.9957,
+          "alpha_after": 0.9957
         }
       ]
     },
     {
       "id": "khung_nh_shin_chan_vi_n_m_nh",
-      "asset": "assets/filters/37523542cc73d50f01cb03f69871df5f7d7bd1e84dd2ed84fdf2fffb604c5a42.png",
+      "asset": "assets/filters/e366395385356913f6141489fffad8c05ef68a737ed80f55d8f463df005ff0e9.png",
       "status": "already_transparent",
       "slots": [
         {
           "slot": [
-            55,
-            65,
-            890,
-            1165
+            218,
+            56,
+            763,
+            999
           ],
           "status": "already_transparent",
-          "alpha_before": 0.9994,
-          "alpha_after": 0.9994
+          "alpha_before": 0.9957,
+          "alpha_after": 0.9957
         }
       ]
     },
     {
       "id": "khung_nh_vu_ng_m_ng_nh_n_b_c",
-      "asset": "assets/filters/fc9915ad7b47259f91484905e439cdd8bfe34776f16037112d31e47d5c451e22.png",
+      "asset": "assets/filters/f3576f358b6ba48b7a459ac018b62da719861c4b1f6dde95623acc34c168ec9f.png",
       "status": "already_transparent",
       "slots": [
         {
           "slot": [
-            55,
-            65,
-            890,
-            1165
+            218,
+            56,
+            763,
+            999
           ],
           "status": "already_transparent",
-          "alpha_before": 0.9994,
-          "alpha_after": 0.9994
+          "alpha_before": 0.9957,
+          "alpha_after": 0.9957
         }
       ]
     },
     {
       "id": "khung_vu_ng_ng_i_sao_h_ng_pastel",
-      "asset": "assets/filters/b097f4d1f0a869ae259c528d91e59e261923f3d7e1f5acb6d3a8d32242e9e10e.png",
+      "asset": "assets/filters/787bd51546ec51e58c7d7973a4b5853cbc6b6e8d18b859cb1ba826379e34968e.png",
       "status": "already_transparent",
       "slots": [
         {
           "slot": [
-            55,
-            65,
-            890,
-            1165
+            218,
+            56,
+            763,
+            999
           ],
           "status": "already_transparent",
-          "alpha_before": 0.9994,
-          "alpha_after": 0.9994
+          "alpha_before": 0.9957,
+          "alpha_after": 0.9957
         }
       ]
     },
     {
       "id": "khung_xanh_v_tay_sao_v_ng",
-      "asset": "assets/filters/39e2cc4557ad5429e15357281589877f7a7f9e44759e18a79dacc60ec441d15f.png",
+      "asset": "assets/filters/10bc002782fe52a6f069bcec572a5123cfe75ef87c4c8868f7f7d48bddccecd4.png",
       "status": "already_transparent",
       "slots": [
         {
           "slot": [
-            55,
-            65,
-            890,
-            1165
+            218,
+            56,
+            763,
+            999
           ],
           "status": "already_transparent",
-          "alpha_before": 0.9994,
-          "alpha_after": 0.9994
+          "alpha_before": 0.9957,
+          "alpha_after": 0.9957
         }
       ]
     },
@@ -11904,397 +11904,397 @@
     },
     {
       "id": "pb_denim_ripped_2x2",
-      "asset": "assets/filters/4da8fe19b21802d0996156d78b0f8df936f1e8ff7b8663a082c9b699900d0276.png",
+      "asset": "assets/filters/a530a92cd4c2e1008ed78595ba6b10b75ead71a8bfcbed768834cbe3d01c003d.png",
       "status": "already_transparent",
       "slots": [
         {
           "slot": [
-            55,
-            70,
-            430,
-            570
+            218,
+            60,
+            369,
+            489
           ],
           "status": "already_transparent",
-          "alpha_before": 1.0,
-          "alpha_after": 1.0
+          "alpha_before": 0.9926,
+          "alpha_after": 0.9926
         },
         {
           "slot": [
-            515,
-            70,
-            430,
-            570
+            612,
+            60,
+            369,
+            489
           ],
           "status": "already_transparent",
-          "alpha_before": 1.0,
-          "alpha_after": 1.0
+          "alpha_before": 0.9926,
+          "alpha_after": 0.9926
         },
         {
           "slot": [
-            55,
-            670,
-            430,
-            570
+            218,
+            574,
+            369,
+            489
           ],
           "status": "already_transparent",
-          "alpha_before": 1.0,
-          "alpha_after": 1.0
+          "alpha_before": 0.9905,
+          "alpha_after": 0.9905
         },
         {
           "slot": [
-            515,
-            670,
-            430,
-            570
+            612,
+            574,
+            369,
+            489
           ],
           "status": "already_transparent",
-          "alpha_before": 1.0,
-          "alpha_after": 1.0
+          "alpha_before": 0.9905,
+          "alpha_after": 0.9905
         }
       ]
     },
     {
       "id": "pb_holo_4cut",
-      "asset": "assets/filters/64d3450e6c0dcb0b01616bd316f25b46202955ec72f6c94fb76d54916ebf572f.png",
+      "asset": "assets/filters/44826212faed615adcca49419cc2e165663a26706e27e91de4301961deefad8b.png",
       "status": "already_transparent",
       "slots": [
         {
           "slot": [
-            55,
-            70,
-            430,
-            570
+            218,
+            60,
+            369,
+            489
           ],
           "status": "already_transparent",
-          "alpha_before": 1.0,
-          "alpha_after": 1.0
+          "alpha_before": 0.9926,
+          "alpha_after": 0.9926
         },
         {
           "slot": [
-            515,
-            70,
-            430,
-            570
+            612,
+            60,
+            369,
+            489
           ],
           "status": "already_transparent",
-          "alpha_before": 1.0,
-          "alpha_after": 1.0
+          "alpha_before": 0.9926,
+          "alpha_after": 0.9926
         },
         {
           "slot": [
-            55,
-            670,
-            430,
-            570
+            218,
+            574,
+            369,
+            489
           ],
           "status": "already_transparent",
-          "alpha_before": 1.0,
-          "alpha_after": 1.0
+          "alpha_before": 0.9905,
+          "alpha_after": 0.9905
         },
         {
           "slot": [
-            515,
-            670,
-            430,
-            570
+            612,
+            574,
+            369,
+            489
           ],
           "status": "already_transparent",
-          "alpha_before": 1.0,
-          "alpha_after": 1.0
+          "alpha_before": 0.9905,
+          "alpha_after": 0.9905
         }
       ]
     },
     {
       "id": "pb_ripped_paper_4cut",
-      "asset": "assets/filters/94e7c6532e2777c9921da5c937bc6232f680862c172805b664076fd76a56e2cc.png",
+      "asset": "assets/filters/e9f22b5c8d51673dae6839cdb3e5fc91c98befca72f6e81328dd7a4099ff0aa3.png",
       "status": "already_transparent",
       "slots": [
         {
           "slot": [
-            55,
-            70,
-            430,
-            570
+            218,
+            60,
+            369,
+            489
           ],
           "status": "already_transparent",
-          "alpha_before": 1.0,
-          "alpha_after": 1.0
+          "alpha_before": 0.9926,
+          "alpha_after": 0.9926
         },
         {
           "slot": [
-            515,
-            70,
-            430,
-            570
+            612,
+            60,
+            369,
+            489
           ],
           "status": "already_transparent",
-          "alpha_before": 1.0,
-          "alpha_after": 1.0
+          "alpha_before": 0.9926,
+          "alpha_after": 0.9926
         },
         {
           "slot": [
-            55,
-            670,
-            430,
-            570
+            218,
+            574,
+            369,
+            489
           ],
           "status": "already_transparent",
-          "alpha_before": 1.0,
-          "alpha_after": 1.0
+          "alpha_before": 0.9905,
+          "alpha_after": 0.9905
         },
         {
           "slot": [
-            515,
-            670,
-            430,
-            570
+            612,
+            574,
+            369,
+            489
           ],
           "status": "already_transparent",
-          "alpha_before": 1.0,
-          "alpha_after": 1.0
+          "alpha_before": 0.9905,
+          "alpha_after": 0.9905
         }
       ]
     },
     {
       "id": "pb_scrapbook_ripped_4cut",
-      "asset": "assets/filters/66fecdd3c67fa475755cb3728d3e8090b0cf7958893c9ce34e82f204534c0c00.png",
+      "asset": "assets/filters/fd74eb2a25e449b61e8284e335fd7364e9e4fc3f57af32ebe6676a2a1d0d8f3d.png",
       "status": "already_transparent",
       "slots": [
         {
           "slot": [
-            55,
-            70,
-            430,
-            570
+            218,
+            60,
+            369,
+            489
           ],
           "status": "already_transparent",
-          "alpha_before": 1.0,
-          "alpha_after": 1.0
+          "alpha_before": 0.9926,
+          "alpha_after": 0.9926
         },
         {
           "slot": [
-            515,
-            70,
-            430,
-            570
+            612,
+            60,
+            369,
+            489
           ],
           "status": "already_transparent",
-          "alpha_before": 1.0,
-          "alpha_after": 1.0
+          "alpha_before": 0.9926,
+          "alpha_after": 0.9926
         },
         {
           "slot": [
-            55,
-            670,
-            430,
-            570
+            218,
+            574,
+            369,
+            489
           ],
           "status": "already_transparent",
-          "alpha_before": 1.0,
-          "alpha_after": 1.0
+          "alpha_before": 0.9905,
+          "alpha_after": 0.9905
         },
         {
           "slot": [
-            515,
-            670,
-            430,
-            570
+            612,
+            574,
+            369,
+            489
           ],
           "status": "already_transparent",
-          "alpha_before": 1.0,
-          "alpha_after": 1.0
+          "alpha_before": 0.9905,
+          "alpha_after": 0.9905
         }
       ]
     },
     {
       "id": "pb_single_denim_ripped",
-      "asset": "assets/filters/7e22460ac03071fc3b520e5a14acf4b4c7a4a5dfc99e205681a438b7d70c4a43.png",
+      "asset": "assets/filters/768eca00f5b3f5ca8094ac23b7c4489e99125773fca981b53a3244086068a3b2.png",
       "status": "already_transparent",
       "slots": [
         {
           "slot": [
-            55,
-            65,
-            890,
-            1165
+            218,
+            56,
+            763,
+            999
           ],
           "status": "already_transparent",
-          "alpha_before": 0.9994,
-          "alpha_after": 0.9994
+          "alpha_before": 0.9957,
+          "alpha_after": 0.9957
         }
       ]
     },
     {
       "id": "pb_single_film_nostalgia",
-      "asset": "assets/filters/496a159f2c2b20195705c58146fae9621a4663c4753e7267cf05fb5c781cefb9.png",
+      "asset": "assets/filters/b7798d48ec3d70f1c0feab58119d881368ffe70e89f18050070da40223bfed4a.png",
       "status": "already_transparent",
       "slots": [
         {
           "slot": [
-            55,
-            65,
-            890,
-            1165
+            218,
+            56,
+            763,
+            999
           ],
           "status": "already_transparent",
-          "alpha_before": 0.9994,
-          "alpha_after": 0.9994
+          "alpha_before": 0.9957,
+          "alpha_after": 0.9957
         }
       ]
     },
     {
       "id": "pb_single_y2k_silver_holo",
-      "asset": "assets/filters/96936d7d22411a1dedabd7ab7e7bfa538692b10cddf437e5af734f1e4f925765.png",
+      "asset": "assets/filters/f7a91c0cbb40617b096f6b369f1900731ba35dbf3b632a3d7239fc9dc3e3a34a.png",
       "status": "already_transparent",
       "slots": [
         {
           "slot": [
-            55,
-            65,
-            890,
-            1165
+            218,
+            56,
+            763,
+            999
           ],
           "status": "already_transparent",
-          "alpha_before": 0.9994,
-          "alpha_after": 0.9994
+          "alpha_before": 0.9957,
+          "alpha_after": 0.9957
         }
       ]
     },
     {
       "id": "photobooth_4cut",
-      "asset": "assets/filters/dcbc0b8035c8693b6094d296c9d4ef9cb6f75eb04ea64b204c7596d5fa9909b5.png",
+      "asset": "assets/filters/873cee0657b3c97ca45dd3630f0fee6fdf6535d6fc1ef58da58288a131169fd4.png",
       "status": "already_transparent",
       "slots": [
         {
           "slot": [
-            55,
-            70,
-            430,
-            570
+            218,
+            60,
+            369,
+            489
           ],
           "status": "already_transparent",
-          "alpha_before": 1.0,
-          "alpha_after": 1.0
+          "alpha_before": 0.9926,
+          "alpha_after": 0.9926
         },
         {
           "slot": [
-            515,
-            70,
-            430,
-            570
+            612,
+            60,
+            369,
+            489
           ],
           "status": "already_transparent",
-          "alpha_before": 1.0,
-          "alpha_after": 1.0
+          "alpha_before": 0.9926,
+          "alpha_after": 0.9926
         },
         {
           "slot": [
-            55,
-            670,
-            430,
-            570
+            218,
+            574,
+            369,
+            489
           ],
           "status": "already_transparent",
-          "alpha_before": 1.0,
-          "alpha_after": 1.0
+          "alpha_before": 0.9905,
+          "alpha_after": 0.9905
         },
         {
           "slot": [
-            515,
-            670,
-            430,
-            570
+            612,
+            574,
+            369,
+            489
           ],
           "status": "already_transparent",
-          "alpha_before": 1.0,
-          "alpha_after": 1.0
+          "alpha_before": 0.9905,
+          "alpha_after": 0.9905
         }
       ]
     },
     {
       "id": "photobooth_cute",
-      "asset": "assets/filters/464b56b75637dd958e7eff1835af9c9f8027023296c0db28fb2f7c91793ffb8d.png",
+      "asset": "assets/filters/70d2fa6b1800d33aac4efb54f9099c4abf184bd076b46a68cacc9332968c8bb7.png",
       "status": "already_transparent",
       "slots": [
         {
           "slot": [
-            55,
-            70,
-            430,
-            570
+            218,
+            60,
+            369,
+            489
           ],
           "status": "already_transparent",
-          "alpha_before": 1.0,
-          "alpha_after": 1.0
+          "alpha_before": 0.9926,
+          "alpha_after": 0.9926
         },
         {
           "slot": [
-            515,
-            70,
-            430,
-            570
+            612,
+            60,
+            369,
+            489
           ],
           "status": "already_transparent",
-          "alpha_before": 1.0,
-          "alpha_after": 1.0
+          "alpha_before": 0.9926,
+          "alpha_after": 0.9926
         },
         {
           "slot": [
-            55,
-            670,
-            430,
-            570
+            218,
+            574,
+            369,
+            489
           ],
           "status": "already_transparent",
-          "alpha_before": 1.0,
-          "alpha_after": 1.0
+          "alpha_before": 0.9905,
+          "alpha_after": 0.9905
         },
         {
           "slot": [
-            515,
-            670,
-            430,
-            570
+            612,
+            574,
+            369,
+            489
           ],
           "status": "already_transparent",
-          "alpha_before": 1.0,
-          "alpha_after": 1.0
+          "alpha_before": 0.9905,
+          "alpha_after": 0.9905
         }
       ]
     },
     {
       "id": "sinh_nh_t_hello_kitty_ho_i_c",
-      "asset": "assets/filters/cc37ce7f66882869026e1f04f3276376b304daa9cd0a6259f248922b6c617c41.png",
+      "asset": "assets/filters/1acf2e88e8e10b7c063e3cbc445ced479e7666fa3cba617321c9c3decfb5ee24.png",
       "status": "already_transparent",
       "slots": [
         {
           "slot": [
-            55,
-            65,
-            890,
-            1165
+            218,
+            56,
+            763,
+            999
           ],
           "status": "already_transparent",
-          "alpha_before": 0.9994,
-          "alpha_after": 0.9994
+          "alpha_before": 0.9957,
+          "alpha_after": 0.9957
         }
       ]
     },
     {
       "id": "sticker_b_nh_lu_n_minh_tu",
-      "asset": "assets/filters/55b5963b4187d1ec679660353d39484155be023dde7f07db5e2c4c5869158030.png",
+      "asset": "assets/filters/344d1e0f76cf58c8966878ddc77fbd41117afee3b7f07c6a5dd02f11da5b0bc7.png",
       "status": "already_transparent",
       "slots": [
         {
           "slot": [
-            55,
-            65,
-            890,
-            1165
+            218,
+            56,
+            763,
+            999
           ],
           "status": "already_transparent",
-          "alpha_before": 0.9994,
-          "alpha_after": 0.9994
+          "alpha_before": 0.9957,
+          "alpha_after": 0.9957
         }
       ]
     }

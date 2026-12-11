@@ -81,12 +81,37 @@ def slots_for(path: Path, img: Image.Image) -> list[list[int]]:
     return [list(box) for box in boxes]
 
 
+def _square(img: Image.Image, slots, S: int = 1200):
+    """Fit an imported frame, undistorted, onto an S×S square so Locket's 1:1 crop never
+    clips it. Side/top margins extend the frame's own edge pixels (no black bars). Photo
+    slots scale by the same factor/offset. Already-square frames are returned unchanged."""
+    W, H = img.size
+    if W == H:
+        return img, [list(s) for s in slots]
+    scale = S / max(W, H)
+    nw, nh = round(W * scale), round(H * scale)
+    img = img.resize((nw, nh), Image.LANCZOS)
+    canvas = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    ox, oy = (S - nw) // 2, (S - nh) // 2
+    if ox > 0:
+        canvas.alpha_composite(img.crop((0, 0, 1, nh)).resize((ox, nh)), (0, oy))
+        canvas.alpha_composite(img.crop((nw - 1, 0, nw, nh)).resize((S - nw - ox, nh)), (ox + nw, oy))
+    if oy > 0:
+        canvas.alpha_composite(img.crop((0, 0, nw, 1)).resize((nw, oy)), (ox, 0))
+        canvas.alpha_composite(img.crop((0, nh - 1, nw, nh)).resize((nw, S - nh - oy)), (ox, oy + nh))
+    canvas.alpha_composite(img, (ox, oy))
+    nslots = [[round(x * scale) + ox, round(y * scale) + oy, round(w * scale), round(h * scale)]
+              for x, y, w, h in slots]
+    return canvas, nslots
+
+
 def _builder(path: Path):
     def build():
         img = Image.open(path).convert("RGBA")
         if max(img.size) > MAX_SIDE:
             img.thumbnail((MAX_SIDE, MAX_SIDE), Image.LANCZOS)
         slots = slots_for(path, img)
+        img, slots = _square(img, slots)
         kind = "frame" if len(slots) == 1 else "photobooth"
         return kind, img.size, slots, img
     return build
