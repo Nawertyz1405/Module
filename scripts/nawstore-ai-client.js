@@ -1165,9 +1165,12 @@
         // response. The reference gets a genuine one by rewriting the request URL so
         // Shadowrocket forwards it and relays the real bytes back. Our earlier rewrites did
         // not forward because they stripped Content-Length and set only an upper-case Host.
-        // Mirror the reference exactly here: keep EVERY header (so the body is replayed
-        // intact), set BOTH Host and host, and only drop Locket's own credentials for
-        // privacy — the backend authenticates with the ?k= token, not the Locket login.
+        // Mirror the reference EXACTLY: copy every original header unchanged (so the POST
+        // body is replayed intact and Shadowrocket forwards it), then override only Host
+        // and host to the backend and add our marker. The reference keeps Authorization
+        // and Cookie too; stripping them left an incomplete header set that this build of
+        // Shadowrocket did not forward (backend saw zero requests). The backend gates on
+        // the ?k= token, ignores the Locket login entirely and never logs or stores it.
         var target = endpoint.origin + "/generateFilteredImage?k=" + encodeURIComponent(token);
         var backendHost = endpoint.origin.replace(/^https:\/\//, "");
         var fwdHeaders = {};
@@ -1175,8 +1178,6 @@
             var src = ($request && $request.headers) || {};
             for (var hk in src) {
                 if (!Object.prototype.hasOwnProperty.call(src, hk)) continue;
-                var lk = String(hk).toLowerCase();
-                if (lk === "authorization" || lk === "cookie" || lk === "host") continue;
                 fwdHeaders[hk] = src[hk];
             }
         } catch (ignoredHeaders) {}

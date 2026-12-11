@@ -3,7 +3,8 @@
 // the client rewrites the request URL ($done({url, headers})) so Shadowrocket forwards
 // the SAME POST to the backend's /generateFilteredImage?k=token and relays the backend's
 // genuine response back to Locket. It keeps every request header (so the body is replayed
-// intact), sets both Host and host, and drops only Locket's credentials.
+// intact) — Authorization and Cookie included, exactly like the reference — and only
+// overrides both Host and host to the backend. The backend ignores the Locket login.
 // Run: node --test tests/node/
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -69,11 +70,11 @@ test("a body with no recognizable image field is still rewritten (backend extrac
   assertRewritten(sel({ filterId: "stk_rose_flower", some_other_field: "x" }).done);
 });
 
-test("every original header is kept except Locket credentials; Host/host overridden", () => {
+test("every original header is kept (reference parity); only Host/host overridden", () => {
   const { done } = sel({ imageUrl: PHOTO, filterId: "golden_hour" }, undefined,
     { Authorization: "Bearer eyJsecret", Cookie: "s=1", "Content-Length": "123", "X-Keep": "yes" });
-  assert.equal(done.headers.Authorization, undefined, "Locket bearer not forwarded");
-  assert.equal(done.headers.Cookie, undefined, "cookie not forwarded");
+  assert.equal(done.headers.Authorization, "Bearer eyJsecret", "all headers forwarded intact, as the reference does");
+  assert.equal(done.headers.Cookie, "s=1", "cookie kept so Shadowrocket forwards a complete header set");
   assert.equal(done.headers["Content-Length"], "123", "Content-Length kept so the body is replayed");
   assert.equal(done.headers["X-Keep"], "yes", "unrelated headers preserved");
   assert.equal(done.headers.Host, BACKEND_HOST);
