@@ -1,0 +1,24 @@
+# Cloudflare Worker: NawStore — phân phối tệp cấu hình .sgmodule
+#
+# Deploy:  cd cloudflare/worker  →  npx wrangler login  →  npx wrangler deploy
+# URL sau khi deploy: https://<name>.<tên-miền-phụ-tài-khoản>.workers.dev
+#   (ví dụ locketgoldbynaw.<account>.workers.dev — xem README để đặt tên miền phụ)
+#
+# Worker này KHÔNG chứa khoá bí mật. Không điền token/API key vào đây.
+
+name = "locketgoldbynaw"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+# Cấu hình công khai (đổi được mà không sửa code). Không phải bí mật.
+[vars]
+CONFIG_RAW_URL = "https://raw.githubusercontent.com/Nawertyz1405/Module/main/NawStore.module"
+BRAND = "NawStore"
+BRAND_DESC = "LOCKET GOLD BY NAW"
+MAINTENANCE = "0"   # đặt "1" để tạm ngừng phát hành (trả 503)
+EDGE_TTL = "300"    # cache ở biên, giây
+
+# account_id KHÔNG đặt ở đây. Khi chạy `wrangler deploy`, nếu tài khoản có nhiều
+# account, wrangler sẽ hỏi chọn; hoặc đặt biến môi trường CLOUDFLARE_ACCOUNT_ID
+# ngay trên máy bạn trước khi deploy. Không commit account_id/token vào repo.

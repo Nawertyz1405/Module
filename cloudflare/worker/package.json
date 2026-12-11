@@ -1,0 +1,14 @@
+{
+  "name": "nawstore-config-worker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NawStore — Cloudflare Worker phân phối tệp cấu hình .sgmodule",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "tail": "wrangler tail"
+  },
+  "devDependencies": {
+    "wrangler": "^3"
+  }
+}
