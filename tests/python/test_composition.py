@@ -136,7 +136,23 @@ def test_slanted_messi_windows_keep_all_four_photos():
     with Image.open(preset["asset"]) as overlay, Image.open(io.BytesIO(data)) as output:
         alpha = np.asarray(overlay.getchannel("A"))
         pixels = np.asarray(output.convert("RGB"))
-        _, labels, stats, _ = cv2.connectedComponentsWithStats((alpha < 255).astype("uint8"), connectivity=4)
+        _, labels, stats, _ = cv2.connectedComponentsWithStats((alpha < 128).astype("uint8"), connectivity=4)
         for slot, color in zip(preset["slots"], colors):
             label = next(i for i, stat in enumerate(stats) if list(stat[:4]) == slot)
             assert np.all(pixels[(labels == label) & (alpha == 0)] == color)
+
+
+def test_ocean_photo_edges_use_the_correct_source():
+    import json
+    import cv2
+    import numpy as np
+    preset = json.loads(open("assets/filters/render-presets.json").read())["presets"]["nws_c_beo_ocean"]
+    colours = [(210, 20, 15), (25, 200, 20)]
+    data, _, _ = compose_images([_img(c) for c in colours], "nws_c_beo_ocean")
+    with Image.open(preset["asset"]) as overlay, Image.open(io.BytesIO(data)) as output:
+        alpha = np.asarray(overlay.getchannel("A"))
+        labels = cv2.connectedComponents((alpha < 128).astype("uint8"), connectivity=4)[1]
+        pixels = np.asarray(output.convert("RGB"))
+        for (x,y,w,h), colour in zip(preset["slots"], colours):
+            label = labels[y+h//2, x+w//2]
+            assert label and np.all(pixels[(labels == label) & (alpha == 0)] == colour)

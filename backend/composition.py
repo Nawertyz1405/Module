@@ -48,9 +48,9 @@ CANONICAL_PRESET_IDS = frozenset((
     "nws_pb_teddy", "nws_frame_bunny", "nws_pb2_puppy", "nws_pb3_film", "nws_pb3_cyber", "nws_pb3_matcha",
     "nws_pb3_coquette", "nws_pb3_seoul", "nws_pb3_gold",
 ))
-# NawStore theme library (tools/photobooth_themes.py): nws_t_<theme>_<layout>
+# NawStore theme library (tools/themes.py): nws_t_<theme>_<layout>
 # plus owner-added frames from custom_frames/ (tools/custom_frames.py): cf_<name>
-THEME_PRESET_ID = re.compile(r"nws_t_[a-z0-9]{2,12}_(?:1|2s|2v|2p|3r|3s|4)|cf_[a-z0-9_]{2,60}|nws_sk_[a-z0-9]{2,20}|nws_c_[a-z]{2,8}_[a-z0-9]{1,20}")
+THEME_PRESET_ID = re.compile(r"nws_t_[a-z0-9]{2,12}_(?:1|2s|2v|2p|3r|3s|3[a-f]|4)|cf_[a-z0-9_]{2,60}|nws_sk_[a-z0-9]{2,20}|nws_c_[a-z]{2,8}_[a-z0-9]{1,20}")
 ASSET_PATH = re.compile(r"assets/filters/[a-f0-9]{64}\.png\Z")
 MIME_FORMAT = {"image/png": "PNG", "image/jpeg": "JPEG", "image/webp": "WEBP"}
 
@@ -171,17 +171,27 @@ def _window_masks(alpha, slots):
     import cv2
     import numpy as np
 
+    # Use half opacity to ignore the faint halo left by Lanczos resizing.
     _, labels, stats, _ = cv2.connectedComponentsWithStats(
-        (np.asarray(alpha) < 255).astype("uint8"), connectivity=4)
-    windows = {tuple(row[:4]): index for index, row in enumerate(stats) if index}
-    if len(set(slots)) != len(slots) or any(slot not in windows for slot in slots):
-        raise ValueError("Overlapping bounds must identify separate transparent windows")
-    masks = []
-    for slot in slots:
-        x, y, width, height = slot
-        region = labels[y:y + height, x:x + width]
-        masks.append(Image.fromarray((region == windows[slot]).astype("uint8") * 255))
-    return masks
+        (np.asarray(alpha) < 128).astype("uint8"), connectivity=4)
+    windows, masks, used = [], [], set()
+    for x, y, w, h in slots:
+        label = int(labels[y+h//2, x+w//2])
+        if not label or label in used:
+            raise ValueError("Expected a distinct window at each slot centre")
+        used.add(label)
+        left, top, width, height, area = map(int, stats[label])
+        if (area < w*h*.4 or abs(left-x) > .15*w or abs(top-y) > .15*h
+                or abs(width-w) > .15*w or abs(height-h) > .15*h):
+            raise ValueError("Window is inconsistent with the preset")
+        # Preserve the entire slanted window even if the saved box was trimmed.
+        windows.append((left, top, width, height))
+        region = labels[top:top+height, left:left+width]
+        mask = (region == label).astype("uint8") * 255
+        mask = cv2.dilate(mask, np.ones((3, 3), np.uint8))
+        mask[(region != 0) & (region != label)] = 0
+        masks.append(Image.fromarray(mask))
+    return tuple(windows), masks
 
 
 class _BoundedOutput(io.BytesIO):
@@ -207,7 +217,8 @@ def compose_images(images, preset_id, *, manifest_path=None, asset_root=None):
         alpha = overlay.getchannel("A")
         try:
             if preset.overlapping_bounds:
-                masks = _window_masks(alpha, preset.slots)
+                windows, masks = _window_masks(alpha, preset.slots)
+                preset = Preset(preset.asset, preset.size, windows, True)
             if any(alpha.crop((x, y, x + w, y + h)).getextrema()[0] == 255 for x, y, w, h in preset.slots):
                 raise ValueError()
         finally:
