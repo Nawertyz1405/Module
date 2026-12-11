@@ -233,8 +233,10 @@ def _wrap(draw, text, font, width):
 
 def _card(photo: Image.Image, title: str, headline: str, lines: list[str], *, theme: str) -> bytes:
     W, H = photo.size
-    s = W / 1000
-    cw = int(W * 0.86)
+    # Compact card: Locket overlays the filter-name pill over the bottom ~13% of the
+    # photo, so the card stays smaller and ends above that band (see y0 below).
+    s = W / 1000 * 0.78
+    cw = int(W * 0.74)
     pad = int(34 * s)
     ft = _font(OSWALD, 40 * s, "Medium")
     fh = _font(ANTON, (96 if len(headline) <= 10 else 70) * s)
@@ -245,8 +247,9 @@ def _card(photo: Image.Image, title: str, headline: str, lines: list[str], *, th
     heads = _wrap(probe, headline, fh, cw - 2 * pad)
     lh, hh = int(50 * s), int(fh.size * 1.12)
     ch = pad + int(52 * s) + hh * len(heads) + int(14 * s) + lh * len(body) + int(40 * s) + pad
-    ch = min(ch, int(H * 0.8))
-    x0, y0 = (W - cw) // 2, H - ch - int(H * 0.05)
+    ch = min(ch, int(H * 0.7))
+    # Bottom edge at 84% of the height: clear of Locket's filter-name pill.
+    x0, y0 = (W - cw) // 2, max(int(H * 0.04), int(H * 0.84) - ch)
     top, bot, edge, gold, ink = THEMES.get(theme, THEMES["fortune"])
     card = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
     grad = Image.new("RGBA", (1, ch))

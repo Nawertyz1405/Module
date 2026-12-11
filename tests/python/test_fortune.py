@@ -17,7 +17,8 @@ def test_every_fortune_draws_a_card_on_the_photo():
         out = Image.open(io.BytesIO(fortune.fortune(eid, _photo()))).convert("RGB")
         assert out.size == (800, 1000)
         assert out.getpixel((400, 100)) == (90, 140, 200)  # top of the photo untouched
-        assert out.getpixel((400, 880)) != (90, 140, 200)  # the card sits at the bottom
+        assert out.getpixel((400, 780)) != (90, 140, 200)  # the card sits in the lower part
+        assert out.getpixel((400, 950)) == (90, 140, 200)  # Locket's filter-name pill band stays clear
 
 
 def test_homework_answers_are_parsed_and_capped():
