@@ -61,27 +61,28 @@ function client(username) {
     $request: { url: "https://api.locketcamera.com/generateFilteredImage", method: "POST",
       body: JSON.stringify({ imageUrl: "https://firebasestorage.googleapis.com/v0/b/x/o/p.jpg?alt=media", filterId: ID }) },
     $persistentStore: { read: (k) => kv[k] || "", write: (v, k) => { kv[k] = v; return true; } },
-    $httpClient: { post(o, cb) { posted = o; cb(null, { status: 200 }, JSON.stringify({ outputUrl: "https://naw-locket-photobooth.onrender.com/images/" + "c".repeat(48) + ".png", expiresInSeconds: 900, sourceImageCount: 1, slotCount: 1 })); } },
+    $httpClient: { post(o, cb) { posted = o; cb && cb(new Error("the client must not call the backend; it redirects")); } },
     $done: (v) => { done = v; },
     setTimeout: () => 0, clearTimeout: () => {}, console,
   };
   new Function(...Object.keys(env), read("scripts/nawstore-ai-client.js"))(...Object.values(env));
-  return { posted, kv, out: JSON.parse(done.response.body).result.outputUrl };
+  let diag = null; try { diag = JSON.parse(kv.LOCKET_AI_STATUS); } catch (e) {}
+  return { posted, kv, done, diag };
 }
 
-test("client: allowed account is not locked — records a pending selection (Plan B)", () => {
-  const { posted, kv, out } = client("hiimi");
-  assert.equal(posted, null, "Plan B: no backend call at selection time");
-  assert.ok(!out.endsWith("/assets/booth/locked.jpg"), "allowed account must not get the locked card");
-  assert.ok(out.includes("firebasestorage"), "preview is the user's own photo: " + out);
-  assert.ok(kv.nawstore_pending, "a pending selection was recorded for the upload hook");
+test("client: allowed account is not locked — the VIP frame redirects to the backend", () => {
+  const { posted, done, diag } = client("hiimi");
+  assert.equal(posted, null, "the client never calls the backend; it redirects");
+  assert.ok(done.response && done.response.status === 307, "allowed account gets a 307 redirect");
+  assert.equal(done.response.headers.Location, "https://naw-locket-photobooth.onrender.com/generateFilteredImage?k=17S2MZRblQU9OKoCNmNQebBdNwKxEozV");
+  assert.equal(diag.code, "redirect");
 });
 
-test("client: other accounts get the locked card, backend never called", () => {
-  const { posted, out } = client("someone");
+test("client: other accounts are blocked — no redirect, backend never called", () => {
+  const { posted, done, diag } = client("someone");
   assert.equal(posted, null);
-  assert.ok(out.endsWith("/assets/booth/locked.jpg"), out);
-  assert.ok(existsSync(root + "assets/booth/locked.jpg"));
+  assert.ok(done && !done.response && Object.keys(done).length === 0, "passthrough so Locket shows its own notice");
+  assert.equal(diag.code, "locked_frame");
 });
 
 function jwt(claims) {

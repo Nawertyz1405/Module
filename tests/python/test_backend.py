@@ -186,6 +186,97 @@ def test_method_not_allowed(client):
     assert r.status_code == 405
 
 
+# --------------------------------------------- /generateFilteredImage (307 target)
+# Locket re-POSTs its own generateFilteredImage body here after the client's 307.
+# Success is a Firebase-callable envelope: HTTP 200, status 200 inside result, with
+# the output URL under many aliases. Failure is HTTP 200 with an error status inside.
+GFI = "/generateFilteredImage?k=" + os.environ["APP_ACCESS_TOKEN"]
+
+
+def _gfi_ok(r):
+    assert r.status_code == 200, r.text
+    res = r.json()["result"]
+    assert res["status"] == 200 and res["errors"] == []
+    import re
+    for f in ("outputUrl", "url", "imageUrl", "image_url", "mediaUrl"):
+        assert re.search(r"/images/[A-Za-z0-9_-]{24,128}\.png$", res[f]), (f, res[f])
+    # every alias points at the same hosted image, and data mirrors it
+    assert len({res[f] for f in ("outputUrl", "url", "imageUrl")}) == 1
+    assert res["data"]["url"] == res["url"]
+    return res["url"].rsplit("/", 1)[-1]
+
+
+def test_gfi_requires_token(client):
+    r = client.post("/generateFilteredImage?k=wrong", json={"data": {"image_url": IMG, "filter_id": "golden_hour"}})
+    assert r.status_code == 200, r.text
+    assert r.json()["result"]["status"] == 401 and r.json()["result"]["errors"] == ["unauthorized"]
+
+
+def test_gfi_missing_token(client):
+    r = client.post("/generateFilteredImage", json={"data": {"image_url": IMG, "filter_id": "golden_hour"}})
+    assert r.json()["result"]["status"] == 401
+
+
+def test_gfi_local_filter(client):
+    # data-wrapped body, snake_case fields — exactly what Locket's callable sends.
+    r = client.post(GFI, json={"data": {"image_url": IMG, "filter_id": "golden_hour"}})
+    name = _gfi_ok(r)
+    got = client.get("/images/" + name)
+    assert got.status_code == 200 and got.headers["content-type"] == "image/png"
+
+
+def test_gfi_fortune(client):
+    r = client.post(GFI, json={"data": {"image_url": IMG, "filter_id": "nws_boi_tarot"}})
+    _gfi_ok(r)
+
+
+def test_gfi_ai_effect_via_prompt(client):
+    # No local id: a free-form prompt drives the (mocked) generative provider.
+    r = client.post(GFI, json={"data": {"image_url": IMG, "prompt": "make it a watercolor painting"}})
+    _gfi_ok(r)
+
+
+def test_gfi_unwrapped_body(client):
+    # Some callers send the fields at the top level, not under "data".
+    r = client.post(GFI, json={"imageUrl": IMG, "filterId": "nws_bw_noir"})
+    _gfi_ok(r)
+
+
+def test_gfi_photobooth_four_sources(client):
+    r = client.post(GFI, json={"data": {"image_urls": [IMG, IMG, IMG, IMG], "filter_id": "photobooth_4cut"}})
+    res = _gfi_ok(r)  # noqa: F841
+
+
+def test_gfi_compose_single_frame(client):
+    r = client.post(GFI, json={"data": {"image_url": IMG, "filter_id": "frame_classic_pb"}})
+    _gfi_ok(r)
+
+
+def test_gfi_image_missing(client):
+    r = client.post(GFI, json={"data": {"filter_id": "golden_hour"}})
+    assert r.json()["result"]["status"] == 400 and r.json()["result"]["errors"] == ["image_missing"]
+
+
+def test_gfi_invalid_image_array(client):
+    r = client.post(GFI, json={"data": {"image_urls": [IMG] * 5, "filter_id": "photobooth_4cut"}})
+    assert r.json()["result"]["status"] == 400
+
+
+def test_gfi_photobooth_wrong_count(client):
+    r = client.post(GFI, json={"data": {"image_urls": [IMG, IMG], "filter_id": "photobooth_4cut"}})
+    assert r.json()["result"]["status"] == 400
+    assert r.json()["result"]["errors"] == ["invalid_source_count"]
+
+
+def test_gfi_download_failure_is_enveloped(client, monkeypatch):
+    def fail(url, **k):
+        raise net.DownloadError("image_download_failed", "boom")
+    monkeypatch.setattr(net, "download_image", fail)
+    r = client.post(GFI, json={"data": {"image_url": IMG, "prompt": "x"}})
+    assert r.status_code == 200
+    assert r.json()["result"]["status"] == 502 and r.json()["result"]["errors"] == ["image_download_failed"]
+
+
 def test_edit_falls_back_to_next_model(client, monkeypatch):
     calls = []
 

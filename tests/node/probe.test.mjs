@@ -52,10 +52,12 @@ test("capture ON: client passes the real request through and records only its sh
   assert.ok(!req.includes("stk_rose_flower"), "preset VALUE must not be stored");
 });
 
-test("capture OFF: client records a pending selection (Plan B, no backend call)", () => {
-  const { posted, kv } = runClient({ imageUrl: PHOTO, filterId: "stk_rose_flower" }, {});
-  assert.equal(posted, null, "Plan B does not call the backend at selection time");
-  assert.ok(kv.nawstore_pending, "a pending selection is recorded for the upload hook");
+test("capture OFF: client redirects the filter request to the backend (307), no backend call", () => {
+  const { posted, doneValue, kv } = runClient({ imageUrl: PHOTO, filterId: "stk_rose_flower" }, {});
+  assert.equal(posted, null, "the client redirects; it never calls the backend itself");
+  assert.ok(doneValue.response && doneValue.response.status === 307, "a 307 redirect is returned");
+  let diag = null; try { diag = JSON.parse(kv.LOCKET_AI_STATUS); } catch (e) {}
+  assert.equal(diag.code, "redirect");
 });
 
 test("probe records response status + Content-Type + key shape, never values", () => {

@@ -1128,38 +1128,45 @@
         if (!record(body)) return pass("input", "invalid_json");
         var inputs = readInputs(body);
         if (inputs.code) return pass("input", inputs.code);
-        var selected = readPrompt(body);
-        if (!selected.prompt && !selected.presetId) return pass("input", selected.code);
-        var composing = !!selected.presetId;
-        if (composing && NAW_LOCKED[selected.presetId]) {
+        // Identify the chosen filter straight from the request. The backend resolves it
+        // (local filter / fortune / AI / frame or Photobooth), so no prompt/preset map is
+        // needed here — this works for every effect type the catalog defines.
+        function rawFilterId(b) {
+            var containers = [b, b && b.data], keys = ["filter_id", "filterId", "effectId", "effect_id"];
+            for (var i = 0; i < containers.length; i++) {
+                if (!record(containers[i])) continue;
+                for (var j = 0; j < keys.length; j++) {
+                    var v = containers[i][keys[j]];
+                    if (typeof v === "string" && v.trim()) return v.trim().toLowerCase();
+                }
+            }
+            return "";
+        }
+        var fid = rawFilterId(body);
+        // VIP frames are reserved for allowed accounts; others are blocked (Locket shows
+        // its own notice) rather than redirected for processing.
+        if (fid && NAW_LOCKED[fid]) {
             var nawUser = "";
             try { nawUser = String($persistentStore.read("nawstore_username") || "").toLowerCase(); } catch (ignoredUser) {}
-            if (NAW_ALLOWED.indexOf(nawUser) === -1) {
-                diagnostic("result", "locked_frame");
-                return finish(nativeResponse(BOOTH_CARDS + "locked.jpg"));
-            }
+            if (NAW_ALLOWED.indexOf(nawUser) === -1) { diagnostic("result", "locked_frame"); return finish({}); }
         }
-        if (!composing && inputs.imageUrls) return pass("input", "composition_required");
-        // === Plan B (apply-on-send) ===
-        // Processing no longer happens here: Locket rejects any response we synthesize
-        // for generateFilteredImage. Instead we RECORD which effect the user picked and
-        // answer with the user's OWN photo URL (already on a trusted Locket host), so
-        // the app shows a preview without the "cannot apply filter" error. When the user
-        // posts, nawstore-upload.js sends the captured photo's bytes to the backend and
-        // swaps in the filtered image. Nothing is processed or stored at selection time.
-        var primaryUrl = inputs.imageUrl || (inputs.urls && inputs.urls[0]) || "";
-        if (!primaryUrl || !httpsUrl(primaryUrl, true)) return pass("input", "image_missing");
-        try {
-            $persistentStore.write(JSON.stringify({
-                k: composing ? "compose" : "edit",
-                e: (!composing && selected.effectId) ? String(selected.effectId).slice(0, 100) : "",
-                p: (!composing && selected.prompt) ? String(selected.prompt).slice(0, 4000) : "",
-                preset: composing ? String(selected.presetId).slice(0, 100) : "",
-                ts: Date.now()
-            }), "nawstore_pending");
-        } catch (ignoredPending) {}
-        diagnostic("result", composing ? "pending_compose" : "pending_edit");
-        return finish(nativeResponse(primaryUrl));
+        // === 307 redirect (live apply) ===
+        // Locket re-sends this exact POST (the uploaded photo URL(s) + chosen filter) to
+        // our backend, which applies the effect / composes the frame and returns a
+        // Firebase-callable success envelope. The app then shows the filtered result live
+        // and posts it. We never synthesize the response (Locket rejects synthesized ones).
+        diagnostic("result", "redirect");
+        return finish({
+            response: {
+                status: 307,
+                headers: {
+                    "Location": endpoint.origin + "/generateFilteredImage?k=" + encodeURIComponent(token),
+                    "Cache-Control": "no-store",
+                    "Content-Length": "0"
+                },
+                body: ""
+            }
+        });
     } catch (error) {
         return pass("request", "runtime_error");
     }

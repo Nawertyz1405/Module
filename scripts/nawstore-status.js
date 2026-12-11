@@ -51,8 +51,8 @@
             success: "Backend đã trả ảnh AI mới. Kiểm tra ảnh trong Locket.",
             filter_success: "Đã áp dụng bộ lọc miễn phí (xử lý thuật toán, không phải AI tạo sinh).",
             passthrough: "Chế độ bắt tín hiệu đang BẬT: yêu cầu đã cho đi thẳng tới Locket để ghi lại định dạng thật.",
-            pending_edit: "Đã ghi nhận bộ lọc bạn chọn. Bộ lọc sẽ được áp dụng khi bạn ĐĂNG ảnh.",
-            pending_compose: "Đã chọn khung Photobooth (ghép nhiều ảnh) — tính năng này đang được làm ở bước sau.",
+            redirect: "Đã chuyển yêu cầu bộ lọc sang backend NawStore để xử lý và trả ảnh về Locket (áp dụng trực tiếp).",
+            locked_frame: "Khung này dành riêng cho tài khoản được cấp quyền.",
             runtime_error: "Script gặp lỗi khi xử lý yêu cầu ảnh."
         };
         try {
@@ -62,39 +62,6 @@
             }
         } catch (e) {}
         return "Chưa ghi nhận yêu cầu tạo ảnh. Mở Locket và chọn một hiệu ứng để thử.";
-    }
-
-    // Quick-pick: effects whose effectId alone is enough (local filters + fortunes).
-    // Picking one records nawstore_pending so a NORMAL send gets filtered — no need to
-    // tap the filter inside Locket (which errors). AI "diện mạo" effects still go through
-    // Locket because their prompt comes from Locket's own request.
-    var PICKS = [
-        ["nws_boi_tarot", "🔮 Tarot"], ["nws_boi_dode", "🎲 Đỏ hay đen"],
-        ["nws_boi_tinhduyen", "💘 Tình duyên"], ["nws_boi_tienbac", "💰 Tiền bạc"],
-        ["nws_boi_tuonglai", "✨ Tương lai"], ["nws_boi_vutru", "🌌 Vũ trụ"],
-        ["golden_hour", "🌅 Nắng hoàng hôn"], ["nws_bw_noir", "⚫ Đen trắng"],
-        ["nws_film_vintage", "🎞️ Film cổ điển"], ["watercolor_art", "🎨 Màu nước"],
-        ["nws_cam_polaroid", "📷 Polaroid"], ["nws_snow_fall", "❄️ Tuyết rơi"]
-    ];
-    function pickLabel(id) {
-        for (var i = 0; i < PICKS.length; i++) { if (PICKS[i][0] === id) return PICKS[i][1]; }
-        return id;
-    }
-    function pickCard() {
-        var cur = "";
-        try {
-            var p = JSON.parse(read("nawstore_pending") || "null");
-            if (p && p.k === "edit" && p.e && p.ts && (Date.now() - p.ts) <= 15 * 60 * 1000) cur = p.e;
-        } catch (e) {}
-        var html = '<div class="card"><b>Chọn nhanh bộ lọc để đăng:</b><br>' +
-            '<small>Bấm 1 hiệu ứng, rồi vào Locket chụp ảnh THƯỜNG và ĐĂNG — ảnh gửi đi sẽ được áp bộ lọc. Chọn có hiệu lực 15 phút.</small><br><br>';
-        for (var i = 0; i < PICKS.length; i++) {
-            var on = PICKS[i][0] === cur;
-            html += '<a href="?pick=' + encodeURIComponent(PICKS[i][0]) + '" style="display:inline-block;margin:3px 4px;padding:6px 10px;border-radius:999px;text-decoration:none;' +
-                (on ? 'background:#2d6a4f;color:#fff;font-weight:600' : 'background:#e0d8c4;color:#25241f') + '">' + escapeHtml(PICKS[i][1]) + '</a> ';
-        }
-        if (cur) html += '<br><br>Đang chọn: <b>' + escapeHtml(pickLabel(cur)) + '</b> &nbsp; <a href="?pick=clear">Bỏ chọn</a>';
-        return html + '</div>';
     }
 
     function probeCard() {
@@ -133,12 +100,6 @@
             (catalogOk ? "Đã chạy cấu hình r13 (tổng mục / số khung tải lên): " + escapeHtml(catalogVersion) + ""
                        : "Chưa ghi nhận. Cập nhật module rồi đóng/mở lại Locket.") + '</div>' +
             '<div class="card"><b>Lần xử lý gần nhất:</b><br>' + diagnosticText() + '</div>' +
-            '<div class="card"><b>Áp bộ lọc khi đăng:</b><br>' +
-            (read("nawstore_upload_last")
-                ? "Lần đăng gần nhất: <code>" + escapeHtml(read("nawstore_upload_last")) + "</code>"
-                : "Chưa ghi nhận lần đăng nào. Chọn bộ lọc (bỏ qua báo lỗi), rồi chụp ảnh THƯỜNG và ĐĂNG.") +
-            '<br><small>swapped = đã thay bằng ảnh đã lọc · no-pending = đăng thường (chưa chọn bộ lọc) · backend-… = lỗi backend · skip-… = không phải ảnh đăng.</small></div>' +
-            pickCard() +
             probeCard() +
             '<div class="card"><b>Tài khoản Locket (khung Ngoại lệ):</b><br>' +
             (read("nawstore_username") ? "@" + escapeHtml(read("nawstore_username")) : "Chưa nhận ra username. Mở Locket, vào trang cá nhân rồi quay lại.") +
@@ -168,17 +129,6 @@
                 $persistentStore.write("", "nawstore_ai_probe_req");
                 $persistentStore.write("", "nawstore_ai_probe_vals");
                 $persistentStore.write("", "nawstore_discover");
-            }
-            var pm = query.match(/(?:^|&)pick=([^&]+)/);
-            if (pm) {
-                var pid = decodeURIComponent(pm[1]);
-                if (pid === "clear") {
-                    $persistentStore.write("", "nawstore_pending");
-                } else {
-                    var ok = false;
-                    for (var pi = 0; pi < PICKS.length; pi++) { if (PICKS[pi][0] === pid) { ok = true; break; } }
-                    if (ok) $persistentStore.write(JSON.stringify({ k: "edit", e: pid, p: "", ts: Date.now() }), "nawstore_pending");
-                }
             }
         } catch (ignoredToggle) {}
         return $done(page());

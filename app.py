@@ -640,6 +640,124 @@ def _compose_bytes(images, preset_id):
     return generated, meta  # The composer already emits a bounded, metadata-free PNG.
 
 
+# ------------------------------------------------- generateFilteredImage (307 target)
+# Locket's app calls generateFilteredImage (a Firebase callable) when a filter is used.
+# The Shadowrocket client 307-redirects that call here with the ORIGINAL request body,
+# which already contains the uploaded photo URL(s) and the chosen filter. We apply the
+# effect (local filter / fortune / AI) or compose a frame/Photobooth, host the result,
+# and return a Firebase-callable success envelope the app renders as a live preview —
+# so the posted photo is the filtered one, with no "cannot apply filter" error.
+_GFI_IMG_FIELDS = ("image_url", "imageUrl", "inputUrl", "input_url", "url", "downloadUrl", "download_url")
+_GFI_ARR_FIELDS = ("image_urls", "imageUrls", "inputUrls", "input_urls")
+_GFI_ID_FIELDS = ("filter_id", "filterId", "effectId", "effect_id")
+_GFI_PROMPT_FIELDS = ("prompt", "text_prompt", "instruction")
+
+
+def _gfi_envelope(url: str) -> dict:
+    # Shotgun of field-name aliases: the app reads one of these for the result image.
+    urls = {"outputUrl": url, "output_url": url, "url": url, "imageUrl": url, "image_url": url,
+            "filteredImageUrl": url, "filtered_image_url": url, "resultUrl": url, "result_url": url,
+            "mediaUrl": url, "media_url": url}
+    return {"result": {"status": 200, "errors": [], **urls, "data": dict(urls)}}
+
+
+@app.post("/generateFilteredImage")
+async def generate_filtered_image(request: Request):
+    arrival = time.monotonic()
+    try:
+        # Query-token gate: a cross-origin 307 cannot carry a Bearer header, so the
+        # client appends ?k=<token> to the redirect target.
+        if ACCESS_TOKEN:
+            if not hmac.compare_digest(request.query_params.get("k", ""), ACCESS_TOKEN):
+                raise ApiError(401, "unauthorized", "A valid access token is required.")
+        body = await _read_json(request, limit=128 * 1024)
+        data = body.get("data")
+        if not isinstance(data, dict):
+            data = body
+        arr = None
+        for f in _GFI_ARR_FIELDS:
+            if isinstance(data.get(f), list):
+                arr = data[f]
+                break
+        single = ""
+        for f in _GFI_IMG_FIELDS:
+            v = data.get(f)
+            if isinstance(v, str) and v.strip():
+                single = v.strip()
+                break
+        effect = ""
+        for f in _GFI_ID_FIELDS:
+            v = data.get(f)
+            if isinstance(v, str) and v.strip():
+                effect = v.strip().lower()[:100]
+                break
+        if effect and not EFFECT_ID_RE.fullmatch(effect):
+            effect = ""
+        prompt = ""
+        for f in _GFI_PROMPT_FIELDS:
+            v = data.get(f)
+            if isinstance(v, str) and v.strip():
+                prompt = v.strip()[:4000]
+                break
+        if arr is not None:
+            if len(arr) not in (1, 2, 3, 4) or any(not isinstance(u, str) or not u or len(u) > 4096 for u in arr):
+                raise ApiError(400, "invalid_input", "Provide 1–4 valid image URLs.")
+            source_urls = arr
+        elif single:
+            source_urls = [single]
+        else:
+            raise ApiError(400, "image_missing", "No input image URL was provided.")
+        is_compose = False
+        if effect:
+            try:
+                validate_composition_request(effect, len(source_urls))
+                is_compose = True
+            except CompositionError as e:
+                if e.code != "unknown_preset":
+                    raise ApiError(e.status, e.code if e.code in _COMPOSE_CODES else "invalid_composition", e.message)
+        if is_compose:
+            await _admit_compose()
+            try:
+                out, _meta = await run_in_threadpool(_do_compose, source_urls, effect)
+                filename = await run_in_threadpool(store.save, out, "image/png")
+            finally:
+                _release(local=True)
+        else:
+            if len(source_urls) != 1:
+                raise ApiError(400, "invalid_input", "This effect needs a single photo.")
+            local = effect in filters.LOCAL_FILTERS or effect in fortune.FORTUNE_EFFECTS
+            homework = effect == fortune.HOMEWORK_ID
+            text = prompt or effect
+            if homework and not API_KEY:
+                raise ApiError(503, "not_configured", "Giải Bài Tập needs the Gemini key on the backend.")
+            if not local and not homework:
+                if not text:
+                    raise ApiError(400, "prompt_missing", "No prompt or known effect was provided.")
+                if not generative_available():
+                    raise ApiError(503, "not_configured", "No generative provider is configured for this effect.")
+                if looks.is_custom(text, effect):
+                    text = looks.wrap(text)
+            _rate_gate(local=local)
+            try:
+                out, _proc = await run_in_threadpool(_do_edit, source_urls[0], text, effect if (local or homework) else None)
+                filename = await run_in_threadpool(store.save, out, "image/png")
+            finally:
+                _release(local=local)
+        url = f"{_origin(request)}/images/{filename}"
+        trace = hashlib.sha256(filename.encode()).hexdigest()[:16]
+        log.info("gfi_ready trace=%s compose=%s bytes=%d total_ms=%d", trace, is_compose, len(out),
+                 (time.monotonic() - arrival) * 1000)
+        return JSONResponse(_gfi_envelope(url), headers={"Cache-Control": "no-store"})
+    except ApiError as e:
+        # Firebase-callable error envelope (HTTP 200, status inside result) so the app
+        # surfaces a clean failure instead of a transport error.
+        return JSONResponse({"result": {"status": e.status, "errors": [e.code]}},
+                            headers={"Cache-Control": "no-store"})
+    except Exception:
+        return JSONResponse({"result": {"status": 500, "errors": ["internal_error"]}},
+                            headers={"Cache-Control": "no-store"})
+
+
 # ----------------------------------------------------------------- NawStore Studio
 # Admin-only. Disabled unless STUDIO_ADMIN_TOKEN (>= 16 chars) is set on Render.
 STUDIO_TOKEN = os.getenv("STUDIO_ADMIN_TOKEN", "")
