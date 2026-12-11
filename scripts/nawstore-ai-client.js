@@ -1158,43 +1158,18 @@
             try { nawUser = String($persistentStore.read("nawstore_username") || "").toLowerCase(); } catch (ignoredUser) {}
             if (NAW_ALLOWED.indexOf(nawUser) === -1) { diagnostic("result", "locked_frame"); return finish({}); }
         }
-        // === Apply the filter via a direct backend call, then answer Locket in place ===
-        // The cross-origin URL rewrite ($done({url})) did NOT forward on-device (the backend
-        // never received the request), so we call the backend OURSELVES with $httpClient.post
-        // and return its success envelope as the response to this very request. The backend
-        // applies the effect / composes the frame, hosts the result, and returns a
-        // Firebase-callable envelope ({result:{status:200, outputUrl, ...}}) that Locket
-        // renders live and posts. No synthesized image: the URL is a real processed photo.
+        // === Request URL rewrite (live apply), mirroring the working reference ===
+        // We proved the backend IS reachable: calling it with $httpClient.post returned a
+        // real processed image (200). But returning that via a SYNTHESIZED $done({response})
+        // is rejected by Locket — its Firebase-callable layer only accepts a genuine HTTP
+        // response. The reference gets a genuine one by rewriting the request URL so
+        // Shadowrocket forwards it and relays the real bytes back. Our earlier rewrites did
+        // not forward because they stripped Content-Length and set only an upper-case Host.
+        // Mirror the reference exactly here: keep EVERY header (so the body is replayed
+        // intact), set BOTH Host and host, and only drop Locket's own credentials for
+        // privacy — the backend authenticates with the ?k= token, not the Locket login.
         var target = endpoint.origin + "/generateFilteredImage?k=" + encodeURIComponent(token);
-        if (typeof $httpClient !== "undefined" && typeof $httpClient.post === "function") {
-            diagnostic("result", "calling");
-            var settled = false;
-            var guard = (typeof setTimeout === "function") ? setTimeout(function () {
-                if (settled) return; settled = true;
-                diagnostic("result", "timeout"); finish({});
-            }, 58000) : undefined;
-            $httpClient.post({
-                url: target,
-                headers: { "Content-Type": "application/json" },
-                body: ($request && typeof $request.body === "string") ? $request.body : "{}",
-                timeout: 58
-            }, function (err, resp, data) {
-                if (settled) return; settled = true;
-                if (typeof clearTimeout === "function" && guard !== undefined) clearTimeout(guard);
-                if (err || !data) { diagnostic("result", "transport_error"); return finish({}); }
-                // Relay the backend's envelope verbatim as a 200 so Locket applies it.
-                diagnostic("result", "applied");
-                return finish({ response: {
-                    status: 200,
-                    headers: { "Content-Type": "application/json; charset=utf-8", "Access-Control-Allow-Origin": "*", "Cache-Control": "no-store" },
-                    body: String(data)
-                } });
-            });
-            return;
-        }
-        // Fallback (no $httpClient in this context): rewrite the request URL. Mirrors the
-        // reference's $done({url, headers}); keeps all headers except Locket's credentials,
-        // sets Host (and host) so Render routes correctly.
+        var backendHost = endpoint.origin.replace(/^https:\/\//, "");
         var fwdHeaders = {};
         try {
             var src = ($request && $request.headers) || {};
@@ -1205,9 +1180,9 @@
                 fwdHeaders[hk] = src[hk];
             }
         } catch (ignoredHeaders) {}
-        var backendHost = endpoint.origin.replace(/^https:\/\//, "");
         fwdHeaders["Host"] = backendHost;
         fwdHeaders["host"] = backendHost;
+        fwdHeaders["X-NawStore"] = "1";
         diagnostic("result", "redirect");
         return finish({ url: target, headers: fwdHeaders });
     } catch (error) {

@@ -654,11 +654,13 @@ _GFI_PROMPT_FIELDS = ("prompt", "text_prompt", "instruction")
 
 
 def _gfi_envelope(url: str) -> dict:
-    # Shotgun of field-name aliases: the app reads one of these for the result image.
+    # Mirror the working reference's success envelope exactly (no "errors" field on
+    # success — some clients reject its mere presence): result holds the image URL under
+    # several aliases plus a nested data object, with status 200.
     urls = {"outputUrl": url, "output_url": url, "url": url, "imageUrl": url, "image_url": url,
             "filteredImageUrl": url, "filtered_image_url": url, "resultUrl": url, "result_url": url,
             "mediaUrl": url, "media_url": url}
-    return {"result": {"status": 200, "errors": [], **urls, "data": dict(urls)}}
+    return {"result": {"status": 200, **urls, "data": dict(urls)}}
 
 
 @app.post("/generateFilteredImage")

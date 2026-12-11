@@ -54,7 +54,6 @@ for (const name of [null, "", "someone", "nawertyz2"]) {
   });
 }
 
-const ENVELOPE = JSON.stringify({ result: { status: 200, url: "https://naw-locket-photobooth.onrender.com/images/" + "c".repeat(48) + ".png" } });
 function client(username) {
   const kv = { nawstore_username: username };
   let posted = null, done = null;
@@ -62,7 +61,7 @@ function client(username) {
     $request: { url: "https://api.locketcamera.com/generateFilteredImage", method: "POST", headers: {},
       body: JSON.stringify({ imageUrl: "https://firebasestorage.googleapis.com/v0/b/x/o/p.jpg?alt=media", filterId: ID }) },
     $persistentStore: { read: (k) => kv[k] || "", write: (v, k) => { kv[k] = v; return true; } },
-    $httpClient: { post(o, cb) { posted = o; cb(null, { status: 200 }, ENVELOPE); } },
+    $httpClient: { post(o) { posted = o; throw new Error("the client rewrites the URL; it must not call the backend"); } },
     $done: (v) => { done = v; },
     setTimeout: () => 0, clearTimeout: () => {}, console,
   };
@@ -71,18 +70,18 @@ function client(username) {
   return { posted, kv, done, diag };
 }
 
-test("client: allowed account is not locked — the VIP frame is sent to the backend and applied", () => {
+test("client: allowed account is not locked — the VIP frame rewrites to the backend", () => {
   const { posted, done, diag } = client("hiimi");
-  assert.ok(posted && posted.url === "https://naw-locket-photobooth.onrender.com/generateFilteredImage?k=17S2MZRblQU9OKoCNmNQebBdNwKxEozV");
-  assert.equal(done.response.status, 200, "backend envelope returned to Locket");
-  assert.equal(done.response.body, ENVELOPE);
-  assert.equal(diag.code, "applied");
+  assert.equal(posted, null, "the client never calls the backend; it rewrites the URL");
+  assert.equal(done.url, "https://naw-locket-photobooth.onrender.com/generateFilteredImage?k=17S2MZRblQU9OKoCNmNQebBdNwKxEozV");
+  assert.equal(done.headers.Host, "naw-locket-photobooth.onrender.com");
+  assert.equal(diag.code, "redirect");
 });
 
-test("client: other accounts are blocked — backend never called", () => {
+test("client: other accounts are blocked — no rewrite, backend never called", () => {
   const { posted, done, diag } = client("someone");
   assert.equal(posted, null);
-  assert.ok(done && !done.response && !done.url && Object.keys(done).length === 0, "passthrough so Locket shows its own notice");
+  assert.ok(done && !done.url && Object.keys(done).length === 0, "passthrough so Locket shows its own notice");
   assert.equal(diag.code, "locked_frame");
 });
 

@@ -196,7 +196,7 @@ GFI = "/generateFilteredImage?k=" + os.environ["APP_ACCESS_TOKEN"]
 def _gfi_ok(r):
     assert r.status_code == 200, r.text
     res = r.json()["result"]
-    assert res["status"] == 200 and res["errors"] == []
+    assert res["status"] == 200 and "errors" not in res
     import re
     for f in ("outputUrl", "url", "imageUrl", "image_url", "mediaUrl"):
         assert re.search(r"/images/[A-Za-z0-9_-]{24,128}\.png$", res[f]), (f, res[f])
