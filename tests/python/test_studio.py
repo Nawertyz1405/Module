@@ -62,10 +62,10 @@ def test_overview_counts(client):
 def test_lab_compose_three_photos_in_order(client):
     colours = [(230, 20, 20), (20, 200, 20), (20, 20, 230)]
     r = client.post("/studio/api/test", headers=ADMIN,
-                    json={"mode": "compose", "presetId": "nws_t_korea_3r", "images": [_data_url(c) for c in colours]})
+                    json={"mode": "compose", "presetId": "nws_t_korea_3a", "images": [_data_url(c) for c in colours]})
     assert r.status_code == 200 and r.headers["content-type"] == "image/png"
     import json
-    slots = json.load(open("assets/filters/render-presets.json"))["presets"]["nws_t_korea_3r"]["slots"]
+    slots = json.load(open("assets/filters/render-presets.json"))["presets"]["nws_t_korea_3a"]["slots"]
     with Image.open(io.BytesIO(r.content)) as im:
         rgb = im.convert("RGB")
         for (x, y, w, h), c in zip(slots, colours):
