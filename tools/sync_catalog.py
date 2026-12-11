@@ -26,7 +26,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from nawstore_frames import DESIGNS, build as build_frame  # noqa: E402
 import filter_library as LIB  # noqa: E402
 from emoji_icons import emoji_for, make_emoji_icon  # noqa: E402
-from PIL import Image, ImageDraw, ImageOps  # noqa: E402
+from PIL import Image, ImageDraw, ImageFilter, ImageOps  # noqa: E402
 from photobooth_themes import DESIGNS as THEME_DESIGNS  # noqa: E402
 
 from custom_frames import load as load_custom_frames  # noqa: E402
@@ -314,10 +314,18 @@ def _thumbnail(asset: Path, slots, out: Path) -> None:
         ImageDraw.Draw(clip).rectangle((x, y, x + w, y + h), fill=255)
     base.putalpha(Image.composite(base.getchannel("A"), clip, clip))
     base.alpha_composite(frame)
-    # Uniform square tile: cover-crop so every frame fills a 480x480 cell, keeping
-    # the menu grid even regardless of the frame's native aspect ratio.
-    base = ImageOps.fit(base, (480, 480), method=Image.LANCZOS, centering=(0.5, 0.5))
-    base.save(out, format="PNG", optimize=True)
+    # Uniform square tile: shrink the whole frame to fit a 480x480 cell (nothing cropped,
+    # so titles stay readable) over a soft blurred fill of itself, keeping the menu grid
+    # even regardless of the frame's native aspect ratio. Preview only; capture is untouched.
+    sq = 480
+    flat = Image.new("RGBA", base.size, (255, 255, 255, 255))
+    flat.alpha_composite(base)
+    bg = ImageOps.fit(flat.convert("RGB"), (sq, sq), method=Image.LANCZOS, centering=(0.5, 0.5))
+    bg = bg.filter(ImageFilter.GaussianBlur(18)).convert("RGBA")
+    fg = base.copy()
+    fg.thumbnail((sq, sq), Image.LANCZOS)
+    bg.alpha_composite(fg, ((sq - fg.width) // 2, (sq - fg.height) // 2))
+    bg.save(out, format="PNG", optimize=True)
 
 
 def _icons_and_groups(cat: dict, presets: dict) -> None:
