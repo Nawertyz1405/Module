@@ -118,25 +118,34 @@ def _lantern(d, cx, top, w=70, h=90):
 
 
 # ------------------------------------------------------------------ designs
+# Square 1200x1200 layouts so frames fit Locket's 1:1 photo (no crop).
+# Title lives in the top ~260px, footer in the bottom ~90px; slots sit between.
+SQ = 1200
+SQ4 = [[150, 300, 440, 370], [620, 300, 440, 370], [150, 710, 440, 370], [620, 710, 440, 370]]
+SQ2 = [[130, 320, 460, 640], [620, 320, 460, 640]]
+SQ3 = [[190, 300, 820, 220], [190, 560, 820, 220], [190, 820, 820, 220]]
+SQ1 = [[130, 300, 940, 800]]
+
+
 def film_strip():
-    W, H = 600, 1800
-    slots = [[70, 60 + i * 420, 460, 380] for i in range(4)]
+    W, H = SQ, SQ
+    slots = [list(s) for s in SQ4]
     img = Image.new("RGBA", (W, H), (18, 18, 20, 255))
     d = ImageDraw.Draw(img, "RGBA")
     for y in range(20, H - 10, 56):
         for x in (14, W - 40):
             d.rounded_rectangle((x, y, x + 26, y + 32), 6, fill=(235, 230, 220, 255))
     _punch(img, slots, radius=6)
-    _text(img, (W / 2, 1745), "LOCKETGOLDBYNAW  •  4 CUT", 34, (245, 240, 230, 255))
+    _text(img, (W / 2, H - 45), "LOCKETGOLDBYNAW  •  4 CUT", 34, (245, 240, 230, 255))
     d = ImageDraw.Draw(img, "RGBA")
-    for i, x in enumerate((60, 540)):
-        d.text((x, 1745), "★", font=_font(30), fill=(250, 200, 60, 255), anchor="mm")
+    for x in (70, W - 70):
+        d.text((x, H - 45), "★", font=_font(30), fill=(250, 200, 60, 255), anchor="mm")
     return "photobooth", (W, H), slots, img
 
 
 def tet_4cut():
-    W, H = 1000, 1400
-    slots = [[60, 230, 425, 500], [515, 230, 425, 500], [60, 770, 425, 500], [515, 770, 425, 500]]
+    W, H = SQ, SQ
+    slots = [list(s) for s in SQ4]
     img = _gradient((W, H), (196, 20, 32), (130, 8, 20))
     d = ImageDraw.Draw(img, "RGBA")
     d.rectangle((18, 18, W - 18, H - 18), outline=(240, 190, 60, 255), width=6)
@@ -155,8 +164,8 @@ def tet_4cut():
 
 
 def noel_4cut():
-    W, H = 1000, 1400
-    slots = [[60, 210, 425, 510], [515, 210, 425, 510], [60, 760, 425, 510], [515, 760, 425, 510]]
+    W, H = SQ, SQ
+    slots = [list(s) for s in SQ4]
     img = _gradient((W, H), (16, 92, 52), (8, 52, 30))
     d = ImageDraw.Draw(img, "RGBA")
     for k in range(0, 2 * (W + H), 40):  # candy-cane border
@@ -185,8 +194,8 @@ def noel_4cut():
 
 
 def pastel_hearts_4cut():
-    W, H = 1000, 1400
-    slots = [[75, 170, 400, 470], [525, 170, 400, 470], [75, 760, 400, 470], [525, 760, 400, 470]]
+    W, H = SQ, SQ
+    slots = [list(s) for s in SQ4]
     img = _gradient((W, H), (255, 214, 231), (226, 214, 255))
     d = ImageDraw.Draw(img, "RGBA")
     for x in range(0, W, 50):  # soft polka dots
@@ -205,74 +214,75 @@ def pastel_hearts_4cut():
         d.text((x + w / 2, y + h + 38), cap + " ♡", font=_font(30), fill=(236, 100, 150, 255), anchor="mm")
     rng = random.Random(3)
     for _ in range(16):
-        x, y = rng.choice([rng.uniform(10, 70), rng.uniform(930, 990)]), rng.uniform(150, H - 60)
+        x, y = rng.choice([rng.uniform(10, 70), rng.uniform(W - 70, W - 10)]), rng.uniform(150, H - 60)
         _heart(d, x, y, rng.uniform(22, 40), (255, rng.randint(90, 150), rng.randint(150, 200), 230))
     _text(img, (W / 2, 85), "best friends", 70, (236, 72, 153, 255), serif=True, stroke=4, stroke_fill=(255, 255, 255, 255))
-    _heart(d, 230, 85, 44, (255, 110, 160, 255))
-    _heart(d, 770, 85, 44, (255, 110, 160, 255))
+    _heart(d, W / 2 - 270, 85, 44, (255, 110, 160, 255))
+    _heart(d, W / 2 + 270, 85, 44, (255, 110, 160, 255))
     _text(img, (W / 2, H - 50), "LOCKETGOLDBYNAW", 30, (170, 90, 200, 255))
     return "photobooth", (W, H), slots, img
 
 
 def polaroid_frame():
-    W, H = 1000, 1400
-    slots = [[70, 70, 860, 1040]]
+    W, H = SQ, SQ
+    slots = [[120, 110, 960, 830]]  # big photo, wide caption border below (polaroid look)
     img = _gradient((W, H), (253, 251, 245), (244, 240, 230))
     _punch(img, slots, radius=4)
-    _text(img, (W / 2, 1220), "LOCKETGOLDBYNAW ♡", 64, (60, 60, 70, 255), serif=True)
-    _text(img, (W / 2, 1300), "a little moment • 2026", 30, (140, 135, 125, 255))
+    _text(img, (W / 2, H - 150), "LOCKETGOLDBYNAW ♡", 58, (60, 60, 70, 255), serif=True)
+    _text(img, (W / 2, H - 75), "a little moment • 2026", 30, (140, 135, 125, 255))
     d = ImageDraw.Draw(img, "RGBA")
-    d.polygon([(410, 20), (590, 20), (600, 110), (400, 110)], fill=(250, 230, 150, 190))  # washi tape
+    d.polygon([(W / 2 - 100, 18), (W / 2 + 100, 18), (W / 2 + 110, 96), (W / 2 - 110, 96)], fill=(250, 230, 150, 190))  # washi tape
     return "frame", (W, H), slots, img
 
 
 def tet_frame():
-    W, H = 1000, 1400
-    slots = [[70, 200, 860, 1000]]
+    W, H = SQ, SQ
+    slots = [[130, 280, 940, 760]]
     img = _gradient((W, H), (200, 22, 34), (140, 10, 22))
     d = ImageDraw.Draw(img, "RGBA")
     d.rectangle((20, 20, W - 20, H - 20), outline=(240, 190, 60, 255), width=6)
     _punch(img, slots, radius=12, border=(250, 215, 120, 255), pad=10)
     d = ImageDraw.Draw(img, "RGBA")
-    _text(img, (W / 2, 95), "Chúc Mừng Năm Mới", 60, (255, 214, 90, 255), serif=True, stroke=3, stroke_fill=(110, 10, 10, 255))
-    _text(img, (W / 2, 160), "Vạn Sự Như Ý", 36, (255, 235, 180, 255))
+    _text(img, (W / 2, 105), "Chúc Mừng Năm Mới", 60, (255, 214, 90, 255), serif=True, stroke=3, stroke_fill=(110, 10, 10, 255))
+    _text(img, (W / 2, 180), "Vạn Sự Như Ý", 36, (255, 235, 180, 255))
     rng = random.Random(21)
-    _branch(d, -10, 330, 260, 170, rng, 6, 30)
-    _branch(d, W + 10, H - 330, W - 260, H - 150, rng, 6, 30)
+    _branch(d, -10, 300, 250, 160, rng, 6, 28)
+    _branch(d, W + 10, H - 40, W - 250, H - 210, rng, 6, 28)
     _lantern(d, W - 75, 50, 52, 66)
     _lantern(d, 75, 50, 52, 66)
-    _text(img, (W / 2, H - 95), "LOCKETGOLDBYNAW", 36, (255, 220, 120, 255))
+    _text(img, (W / 2, H - 70), "LOCKETGOLDBYNAW", 36, (255, 220, 120, 255))
     return "frame", (W, H), slots, img
 
 
 def noel_frame():
-    W, H = 1000, 1400
-    slots = [[70, 190, 860, 1020]]
+    W, H = SQ, SQ
+    slots = [[130, 285, 940, 755]]
     img = _gradient((W, H), (18, 96, 56), (8, 54, 32))
     _punch(img, slots, radius=16, border=(255, 255, 255, 255), pad=10)
     d = ImageDraw.Draw(img, "RGBA")
+    sx0, sy0, sw0, sh0 = slots[0]
     rng = random.Random(5)
     for _ in range(60):
         x, y = rng.uniform(15, W - 15), rng.uniform(15, H - 15)
-        if 55 < x < 945 and 175 < y < 1225:
+        if sx0 - 20 < x < sx0 + sw0 + 20 and sy0 - 20 < y < sy0 + sh0 + 20:
             continue
-        if (y < 175 or y > H - 140) and 160 < x < W - 160:
+        if (y < sy0 - 10 or y > H - 120) and 160 < x < W - 160:
             continue
         _snowflake(d, x, y, rng.uniform(8, 18), (255, 255, 255, int(rng.uniform(160, 255))), 2)
-    for k, x in enumerate(range(110, 900, 130)):  # string of lights over the photo edge
+    for k, x in enumerate(range(sx0 + 40, sx0 + sw0 - 20, 130)):  # string of lights over the photo edge
         col = [(255, 80, 80, 255), (255, 215, 60, 255), (90, 200, 255, 255)][k % 3]
-        d.ellipse((x - 14, 175, x + 14, 205), fill=col)
-    d.line((60, 182, 940, 182), fill=(30, 30, 30, 255), width=3)
-    _text(img, (W / 2, 95), "Merry Christmas", 64, (255, 255, 255, 255), serif=True, stroke=3, stroke_fill=(150, 20, 30, 255))
-    _star(d, 110, 95, 38, (255, 210, 60, 255))
-    _star(d, W - 110, 95, 38, (255, 210, 60, 255))
-    _text(img, (W / 2, H - 90), "LOCKETGOLDBYNAW", 36, (255, 255, 255, 255))
+        d.ellipse((x - 14, sy0 - 10, x + 14, sy0 + 20), fill=col)
+    d.line((sx0 - 10, sy0 - 3, sx0 + sw0 + 10, sy0 - 3), fill=(30, 30, 30, 255), width=3)
+    _text(img, (W / 2, 110), "Merry Christmas", 64, (255, 255, 255, 255), serif=True, stroke=3, stroke_fill=(150, 20, 30, 255))
+    _star(d, 120, 110, 38, (255, 210, 60, 255))
+    _star(d, W - 120, 110, 38, (255, 210, 60, 255))
+    _text(img, (W / 2, H - 65), "LOCKETGOLDBYNAW", 36, (255, 255, 255, 255))
     return "frame", (W, H), slots, img
 
 
 def couple_2cut():
-    W, H = 1000, 1400
-    slots = [[60, 240, 425, 780], [515, 240, 425, 780]]
+    W, H = SQ, SQ
+    slots = [list(s) for s in SQ2]
     img = _gradient((W, H), (255, 222, 233), (255, 196, 214))
     d = ImageDraw.Draw(img, "RGBA")
     rng = random.Random(9)
@@ -283,17 +293,16 @@ def couple_2cut():
     d = ImageDraw.Draw(img, "RGBA")
     _text(img, (W / 2, 110), "you & me", 84, (225, 60, 120, 255), serif=True, stroke=4, stroke_fill=(255, 255, 255, 255))
     _text(img, (W / 2, 190), "a love story in 2 cuts", 30, (200, 90, 140, 255))
-    _heart(d, W / 2, 1110, 70, (240, 70, 130, 255))
-    _heart(d, W / 2 - 60, 1150, 34, (255, 140, 180, 255))
-    _heart(d, W / 2 + 60, 1150, 34, (255, 140, 180, 255))
-    _text(img, (W / 2, H - 120), "♡  forever  ♡", 44, (225, 60, 120, 255), serif=True)
-    _text(img, (W / 2, H - 55), "LOCKETGOLDBYNAW", 30, (200, 90, 140, 255))
+    _heart(d, W / 2, H - 120, 56, (240, 70, 130, 255))
+    _heart(d, W / 2 - 180, 150, 34, (255, 140, 180, 255))
+    _heart(d, W / 2 + 180, 150, 34, (255, 140, 180, 255))
+    _text(img, (W / 2, H - 55), "♡ forever ♡ LOCKETGOLDBYNAW", 30, (200, 90, 140, 255))
     return "photobooth", (W, H), slots, img
 
 
 def film_2cut():
-    W, H = 600, 1340
-    slots = [[70, 70, 460, 540], [70, 650, 460, 540]]
+    W, H = SQ, SQ
+    slots = [list(s) for s in SQ2]
     img = Image.new("RGBA", (W, H), (24, 22, 20, 255))
     d = ImageDraw.Draw(img, "RGBA")
     for y in range(18, H - 10, 56):
@@ -302,30 +311,32 @@ def film_2cut():
     _punch(img, slots, radius=6)
     d = ImageDraw.Draw(img, "RGBA")
     for i, (x, y, w, h) in enumerate(slots):
-        d.text((x + 8, y + h + 4), f"NS-{i + 1:02d}A", font=_font(18), fill=(250, 170, 60, 255))
-    _text(img, (W / 2, 1265), "LOCKETGOLDBYNAW  •  2 CUT", 34, (245, 238, 225, 255))
+        d.text((x + 8, y + h + 6), f"NS-{i + 1:02d}A", font=_font(18), fill=(250, 170, 60, 255))
+    _text(img, (W / 2, 150), "LOCKETGOLDBYNAW  •  2 CUT", 34, (245, 238, 225, 255))
     return "photobooth", (W, H), slots, img
 
 
 def sky_2cut():
-    W, H = 1000, 1400
-    slots = [[115, 250, 770, 500], [115, 800, 770, 500]]
+    W, H = SQ, SQ
+    slots = [list(s) for s in SQ2]
     img = _gradient((W, H), (186, 224, 255), (232, 222, 255))
     d = ImageDraw.Draw(img, "RGBA")
     rng = random.Random(4)
-    for cx, cy, sc in ((140, 1350, 1.2), (520, 1370, 1.5), (880, 1345, 1.2), (850, 120, .8)):
+    for cx, cy, sc in ((150, 1150, 1.1), (600, 1170, 1.3), (1050, 1150, 1.1), (1020, 130, .7)):
         for dx, dy, r in ((-60, 10, 45), (0, -10, 60), (60, 10, 45), (0, 25, 50)):
             d.ellipse((cx + dx * sc - r * sc, cy + dy * sc - r * sc, cx + dx * sc + r * sc, cy + dy * sc + r * sc), fill=(255, 255, 255, 235))
     for _ in range(26):
         x, y = rng.uniform(20, W - 20), rng.uniform(20, H - 20)
         if any(sx - 20 < x < sx + sw + 20 and sy - 20 < y < sy + sh + 20 for sx, sy, sw, sh in slots):
             continue
-        if y < 170 and 200 < x < 800:
+        if y < 190 and 200 < x < W - 200:
+            continue
+        if y > H - 120:
             continue
         _star(d, x, y, rng.uniform(8, 16), (255, 236, 140, 255))
     _punch(img, slots, radius=26, border=(255, 255, 255, 255), pad=12, shadow=True)
-    _text(img, (W / 2, 105), "sky diary", 80, (95, 120, 210, 255), serif=True, stroke=4, stroke_fill=(255, 255, 255, 255))
-    _text(img, (W / 2, 775), "☁  today was a good day  ☁", 26, (110, 120, 190, 255))
+    _text(img, (W / 2, 120), "sky diary", 80, (95, 120, 210, 255), serif=True, stroke=4, stroke_fill=(255, 255, 255, 255))
+    _text(img, (W / 2, 205), "☁  today was a good day  ☁", 26, (110, 120, 190, 255))
     _text(img, (W / 2, H - 45), "LOCKETGOLDBYNAW", 28, (100, 110, 180, 255))
     return "photobooth", (W, H), slots, img
 
@@ -370,25 +381,25 @@ def _kitten(d, cx, cy, s, body=(255, 240, 245, 255), line=(120, 90, 110, 255)):
 
 
 def lace_pastel_frame():
-    W, H = 1000, 1400
-    slots = [[95, 230, 810, 950]]
+    W, H = SQ, SQ
+    slots = [list(s) for s in SQ1]
     img = _gradient((W, H), (255, 232, 240), (248, 226, 255))
     d = ImageDraw.Draw(img, "RGBA")
     _lace(d, (W, H), (255, 255, 255, 255))
     _dots(d, (W, H), 54, (255, 255, 255, 120), 4)
     _punch(img, slots, radius=20, border=(255, 255, 255, 255), pad=14, shadow=True)
     d = ImageDraw.Draw(img, "RGBA")
-    _bow(d, W / 2, 205, 46, (255, 150, 185, 255), (236, 100, 150, 255))
-    for cx in (150, W - 150):
-        _bow(d, cx, 230, 30, (255, 180, 205, 255))
-    _text(img, (W / 2, 120), "sweet day", 72, (236, 72, 140, 255), serif=True, stroke=4, stroke_fill=(255, 255, 255, 255))
-    _text(img, (W / 2, H - 95), "LOCKETGOLDBYNAW", 32, (200, 90, 150, 255))
+    _bow(d, W / 2, 255, 46, (255, 150, 185, 255), (236, 100, 150, 255))
+    for cx in (170, W - 170):
+        _bow(d, cx, 255, 30, (255, 180, 205, 255))
+    _text(img, (W / 2, 130), "sweet day", 72, (236, 72, 140, 255), serif=True, stroke=4, stroke_fill=(255, 255, 255, 255))
+    _text(img, (W / 2, H - 55), "LOCKETGOLDBYNAW", 32, (200, 90, 150, 255))
     return "frame", (W, H), slots, img
 
 
 def y2k_holo_frame():
-    W, H = 1000, 1400
-    slots = [[80, 210, 840, 1010]]
+    W, H = SQ, SQ
+    slots = [list(s) for s in SQ1]
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     base = Image.new("RGB", (1, W + H))
     cols = [(255, 180, 230), (180, 220, 255), (200, 255, 230), (255, 240, 180), (220, 200, 255)]
@@ -406,16 +417,16 @@ def y2k_holo_frame():
         _star(d, x, y, rng.uniform(5, 13), (255, 255, 255, 180))
     _punch(img, slots, radius=28, border=(255, 255, 255, 255), pad=12, shadow=True)
     d = ImageDraw.Draw(img, "RGBA")
-    _star(d, 150, 120, 46, (255, 255, 255, 255))
-    _star(d, W - 150, 120, 46, (255, 255, 255, 255))
-    _text(img, (W / 2, 120), "Y2K", 90, (255, 255, 255, 255), stroke=5, stroke_fill=(220, 120, 200, 255))
-    _text(img, (W / 2, H - 90), "LOCKETGOLDBYNAW", 32, (120, 80, 140, 255))
+    _star(d, 170, 150, 46, (255, 255, 255, 255))
+    _star(d, W - 170, 150, 46, (255, 255, 255, 255))
+    _text(img, (W / 2, 150), "Y2K", 90, (255, 255, 255, 255), stroke=5, stroke_fill=(220, 120, 200, 255))
+    _text(img, (W / 2, H - 60), "LOCKETGOLDBYNAW", 32, (120, 80, 140, 255))
     return "frame", (W, H), slots, img
 
 
 def scrapbook_4cut():
-    W, H = 1000, 1400
-    slots = [[70, 220, 410, 480], [520, 220, 410, 480], [70, 760, 410, 480], [520, 760, 410, 480]]
+    W, H = SQ, SQ
+    slots = [list(s) for s in SQ4]
     img = _gradient((W, H), (244, 236, 222), (232, 222, 204))
     d = ImageDraw.Draw(img, "RGBA")
     rng = random.Random(8)
@@ -434,14 +445,14 @@ def scrapbook_4cut():
         tp = Image.new("RGBA", (120, 48), (250, 230, 150, 150))
         tp = tp.rotate(rng.uniform(-18, 18), expand=True)
         img.alpha_composite(tp, (int(x + w / 2 - 60), y - 34))
-    _text(img, (W / 2, 110), "memories", 74, (150, 110, 70, 255), serif=True)
-    _text(img, (W / 2, H - 70), "LOCKETGOLDBYNAW  •  scrapbook", 30, (150, 120, 85, 255))
+    _text(img, (W / 2, 150), "memories", 74, (150, 110, 70, 255), serif=True)
+    _text(img, (W / 2, H - 55), "LOCKETGOLDBYNAW  •  scrapbook", 30, (150, 120, 85, 255))
     return "photobooth", (W, H), slots, img
 
 
 def star_rainbow_4cut():
-    W, H = 1000, 1400
-    slots = [[65, 215, 420, 495], [515, 215, 420, 495], [65, 765, 420, 495], [515, 765, 420, 495]]
+    W, H = SQ, SQ
+    slots = [list(s) for s in SQ4]
     img = _gradient((W, H), (255, 228, 240), (224, 236, 255))
     d = ImageDraw.Draw(img, "RGBA")
     bands = [(255, 190, 200), (255, 222, 180), (255, 250, 190), (200, 240, 205), (190, 220, 255), (215, 200, 255)]
@@ -456,55 +467,54 @@ def star_rainbow_4cut():
         _star(d, x, y, rng.uniform(9, 18), bands[rng.randint(0, 5)] + (255,))
     _punch(img, slots, radius=20, border=(255, 255, 255, 255), pad=10, shadow=True)
     d = ImageDraw.Draw(img, "RGBA")
-    _star(d, 140, 110, 42, (255, 210, 90, 255))
-    _star(d, W - 140, 110, 42, (255, 210, 90, 255))
-    _text(img, (W / 2, 108), "super star", 70, (120, 110, 220, 255), serif=True, stroke=4, stroke_fill=(255, 255, 255, 255))
-    _text(img, (W / 2, H - 70), "LOCKETGOLDBYNAW", 30, (130, 120, 200, 255))
+    _star(d, 160, 150, 42, (255, 210, 90, 255))
+    _star(d, W - 160, 150, 42, (255, 210, 90, 255))
+    _text(img, (W / 2, 150), "super star", 70, (120, 110, 220, 255), serif=True, stroke=4, stroke_fill=(255, 255, 255, 255))
+    _text(img, (W / 2, H - 55), "LOCKETGOLDBYNAW", 30, (130, 120, 200, 255))
     return "photobooth", (W, H), slots, img
 
 
 def kitty_pastel_2cut():
-    W, H = 1000, 1400
-    # two tall portrait slots side by side so faces are never cropped
-    slots = [[70, 330, 405, 790], [525, 330, 405, 790]]
+    W, H = SQ, SQ
+    slots = [list(s) for s in SQ2]
     img = _gradient((W, H), (255, 236, 244), (255, 224, 236))
     d = ImageDraw.Draw(img, "RGBA")
     _dots(d, (W, H), 58, (255, 255, 255, 120), 5)
     _punch(img, slots, radius=24, border=(255, 255, 255, 255), pad=12, shadow=True)
     d = ImageDraw.Draw(img, "RGBA")
     # kittens sit in the top margin, fully clear of the photo slots
-    _kitten(d, 150, 268, 50)
-    _kitten(d, W - 150, 268, 50, (255, 235, 220, 255))
+    _kitten(d, 180, 258, 50)
+    _kitten(d, W - 180, 258, 50, (255, 235, 220, 255))
     for cx in (W / 2 - 40, W / 2 + 40):
-        _bow(d, cx, 285, 22, (255, 150, 185, 255))
+        _bow(d, cx, 275, 22, (255, 150, 185, 255))
     _text(img, (W / 2, 150), "meow ♡ day", 64, (236, 100, 150, 255), serif=True, stroke=4, stroke_fill=(255, 255, 255, 255))
-    _text(img, (W / 2, H - 80), "LOCKETGOLDBYNAW", 30, (210, 110, 155, 255))
+    _text(img, (W / 2, H - 55), "LOCKETGOLDBYNAW", 30, (210, 110, 155, 255))
     return "photobooth", (W, H), slots, img
 
 
 def floral_spring_frame():
-    W, H = 1000, 1400
-    slots = [[100, 240, 800, 930]]
+    W, H = SQ, SQ
+    slots = [[120, 300, 960, 740]]
     img = _gradient((W, H), (236, 255, 238), (248, 240, 255))
     d = ImageDraw.Draw(img, "RGBA")
     rng = random.Random(6)
     _punch(img, slots, radius=18, border=(255, 255, 255, 255), pad=14, shadow=True)
     d = ImageDraw.Draw(img, "RGBA")
-    corners = [(90, 230, 1, 1), (W - 90, 230, -1, 1), (90, H - 120, 1, -1), (W - 90, H - 120, -1, -1)]
+    corners = [(80, 250, 1, 1), (W - 80, 250, -1, 1), (80, H - 70, 1, -1), (W - 80, H - 70, -1, -1)]
     palette = [(255, 182, 193), (255, 214, 165), (221, 190, 255), (255, 240, 170)]
     for cxc, cyc, sx, syc in corners:
-        for k in range(6):
-            fx = cxc + sx * rng.uniform(0, 150)
-            fy = cyc + syc * rng.uniform(0, 150)
-            _blossom(d, fx, fy, rng.uniform(22, 40), palette[rng.randint(0, 3)] + (255,), (255, 230, 120, 255))
-    _text(img, (W / 2, 135), "in bloom", 74, (120, 180, 130, 255), serif=True, stroke=4, stroke_fill=(255, 255, 255, 255))
-    _text(img, (W / 2, H - 70), "LOCKETGOLDBYNAW", 30, (140, 170, 140, 255))
+        for k in range(5):
+            fx = cxc + sx * rng.uniform(0, 130)
+            fy = cyc + syc * rng.uniform(0, 110)
+            _blossom(d, fx, fy, rng.uniform(22, 38), palette[rng.randint(0, 3)] + (255,), (255, 230, 120, 255))
+    _text(img, (W / 2, 150), "in bloom", 74, (120, 180, 130, 255), serif=True, stroke=4, stroke_fill=(255, 255, 255, 255))
+    _text(img, (W / 2, H - 50), "LOCKETGOLDBYNAW", 30, (140, 170, 140, 255))
     return "frame", (W, H), slots, img
 
 
 def galaxy_4cut():
-    W, H = 1000, 1400
-    slots = [[65, 215, 420, 495], [515, 215, 420, 495], [65, 765, 420, 495], [515, 765, 420, 495]]
+    W, H = SQ, SQ
+    slots = [list(s) for s in SQ4]
     img = _gradient((W, H), (34, 18, 64), (12, 10, 36))
     d = ImageDraw.Draw(img, "RGBA")
     rng = random.Random(11)
@@ -517,34 +527,34 @@ def galaxy_4cut():
         _star(d, x, y, rng.uniform(10, 20), (190, 200, 255, 220))
     _punch(img, slots, radius=20, border=(255, 255, 255, 255), pad=10, shadow=True)
     d = ImageDraw.Draw(img, "RGBA")
-    _star(d, 140, 110, 40, (255, 240, 150, 255))
-    d.ellipse((W - 180, 70, W - 100, 150), outline=(255, 230, 160, 255), width=5)
-    _text(img, (W / 2, 110), "to the moon", 64, (255, 255, 255, 255), serif=True, stroke=3, stroke_fill=(60, 40, 120, 255))
-    _text(img, (W / 2, H - 70), "LOCKETGOLDBYNAW", 30, (210, 210, 255, 255))
+    _star(d, 150, 150, 40, (255, 240, 150, 255))
+    d.ellipse((W - 190, 110, W - 110, 190), outline=(255, 230, 160, 255), width=5)
+    _text(img, (W / 2, 150), "to the moon", 64, (255, 255, 255, 255), serif=True, stroke=3, stroke_fill=(60, 40, 120, 255))
+    _text(img, (W / 2, H - 55), "LOCKETGOLDBYNAW", 30, (210, 210, 255, 255))
     return "photobooth", (W, H), slots, img
 
 
 def birthday_4cut():
-    W, H = 1000, 1400
-    slots = [[65, 230, 420, 480], [515, 230, 420, 480], [65, 770, 420, 480], [515, 770, 420, 480]]
+    W, H = SQ, SQ
+    slots = [list(s) for s in SQ4]
     img = _gradient((W, H), (255, 244, 224), (255, 228, 240))
     d = ImageDraw.Draw(img, "RGBA")
     pal = [(255, 120, 140), (120, 200, 255), (255, 210, 90), (150, 230, 160), (200, 160, 255)]
     rng = random.Random(14)
     for _ in range(70):
-        x, y = rng.uniform(0, W), rng.uniform(190, H - 90)
+        x, y = rng.uniform(0, W), rng.uniform(250, H - 80)
         if any(sx - 8 < x < sx + sw + 8 and sy - 8 < y < sy + sh + 8 for sx, sy, sw, sh in slots):
             continue
         a = rng.uniform(0, 6.28)
         d.line((x, y, x + 14 * math.cos(a), y + 14 * math.sin(a)), fill=pal[rng.randint(0, 4)] + (255,), width=5)
-    for i, x in enumerate(range(130, 900, 150)):  # bunting flags along the top
+    for i, x in enumerate(range(150, W - 120, 150)):  # bunting flags along the top
         col = pal[i % 5]
-        d.polygon([(x - 45, 175), (x + 45, 175), (x, 235)], fill=col + (255,))
-    d.line((70, 178, 930, 178), fill=(150, 120, 90, 255), width=3)
+        d.polygon([(x - 45, 220), (x + 45, 220), (x, 280)], fill=col + (255,))
+    d.line((90, 223, W - 90, 223), fill=(150, 120, 90, 255), width=3)
     _punch(img, slots, radius=18, border=(255, 255, 255, 255), pad=10, shadow=True)
     d = ImageDraw.Draw(img, "RGBA")
-    _text(img, (W / 2, 120), "happy birthday", 60, (236, 90, 120, 255), serif=True, stroke=3, stroke_fill=(255, 255, 255, 255))
-    _text(img, (W / 2, H - 55), "LOCKETGOLDBYNAW", 30, (200, 110, 130, 255))
+    _text(img, (W / 2, 150), "happy birthday", 60, (236, 90, 120, 255), serif=True, stroke=3, stroke_fill=(255, 255, 255, 255))
+    _text(img, (W / 2, H - 50), "LOCKETGOLDBYNAW", 30, (200, 110, 130, 255))
     return "photobooth", (W, H), slots, img
 
 
@@ -582,66 +592,66 @@ def _puppy(d, cx, cy, s, body=(240, 220, 195, 255), line=(140, 100, 70, 255), ea
 
 
 def teddy_4cut():
-    W, H = 1000, 1400
-    slots = [[75, 300, 410, 455], [515, 300, 410, 455], [75, 800, 410, 455], [515, 800, 410, 455]]
+    W, H = SQ, SQ
+    slots = [list(s) for s in SQ4]
     img = _gradient((W, H), (255, 240, 222), (250, 228, 206))
     d = ImageDraw.Draw(img, "RGBA")
     _dots(d, (W, H), 58, (255, 255, 255, 110), 5)
     _punch(img, slots, radius=20, border=(255, 255, 255, 255), pad=10, shadow=True)
     d = ImageDraw.Draw(img, "RGBA")
     # bears sit in the top margin and in the gap between the two rows, clear of photos
-    _bear(d, 150, 238, 52)
-    _bear(d, W - 150, 238, 52, (225, 180, 140, 255))
-    _bear(d, W / 2, 775, 40, (210, 165, 120, 255))
-    _text(img, (W / 2, 120), "teddy day", 68, (150, 100, 60, 255), serif=True, stroke=4, stroke_fill=(255, 255, 255, 255))
-    _text(img, (W / 2, H - 70), "LOCKETGOLDBYNAW", 30, (160, 115, 75, 255))
+    _bear(d, 180, 258, 48)
+    _bear(d, W - 180, 258, 48, (225, 180, 140, 255))
+    _bear(d, W / 2, 690, 34, (210, 165, 120, 255))
+    _text(img, (W / 2, 150), "teddy day", 68, (150, 100, 60, 255), serif=True, stroke=4, stroke_fill=(255, 255, 255, 255))
+    _text(img, (W / 2, H - 55), "LOCKETGOLDBYNAW", 30, (160, 115, 75, 255))
     return "photobooth", (W, H), slots, img
 
 
 def bunny_frame():
-    W, H = 1000, 1400
-    slots = [[95, 360, 810, 820]]
+    W, H = SQ, SQ
+    slots = [[130, 345, 940, 700]]
     img = _gradient((W, H), (255, 240, 246), (240, 246, 255))
     d = ImageDraw.Draw(img, "RGBA")
     _dots(d, (W, H), 56, (255, 255, 255, 120), 5)
     _punch(img, slots, radius=20, border=(255, 255, 255, 255), pad=14, shadow=True)
     d = ImageDraw.Draw(img, "RGBA")
     # bunnies peek in the top margin, above the photo
-    _bunny(d, 200, 278, 56)
-    _bunny(d, W - 200, 278, 56, (255, 248, 240, 255), (180, 160, 190, 255), (210, 220, 255, 255))
-    for cx in (150, W - 150):
-        _bow(d, cx, H - 150, 28, (255, 160, 190, 255))
+    _bunny(d, 230, 285, 52)
+    _bunny(d, W - 230, 285, 52, (255, 248, 240, 255), (180, 160, 190, 255), (210, 220, 255, 255))
+    for cx in (175, W - 175):
+        _bow(d, cx, H - 55, 26, (255, 160, 190, 255))
     _text(img, (W / 2, 150), "hop hop ♡", 70, (236, 120, 160, 255), serif=True, stroke=4, stroke_fill=(255, 255, 255, 255))
-    _text(img, (W / 2, H - 80), "LOCKETGOLDBYNAW", 30, (200, 120, 160, 255))
+    _text(img, (W / 2, H - 55), "LOCKETGOLDBYNAW", 30, (200, 120, 160, 255))
     return "frame", (W, H), slots, img
 
 
 def puppy_2cut():
-    W, H = 1000, 1400
-    # two tall portrait slots side by side so faces are never cropped
-    slots = [[70, 330, 405, 790], [525, 330, 405, 790]]
+    W, H = SQ, SQ
+    slots = [list(s) for s in SQ2]
     img = _gradient((W, H), (255, 246, 230), (250, 238, 220))
     d = ImageDraw.Draw(img, "RGBA")
     _dots(d, (W, H), 58, (255, 255, 255, 110), 5)
     _punch(img, slots, radius=24, border=(255, 255, 255, 255), pad=12, shadow=True)
     d = ImageDraw.Draw(img, "RGBA")
     # puppies sit in the top margin, fully clear of the photo slots
-    _puppy(d, 150, 266, 48)
-    _puppy(d, W - 150, 266, 48, (225, 200, 170, 255))
+    _puppy(d, 180, 258, 48)
+    _puppy(d, W - 180, 258, 48, (225, 200, 170, 255))
     for cx in (W / 2 - 40, W / 2 + 40):
-        d.ellipse((cx - 8, 278, cx + 8, 294), fill=(255, 180, 120, 255))
+        d.ellipse((cx - 8, 266, cx + 8, 282), fill=(255, 180, 120, 255))
     _text(img, (W / 2, 150), "woof ♡ day", 62, (180, 120, 70, 255), serif=True, stroke=4, stroke_fill=(255, 255, 255, 255))
-    _text(img, (W / 2, H - 80), "LOCKETGOLDBYNAW", 30, (175, 125, 80, 255))
+    _text(img, (W / 2, H - 55), "LOCKETGOLDBYNAW", 30, (175, 125, 80, 255))
     return "photobooth", (W, H), slots, img
 
 
 # ---------------------------------------------------------------- 3-photo booths
-_ROWS3 = [[90, 210, 820, 370], [90, 620, 820, 370], [90, 1030, 820, 370]]
+# Square 1200x1200: title in the top margin, 3 wide strips, footer at the bottom.
+_ROWS3 = [list(r) for r in SQ3]
 
 
 def film_3cut():
-    W, H = 600, 1500
-    slots = [[70, 70, 460, 400], [70, 520, 460, 400], [70, 970, 460, 400]]
+    W, H = SQ, SQ
+    slots = [list(r) for r in SQ3]
     img = Image.new("RGBA", (W, H), (24, 22, 20, 255))
     d = ImageDraw.Draw(img, "RGBA")
     for y in range(18, H - 10, 56):
@@ -650,13 +660,13 @@ def film_3cut():
     _punch(img, slots, radius=6)
     d = ImageDraw.Draw(img, "RGBA")
     for i, (x, y, w, h) in enumerate(slots):
-        d.text((x + 8, y + h + 4), f"NS-{i + 1:02d}B", font=_font(18), fill=(250, 170, 60, 255))
-    _text(img, (W / 2, 1435), "LOCKETGOLDBYNAW  •  3 CUT", 34, (245, 238, 225, 255))
+        d.text((x + 8, y + h + 6), f"NS-{i + 1:02d}B", font=_font(18), fill=(250, 170, 60, 255))
+    _text(img, (W / 2, 150), "LOCKETGOLDBYNAW  •  3 CUT", 34, (245, 238, 225, 255))
     return "photobooth", (W, H), [list(r) for r in slots], img
 
 
 def cyber_3cut():
-    W, H = 1000, 1500
+    W, H = SQ, SQ
     img = _gradient((W, H), (14, 10, 40), (40, 8, 60))
     d = ImageDraw.Draw(img, "RGBA")
     for x in range(0, W, 50):
@@ -667,55 +677,55 @@ def cyber_3cut():
         d.rounded_rectangle((x - 16, y - 16, x + w + 16, y + h + 16), 18, outline=(255, 40, 210, 255), width=4)
         d.rounded_rectangle((x - 8, y - 8, x + w + 8, y + h + 8), 12, outline=(0, 240, 255, 255), width=4)
     _punch(img, _ROWS3, radius=8)
-    _text(img, (W / 2, 105), "CYBER BOOTH", 76, (0, 240, 255, 255), stroke=3, stroke_fill=(255, 40, 210, 255))
-    _text(img, (W / 2, 1455), "LOCKETGOLDBYNAW  //  3 CUT", 30, (255, 120, 230, 255))
+    _text(img, (W / 2, 150), "CYBER BOOTH", 72, (0, 240, 255, 255), stroke=3, stroke_fill=(255, 40, 210, 255))
+    _text(img, (W / 2, H - 55), "LOCKETGOLDBYNAW  //  3 CUT", 30, (255, 120, 230, 255))
     return "photobooth", (W, H), [list(r) for r in _ROWS3], img
 
 
 def matcha_3cut():
-    W, H = 1000, 1500
+    W, H = SQ, SQ
     img = _gradient((W, H), (238, 244, 222), (214, 230, 196))
     d = ImageDraw.Draw(img, "RGBA")
     rng = random.Random(33)
     for _ in range(26):  # little leaves in the margins
-        x, y = rng.choice([rng.uniform(10, 70), rng.uniform(930, 990)]), rng.uniform(200, 1400)
+        x, y = rng.choice([rng.uniform(10, 70), rng.uniform(W - 70, W - 10)]), rng.uniform(300, H - 80)
         r = rng.uniform(10, 18)
         d.ellipse((x - r, y - r / 2, x + r, y + r / 2), fill=(120, 160, 90, 200))
     _punch(img, _ROWS3, radius=24, border=(255, 252, 240, 255), pad=12, shadow=True)
-    _text(img, (W / 2, 95), "matcha & chill", 74, (86, 124, 60, 255), serif=True)
-    _text(img, (W / 2, 160), "slow days  •  green tea  •  good vibes", 26, (120, 150, 96, 255))
-    _text(img, (W / 2, 1455), "LOCKETGOLDBYNAW", 30, (86, 124, 60, 255))
+    _text(img, (W / 2, 130), "matcha & chill", 74, (86, 124, 60, 255), serif=True)
+    _text(img, (W / 2, 200), "slow days  •  green tea  •  good vibes", 26, (120, 150, 96, 255))
+    _text(img, (W / 2, H - 55), "LOCKETGOLDBYNAW", 30, (86, 124, 60, 255))
     return "photobooth", (W, H), [list(r) for r in _ROWS3], img
 
 
 def coquette_3cut():
-    W, H = 1000, 1500
+    W, H = SQ, SQ
     img = _gradient((W, H), (255, 232, 240), (252, 214, 228))
     d = ImageDraw.Draw(img, "RGBA")
     _dots(d, (W, H), 44, (255, 255, 255, 150), r=4)
     _punch(img, _ROWS3, radius=26, border=(255, 255, 255, 255), pad=12, shadow=True)
     d = ImageDraw.Draw(img, "RGBA")
     for x, y, w, h in _ROWS3:  # bows sit in the gap above each photo
-        _bow(d, x + w / 2, y - 34, 26, (236, 110, 150, 255))
-    _text(img, (W / 2, 100), "coquette", 80, (214, 84, 132, 255), serif=True)
-    _text(img, (W / 2, 1455), "♡  LOCKETGOLDBYNAW  ♡", 30, (214, 84, 132, 255))
+        _bow(d, x + w / 2, y - 24, 22, (236, 110, 150, 255))
+    _text(img, (W / 2, 150), "coquette", 80, (214, 84, 132, 255), serif=True)
+    _text(img, (W / 2, H - 55), "♡  LOCKETGOLDBYNAW  ♡", 30, (214, 84, 132, 255))
     return "photobooth", (W, H), [list(r) for r in _ROWS3], img
 
 
 def seoul_3cut():
-    W, H = 1000, 1500
+    W, H = SQ, SQ
     img = Image.new("RGBA", (W, H), (246, 241, 233, 255))
     _punch(img, _ROWS3, radius=4)
     d = ImageDraw.Draw(img, "RGBA")
-    _text(img, (90, 110), "seoul mood", 60, (70, 62, 56, 255), anchor="lm")
-    _text(img, (910, 118), "3 cuts", 30, (150, 140, 130, 255), anchor="rm")
-    d.line((90, 160, 910, 160), fill=(70, 62, 56, 255), width=2)
-    _text(img, (W / 2, 1455), "LOCKETGOLDBYNAW  ·  PHOTOBOOTH", 26, (120, 110, 100, 255))
+    _text(img, (190, 150), "seoul mood", 60, (70, 62, 56, 255), anchor="lm")
+    _text(img, (W - 190, 158), "3 cuts", 30, (150, 140, 130, 255), anchor="rm")
+    d.line((190, 200, W - 190, 200), fill=(70, 62, 56, 255), width=2)
+    _text(img, (W / 2, H - 55), "LOCKETGOLDBYNAW  ·  PHOTOBOOTH", 26, (120, 110, 100, 255))
     return "photobooth", (W, H), [list(r) for r in _ROWS3], img
 
 
 def gold_naw_3cut():
-    W, H = 1000, 1500
+    W, H = SQ, SQ
     img = _gradient((W, H), (22, 20, 18), (6, 6, 6))
     d = ImageDraw.Draw(img, "RGBA")
     gold = (226, 186, 92, 255)
@@ -724,9 +734,9 @@ def gold_naw_3cut():
     for x, y, w, h in _ROWS3:
         d.rectangle((x - 10, y - 10, x + w + 10, y + h + 10), outline=gold, width=4)
     _punch(img, _ROWS3, radius=2)
-    _text(img, (W / 2, 100), "Locket Gold", 70, gold, serif=True)
-    _text(img, (W / 2, 165), "by  Naw", 34, (240, 220, 160, 255), serif=True)
-    _text(img, (W / 2, 1452), "LOCKETGOLDBYNAW  ·  EST. 14.05.2026", 26, gold)
+    _text(img, (W / 2, 140), "Locket Gold", 70, gold, serif=True)
+    _text(img, (W / 2, 210), "by  Naw", 34, (240, 220, 160, 255), serif=True)
+    _text(img, (W / 2, H - 55), "LOCKETGOLDBYNAW  ·  EST. 14.05.2026", 26, gold)
     return "photobooth", (W, H), [list(r) for r in _ROWS3], img
 
 
