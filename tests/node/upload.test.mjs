@@ -120,6 +120,17 @@ test("compose (photobooth) pending is skipped in phase 1", () => {
   assert.ok((kv.nawstore_upload_last || "").startsWith("skip-compose"));
 });
 
+test("Firebase-callable wrapper {data:{...}} is unwrapped and rewritten", () => {
+  const wrapped = JSON.stringify({ data: { thumbnail_url: THUMB, md5: "ORIG==", recipients: ["a"] } });
+  const { posted, done, kv } = run(wrapped, freshEdit({ e: "nws_boi_tarot", p: "" }));
+  assert.ok(posted, "backend called for wrapped payload");
+  assert.equal(JSON.parse(posted.body).imageUrl, THUMB);
+  const out = JSON.parse(done.body);
+  assert.equal(out.data.thumbnail_url, OUT, "rewrites inside data");
+  assert.equal(out.data.md5, "NEWMD5==");
+  assert.ok((kv.nawstore_upload_last || "").startsWith("swapped"));
+});
+
 test("moment without a thumbnail_url is left alone", () => {
   const { posted, done, kv } = run(JSON.stringify({ recipients: ["a"] }), freshEdit());
   assert.equal(posted, null);

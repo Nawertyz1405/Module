@@ -43,9 +43,17 @@
         try { body = JSON.parse(raw); } catch (e) { note("skip-parse"); return finish({}); }
         if (!body || typeof body !== "object") { note("skip-shape"); return finish({}); }
 
-        // Only still-photo moments carry a thumbnail_url we can replace. Skip videos.
-        var original = body.thumbnail_url;
-        if (typeof original !== "string" || !/^https:\/\//i.test(original) || body.video_url) { note("skip-novideo-or-url"); return finish({}); }
+        // postMomentV2 is a Firebase callable: the real payload is under body.data.
+        var box = (body.data && typeof body.data === "object") ? body.data : body;
+
+        // Only still-photo moments carry a replaceable thumbnail_url. Skip videos.
+        var original = box.thumbnail_url;
+        var scheme = (typeof original === "string" && original.indexOf("://") !== -1) ? original.split("://")[0].slice(0, 8) : (typeof original === "string" ? "rel" : "none");
+        if (box.video_url) { note("skip-video sch=" + scheme); return finish({}); }
+        if (typeof original !== "string" || !/^https:\/\//i.test(original)) {
+            note("skip-url sch=" + scheme + " tl=" + (typeof body.thumbnail_url === "string" ? 1 : 0) + " dtl=" + (box !== body && typeof box.thumbnail_url === "string" ? 1 : 0));
+            return finish({});
+        }
 
         var pending = null;
         try { pending = JSON.parse($persistentStore.read("nawstore_pending") || "null"); } catch (e) { pending = null; }
@@ -75,8 +83,8 @@
             if (!res || typeof res.outputUrl !== "string" || !/^https:\/\//i.test(res.outputUrl)) {
                 note("backend-nourl"); return finish({});
             }
-            body.thumbnail_url = res.outputUrl;
-            if (typeof res.md5 === "string" && res.md5) body.md5 = res.md5;  // keep moment integrity field in step
+            box.thumbnail_url = res.outputUrl;
+            if (typeof res.md5 === "string" && res.md5) box.md5 = res.md5;  // keep moment integrity field in step
             note("swapped");
             return finish({ body: JSON.stringify(body) });
         });
