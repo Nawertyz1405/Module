@@ -1,11 +1,10 @@
-// Node test for scripts/nawstore-ai-client.js — request URL rewrite (live apply),
-// mirroring the working reference. On a filter/sticker/fortune/photobooth selection
-// the client rewrites the request URL ($done({url, headers})) so Shadowrocket forwards
-// the SAME POST to the backend's /generateFilteredImage?k=token and relays the backend's
-// genuine response back to Locket. It keeps every request header (so the body is replayed
-// intact) — Authorization and Cookie included, exactly like the reference — and only
-// overrides both Host and host to the backend. The backend ignores the Locket login.
-// Run: node --test tests/node/
+// Node test for scripts/nawstore-ai-client.js — 307 redirect (live apply), the mechanism
+// the working reference module (ptb_307_redirect.js) uses. On a filter/sticker/fortune/
+// photobooth selection the client answers with a bare 307 to the backend's
+// /generateFilteredImage?k=token; Locket itself re-POSTs there and receives the backend's
+// genuine reply. The client never calls the backend and never synthesizes a 200.
+// Also covers scripts/nawstore-ai-auth.js, which strips the Locket login on the redirect.
+// Run: node --test tests/node/*.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -27,7 +26,7 @@ function run(requestBody, { store, url, headers } = {}) {
   const sandbox = {
     $request: { url: url || AI_URL, method: "POST", body: JSON.stringify(requestBody), headers: headers || {} },
     $persistentStore: { read: (k) => kv[k] || "", write: (v, k) => { kv[k] = v; return true; } },
-    $httpClient: { post(opts, cb) { posted = opts; cb(null, { status: 200 }, JSON.stringify(ENVELOPE)); } },
+    $httpClient: { post(opts) { posted = opts; throw new Error("the client must not call the backend; it answers 307"); } },
     $done: (v) => { doneValue = v; },
     setTimeout: () => 0, clearTimeout: () => {}, console,
   };
@@ -44,53 +43,44 @@ function sel(requestBody, store, headers) {
 }
 
 function assertRewritten(done) {
-  assert.ok(done && done.response, "the backend envelope is returned as the response");
-  assert.equal(done.response.status, 200);
-  const body = JSON.parse(done.response.body);
-  assert.equal(body.result.status, 200);
-  assert.equal(body.result.outputUrl, OUT);
-  assert.ok(!("errors" in body.result), "no errors field (Locket treats it as failure)");
+  assert.ok(done && done.response, "a response is returned");
+  assert.equal(done.response.status, 307, "bare 307, like the reference");
+  assert.equal(done.response.headers.Location, TARGET, "Location is the backend + token gate");
+  assert.equal(done.response.headers["Content-Length"], "0");
+  assert.equal(done.response.body, "");
 }
 
-test("a filter selection rewrites the request URL to the backend", () => {
+test("a filter selection answers 307 to the backend (no backend call from the phone script)", () => {
   const { posted, done, diag } = sel({ imageUrl: PHOTO, filterId: "stk_rose_flower" });
-  assert.equal(posted.url, TARGET, "backend called with the token gate");
-  assert.deepEqual(JSON.parse(posted.body), { imageUrl: PHOTO, filterId: "stk_rose_flower" }, "original body forwarded");
+  assert.equal(posted, null);
   assertRewritten(done);
-  assert.equal(diag.code, "applied");
+  assert.equal(diag.code, "redirect_307");
 });
 
-test("snake_case and data-wrapped bodies also rewrite", () => {
+test("snake_case and data-wrapped bodies also redirect", () => {
   assertRewritten(sel({ image_url: PHOTO, filterId: "stk_minecraft" }).done);
   assertRewritten(sel({ data: { image_url: PHOTO, filter_id: "golden_hour" } }).done);
 });
 
-test("a Photobooth frame (image_urls array) rewrites the same way", () => {
+test("a Photobooth frame (image_urls array) redirects the same way", () => {
   const urls = [PHOTO, PHOTO.replace("p.jpg", "q.jpg"), PHOTO.replace("p.jpg", "r.jpg"), PHOTO.replace("p.jpg", "s.jpg")];
   assertRewritten(sel({ image_urls: urls, filterId: "nws_pb4_quad" }).done);
 });
 
-test("a body with no recognizable image field is still rewritten (backend extracts it)", () => {
+test("a body with no recognizable image field is still redirected (backend extracts it)", () => {
   assertRewritten(sel({ filterId: "stk_rose_flower", some_other_field: "x" }).done);
 });
 
-test("the Locket login is never sent to the backend", () => {
-  const { posted } = sel({ imageUrl: PHOTO, filterId: "golden_hour" }, undefined,
-    { Authorization: "Bearer eyJsecret", Cookie: "s=1", "Content-Length": "123" });
-  assert.equal(JSON.stringify(posted.headers), JSON.stringify({ "Content-Type": "application/json" }));
+test("a streaming callable is redirected too and the status page records it", () => {
+  const { done, diag } = sel({ imageUrl: PHOTO, filterId: "golden_hour" }, undefined, { Accept: "text/event-stream" });
+  assertRewritten(done);
+  assert.equal(diag.code, "redirect_307_stream");
 });
 
-test("a backend error envelope passes the original request through", () => {
-  let doneValue = null; const kv = {};
-  const sandbox = {
-    $request: { url: AI_URL, method: "POST", body: JSON.stringify({ imageUrl: PHOTO, filterId: "golden_hour" }), headers: {} },
-    $persistentStore: { read: (k) => kv[k] || "", write: (v, k) => { kv[k] = v; return true; } },
-    $httpClient: { post(o, cb) { cb(null, { status: 200 }, JSON.stringify({ result: { status: 400, errors: ["x"] } })); } },
-    $done: (v) => { doneValue = v; }, setTimeout: () => 0, clearTimeout: () => {}, console,
-  };
-  vm.createContext(sandbox); vm.runInContext(SRC, sandbox);
-  assert.ok(doneValue && !doneValue.response && Object.keys(doneValue).length === 0);
-  assert.equal(JSON.parse(kv.LOCKET_AI_STATUS).code, "backend_error");
+test("the 307 never carries the Locket login", () => {
+  const { done } = sel({ imageUrl: PHOTO, filterId: "golden_hour" }, undefined, { Authorization: "Bearer eyJsecret", Cookie: "s=1" });
+  const h = JSON.stringify(done.response.headers);
+  assert.ok(!h.includes("eyJsecret") && !h.includes("s=1"));
 });
 
 test("a VIP-locked frame for a non-allowed account is blocked (no rewrite)", () => {
@@ -122,19 +112,17 @@ test("capture (probe) mode passes the request through and does not rewrite", () 
   assert.equal(d.code, "passthrough");
 });
 
-test("rewrites even when $httpClient and setTimeout are absent (real http-request context)", () => {
+test("redirects even when $httpClient and setTimeout are absent (real http-request context)", () => {
   let doneValue = null;
   const kv = {};
   const sandbox = {
     $request: { url: AI_URL, method: "POST", body: JSON.stringify({ imageUrl: PHOTO, filterId: "golden_hour" }), headers: {} },
     $persistentStore: { read: (k) => kv[k] || "", write: (v, k) => { kv[k] = v; return true; } },
     $done: (v) => { doneValue = v; }, console,
-    // deliberately NO $httpClient, NO setTimeout
   };
   vm.createContext(sandbox);
   vm.runInContext(SRC, sandbox);
-  assert.equal(doneValue.url, TARGET);
-  assert.equal(doneValue.headers.Host, BACKEND_HOST);
+  assertRewritten(doneValue);
 });
 
 test("GET requests are not rewritten (only POST carries a filter body)", () => {
@@ -151,14 +139,27 @@ test("GET requests are not rewritten (only POST carries a filter body)", () => {
   assert.ok(doneValue && !doneValue.url, "GET passes through");
 });
 
-test("a streaming callable (Accept: text/event-stream) gets an SSE result event", () => {
-  const { posted, done, diag } = sel({ imageUrl: PHOTO, filterId: "golden_hour" }, undefined,
-    { Accept: "text/event-stream", Authorization: "Bearer x" });
-  assert.equal(posted.url, TARGET);
-  assert.equal(done.response.status, 200);
-  assert.match(done.response.headers["Content-Type"], /^text\/event-stream/);
-  assert.ok(done.response.body.startsWith("data: ") && done.response.body.endsWith("\n\n"));
-  const evt = JSON.parse(done.response.body.slice(6).trim());
-  assert.equal(evt.result.outputUrl, OUT);
-  assert.equal(diag.code, "applied_stream");
+const AUTH = readFileSync(new URL("../../scripts/nawstore-ai-auth.js", import.meta.url), "utf8");
+function runAuth(url, headers) {
+  let out = null;
+  const sb = { $request: { url, method: "POST", headers }, $done: (v) => { out = v; }, console };
+  vm.createContext(sb); vm.runInContext(AUTH, sb);
+  return out;
+}
+
+test("auth script strips the Locket login from the redirected request, keeps the rest", () => {
+  const out = runAuth(TARGET, { Authorization: "Bearer eyJ", cookie: "s=1", Host: "x", "Content-Type": "application/json", Accept: "text/event-stream", "Content-Length": "99" });
+  const h = JSON.parse(JSON.stringify(out.headers));
+  assert.equal(h.Authorization, undefined);
+  assert.equal(h.cookie, undefined);
+  assert.equal(h.Host, undefined);
+  assert.equal(h["Content-Type"], "application/json");
+  assert.equal(h.Accept, "text/event-stream");
+  assert.equal(h["Content-Length"], "99");
+  assert.equal(h["X-NawStore"], "1");
+});
+
+test("auth script ignores any other URL", () => {
+  const out = runAuth("https://naw-locket-photobooth.onrender.com/health", { Authorization: "Bearer eyJ" });
+  assert.equal(Object.keys(out).length, 0);
 });

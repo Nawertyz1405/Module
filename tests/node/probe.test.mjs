@@ -54,10 +54,10 @@ test("capture ON: client passes the real request through and records only its sh
 
 test("capture OFF: client calls the backend for the filter request", () => {
   const { posted, doneValue, kv } = runClient({ imageUrl: PHOTO, filterId: "stk_rose_flower" }, {});
-  assert.ok(posted && posted.url.includes("/generateFilteredImage?k="), "backend called");
-  assert.ok(doneValue && doneValue.response === undefined || doneValue.response.status === 200);
+  assert.equal(doneValue.response.status, 307);
+  assert.ok(doneValue.response.headers.Location.includes("/generateFilteredImage?k="), "redirected to the backend");
   let diag = null; try { diag = JSON.parse(kv.LOCKET_AI_STATUS); } catch (e) {}
-  assert.ok(["applied", "backend_error"].includes(diag.code), diag.code);
+  assert.equal(diag.code, "redirect_307");
 });
 
 test("probe records response status + Content-Type + key shape, never values", () => {

@@ -1158,26 +1158,14 @@
             try { nawUser = String($persistentStore.read("nawstore_username") || "").toLowerCase(); } catch (ignoredUser) {}
             if (NAW_ALLOWED.indexOf(nawUser) === -1) { diagnostic("result", "locked_frame"); return finish({}); }
         }
-        // === Request URL rewrite (live apply), mirroring the working reference ===
-        // We proved the backend IS reachable: calling it with $httpClient.post returned a
-        // real processed image (200). But returning that via a SYNTHESIZED $done({response})
-        // is rejected by Locket — its Firebase-callable layer only accepts a genuine HTTP
-        // response. The reference gets a genuine one by rewriting the request URL so
-        // Shadowrocket forwards it and relays the real bytes back. Our earlier rewrites did
-        // not forward because they stripped Content-Length and set only an upper-case Host.
-        // Mirror the reference EXACTLY: copy every original header unchanged (so the POST
-        // body is replayed intact and Shadowrocket forwards it), then override only Host
-        // and host to the backend and add our marker. The reference keeps Authorization
-        // and Cookie too; stripping them left an incomplete header set that this build of
-        // Shadowrocket did not forward (backend saw zero requests). The backend gates on
-        // the ?k= token, ignores the Locket login entirely and never logs or stores it.
-        var target = endpoint.origin + "/generateFilteredImage?k=" + encodeURIComponent(token);
-        // r55: on-device logs showed the URL rewrite never reaches the backend (even with
-        // the reference's exact headers), while $httpClient.post always does (r52: POST 200,
-        // real processed image). r52 was rejected only because the backend envelope still
-        // carried "errors": [] — Locket treats any errors field as failure. The envelope is
-        // now errors-free, so call the backend directly and answer with its envelope.
-        // Only Content-Type is sent: the Locket login never leaves the device.
+        // === 307 redirect (live apply) — the mechanism the WORKING reference module uses ===
+        // Its ptb_307_redirect.js answers the intercepted call with a bare 307 whose Location
+        // is its Worker; Locket's own HTTP client then re-POSTs the same body there and gets
+        // a GENUINE response (no synthesized reply, which Locket rejected in r52/r55/r56).
+        // A companion request script on the backend host (nawstore-ai-auth.js, MITM) strips
+        // the Locket login from the redirected request before it leaves the phone.
+        // The backend answers in the caller's format: SSE for Accept: text/event-stream,
+        // otherwise an errors-free JSON envelope, with a JPEG result.
         var wantsStream = false;
         try {
             var rh = ($request && $request.headers) || {};
@@ -1186,61 +1174,13 @@
                     /text\/event-stream/i.test(String(rh[rk]))) wantsStream = true;
             }
         } catch (ignoredAccept) {}
-        if (typeof $httpClient !== "undefined" && typeof $httpClient.post === "function") {
-            diagnostic("result", "calling");
-            var settled = false;
-            var guard = (typeof setTimeout === "function") ? setTimeout(function () {
-                if (settled) return; settled = true;
-                diagnostic("result", "timeout"); finish({});
-            }, 58000) : undefined;
-            $httpClient.post({
-                url: target,
-                headers: { "Content-Type": "application/json" },
-                body: ($request && typeof $request.body === "string") ? $request.body : "{}",
-                timeout: 58
-            }, function (err, resp, data) {
-                if (settled) return; settled = true;
-                if (typeof clearTimeout === "function" && guard !== undefined) clearTimeout(guard);
-                if (err || !data) { diagnostic("result", "transport_error"); return finish({}); }
-                var parsed = null;
-                try { parsed = JSON.parse(String(data)); } catch (badJson) { parsed = null; }
-                var res = parsed && parsed.result;
-                if (!res || res.status !== 200) { diagnostic("result", "backend_error"); return finish({}); }
-                // Locket calls generateFilteredImage as a STREAMING Firebase callable
-                // (Accept: text/event-stream) and rejects a plain JSON body. Answer in the
-                // same SSE form the working reference worker uses: one final result event.
-                if (wantsStream) {
-                    var outUrl = res.outputUrl || res.url || res.imageUrl || (res.data && res.data.outputUrl);
-                    diagnostic("result", "applied_stream");
-                    return finish({ response: {
-                        status: 200,
-                        headers: { "Content-Type": "text/event-stream; charset=utf-8", "Cache-Control": "no-store" },
-                        body: "data: " + JSON.stringify({ result: { outputUrl: outUrl } }) + "\n\n"
-                    } });
-                }
-                diagnostic("result", "applied");
-                return finish({ response: {
-                    status: 200,
-                    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
-                    body: JSON.stringify({ result: res })
-                } });
-            });
-            return;
-        }
-        var backendHost = endpoint.origin.replace(/^https:\/\//, "");
-        var fwdHeaders = {};
-        try {
-            var src = ($request && $request.headers) || {};
-            for (var hk in src) {
-                if (!Object.prototype.hasOwnProperty.call(src, hk)) continue;
-                fwdHeaders[hk] = src[hk];
-            }
-        } catch (ignoredHeaders) {}
-        fwdHeaders["Host"] = backendHost;
-        fwdHeaders["host"] = backendHost;
-        fwdHeaders["X-NawStore"] = "1";
-        diagnostic("result", "redirect");
-        return finish({ url: target, headers: fwdHeaders });
+        var target = endpoint.origin + "/generateFilteredImage?k=" + encodeURIComponent(token);
+        diagnostic("result", wantsStream ? "redirect_307_stream" : "redirect_307");
+        return finish({ response: {
+            status: 307,
+            headers: { "Location": target, "Cache-Control": "no-store", "Content-Length": "0" },
+            body: ""
+        } });
     } catch (error) {
         return pass("request", "runtime_error");
     }

@@ -72,10 +72,10 @@ function client(username) {
 
 test("client: allowed account is not locked — the VIP frame is applied by the backend", () => {
   const { posted, done, diag } = client("hiimi");
-  assert.equal(posted.url, "https://naw-locket-photobooth.onrender.com/generateFilteredImage?k=17S2MZRblQU9OKoCNmNQebBdNwKxEozV");
-  assert.equal(done.response.status, 200);
-  assert.equal(JSON.parse(done.response.body).result.outputUrl, "https://x/o.png");
-  assert.equal(diag.code, "applied");
+  assert.equal(posted, null);
+  assert.equal(done.response.status, 307);
+  assert.equal(done.response.headers.Location, "https://naw-locket-photobooth.onrender.com/generateFilteredImage?k=17S2MZRblQU9OKoCNmNQebBdNwKxEozV");
+  assert.equal(diag.code, "redirect_307");
 });
 
 test("client: other accounts are blocked — no rewrite, backend never called", () => {

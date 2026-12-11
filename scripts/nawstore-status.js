@@ -37,6 +37,8 @@
             started: "Đã gửi yêu cầu tới backend NawStore.",
             timeout: "Backend chưa trả kết quả trong thời gian chờ.",
             transport_error: "Không kết nối được backend NawStore.",
+            redirect_307: "Đã chuyển yêu cầu bộ lọc sang backend NawStore (307, JSON). Locket tự gửi lại và nhận ảnh.",
+            redirect_307_stream: "Đã chuyển yêu cầu bộ lọc sang backend NawStore (307, dạng stream). Locket tự gửi lại và nhận ảnh.",
             applied_stream: "Backend NawStore đã xử lý xong và trả ảnh về Locket (dạng stream).",
             backend_error:"Backend không xử lý được ảnh này (xem log Render).",
             http_error: "Backend trả lỗi. Kiểm tra cấu hình/quota.",
