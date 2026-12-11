@@ -1,10 +1,6 @@
-#!name=NawStore Locket 2026.12.10-r58
-#!desc=NawStore Locket Gold + Video 60s + âm thanh + AI Filters + Photobooth. Dùng repo và backend riêng của NawStore (Gemini). Luồng chụp trên iPhone cần kiểm thử thực tế.
+#!name=NawStore Locket Gold
+#!desc=LOCKET GOLD BY NAW
 #!author=NawStore
-#!homepage=https://github.com/nguyenngan1405/Locket-Gold
-# Backend (Gemini AI + Photobooth): https://naw-locket-photobooth.onrender.com
-# Scripts and assets are served from https://github.com/nguyenngan1405/Locket-Gold
-# Enable only ONE Locket module at a time and turn on HTTPS Decryption (MITM) with your CA.
 
 [General]
 # Standalone configuration: use system DNS and direct routing.
@@ -12,17 +8,14 @@ dns-server = system
 ipv6 = true
 
 [Rule]
-# Force HTTPS processing by blocking QUIC/UDP for the Locket hosts.
 AND,((DOMAIN,firebaseremoteconfig.googleapis.com),(PROTOCOL,UDP)),REJECT
 AND,((DOMAIN,api.revenuecat.com),(PROTOCOL,UDP)),REJECT
 AND,((DOMAIN,api.locketcamera.com),(PROTOCOL,UDP)),REJECT
 AND,((DOMAIN-SUFFIX,locketcamera.com),(PROTOCOL,UDP)),REJECT
 AND,((DOMAIN,naw-locket-photobooth.onrender.com),(PROTOCOL,UDP)),REJECT
-# Drop crash/analytics tracking.
 FINAL,DIRECT
 
 [Header Rewrite]
-# Clear conditional-cache validators so refreshed config/receipts are not 304-cached.
 ^https?:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers) header-del if-none-match
 ^https?:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers) header-del If-None-Match
 ^https?:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers) header-del if-modified-since
@@ -34,19 +27,10 @@ FINAL,DIRECT
 ^https?:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+ header-del x-goog-if-none-match
 
 [Script]
-# 1) Firebase Remote Config: drop conditional cache headers on the request.
 nawstore_fb_header = type=http-request,pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+,script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-firebase-header.js?v=nawstore-20261210-58,timeout=10
-
-# 2) RevenueCat: clear ETag on the request.
 nawstore_rc_header = type=http-request,pattern=^https?:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers),script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-rc-header.js?v=nawstore-20261210-58,timeout=30
-
-# 3) RevenueCat: grant Locket Gold entitlement in the receipts/subscribers response.
 nawstore_rc = type=http-response,pattern=^https?:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$),script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-rc.js?v=nawstore-20261210-58,requires-body=true,max-size=-1,timeout=60
-
-# 4) Firebase Remote Config: inject Gold gates, 60s video + audio, filter catalog and captions.
 nawstore_config = type=http-response,pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+,script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-config.js?v=nawstore-20261210-58,requires-body=true,max-size=-1,timeout=60
-
-# 5) On-device status page: open http://nawstore-locket.invalid/ in a browser.
 nawstore_status = type=http-request,pattern=^http:\/\/nawstore-locket\.invalid(?:\/|$),script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-status.js?v=nawstore-20261210-58,requires-body=false,max-size=8192,timeout=10
 
 # 6) AI Filters + Photobooth + stickers + fortunes: on generateFilteredImage answer with a
