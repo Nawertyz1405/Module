@@ -2,7 +2,7 @@
 
 Bỏ ảnh sticker **PNG nền trong suốt** (đã xoá nền) vào thư mục này rồi commit lên `main`.
 GitHub Action sẽ tự tạo bộ lọc trong nhóm **Sticker 🔥**: sticker có viền trắng kiểu
-sticker dán và bóng đổ, được dán lên ảnh vừa chụp (không dùng AI, ra gần như ngay).
+sticker dán và bóng đổ, được dán lên ảnh vừa chụp (ra gần như ngay).
 
 Tuỳ chọn trong `stickers.json`:
 

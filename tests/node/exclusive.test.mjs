@@ -65,7 +65,7 @@ function client(username) {
     $done: (v) => { done = v; },
     setTimeout: () => 0, clearTimeout: () => {}, console,
   };
-  new Function(...Object.keys(env), read("scripts/nawstore-ai-client.js"))(...Object.values(env));
+  new Function(...Object.keys(env), read("scripts/nawstore-client.js"))(...Object.values(env));
   let diag = null; try { diag = JSON.parse(kv.LOCKET_AI_STATUS); } catch (e) {}
   return { posted, kv, done, diag };
 }

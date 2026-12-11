@@ -75,7 +75,7 @@ test("render presets version 1 with 219 entries, each asset present", () => {
 });
 
 test("module file references only NawStore repo + backend", () => {
-  const mod = readFileSync(root + "module/nawstore-locket.module", "utf8");
+  const mod = readFileSync(root + "NawStore.module", "utf8");
   assert.ok(!mod.includes("nghhoag05-art"));
   assert.ok(!mod.includes("anhtu4nn"));
   assert.ok(mod.includes("nguyenngan1405/Locket-Gold"));

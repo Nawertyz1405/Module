@@ -6,8 +6,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
-const CLIENT = readFileSync(new URL("../../scripts/nawstore-ai-client.js", import.meta.url), "utf8");
-const PROBE = readFileSync(new URL("../../scripts/nawstore-ai-probe.js", import.meta.url), "utf8");
+const CLIENT = readFileSync(new URL("../../scripts/nawstore-client.js", import.meta.url), "utf8");
+const PROBE = readFileSync(new URL("../../scripts/nawstore-probe.js", import.meta.url), "utf8");
 const AI_URL = "https://api.locketcamera.com/generateFilteredImage";
 const PHOTO = "https://firebasestorage.googleapis.com/v0/b/x/o/p.jpg?alt=media";
 

@@ -34,7 +34,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import filter_library as LIB  # noqa: E402
 
 STATUS = ROOT / "tools" / "filter_status.json"
-CLIENT = ROOT / "scripts" / "nawstore-ai-client.js"
+CLIENT = ROOT / "scripts" / "nawstore-client.js"
 BACKEND = "https://naw-locket-photobooth.onrender.com"
 PERSON = "https://storage.googleapis.com/mediapipe-assets/business-person.png"
 SCENE = "https://storage.googleapis.com/mediapipe-assets/cats_and_dogs.jpg"

@@ -20,6 +20,7 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image
+from frame_edges import finish_edges
 
 ROOT = Path(__file__).resolve().parent.parent
 FOLDER = ROOT / "custom_frames"
@@ -28,6 +29,12 @@ ID_RE = re.compile(r"cf_[a-z0-9_]{2,60}")
 
 
 def _slug(name: str) -> str:
+    if name == "cute_10_yellow_4slots":
+        return "cf_cute_10_locket_yellow_4slots"
+    if name == "pastel_01_pink_purple_4slots":
+        return "cf_locket_01_pink_purple_4slots"
+    if name == "pastel_02_y2k_neon_4slots":
+        return "cf_locket_02_y2k_neon_4slots"
     s = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
     s = re.sub(r"[^a-z0-9]+", "_", s).strip("_")[:60]
     return "cf_" + (s if len(s) >= 2 else s + "_frame")
@@ -112,6 +119,7 @@ def _builder(path: Path):
             img.thumbnail((MAX_SIDE, MAX_SIDE), Image.LANCZOS)
         slots = slots_for(path, img)
         img, slots = _square(img, slots)
+        img = finish_edges(path.stem, img, slots)
         kind = "frame" if len(slots) == 1 else "photobooth"
         return kind, img.size, slots, img
     return build

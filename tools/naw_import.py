@@ -207,7 +207,7 @@ AES = [
 ]
 VIN_GROUP = ("group_vintage", "Vintage 📼")
 VIN = [
-    ("lips", "Locket Gold Lips", ["#7A0E18", "#F2D6C8"], F("vintage", "vintage_01_locket_gold_lips_4slots.png")),
+    ("lips", "Lips", ["#7A0E18", "#F2D6C8"], F("vintage", "vintage_01_lips_4slots.png")),
     ("happy", "Polaroid Happy", ["#F4F4F2", "#222222"], F("vintage", "vintage_02_polaroid_happy_4slots.png")),
     ("memory", "Memory", ["#1E3A2A", "#F0EEE6"], F("vintage", "vintage_03_memory_green_3slots.png", signed=True)),
     ("saigon", "Saigon Memory Wall", ["#C8A878", "#2A4A6A"], F("vintage", "vintage_04_saigon_memory_3slots.png")),

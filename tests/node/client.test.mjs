@@ -1,16 +1,16 @@
-// Node test for scripts/nawstore-ai-client.js — 307 redirect (live apply), the mechanism
+// Node test for scripts/nawstore-client.js — 307 redirect (live apply), the mechanism
 // the working reference module (ptb_307_redirect.js) uses. On a filter/sticker/fortune/
 // photobooth selection the client answers with a bare 307 to the backend's
 // /generateFilteredImage?k=token; Locket itself re-POSTs there and receives the backend's
 // genuine reply. The client never calls the backend and never synthesizes a 200.
-// Also covers scripts/nawstore-ai-auth.js, which strips the Locket login on the redirect.
+// Also covers scripts/nawstore-auth.js, which strips the Locket login on the redirect.
 // Run: node --test tests/node/*.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
-const SRC = readFileSync(new URL("../../scripts/nawstore-ai-client.js", import.meta.url), "utf8");
+const SRC = readFileSync(new URL("../../scripts/nawstore-client.js", import.meta.url), "utf8");
 const AI_URL = "https://api.locketcamera.com/generateFilteredImage";
 const PHOTO = "https://firebasestorage.googleapis.com/v0/b/x/o/p.jpg?alt=media";
 const BACKEND_HOST = "naw-locket-photobooth.onrender.com";
@@ -141,7 +141,7 @@ test("GET requests are not rewritten (only POST carries a filter body)", () => {
   assert.ok(doneValue && !doneValue.url, "GET passes through");
 });
 
-const AUTH = readFileSync(new URL("../../scripts/nawstore-ai-auth.js", import.meta.url), "utf8");
+const AUTH = readFileSync(new URL("../../scripts/nawstore-auth.js", import.meta.url), "utf8");
 function runAuth(url, headers) {
   let out = null;
   const sb = { $request: { url, method: "POST", headers }, $done: (v) => { out = v; }, console };

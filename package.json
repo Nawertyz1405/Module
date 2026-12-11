@@ -1,8 +1,8 @@
 {
-  "name": "nawstore-locket",
+  "name": "nawstore",
   "version": "1.0.0",
   "private": true,
-  "description": "NawStore Locket Shadowrocket module: Gold, 60s video, AI filters and Photobooth",
+  "description": "NawStore",
   "scripts": {
     "test": "node --test tests/node/*.test.mjs"
   },

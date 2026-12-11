@@ -4,7 +4,7 @@
 * Ensures the NawStore-original effects below exist in assets/filters/catalog.json
   (new group "NawStore Mới", listed first in the picker) and draws their icons.
 * Writes the catalog arrays into scripts/nawstore-config.js (Remote Config).
-* Regenerates two generated blocks in scripts/nawstore-ai-client.js:
+* Regenerates two generated blocks in scripts/nawstore-client.js:
   - prompts for the NawStore effects;
   - a prompt-hash -> effect key table, so the backend still gets ``effectId``
     (free local filter) when Locket sends the catalog prompt text instead of an id.
@@ -27,7 +27,7 @@ from nawstore_frames import DESIGNS, build as build_frame  # noqa: E402
 import filter_library as LIB  # noqa: E402
 from emoji_icons import emoji_for, make_emoji_icon  # noqa: E402
 from PIL import Image, ImageDraw, ImageFilter, ImageOps  # noqa: E402
-from photobooth_themes import DESIGNS as THEME_DESIGNS  # noqa: E402
+from themes import DESIGNS as THEME_DESIGNS  # noqa: E402
 
 from custom_frames import load as load_custom_frames  # noqa: E402
 
@@ -42,7 +42,7 @@ DESIGNS.update(COLLECTION_DESIGNS)
 FILTERS = ROOT / "assets" / "filters"
 CATALOG = FILTERS / "catalog.json"
 CONFIG = ROOT / "scripts" / "nawstore-config.js"
-CLIENT = ROOT / "scripts" / "nawstore-ai-client.js"
+CLIENT = ROOT / "scripts" / "nawstore-client.js"
 BASE = "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/"
 GROUP_ID = "group_nawstore"
 GROUP_TITLE = "NawStore Mới ✨"

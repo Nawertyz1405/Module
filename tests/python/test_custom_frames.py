@@ -43,3 +43,23 @@ def test_load_reads_folder(tmp_path, monkeypatch):
     assert name == "Đôi Bạn · 2 ảnh"
     kind, size, slots, img = build()
     assert kind == "photobooth" and len(slots) == 2
+
+
+def test_edge_fill_preserves_photo_windows():
+    from frame_edges import BANDS, finish_edges
+    for key, (width, *_) in BANDS.items():
+        name = "tuoi_tho_" + key
+        source = Image.open(C.FOLDER / (name + ".png")).convert("RGBA")
+        slots = C.slots_for(C.FOLDER / (name + ".png"), source)
+        result = finish_edges(name, source, slots)
+        assert result.size == source.size
+        assert result.getchannel("A").tobytes() == source.getchannel("A").tobytes()
+        box = (0,0,1080,width) if key == "pororo_3" else (0,0,width,1080)
+        assert result.crop(box).getcolors(1) is None
+        assert finish_edges(name, result, slots) is result
+
+
+def test_finished_frame_is_left_alone():
+    from frame_edges import finish_edges
+    im = _frame([[64, 55, 925, 980]], size=(1080, 1080))
+    assert finish_edges("tuoi_tho_oggy_3", im, []) is im
