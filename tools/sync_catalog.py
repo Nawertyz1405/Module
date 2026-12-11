@@ -26,7 +26,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from nawstore_frames import DESIGNS, build as build_frame  # noqa: E402
 import filter_library as LIB  # noqa: E402
 from emoji_icons import emoji_for, make_emoji_icon  # noqa: E402
-from PIL import Image, ImageDraw  # noqa: E402
+from PIL import Image, ImageDraw, ImageOps  # noqa: E402
 from photobooth_themes import DESIGNS as THEME_DESIGNS  # noqa: E402
 
 from custom_frames import load as load_custom_frames  # noqa: E402
@@ -314,7 +314,9 @@ def _thumbnail(asset: Path, slots, out: Path) -> None:
         ImageDraw.Draw(clip).rectangle((x, y, x + w, y + h), fill=255)
     base.putalpha(Image.composite(base.getchannel("A"), clip, clip))
     base.alpha_composite(frame)
-    base.thumbnail((480, 480), Image.LANCZOS)
+    # Uniform square tile: cover-crop so every frame fills a 480x480 cell, keeping
+    # the menu grid even regardless of the frame's native aspect ratio.
+    base = ImageOps.fit(base, (480, 480), method=Image.LANCZOS, centering=(0.5, 0.5))
     base.save(out, format="PNG", optimize=True)
 
 
