@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const catalog = JSON.parse(readFileSync(root + "assets/filters/catalog.json", "utf8"));
 const presets = JSON.parse(readFileSync(root + "assets/filters/render-presets.json", "utf8"));
-const BASE = "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/filters/";
+const BASE = "https://raw.githubusercontent.com/nguyenngan1405/Module/main/assets/filters/";
 
 const statusPath = root + "tools/filter_status.json";
 const status = existsSync(statusPath) ? JSON.parse(readFileSync(statusPath, "utf8")) : {};
@@ -78,7 +78,7 @@ test("module file references only NawStore repo + backend", () => {
   const mod = readFileSync(root + "NawStore.module", "utf8");
   assert.ok(!mod.includes("nghhoag05-art"));
   assert.ok(!mod.includes("anhtu4nn"));
-  assert.ok(mod.includes("nguyenngan1405/Locket-Gold"));
+  assert.ok(mod.includes("nguyenngan1405/Module"));
   assert.ok(mod.includes("naw-locket-photobooth.onrender.com"));
 });
 

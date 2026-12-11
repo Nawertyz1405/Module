@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "assets" / "filters" / "catalog.json"
 PRESETS = ROOT / "assets" / "filters" / "render-presets.json"
 STATUS = ROOT / "tools" / "filter_status.json"
-ASSET_BASE = "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/"
+ASSET_BASE = "https://raw.githubusercontent.com/nguyenngan1405/Module/main/"
 DRAFT_ID = re.compile(r"nws_[a-z0-9_]{3,60}")
 DATA_URL = re.compile(r"data:(image/(?:png|jpeg|webp));base64,([A-Za-z0-9+/=\s]+)\Z")
 MAX_DRAFT_SIDE = 2400
