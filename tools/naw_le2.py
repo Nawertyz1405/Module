@@ -23,7 +23,7 @@ def rects(slots):
     return [[(x, y), (x + w, y), (x + w, y + h), (x, y + h)] for x, y, w, h in slots]
 
 
-def to_square(build, S=1200):
+def to_square(build, S=2160):
     """Render a portrait frame then fit it, undistorted, onto an S×S square so
     Locket's 1:1 crop never cuts it. Side/top margins are filled by stretching the
     frame's own edge pixels, so there are no empty bars — the background runs to the

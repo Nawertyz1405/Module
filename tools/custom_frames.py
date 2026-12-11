@@ -81,7 +81,7 @@ def slots_for(path: Path, img: Image.Image) -> list[list[int]]:
     return [list(box) for box in boxes]
 
 
-def _square(img: Image.Image, slots, S: int = 1200):
+def _square(img: Image.Image, slots, S: int = 2160):
     """Fit an imported frame, undistorted, onto an S×S square so Locket's 1:1 crop never
     clips it. Side/top margins extend the frame's own edge pixels (no black bars). Photo
     slots scale by the same factor/offset. Already-square frames are returned unchanged."""

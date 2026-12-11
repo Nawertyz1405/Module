@@ -51,6 +51,20 @@ STATUS = ROOT / "tools" / "filter_status.json"
 # Display names that were third-party brand names in the reference catalog.
 RENAME = {"stk_minecraft": "Khối Pixel 3D"}
 KEEP_ASSETS = os.environ.get("NAWSTORE_KEEP_ASSETS") == "1"
+FRAME_RES = 2160  # 4K-square overlay canvas: Locket never has to upscale a frame → sharper on device.
+
+
+def _to_4k(img, slots, S=FRAME_RES):
+    """Upscale a (square) frame overlay to S×S with high-quality LANCZOS and scale its slots.
+
+    Frames are already 1:1, so this never distorts. A no-op when already S×S (idempotent)."""
+    w, h = img.size
+    if (w, h) == (S, S):
+        return img, [list(s) for s in slots]
+    kx, ky = S / w, S / h
+    img = img.convert("RGBA").resize((S, S), Image.LANCZOS)
+    slots = [[round(x * kx), round(y * ky), round(sw * kx), round(sh * ky)] for x, y, sw, sh in slots]
+    return img, slots
 
 
 def _enabled_library() -> list:
@@ -527,6 +541,8 @@ def main() -> None:
     frame_ids = {"photobooth": [], "frame": [], "sticker": [], "collection": []}
     for fid, (name, colors, symbol, build) in DESIGNS.items():
         kind, size, slots, img = build_frame(fid)
+        img, slots = _to_4k(img, slots)
+        size = (FRAME_RES, FRAME_RES)
         fn = hashlib.sha256(("nawstore-frame:" + fid).encode()).hexdigest() + ".png"
         # In CI (custom_frames workflow) keep the committed artwork byte-for-byte; only new/owner files are written.
         if not (KEEP_ASSETS and (FILTERS / fn).exists() and not fid.startswith(("cf_", "nws_sk_"))):
@@ -550,6 +566,16 @@ def main() -> None:
         else:
             cat["filters"].append(e)
         frame_ids["sticker" if fid in STICKER_DESIGNS else "collection" if fid in COLLECTION_DESIGNS else kind].append(fid)
+    # Imported/static frames that are not rebuilt above: upscale their PNGs to 4K too.
+    for fid, p in presets["presets"].items():
+        if fid in DESIGNS or tuple(p["size"]) == (FRAME_RES, FRAME_RES):
+            continue
+        with Image.open(ROOT / p["asset"]) as im:
+            img4, slots4 = _to_4k(im, p["slots"])
+        fn = hashlib.sha256(("nawstore-4k:" + fid).encode()).hexdigest() + ".png"
+        if not (FILTERS / fn).exists():
+            img4.save(FILTERS / fn, format="PNG", optimize=True)
+        p.update({"asset": "assets/filters/" + fn, "size": [FRAME_RES, FRAME_RES], "slots": slots4})
     from frame_alpha import normalize_catalog
     normalize_catalog(ROOT, presets)
     PRESETS.write_text(json.dumps(presets, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
