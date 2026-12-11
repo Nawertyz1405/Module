@@ -76,7 +76,12 @@
         if (req) html += '<br><br><b>Request thật:</b><br><code>' + escapeHtml(req) + '</code>';
         if (res) html += '<br><br><b>Response thật:</b><br><code>' + escapeHtml(res) + '</code>';
         if (vals) html += '<br><br><b>Giá trị (an toàn):</b><br><code>' + escapeHtml(vals) + '</code>';
-        if (on && !res) html += '<br><br><small>Chưa bắt được response. Hãy mở Locket, áp dụng MỘT bộ lọc có sẵn của Locket, rồi tải lại trang này.</small>';
+        var disc = read("nawstore_discover");
+        html += '<br><br><b>Dò endpoint tải ảnh lên:</b><br>' +
+            (disc
+                ? '<code>' + escapeHtml(disc).replace(/\n/g, "<br>") + '</code>'
+                : '<small>Chưa bắt được. BẬT chế độ trên, rồi trong Locket chụp 1 ảnh <b>KHÔNG chọn bộ lọc AI</b> và GỬI (đăng bình thường). Sau đó tải lại trang.</small>');
+        if (on && !res) html += '<br><br><small>Chưa bắt được response generateFilteredImage. Nếu chỉ cần dò endpoint tải lên thì bỏ qua dòng này.</small>';
         return html + '</div>';
     }
 
@@ -128,6 +133,7 @@
                 $persistentStore.write("", "nawstore_ai_probe");
                 $persistentStore.write("", "nawstore_ai_probe_req");
                 $persistentStore.write("", "nawstore_ai_probe_vals");
+                $persistentStore.write("", "nawstore_discover");
             }
         } catch (ignoredToggle) {}
         return $done(page());
