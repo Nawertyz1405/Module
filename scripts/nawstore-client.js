@@ -11,7 +11,7 @@
     var watchdog;
     // === NawStore configuration (edit only if you self-host the backend) ===
     var BACKEND_ORIGIN = "https://naw-locket-photobooth.onrender.com";
-    var BOOTH_CARDS = "https://raw.githubusercontent.com/nguyenngan1405/Module/main/assets/booth/";
+    var BOOTH_CARDS = "https://raw.githubusercontent.com/Nawertyz1405/Module/main/assets/booth/";
     // <nawstore-locked>
     var NAW_LOCKED = {"nws_c_vip_ngoaile": "657ef421a8bc0572b66f0bd633ce16e58533fd786e4dbb727b6e30505c4c506b", "nws_c_vip_duo": "0309cba6bfc139ab32606bb7d49f6d820d213f057515b805cdd3ba44166cdaea", "nws_c_vip_trio": "c414eac32a2ed353437facb97807fd7736feac8783988fa0a01e9b2e3a3072e6", "nws_c_vip_quad": "c034b8fb73f95570207158122a3244aeef70ca4be1bb4b7db947a24bf8750b21", "nws_c_vip_pearl": "67801386eec5562b4a8ffcbf3e56d96b964d80139c5a1e3d791b7944e3163288", "nws_c_vip_heart": "2025e934e9ab18916f14cfad10c41dd066f0c69ceee748750d3a1284af1718f9"};
     var NAW_ALLOWED = ["nawertyz", "hiimi"];
