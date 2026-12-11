@@ -364,10 +364,16 @@ async def images_edit(request: Request):
             _release(local=local)
         trace = hashlib.sha256(filename.encode()).hexdigest()[:16]
         log.info("edit_ready trace=%s bytes=%d", trace, len(out))
+        digest = hashlib.md5(out).digest()
         return JSONResponse({"outputUrl": f"{_origin(request)}/images/{filename}",
                              "expiresInSeconds": IMAGE_TTL,
                              "processing": processing,
-                             "effectId": effect_id},
+                             "effectId": effect_id,
+                             # md5 of the exact bytes served at outputUrl, so a caller can
+                             # keep an upstream integrity field (e.g. a moment's md5) in step.
+                             "md5": base64.b64encode(digest).decode("ascii"),
+                             "md5Hex": digest.hex(),
+                             "bytes": len(out)},
                             headers={"Cache-Control": "no-store"})
     except ApiError as e:
         return _err(e.status, e.code, e.message)

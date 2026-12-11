@@ -76,6 +76,11 @@ def test_edit_happy_path(client):
     assert got.status_code == 200 and got.headers["content-type"] == "image/png"
     with Image.open(io.BytesIO(got.content)) as im:
         assert im.format == "PNG" and im.size[0] > 0
+    # md5 of the exact served bytes, so callers can keep a moment's md5 field in step
+    import base64 as _b64, hashlib as _hl
+    assert body["bytes"] == len(got.content)
+    assert body["md5Hex"] == _hl.md5(got.content).hexdigest()
+    assert body["md5"] == _b64.b64encode(_hl.md5(got.content).digest()).decode("ascii")
 
 
 def test_edit_requires_auth(monkeypatch, client):

@@ -100,11 +100,11 @@
             (catalogOk ? "Đã chạy cấu hình r13 (tổng mục / số khung tải lên): " + escapeHtml(catalogVersion) + ""
                        : "Chưa ghi nhận. Cập nhật module rồi đóng/mở lại Locket.") + '</div>' +
             '<div class="card"><b>Lần xử lý gần nhất:</b><br>' + diagnosticText() + '</div>' +
-            '<div class="card"><b>Áp bộ lọc khi đăng (Plan B):</b><br>' +
+            '<div class="card"><b>Áp bộ lọc khi đăng:</b><br>' +
             (read("nawstore_upload_last")
-                ? "Lần gửi gần nhất: <code>" + escapeHtml(read("nawstore_upload_last")) + "</code>"
-                : "Chưa ghi nhận lần đăng nào. Chọn bộ lọc rồi chụp và ĐĂNG để thử.") +
-            '<br><small>swapped = đã thay ảnh đã lọc · no-pending = đăng thường (không lọc) · backend-… = lỗi backend.</small></div>' +
+                ? "Lần đăng gần nhất: <code>" + escapeHtml(read("nawstore_upload_last")) + "</code>"
+                : "Chưa ghi nhận lần đăng nào. Chọn bộ lọc (bỏ qua báo lỗi), rồi chụp ảnh THƯỜNG và ĐĂNG.") +
+            '<br><small>swapped = đã thay bằng ảnh đã lọc · no-pending = đăng thường (chưa chọn bộ lọc) · backend-… = lỗi backend · skip-… = không phải ảnh đăng.</small></div>' +
             probeCard() +
             '<div class="card"><b>Tài khoản Locket (khung Ngoại lệ):</b><br>' +
             (read("nawstore_username") ? "@" + escapeHtml(read("nawstore_username")) : "Chưa nhận ra username. Mở Locket, vào trang cá nhân rồi quay lại.") +

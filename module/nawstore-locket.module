@@ -66,9 +66,10 @@ nawstore_disc_api = type=http-request,pattern=^https?:\/\/(?:us-central1-locket-
 # 7) "Ngoại lệ" frame: remember this phone's own Locket username (read-only, stays on the phone).
 nawstore_user = type=http-response,pattern=^https?:\/\/(?:api\.locketcamera\.com|us-central1-locket-4252a\.cloudfunctions\.net)\/[A-Za-z0-9_]*[Uu]ser[A-Za-z0-9_]*\/?(?:\?[^#]*)?$,script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-user.js?v=nawstore-20261210-43,requires-body=true,max-size=2097152,timeout=10
 
-# 8) Apply-on-send (Plan B): when a NawStore effect is pending, swap the posted photo
-#    with the backend-filtered image. Skips JSON; passes through when nothing is pending.
-nawstore_upload = type=http-request,pattern=^https?:\/\/(?:api|cdn)\.locketcamera\.com\/.+(?:moments|upload|post|moment),script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-upload.js?v=nawstore-20261210-43,requires-body=true,binary-body-mode=true,max-size=-1,timeout=60
+# 8) Apply-on-send (Plan C): on postMomentV2, when a NawStore effect is pending, send the
+#    just-uploaded photo (thumbnail_url) to the backend and rewrite thumbnail_url + md5 to
+#    the filtered copy. Passes through untouched when nothing is pending.
+nawstore_upload = type=http-request,pattern=^https?:\/\/api\.locketcamera\.com\/postMomentV2\b,script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-upload.js?v=nawstore-20261210-43,requires-body=true,max-size=-1,timeout=60
 
 [Host]
 nawstore-locket.invalid = 198.18.0.1
