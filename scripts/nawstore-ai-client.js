@@ -752,7 +752,6 @@
         "cf_than_tuong_jungkook": 4,
         "cf_than_tuong_lisa": 4,
         "cf_than_tuong_messi": 4,
-        "cf_than_tuong_neymar": 4,
         "cf_than_tuong_rm": 4,
         "cf_than_tuong_ronaldo": 4,
         "cf_than_tuong_rose": 4,

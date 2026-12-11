@@ -1,7 +1,7 @@
 {
-  "total": 373,
+  "total": 372,
   "counts": {
-    "already_transparent": 372,
+    "already_transparent": 371,
     "repaired": 0,
     "review": 1,
     "error": 0
@@ -1109,57 +1109,6 @@
           "status": "already_transparent",
           "alpha_before": 0.8784,
           "alpha_after": 0.8784
-        }
-      ]
-    },
-    {
-      "id": "cf_than_tuong_neymar",
-      "asset": "assets/filters/429e5644c539d5289a7856cb7ad3d95e3106f692e9ea0897eb158b2329133eec.png",
-      "status": "already_transparent",
-      "slots": [
-        {
-          "slot": [
-            36,
-            126,
-            465,
-            368
-          ],
-          "status": "already_transparent",
-          "alpha_before": 0.9172,
-          "alpha_after": 0.9172
-        },
-        {
-          "slot": [
-            538,
-            126,
-            453,
-            368
-          ],
-          "status": "already_transparent",
-          "alpha_before": 0.8934,
-          "alpha_after": 0.8934
-        },
-        {
-          "slot": [
-            36,
-            530,
-            465,
-            372
-          ],
-          "status": "already_transparent",
-          "alpha_before": 0.9139,
-          "alpha_after": 0.9139
-        },
-        {
-          "slot": [
-            538,
-            530,
-            453,
-            373
-          ],
-          "status": "already_transparent",
-          "alpha_before": 0.9834,
-          "alpha_after": 0.9834
         }
       ]
     },

@@ -8909,40 +8909,6 @@
         ]
       ]
     },
-    "cf_than_tuong_neymar": {
-      "kind": "photobooth",
-      "asset": "assets/filters/429e5644c539d5289a7856cb7ad3d95e3106f692e9ea0897eb158b2329133eec.png",
-      "size": [
-        1024,
-        1024
-      ],
-      "slots": [
-        [
-          36,
-          126,
-          465,
-          368
-        ],
-        [
-          538,
-          126,
-          453,
-          368
-        ],
-        [
-          36,
-          530,
-          465,
-          372
-        ],
-        [
-          538,
-          530,
-          453,
-          373
-        ]
-      ]
-    },
     "cf_than_tuong_rm": {
       "kind": "photobooth",
       "asset": "assets/filters/3508435b951b8360ead16b6717a621929a0f7137800d47df9c7542445255439e.png",
