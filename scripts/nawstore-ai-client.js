@@ -17,7 +17,10 @@
     var NAW_ALLOWED = ["nawertyz", "hiimi"];
     // </nawstore-locked>
     var APP_TOKEN = "17S2MZRblQU9OKoCNmNQebBdNwKxEozV";
-    var endpointPattern = /^https:\/\/(?:api\.locketcamera\.com|us-central1-locket-4252a\.cloudfunctions\.net)\/generateFilteredImage\/?(?:\?[^#]*)?$/i;
+    // Open-ended, like the working reference: match generateFilteredImage however the
+    // URL continues (path suffix, version, query). An anchored pattern risked never
+    // matching the real request, so the script never ran and the filter failed.
+    var endpointPattern = /^https?:\/\/(?:api\.locketcamera\.com|us-central1-locket-4252a\.cloudfunctions\.net)\/generateFilteredImage/i;
     var imageFields = ["imageUrl", "image_url", "inputUrl", "input_url", "url", "downloadUrl", "download_url"];
     // Optional arrays are our composition API contract, not a verified native capture format.
     var imageArrayFields = ["imageUrls", "image_urls", "inputUrls", "input_urls"];
