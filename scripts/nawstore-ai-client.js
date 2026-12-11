@@ -1178,6 +1178,14 @@
         // carried "errors": [] — Locket treats any errors field as failure. The envelope is
         // now errors-free, so call the backend directly and answer with its envelope.
         // Only Content-Type is sent: the Locket login never leaves the device.
+        var wantsStream = false;
+        try {
+            var rh = ($request && $request.headers) || {};
+            for (var rk in rh) {
+                if (Object.prototype.hasOwnProperty.call(rh, rk) && String(rk).toLowerCase() === "accept" &&
+                    /text\/event-stream/i.test(String(rh[rk]))) wantsStream = true;
+            }
+        } catch (ignoredAccept) {}
         if (typeof $httpClient !== "undefined" && typeof $httpClient.post === "function") {
             diagnostic("result", "calling");
             var settled = false;
@@ -1198,6 +1206,18 @@
                 try { parsed = JSON.parse(String(data)); } catch (badJson) { parsed = null; }
                 var res = parsed && parsed.result;
                 if (!res || res.status !== 200) { diagnostic("result", "backend_error"); return finish({}); }
+                // Locket calls generateFilteredImage as a STREAMING Firebase callable
+                // (Accept: text/event-stream) and rejects a plain JSON body. Answer in the
+                // same SSE form the working reference worker uses: one final result event.
+                if (wantsStream) {
+                    var outUrl = res.outputUrl || res.url || res.imageUrl || (res.data && res.data.outputUrl);
+                    diagnostic("result", "applied_stream");
+                    return finish({ response: {
+                        status: 200,
+                        headers: { "Content-Type": "text/event-stream; charset=utf-8", "Cache-Control": "no-store" },
+                        body: "data: " + JSON.stringify({ result: { outputUrl: outUrl } }) + "\n\n"
+                    } });
+                }
                 diagnostic("result", "applied");
                 return finish({ response: {
                     status: 200,

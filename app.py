@@ -663,6 +663,19 @@ def _gfi_envelope(url: str) -> dict:
     return {"result": {"status": 200, **urls, "data": dict(urls)}}
 
 
+def _wants_stream(request: Request) -> bool:
+    # Locket calls generateFilteredImage as a STREAMING Firebase callable
+    # (Accept: text/event-stream). It then only accepts an SSE body whose final
+    # event is {"result": ...}; a plain JSON body makes it show "cannot apply filter".
+    return "text/event-stream" in request.headers.get("accept", "").lower()
+
+
+def _gfi_sse(result: dict) -> Response:
+    return Response("data: " + json.dumps({"result": result}) + "\n\n",
+                    media_type="text/event-stream; charset=utf-8",
+                    headers={"Cache-Control": "no-store"})
+
+
 @app.post("/generateFilteredImage")
 async def generate_filtered_image(request: Request):
     arrival = time.monotonic()
@@ -721,7 +734,8 @@ async def generate_filtered_image(request: Request):
             await _admit_compose()
             try:
                 out, _meta = await run_in_threadpool(_do_compose, source_urls, effect)
-                filename = await run_in_threadpool(store.save, out, "image/png")
+                out = await run_in_threadpool(_to_jpeg, out)
+                filename = await run_in_threadpool(store.save, out, "image/jpeg")
             finally:
                 _release(local=True)
         else:
@@ -742,13 +756,16 @@ async def generate_filtered_image(request: Request):
             _rate_gate(local=local)
             try:
                 out, _proc = await run_in_threadpool(_do_edit, source_urls[0], text, effect if (local or homework) else None)
-                filename = await run_in_threadpool(store.save, out, "image/png")
+                out = await run_in_threadpool(_to_jpeg, out)
+                filename = await run_in_threadpool(store.save, out, "image/jpeg")
             finally:
                 _release(local=local)
         url = f"{_origin(request)}/images/{filename}"
         trace = hashlib.sha256(filename.encode()).hexdigest()[:16]
         log.info("gfi_ready trace=%s compose=%s bytes=%d total_ms=%d", trace, is_compose, len(out),
                  (time.monotonic() - arrival) * 1000)
+        if _wants_stream(request):
+            return _gfi_sse({"outputUrl": url})
         return JSONResponse(_gfi_envelope(url), headers={"Cache-Control": "no-store"})
     except ApiError as e:
         # Firebase-callable error envelope (HTTP 200, status inside result) so the app

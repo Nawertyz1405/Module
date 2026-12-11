@@ -150,3 +150,15 @@ test("GET requests are not rewritten (only POST carries a filter body)", () => {
   vm.runInContext(SRC, sandbox);
   assert.ok(doneValue && !doneValue.url, "GET passes through");
 });
+
+test("a streaming callable (Accept: text/event-stream) gets an SSE result event", () => {
+  const { posted, done, diag } = sel({ imageUrl: PHOTO, filterId: "golden_hour" }, undefined,
+    { Accept: "text/event-stream", Authorization: "Bearer x" });
+  assert.equal(posted.url, TARGET);
+  assert.equal(done.response.status, 200);
+  assert.match(done.response.headers["Content-Type"], /^text\/event-stream/);
+  assert.ok(done.response.body.startsWith("data: ") && done.response.body.endsWith("\n\n"));
+  const evt = JSON.parse(done.response.body.slice(6).trim());
+  assert.equal(evt.result.outputUrl, OUT);
+  assert.equal(diag.code, "applied_stream");
+});

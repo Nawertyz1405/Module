@@ -199,7 +199,7 @@ def _gfi_ok(r):
     assert res["status"] == 200 and "errors" not in res
     import re
     for f in ("outputUrl", "url", "imageUrl", "image_url", "mediaUrl"):
-        assert re.search(r"/images/[A-Za-z0-9_-]{24,128}\.png$", res[f]), (f, res[f])
+        assert re.search(r"/images/[A-Za-z0-9_-]{24,128}\.jpg$", res[f]), (f, res[f])
     # every alias points at the same hosted image, and data mirrors it
     assert len({res[f] for f in ("outputUrl", "url", "imageUrl")}) == 1
     assert res["data"]["url"] == res["url"]
@@ -222,7 +222,19 @@ def test_gfi_local_filter(client):
     r = client.post(GFI, json={"data": {"image_url": IMG, "filter_id": "golden_hour"}})
     name = _gfi_ok(r)
     got = client.get("/images/" + name)
-    assert got.status_code == 200 and got.headers["content-type"] == "image/png"
+    assert got.status_code == 200 and got.headers["content-type"] == "image/jpeg"
+
+
+def test_gfi_streaming_callable_gets_sse(client):
+    # Locket calls the callable with Accept: text/event-stream; answer with one SSE result event.
+    r = client.post(GFI, json={"data": {"image_url": IMG, "filter_id": "golden_hour"}},
+                    headers={"Accept": "text/event-stream"})
+    assert r.status_code == 200, r.text
+    assert r.headers["content-type"].startswith("text/event-stream")
+    assert r.text.startswith("data: ") and r.text.endswith("\n\n")
+    import json as _json, re
+    evt = _json.loads(r.text[6:].strip())
+    assert re.search(r"/images/[a-f0-9]{48}\.jpg$", evt["result"]["outputUrl"])
 
 
 def test_gfi_fortune(client):
