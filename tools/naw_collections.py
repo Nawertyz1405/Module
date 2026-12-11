@@ -232,7 +232,7 @@ def noel_candy():
 
 def noel_snow():
     W, H = 1200, 1200
-    slots = [[190, 300, 820, 220], [190, 555, 820, 220], [190, 810, 820, 220]]
+    slots = [[80, 275, 540, 430], [660, 460, 430, 360], [160, 740, 410, 330]]  # staggered collage
     img = grad((W, H), (14, 26, 70), (40, 70, 130))
     d = ImageDraw.Draw(img)
     rng = random.Random(7)
@@ -333,7 +333,7 @@ def tet_lantern():
 
 def tet_2027():
     W, H = 1200, 1200
-    slots = [[190, 300, 820, 220], [190, 555, 820, 220], [190, 810, 820, 220]]
+    slots = [[75, 290, 420, 360], [545, 275, 480, 400], [300, 710, 560, 350]]  # collage (giữa)
     img = Image.new("RGBA", (W, H), (250, 240, 222, 255))
     d = ImageDraw.Draw(img)
     d.text((70, 150), "2027", font=F(SERIF, 120), fill=(200, 30, 36, 255), anchor="lm")
@@ -519,7 +519,7 @@ def le_midautumn():
 
 def le_graduation():
     W, H = 1200, 1200
-    slots = [[190, 300, 820, 220], [190, 555, 820, 220], [190, 810, 820, 220]]
+    slots = [[90, 275, 470, 380], [640, 275, 470, 380], [90, 710, 1020, 360]]  # collage (2 trên 1 dưới)
     img = Image.new("RGBA", (W, H), (20, 30, 60, 255))
     d = ImageDraw.Draw(img)
     d.polygon([(600, 60), (740, 110), (600, 160), (460, 110)], fill=(250, 210, 90, 255))

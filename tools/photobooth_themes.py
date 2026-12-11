@@ -29,6 +29,14 @@ LAYOUTS = {
     "2p": (2, (1200, 1200), [[130, 270, 460, 540], [610, 430, 460, 540]], "Polaroid"),
     "3r": (3, (1200, 1200), [[190, 250, 820, 230], [190, 510, 820, 230], [190, 770, 820, 230]], "Hàng"),
     "3s": (3, (1200, 1200), [[95, 360, 315, 500], [445, 360, 315, 500], [795, 360, 315, 500]], "Bộ 3"),
+    # Collage layouts: photos of different sizes, staggered. Six distinct arrangements
+    # so 3-photo frames never all look the same.
+    "3a": (3, (1200, 1200), [[80, 275, 540, 430], [660, 460, 430, 360], [160, 740, 410, 330]], "So le"),
+    "3b": (3, (1200, 1200), [[85, 275, 360, 300], [560, 520, 530, 530], [85, 640, 400, 335]], "Lệch"),
+    "3c": (3, (1200, 1200), [[90, 275, 470, 380], [640, 275, 470, 380], [90, 710, 1020, 360]], "2 trên 1 dưới"),
+    "3d": (3, (1200, 1200), [[90, 275, 1020, 360], [90, 710, 470, 370], [640, 710, 470, 370]], "1 trên 2 dưới"),
+    "3e": (3, (1200, 1200), [[75, 290, 420, 360], [545, 275, 480, 400], [300, 710, 560, 350]], "Giữa"),
+    "3f": (3, (1200, 1200), [[80, 560, 540, 500], [700, 290, 380, 320], [700, 650, 380, 360]], "Trái lớn"),
     "4": (4, (1200, 1200), [[150, 280, 440, 380], [620, 280, 440, 380], [150, 700, 440, 380], [620, 700, 440, 380]], ""),
 }
 
@@ -393,10 +401,14 @@ PLAN = {  # which layouts each theme gets
     "2s": list(THEMES),
     "2v": list(THEMES),
     "2p": ["korea", "coquette", "y2k", "love", "fan", "beach", "travel", "cafe", "sakura"],
-    "3r": list(THEMES),
-    "3s": list(THEMES),
     "4": list(THEMES),
 }
+# Every 3-photo frame is a staggered collage. Each theme gets two DIFFERENT arrangements,
+# and the pair rotates across themes, so all six layouts appear and no two 3-frames match.
+_V3 = ["3a", "3b", "3c", "3d", "3e", "3f"]
+for _i, _k in enumerate(THEMES):
+    for _v in dict.fromkeys([_V3[_i % 6], _V3[(_i + 3) % 6]]):
+        PLAN.setdefault(_v, []).append(_k)
 
 DESIGNS = {}
 for _layout, _keys in PLAN.items():

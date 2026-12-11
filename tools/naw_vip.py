@@ -134,7 +134,7 @@ def vip_trio():
     W, H = 1200, 1200
     img = black_bg((W, H), 702)
     header(img, 70)
-    sl = [[210, 300, 780, 210], [210, 550, 780, 210], [210, 800, 780, 210]]
+    sl = [[80, 560, 540, 500], [700, 290, 380, 320], [700, 650, 380, 360]]  # collage (trái lớn)
     for x, y, w, h in sl:
         gold_border(img, (x, y, x + w, y + h), 12, 4, 3)
     footer(img, 1075, 96)

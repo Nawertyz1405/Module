@@ -123,7 +123,7 @@ def _lantern(d, cx, top, w=70, h=90):
 SQ = 1200
 SQ4 = [[150, 300, 440, 370], [620, 300, 440, 370], [150, 710, 440, 370], [620, 710, 440, 370]]
 SQ2 = [[130, 320, 460, 640], [620, 320, 460, 640]]
-SQ3 = [[190, 300, 820, 220], [190, 560, 820, 220], [190, 820, 820, 220]]
+SQ3 = [[80, 275, 540, 430], [660, 460, 430, 360], [160, 740, 410, 330]]  # staggered collage (not plain rows)
 SQ1 = [[130, 300, 940, 800]]
 
 
@@ -647,11 +647,21 @@ def puppy_2cut():
 # ---------------------------------------------------------------- 3-photo booths
 # Square 1200x1200: title in the top margin, 3 wide strips, footer at the bottom.
 _ROWS3 = [list(r) for r in SQ3]
+# Six distinct 3-photo collage arrangements (shared with photobooth_themes) so no two 3-cut
+# frames share a layout. Each builder below picks a different one.
+COLL3 = [
+    [[80, 275, 540, 430], [660, 460, 430, 360], [160, 740, 410, 330]],
+    [[85, 275, 360, 300], [560, 520, 530, 530], [85, 640, 400, 335]],
+    [[90, 275, 470, 380], [640, 275, 470, 380], [90, 710, 1020, 360]],
+    [[90, 275, 1020, 360], [90, 710, 470, 370], [640, 710, 470, 370]],
+    [[75, 290, 420, 360], [545, 275, 480, 400], [300, 710, 560, 350]],
+    [[80, 560, 540, 500], [700, 290, 380, 320], [700, 650, 380, 360]],
+]
 
 
 def film_3cut():
     W, H = SQ, SQ
-    slots = [list(r) for r in SQ3]
+    slots = [list(r) for r in COLL3[0]]
     img = Image.new("RGBA", (W, H), (24, 22, 20, 255))
     d = ImageDraw.Draw(img, "RGBA")
     for y in range(18, H - 10, 56):
@@ -667,23 +677,25 @@ def film_3cut():
 
 def cyber_3cut():
     W, H = SQ, SQ
+    rows = [list(r) for r in COLL3[1]]
     img = _gradient((W, H), (14, 10, 40), (40, 8, 60))
     d = ImageDraw.Draw(img, "RGBA")
     for x in range(0, W, 50):
         d.line((x, 0, x, H), fill=(0, 240, 255, 28), width=1)
     for y in range(0, H, 50):
         d.line((0, y, W, y), fill=(255, 0, 200, 22), width=1)
-    for x, y, w, h in _ROWS3:  # neon double outline
+    for x, y, w, h in rows:  # neon double outline
         d.rounded_rectangle((x - 16, y - 16, x + w + 16, y + h + 16), 18, outline=(255, 40, 210, 255), width=4)
         d.rounded_rectangle((x - 8, y - 8, x + w + 8, y + h + 8), 12, outline=(0, 240, 255, 255), width=4)
-    _punch(img, _ROWS3, radius=8)
+    _punch(img, rows, radius=8)
     _text(img, (W / 2, 150), "CYBER BOOTH", 72, (0, 240, 255, 255), stroke=3, stroke_fill=(255, 40, 210, 255))
     _text(img, (W / 2, H - 55), "LOCKETGOLDBYNAW  //  3 CUT", 30, (255, 120, 230, 255))
-    return "photobooth", (W, H), [list(r) for r in _ROWS3], img
+    return "photobooth", (W, H), [list(r) for r in rows], img
 
 
 def matcha_3cut():
     W, H = SQ, SQ
+    rows = [list(r) for r in COLL3[2]]
     img = _gradient((W, H), (238, 244, 222), (214, 230, 196))
     d = ImageDraw.Draw(img, "RGBA")
     rng = random.Random(33)
@@ -691,53 +703,56 @@ def matcha_3cut():
         x, y = rng.choice([rng.uniform(10, 70), rng.uniform(W - 70, W - 10)]), rng.uniform(300, H - 80)
         r = rng.uniform(10, 18)
         d.ellipse((x - r, y - r / 2, x + r, y + r / 2), fill=(120, 160, 90, 200))
-    _punch(img, _ROWS3, radius=24, border=(255, 252, 240, 255), pad=12, shadow=True)
+    _punch(img, rows, radius=24, border=(255, 252, 240, 255), pad=12, shadow=True)
     _text(img, (W / 2, 130), "matcha & chill", 74, (86, 124, 60, 255), serif=True)
     _text(img, (W / 2, 200), "slow days  •  green tea  •  good vibes", 26, (120, 150, 96, 255))
     _text(img, (W / 2, H - 55), "LOCKETGOLDBYNAW", 30, (86, 124, 60, 255))
-    return "photobooth", (W, H), [list(r) for r in _ROWS3], img
+    return "photobooth", (W, H), [list(r) for r in rows], img
 
 
 def coquette_3cut():
     W, H = SQ, SQ
+    rows = [list(r) for r in COLL3[3]]
     img = _gradient((W, H), (255, 232, 240), (252, 214, 228))
     d = ImageDraw.Draw(img, "RGBA")
     _dots(d, (W, H), 44, (255, 255, 255, 150), r=4)
-    _punch(img, _ROWS3, radius=26, border=(255, 255, 255, 255), pad=12, shadow=True)
+    _punch(img, rows, radius=26, border=(255, 255, 255, 255), pad=12, shadow=True)
     d = ImageDraw.Draw(img, "RGBA")
-    for x, y, w, h in _ROWS3:  # bows sit in the gap above each photo
+    for x, y, w, h in rows:  # bows sit in the gap above each photo
         _bow(d, x + w / 2, y - 24, 22, (236, 110, 150, 255))
     _text(img, (W / 2, 150), "coquette", 80, (214, 84, 132, 255), serif=True)
     _text(img, (W / 2, H - 55), "♡  LOCKETGOLDBYNAW  ♡", 30, (214, 84, 132, 255))
-    return "photobooth", (W, H), [list(r) for r in _ROWS3], img
+    return "photobooth", (W, H), [list(r) for r in rows], img
 
 
 def seoul_3cut():
     W, H = SQ, SQ
+    rows = [list(r) for r in COLL3[4]]
     img = Image.new("RGBA", (W, H), (246, 241, 233, 255))
-    _punch(img, _ROWS3, radius=4)
+    _punch(img, rows, radius=4)
     d = ImageDraw.Draw(img, "RGBA")
     _text(img, (190, 150), "seoul mood", 60, (70, 62, 56, 255), anchor="lm")
     _text(img, (W - 190, 158), "3 cuts", 30, (150, 140, 130, 255), anchor="rm")
     d.line((190, 200, W - 190, 200), fill=(70, 62, 56, 255), width=2)
     _text(img, (W / 2, H - 55), "LOCKETGOLDBYNAW  ·  PHOTOBOOTH", 26, (120, 110, 100, 255))
-    return "photobooth", (W, H), [list(r) for r in _ROWS3], img
+    return "photobooth", (W, H), [list(r) for r in rows], img
 
 
 def gold_naw_3cut():
     W, H = SQ, SQ
+    rows = [list(r) for r in COLL3[5]]
     img = _gradient((W, H), (22, 20, 18), (6, 6, 6))
     d = ImageDraw.Draw(img, "RGBA")
     gold = (226, 186, 92, 255)
     d.rectangle((24, 24, W - 25, H - 25), outline=gold, width=3)
     d.rectangle((36, 36, W - 37, H - 37), outline=(226, 186, 92, 120), width=1)
-    for x, y, w, h in _ROWS3:
+    for x, y, w, h in rows:
         d.rectangle((x - 10, y - 10, x + w + 10, y + h + 10), outline=gold, width=4)
-    _punch(img, _ROWS3, radius=2)
+    _punch(img, rows, radius=2)
     _text(img, (W / 2, 140), "Locket Gold", 70, gold, serif=True)
     _text(img, (W / 2, 210), "by  Naw", 34, (240, 220, 160, 255), serif=True)
     _text(img, (W / 2, H - 55), "LOCKETGOLDBYNAW  ·  EST. 14.05.2026", 26, gold)
-    return "photobooth", (W, H), [list(r) for r in _ROWS3], img
+    return "photobooth", (W, H), [list(r) for r in rows], img
 
 
 # id -> (catalog name, colors, sfSymbol, builder)

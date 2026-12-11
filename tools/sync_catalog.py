@@ -533,7 +533,7 @@ def main() -> None:
     # NawStore Photobooth/frame designs: overlay PNG + render preset + catalog entry.
     presets = json.loads(PRESETS.read_text(encoding="utf-8"))
     # Owner frames whose PNG was removed from custom_frames/ leave the menu too.
-    gone = {k for k in presets["presets"] if k.startswith(("cf_", "nws_sk_", "nws_c_")) and k not in DESIGNS}
+    gone = {k for k in presets["presets"] if k.startswith(("cf_", "nws_sk_", "nws_c_", "nws_t_")) and k not in DESIGNS}
     for k in gone:
         presets["presets"].pop(k)
     cat["filters"] = [f for f in cat["filters"] if f["id"] not in gone]
