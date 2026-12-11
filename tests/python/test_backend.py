@@ -266,6 +266,62 @@ def test_gfi_photobooth_single_photo_fills_every_slot(client):
         _gfi_ok(r)
 
 
+BOOTH = GFI + "&d=" + "ab" * 16
+
+
+def _shot(client, n, fid="photobooth_4cut", d=BOOTH):
+    url = IMG.replace("photo.jpg", f"shot{n}.jpg")
+    r = client.post(d, json={"data": {"image_url": url, "filter_id": fid, "prompt": fid}})
+    assert r.status_code == 200, r.text
+    res = r.json()["result"]
+    assert res["status"] == 200 and "errors" not in res
+    return res["outputUrl"]
+
+
+def test_booth_multi_shot_cards_then_composed_frame(client):
+    # 4-photo layout: one photo per capture. Shots 1-3 get the "Đã chụp k/4" card,
+    # the 4th returns the composed frame.
+    for k in (1, 2, 3):
+        out = _shot(client, k)
+        assert out.endswith(f"/booth/shot_{k}_of_4.jpg"), out
+        card = client.get("/booth/" + out.rsplit("/", 1)[-1])
+        assert card.status_code == 200 and card.headers["content-type"] == "image/jpeg"
+    final = _shot(client, 4)
+    assert "/images/" in final and final.endswith(".jpg")
+    # swiping back to the frame on the same last photo re-shows that result
+    assert _shot(client, 4) == final
+    # the next capture starts a new session
+    assert _shot(client, 5).endswith("/booth/shot_1_of_4.jpg")
+
+
+def test_booth_same_photo_again_does_not_count_twice(client):
+    d = GFI + "&d=" + "cd" * 16
+    assert _shot(client, 1, d=d).endswith("shot_1_of_4.jpg")
+    assert _shot(client, 1, d=d).endswith("shot_1_of_4.jpg")  # swipe over filters on the same photo
+    assert _shot(client, 2, d=d).endswith("shot_2_of_4.jpg")
+
+
+def test_booth_switching_frame_restarts(client):
+    d = GFI + "&d=" + "ef" * 16
+    assert _shot(client, 1, d=d).endswith("shot_1_of_4.jpg")
+    assert _shot(client, 2, d=d).endswith("shot_2_of_4.jpg")
+    # picked another frame mid-session: start over from 1
+    assert _shot(client, 3, fid="nws_pb2_couple", d=d).endswith("shot_1_of_2.jpg")
+    assert "/images/" in _shot(client, 4, fid="nws_pb2_couple", d=d)
+
+
+def test_booth_sessions_are_per_phone(client):
+    a, b = GFI + "&d=" + "11" * 16, GFI + "&d=" + "22" * 16
+    assert _shot(client, 1, d=a).endswith("shot_1_of_4.jpg")
+    assert _shot(client, 1, d=b).endswith("shot_1_of_4.jpg")
+    assert _shot(client, 2, d=a).endswith("shot_2_of_4.jpg")
+
+
+def test_booth_card_route_rejects_other_names(client):
+    assert client.get("/booth/locked.jpg").status_code == 404
+    assert client.get("/booth/..%2Fapp.py").status_code == 404
+
+
 def test_gfi_compose_single_frame(client):
     r = client.post(GFI, json={"data": {"image_url": IMG, "filter_id": "frame_classic_pb"}})
     _gfi_ok(r)

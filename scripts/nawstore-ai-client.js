@@ -1174,7 +1174,19 @@
                     /text\/event-stream/i.test(String(rh[rk]))) wantsStream = true;
             }
         } catch (ignoredAccept) {}
-        var target = endpoint.origin + "/generateFilteredImage?k=" + encodeURIComponent(token);
+        // Random per-phone id (not tied to any account) so the backend can collect the shots
+        // of a multi-photo Photobooth: one photo per capture, "Đã chụp k/N" card until the last.
+        var boothId = "";
+        try {
+            boothId = String($persistentStore.read("nawstore_booth_id") || "");
+            if (!/^[a-f0-9]{32}$/.test(boothId)) {
+                boothId = "";
+                for (var bi = 0; bi < 32; bi++) boothId += "0123456789abcdef".charAt(Math.floor(Math.random() * 16));
+                $persistentStore.write(boothId, "nawstore_booth_id");
+            }
+        } catch (ignoredBooth) { boothId = ""; }
+        var target = endpoint.origin + "/generateFilteredImage?k=" + encodeURIComponent(token) +
+            (boothId ? "&d=" + boothId : "");
         diagnostic("result", wantsStream ? "redirect_307_stream" : "redirect_307");
         return finish({ response: {
             status: 307,

@@ -25,6 +25,7 @@ import re
 import threading
 import time
 from collections import deque
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager, suppress
 from io import BytesIO
 from pathlib import Path
@@ -613,17 +614,23 @@ def _do_compose(source_urls, preset_id):
     images = []
     # Only reuse identical URLs within this one authenticated request.
     # No shared cache of user photos or signed URLs.
-    downloaded = {}
+    def fetch(u):
+        try:
+            url = net.validate_input_url(u, ALLOWED_HOSTS, timeout=min(3, DOWNLOAD_TIMEOUT))
+            data, mime = net.download_image(url, max_bytes=MAX_IMAGE_BYTES, timeout=DOWNLOAD_TIMEOUT)
+        except net.DownloadError as e:
+            raise _url_error(u, e)
+        if image_type(data) != mime:
+            raise ApiError(415, "invalid_image", "A source image is not a supported format.")
+        return data, mime
+
+    unique = list(dict.fromkeys(source_urls))
+    if len(unique) == 1:
+        downloaded = {unique[0]: fetch(unique[0])}
+    else:  # multi-shot Photobooth: fetch the photos in parallel
+        with ThreadPoolExecutor(max_workers=len(unique)) as pool:
+            downloaded = dict(zip(unique, pool.map(fetch, unique)))
     for u in source_urls:
-        if u not in downloaded:
-            try:
-                url = net.validate_input_url(u, ALLOWED_HOSTS, timeout=min(3, DOWNLOAD_TIMEOUT))
-                data, mime = net.download_image(url, max_bytes=MAX_IMAGE_BYTES, timeout=DOWNLOAD_TIMEOUT)
-            except net.DownloadError as e:
-                raise _url_error(u, e)
-            if image_type(data) != mime:
-                raise ApiError(415, "invalid_image", "A source image is not a supported format.")
-            downloaded[u] = (data, mime)
         images.append(downloaded[u])
     return _compose_bytes(images, preset_id)
 
@@ -661,6 +668,71 @@ def _gfi_envelope(url: str) -> dict:
             "filteredImageUrl": url, "filtered_image_url": url, "resultUrl": url, "result_url": url,
             "mediaUrl": url, "media_url": url}
     return {"result": {"status": 200, **urls, "data": dict(urls)}}
+
+
+# ---- Multi-shot Photobooth sessions ------------------------------------------------
+# Locket sends ONE photo per capture. For an N-photo layout the user captures N times:
+# shots 1..N-1 return a "Đã chụp k/N — ấn X để chụp tiếp" card, the N-th shot returns the
+# composed frame. Picking a different frame mid-session starts over. Keyed by a random
+# per-phone id (?d=) chosen by the Shadowrocket client; not tied to any account.
+# Only the photo URLs are held, in memory, for at most BOOTH_TTL; never logged or stored.
+BOOTH_TTL = 15 * 60
+BOOTH_MAX = 2000
+BOOTH_CARD_DIR = Path(__file__).resolve().parent / "assets" / "booth"
+BOOTH_ID_RE = re.compile(r"[a-f0-9]{16,64}")
+_booth_lock = threading.Lock()
+_booth: dict = {}   # d -> {"fid", "urls", "ts"}
+_booth_done: dict = {}  # d -> {"fid", "last", "url", "ts"}  (re-show the result on swipe-back)
+
+
+def _booth_prune(now: float) -> None:
+    for table in (_booth, _booth_done):
+        for k in [k for k, v in table.items() if now - v["ts"] > BOOTH_TTL]:
+            del table[k]
+        while len(table) > BOOTH_MAX:
+            del table[next(iter(table))]
+
+
+def _booth_step(d: str, fid: str, url: str, slots: int):
+    """Return ("card", k) while collecting, ("done", cached_url) for a repeat of the final
+    shot, or ("compose", urls) when the N-th distinct photo arrives."""
+    now = time.time()
+    with _booth_lock:
+        _booth_prune(now)
+        done = _booth_done.get(d)
+        if done and done["fid"] == fid and done["last"] == url:
+            return "done", done["url"]
+        sess = _booth.get(d)
+        if not sess or sess["fid"] != fid:
+            sess = {"fid": fid, "urls": [], "ts": now}  # new frame -> start over
+            _booth[d] = sess
+        if url not in sess["urls"]:
+            sess["urls"].append(url)
+        sess["ts"] = now
+        if len(sess["urls"]) < slots:
+            return "card", len(sess["urls"])
+        urls = sess["urls"][:slots]
+        del _booth[d]
+        return "compose", urls
+
+
+def _booth_finish(d: str, fid: str, last: str, result_url: str) -> None:
+    with _booth_lock:
+        _booth_done[d] = {"fid": fid, "last": last, "url": result_url, "ts": time.time()}
+
+
+@app.get("/booth/{name}")
+async def booth_card(name: str):
+    if not re.fullmatch(r"shot_[1-3]_of_[2-4]\.jpg", name) or not (BOOTH_CARD_DIR / name).is_file():
+        return PlainTextResponse("not found", status_code=404)
+    return Response((BOOTH_CARD_DIR / name).read_bytes(), media_type="image/jpeg",
+                    headers={"Cache-Control": "public, max-age=86400"})
+
+
+def _gfi_reply(request: Request, url: str):
+    if _wants_stream(request):
+        return _gfi_sse({"outputUrl": url})
+    return JSONResponse(_gfi_envelope(url), headers={"Cache-Control": "no-store"})
 
 
 def _wants_stream(request: Request) -> bool:
@@ -723,25 +795,38 @@ async def generate_filtered_image(request: Request):
         else:
             raise ApiError(400, "image_missing", "No input image URL was provided.")
         is_compose = False
+        booth_session = None
         if effect:
             try:
                 validate_composition_request(effect, len(source_urls))
                 is_compose = True
             except CompositionError as e:
                 if e.code == "invalid_source_count" and len(source_urls) == 1:
-                    # Locket's camera sends ONE photo for every filter, Photobooth included.
-                    # Fill each slot of a multi-photo layout with that photo instead of
-                    # refusing (it is downloaded once; _do_compose dedupes identical URLs).
+                    slots = 0
                     for n in (2, 3, 4):
                         try:
                             validate_composition_request(effect, n)
                         except CompositionError:
                             continue
-                        source_urls = source_urls * n
-                        is_compose = True
+                        slots = n
                         break
-                    if not is_compose:
+                    if not slots:
                         raise ApiError(e.status, e.code, e.message)
+                    d = (request.query_params.get("d") or "").lower()
+                    if BOOTH_ID_RE.fullmatch(d):
+                        # Multi-shot capture: one photo per capture, card until the last one.
+                        step, value = _booth_step(d, effect, source_urls[0], slots)
+                        if step == "card":
+                            log.info("booth_progress shot=%d of=%d effect=%s", value, slots, effect[:60])
+                            card = f"shot_{value}_of_{slots}.jpg"
+                            return _gfi_reply(request, f"{_origin(request)}/booth/{card}")
+                        if step == "done":
+                            return _gfi_reply(request, value)
+                        booth_session = (d, source_urls[0])
+                        source_urls = value
+                    else:
+                        source_urls = source_urls * slots  # old client without a session id
+                    is_compose = True
                 elif e.code != "unknown_preset":
                     raise ApiError(e.status, e.code if e.code in _COMPOSE_CODES else "invalid_composition", e.message)
         if is_compose:
@@ -778,9 +863,9 @@ async def generate_filtered_image(request: Request):
         trace = hashlib.sha256(filename.encode()).hexdigest()[:16]
         log.info("gfi_ready trace=%s compose=%s bytes=%d total_ms=%d", trace, is_compose, len(out),
                  (time.monotonic() - arrival) * 1000)
-        if _wants_stream(request):
-            return _gfi_sse({"outputUrl": url})
-        return JSONResponse(_gfi_envelope(url), headers={"Cache-Control": "no-store"})
+        if booth_session:
+            _booth_finish(booth_session[0], effect, booth_session[1], url)
+        return _gfi_reply(request, url)
     except ApiError as e:
         # Firebase-callable error envelope (HTTP 200, status inside result) so the app
         # surfaces a clean failure instead of a transport error. Log only the code and

@@ -45,7 +45,9 @@ function sel(requestBody, store, headers) {
 function assertRewritten(done) {
   assert.ok(done && done.response, "a response is returned");
   assert.equal(done.response.status, 307, "bare 307, like the reference");
-  assert.equal(done.response.headers.Location, TARGET, "Location is the backend + token gate");
+  const loc = done.response.headers.Location;
+  assert.ok(loc.startsWith(TARGET + "&d="), "Location is the backend + token gate + booth id");
+  assert.match(loc.slice((TARGET + "&d=").length), /^[a-f0-9]{32}$/);
   assert.equal(done.response.headers["Content-Length"], "0");
   assert.equal(done.response.body, "");
 }
@@ -162,4 +164,14 @@ test("auth script strips the Locket login from the redirected request, keeps the
 test("auth script ignores any other URL", () => {
   const out = runAuth("https://naw-locket-photobooth.onrender.com/health", { Authorization: "Bearer eyJ" });
   assert.equal(Object.keys(out).length, 0);
+});
+
+test("the Photobooth session id is random, kept on the phone and reused across captures", () => {
+  const store = {};
+  const a = sel({ imageUrl: PHOTO, filterId: "nws_pb2_couple" }, store).done.response.headers.Location;
+  const b = sel({ imageUrl: PHOTO.replace("p.jpg", "q.jpg"), filterId: "nws_pb2_couple" }, store).done.response.headers.Location;
+  assert.equal(a, b, "same id for every shot of the session");
+  assert.match(store.nawstore_booth_id, /^[a-f0-9]{32}$/);
+  const other = sel({ imageUrl: PHOTO, filterId: "nws_pb2_couple" }, {}).done.response.headers.Location;
+  assert.notEqual(other, a, "another phone gets another id");
 });

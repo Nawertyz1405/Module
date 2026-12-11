@@ -74,7 +74,7 @@ test("client: allowed account is not locked — the VIP frame is applied by the 
   const { posted, done, diag } = client("hiimi");
   assert.equal(posted, null);
   assert.equal(done.response.status, 307);
-  assert.equal(done.response.headers.Location, "https://naw-locket-photobooth.onrender.com/generateFilteredImage?k=17S2MZRblQU9OKoCNmNQebBdNwKxEozV");
+  assert.ok(done.response.headers.Location.startsWith("https://naw-locket-photobooth.onrender.com/generateFilteredImage?k=17S2MZRblQU9OKoCNmNQebBdNwKxEozV&d="));
   assert.equal(diag.code, "redirect_307");
 });
 
