@@ -1,4 +1,4 @@
-#!name=NawStore Locket 2026.12.10-r43
+#!name=NawStore Locket 2026.12.10-r44
 #!desc=NawStore Locket Gold + Video 60s + âm thanh + AI Filters + Photobooth. Dùng repo và backend riêng của NawStore (Gemini). Luồng chụp trên iPhone cần kiểm thử thực tế.
 #!author=NawStore
 #!homepage=https://github.com/nguyenngan1405/Locket-Gold
@@ -32,44 +32,44 @@ FINAL,DIRECT
 
 [Script]
 # 1) Firebase Remote Config: drop conditional cache headers on the request.
-nawstore_fb_header = type=http-request,pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+,script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-firebase-header.js?v=nawstore-20261210-43,timeout=10
+nawstore_fb_header = type=http-request,pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+,script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-firebase-header.js?v=nawstore-20261210-44,timeout=10
 
 # 2) RevenueCat: clear ETag on the request.
-nawstore_rc_header = type=http-request,pattern=^https?:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers),script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-rc-header.js?v=nawstore-20261210-43,timeout=30
+nawstore_rc_header = type=http-request,pattern=^https?:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers),script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-rc-header.js?v=nawstore-20261210-44,timeout=30
 
 # 3) RevenueCat: grant Locket Gold entitlement in the receipts/subscribers response.
-nawstore_rc = type=http-response,pattern=^https?:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$),script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-rc.js?v=nawstore-20261210-43,requires-body=true,max-size=-1,timeout=60
+nawstore_rc = type=http-response,pattern=^https?:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$),script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-rc.js?v=nawstore-20261210-44,requires-body=true,max-size=-1,timeout=60
 
 # 4) Firebase Remote Config: inject Gold gates, 60s video + audio, filter catalog and captions.
-nawstore_config = type=http-response,pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+,script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-config.js?v=nawstore-20261210-43,requires-body=true,max-size=-1,timeout=60
+nawstore_config = type=http-response,pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+,script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-config.js?v=nawstore-20261210-44,requires-body=true,max-size=-1,timeout=60
 
 # 5) On-device status page: open http://nawstore-locket.invalid/ in a browser.
-nawstore_status = type=http-request,pattern=^http:\/\/nawstore-locket\.invalid(?:\/|$),script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-status.js?v=nawstore-20261210-43,requires-body=false,max-size=8192,timeout=10
+nawstore_status = type=http-request,pattern=^http:\/\/nawstore-locket\.invalid(?:\/|$),script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-status.js?v=nawstore-20261210-44,requires-body=false,max-size=8192,timeout=10
 
 # 6) AI Filters + Photobooth: intercept generateFilteredImage and call the NawStore backend.
 #    Backend URL and app token are baked into the client; nothing to configure on device.
-nawstore_ai = type=http-request,pattern=^https?:\/\/(?:us-central1-locket-4252a\.cloudfunctions\.net|api\.locketcamera\.com)\/generateFilteredImage\/?(?:\?[^#]*)?$,script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-ai-client.js?v=nawstore-20261210-43,requires-body=true,max-size=-1,timeout=60
+nawstore_ai = type=http-request,pattern=^https?:\/\/(?:us-central1-locket-4252a\.cloudfunctions\.net|api\.locketcamera\.com)\/generateFilteredImage\/?(?:\?[^#]*)?$,script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-ai-client.js?v=nawstore-20261210-44,requires-body=true,max-size=-1,timeout=60
 
 # 6b) Capture-mode probe (read-only): when the status page turns capture ON, record the
 #     real generateFilteredImage response SHAPE so the client can match Locket's format.
 #     It never alters the response; it does nothing while capture is off.
-nawstore_ai_probe = type=http-response,pattern=^https?:\/\/(?:us-central1-locket-4252a\.cloudfunctions\.net|api\.locketcamera\.com)\/generateFilteredImage\/?(?:\?[^#]*)?$,script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-ai-probe.js?v=nawstore-20261210-43,requires-body=true,max-size=-1,timeout=30
+nawstore_ai_probe = type=http-response,pattern=^https?:\/\/(?:us-central1-locket-4252a\.cloudfunctions\.net|api\.locketcamera\.com)\/generateFilteredImage\/?(?:\?[^#]*)?$,script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-ai-probe.js?v=nawstore-20261210-44,requires-body=true,max-size=-1,timeout=30
 
 # 6c) Upload-endpoint DISCOVERY (read-only): while capture mode is ON, record WHERE Locket
 #     sends the photo bytes (Firebase Storage locket-img bucket) and the moment announcement
 #     (postMomentV2), so the apply-on-send swap can target the real endpoint. Never alters
 #     requests; records only method/host/path/content-type/size (+ JSON key names). Scoped to
 #     Locket buckets and moment/upload endpoints only; off when capture mode is off.
-nawstore_disc_gcs = type=http-request,pattern=^https?:\/\/(?:firebasestorage|storage)\.googleapis\.com\/.*locket,script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-discover.js?v=nawstore-20261210-43,requires-body=true,binary-body-mode=true,max-size=-1,timeout=15
-nawstore_disc_api = type=http-request,pattern=^https?:\/\/(?:us-central1-locket-4252a\.cloudfunctions\.net|api\.locketcamera\.com)\/.*(?:[Mm]oment|[Uu]pload|[Pp]ost),script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-discover.js?v=nawstore-20261210-43,requires-body=true,max-size=-1,timeout=15
+nawstore_disc_gcs = type=http-request,pattern=^https?:\/\/(?:firebasestorage|storage)\.googleapis\.com\/.*locket,script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-discover.js?v=nawstore-20261210-44,requires-body=true,binary-body-mode=true,max-size=-1,timeout=15
+nawstore_disc_api = type=http-request,pattern=^https?:\/\/(?:us-central1-locket-4252a\.cloudfunctions\.net|api\.locketcamera\.com)\/.*(?:[Mm]oment|[Uu]pload|[Pp]ost),script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-discover.js?v=nawstore-20261210-44,requires-body=true,max-size=-1,timeout=15
 
 # 7) "Ngoại lệ" frame: remember this phone's own Locket username (read-only, stays on the phone).
-nawstore_user = type=http-response,pattern=^https?:\/\/(?:api\.locketcamera\.com|us-central1-locket-4252a\.cloudfunctions\.net)\/[A-Za-z0-9_]*[Uu]ser[A-Za-z0-9_]*\/?(?:\?[^#]*)?$,script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-user.js?v=nawstore-20261210-43,requires-body=true,max-size=2097152,timeout=10
+nawstore_user = type=http-response,pattern=^https?:\/\/(?:api\.locketcamera\.com|us-central1-locket-4252a\.cloudfunctions\.net)\/[A-Za-z0-9_]*[Uu]ser[A-Za-z0-9_]*\/?(?:\?[^#]*)?$,script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-user.js?v=nawstore-20261210-44,requires-body=true,max-size=2097152,timeout=10
 
 # 8) Apply-on-send (Plan C): on postMomentV2, when a NawStore effect is pending, send the
 #    just-uploaded photo (thumbnail_url) to the backend and rewrite thumbnail_url + md5 to
 #    the filtered copy. Passes through untouched when nothing is pending.
-nawstore_upload = type=http-request,pattern=^https?:\/\/api\.locketcamera\.com\/postMomentV2\b,script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-upload.js?v=nawstore-20261210-43,requires-body=true,max-size=-1,timeout=60
+nawstore_upload = type=http-request,pattern=^https?:\/\/api\.locketcamera\.com\/postMomentV2\b,script-path=https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/scripts/nawstore-upload.js?v=nawstore-20261210-44,requires-body=true,max-size=-1,timeout=60
 
 [Host]
 nawstore-locket.invalid = 198.18.0.1
