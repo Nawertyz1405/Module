@@ -1,10 +1,6 @@
-#!name=NawStore Locket 2026.12.10-r59
-#!desc=NawStore Locket Gold + Video 60s + âm thanh + AI Filters + Photobooth. Dùng repo và backend riêng của NawStore (Gemini). Luồng chụp trên iPhone cần kiểm thử thực tế.
+#!name=NawStore Locket Gold
+#!desc=LOCKET GOLD BY NAW
 #!author=NawStore
-#!homepage=https://github.com/nguyenngan1405/Locket-Gold
-# Backend (Gemini AI + Photobooth): https://naw-locket-photobooth.onrender.com
-# Scripts and assets are served from https://github.com/nguyenngan1405/Locket-Gold
-# Enable only ONE Locket module at a time and turn on HTTPS Decryption (MITM) with your CA.
 
 [General]
 # Standalone configuration: use system DNS and direct routing.
@@ -12,17 +8,14 @@ dns-server = system
 ipv6 = true
 
 [Rule]
-# Force HTTPS processing by blocking QUIC/UDP for the Locket hosts.
 AND,((DOMAIN,firebaseremoteconfig.googleapis.com),(PROTOCOL,UDP)),REJECT
 AND,((DOMAIN,api.revenuecat.com),(PROTOCOL,UDP)),REJECT
 AND,((DOMAIN,api.locketcamera.com),(PROTOCOL,UDP)),REJECT
 AND,((DOMAIN-SUFFIX,locketcamera.com),(PROTOCOL,UDP)),REJECT
 AND,((DOMAIN,naw-locket-photobooth.onrender.com),(PROTOCOL,UDP)),REJECT
-# Drop crash/analytics tracking.
 FINAL,DIRECT
 
 [Header Rewrite]
-# Clear conditional-cache validators so refreshed config/receipts are not 304-cached.
 ^https?:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers) header-del if-none-match
 ^https?:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers) header-del If-None-Match
 ^https?:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers) header-del if-modified-since
