@@ -1119,47 +1119,47 @@
       "slots": [
         {
           "slot": [
-            36,
-            126,
-            465,
-            368
+            49,
+            290,
+            491,
+            379
           ],
           "status": "already_transparent",
-          "alpha_before": 0.9172,
-          "alpha_after": 0.9172
+          "alpha_before": 0.9281,
+          "alpha_after": 0.9281
         },
         {
           "slot": [
-            538,
-            126,
-            453,
-            368
+            585,
+            290,
+            491,
+            379
           ],
           "status": "already_transparent",
-          "alpha_before": 0.8934,
-          "alpha_after": 0.8934
+          "alpha_before": 0.9178,
+          "alpha_after": 0.9178
         },
         {
           "slot": [
-            36,
-            530,
-            465,
-            372
+            48,
+            705,
+            492,
+            375
           ],
           "status": "already_transparent",
-          "alpha_before": 0.9139,
-          "alpha_after": 0.9139
+          "alpha_before": 0.9228,
+          "alpha_after": 0.9228
         },
         {
           "slot": [
-            538,
-            530,
-            453,
-            373
+            585,
+            705,
+            491,
+            375
           ],
           "status": "already_transparent",
-          "alpha_before": 0.9834,
-          "alpha_after": 0.9834
+          "alpha_before": 0.9916,
+          "alpha_after": 0.9916
         }
       ]
     },
