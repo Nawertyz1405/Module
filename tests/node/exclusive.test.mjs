@@ -61,7 +61,7 @@ function client(username) {
     $request: { url: "https://api.locketcamera.com/generateFilteredImage", method: "POST", headers: {},
       body: JSON.stringify({ imageUrl: "https://firebasestorage.googleapis.com/v0/b/x/o/p.jpg?alt=media", filterId: ID }) },
     $persistentStore: { read: (k) => kv[k] || "", write: (v, k) => { kv[k] = v; return true; } },
-    $httpClient: { post(o) { posted = o; throw new Error("the client rewrites the URL; it must not call the backend"); } },
+    $httpClient: { post(o, cb) { posted = o; cb(null, { status: 200 }, JSON.stringify({ result: { status: 200, outputUrl: "https://x/o.png" } })); } },
     $done: (v) => { done = v; },
     setTimeout: () => 0, clearTimeout: () => {}, console,
   };
@@ -70,12 +70,12 @@ function client(username) {
   return { posted, kv, done, diag };
 }
 
-test("client: allowed account is not locked — the VIP frame rewrites to the backend", () => {
+test("client: allowed account is not locked — the VIP frame is applied by the backend", () => {
   const { posted, done, diag } = client("hiimi");
-  assert.equal(posted, null, "the client never calls the backend; it rewrites the URL");
-  assert.equal(done.url, "https://naw-locket-photobooth.onrender.com/generateFilteredImage?k=17S2MZRblQU9OKoCNmNQebBdNwKxEozV");
-  assert.equal(done.headers.Host, "naw-locket-photobooth.onrender.com");
-  assert.equal(diag.code, "redirect");
+  assert.equal(posted.url, "https://naw-locket-photobooth.onrender.com/generateFilteredImage?k=17S2MZRblQU9OKoCNmNQebBdNwKxEozV");
+  assert.equal(done.response.status, 200);
+  assert.equal(JSON.parse(done.response.body).result.outputUrl, "https://x/o.png");
+  assert.equal(diag.code, "applied");
 });
 
 test("client: other accounts are blocked — no rewrite, backend never called", () => {

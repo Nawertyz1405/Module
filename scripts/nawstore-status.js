@@ -37,6 +37,7 @@
             started: "Đã gửi yêu cầu tới backend NawStore.",
             timeout: "Backend chưa trả kết quả trong thời gian chờ.",
             transport_error: "Không kết nối được backend NawStore.",
+            backend_error: "Backend không xử lý được ảnh này (xem log Render).",
             http_error: "Backend trả lỗi. Kiểm tra cấu hình/quota.",
             server_image_download_failed: "Backend không tải được ảnh nguồn từ Locket.",
             server_provider_unavailable: "Dịch vụ AI (Cloudflare/Gemini) không phản hồi hoặc xử lý quá lâu.",

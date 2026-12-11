@@ -1172,6 +1172,41 @@
         // Shadowrocket did not forward (backend saw zero requests). The backend gates on
         // the ?k= token, ignores the Locket login entirely and never logs or stores it.
         var target = endpoint.origin + "/generateFilteredImage?k=" + encodeURIComponent(token);
+        // r55: on-device logs showed the URL rewrite never reaches the backend (even with
+        // the reference's exact headers), while $httpClient.post always does (r52: POST 200,
+        // real processed image). r52 was rejected only because the backend envelope still
+        // carried "errors": [] — Locket treats any errors field as failure. The envelope is
+        // now errors-free, so call the backend directly and answer with its envelope.
+        // Only Content-Type is sent: the Locket login never leaves the device.
+        if (typeof $httpClient !== "undefined" && typeof $httpClient.post === "function") {
+            diagnostic("result", "calling");
+            var settled = false;
+            var guard = (typeof setTimeout === "function") ? setTimeout(function () {
+                if (settled) return; settled = true;
+                diagnostic("result", "timeout"); finish({});
+            }, 58000) : undefined;
+            $httpClient.post({
+                url: target,
+                headers: { "Content-Type": "application/json" },
+                body: ($request && typeof $request.body === "string") ? $request.body : "{}",
+                timeout: 58
+            }, function (err, resp, data) {
+                if (settled) return; settled = true;
+                if (typeof clearTimeout === "function" && guard !== undefined) clearTimeout(guard);
+                if (err || !data) { diagnostic("result", "transport_error"); return finish({}); }
+                var parsed = null;
+                try { parsed = JSON.parse(String(data)); } catch (badJson) { parsed = null; }
+                var res = parsed && parsed.result;
+                if (!res || res.status !== 200) { diagnostic("result", "backend_error"); return finish({}); }
+                diagnostic("result", "applied");
+                return finish({ response: {
+                    status: 200,
+                    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+                    body: JSON.stringify({ result: res })
+                } });
+            });
+            return;
+        }
         var backendHost = endpoint.origin.replace(/^https:\/\//, "");
         var fwdHeaders = {};
         try {

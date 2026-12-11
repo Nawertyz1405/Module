@@ -17,6 +17,8 @@ const PHOTO = "https://firebasestorage.googleapis.com/v0/b/x/o/p.jpg?alt=media";
 const BACKEND_HOST = "naw-locket-photobooth.onrender.com";
 const TOKEN = "17S2MZRblQU9OKoCNmNQebBdNwKxEozV";
 const TARGET = "https://" + BACKEND_HOST + "/generateFilteredImage?k=" + TOKEN;
+const OUT = "https://" + BACKEND_HOST + "/v1/files/out.png";
+const ENVELOPE = { result: { status: 200, outputUrl: OUT, url: OUT, data: { outputUrl: OUT } } };
 
 function run(requestBody, { store, url, headers } = {}) {
   let posted = null;
@@ -25,7 +27,7 @@ function run(requestBody, { store, url, headers } = {}) {
   const sandbox = {
     $request: { url: url || AI_URL, method: "POST", body: JSON.stringify(requestBody), headers: headers || {} },
     $persistentStore: { read: (k) => kv[k] || "", write: (v, k) => { kv[k] = v; return true; } },
-    $httpClient: { post(opts) { posted = opts; throw new Error("the client rewrites the URL; it must not call the backend"); } },
+    $httpClient: { post(opts, cb) { posted = opts; cb(null, { status: 200 }, JSON.stringify(ENVELOPE)); } },
     $done: (v) => { doneValue = v; },
     setTimeout: () => 0, clearTimeout: () => {}, console,
   };
@@ -42,18 +44,20 @@ function sel(requestBody, store, headers) {
 }
 
 function assertRewritten(done) {
-  assert.ok(done, "a $done value was returned");
-  assert.equal(done.response, undefined, "must NOT synthesize a response (Locket rejects those)");
-  assert.equal(done.url, TARGET, "request URL is rewritten to the backend + token gate");
-  assert.equal(done.headers.Host, BACKEND_HOST, "Host set so Render routes correctly");
-  assert.equal(done.headers.host, BACKEND_HOST, "lowercase host set too (reference parity)");
+  assert.ok(done && done.response, "the backend envelope is returned as the response");
+  assert.equal(done.response.status, 200);
+  const body = JSON.parse(done.response.body);
+  assert.equal(body.result.status, 200);
+  assert.equal(body.result.outputUrl, OUT);
+  assert.ok(!("errors" in body.result), "no errors field (Locket treats it as failure)");
 }
 
 test("a filter selection rewrites the request URL to the backend", () => {
   const { posted, done, diag } = sel({ imageUrl: PHOTO, filterId: "stk_rose_flower" });
-  assert.equal(posted, null, "the client does not call the backend itself");
+  assert.equal(posted.url, TARGET, "backend called with the token gate");
+  assert.deepEqual(JSON.parse(posted.body), { imageUrl: PHOTO, filterId: "stk_rose_flower" }, "original body forwarded");
   assertRewritten(done);
-  assert.equal(diag.code, "redirect");
+  assert.equal(diag.code, "applied");
 });
 
 test("snake_case and data-wrapped bodies also rewrite", () => {
@@ -70,15 +74,23 @@ test("a body with no recognizable image field is still rewritten (backend extrac
   assertRewritten(sel({ filterId: "stk_rose_flower", some_other_field: "x" }).done);
 });
 
-test("every original header is kept (reference parity); only Host/host overridden", () => {
-  const { done } = sel({ imageUrl: PHOTO, filterId: "golden_hour" }, undefined,
-    { Authorization: "Bearer eyJsecret", Cookie: "s=1", "Content-Length": "123", "X-Keep": "yes" });
-  assert.equal(done.headers.Authorization, "Bearer eyJsecret", "all headers forwarded intact, as the reference does");
-  assert.equal(done.headers.Cookie, "s=1", "cookie kept so Shadowrocket forwards a complete header set");
-  assert.equal(done.headers["Content-Length"], "123", "Content-Length kept so the body is replayed");
-  assert.equal(done.headers["X-Keep"], "yes", "unrelated headers preserved");
-  assert.equal(done.headers.Host, BACKEND_HOST);
-  assert.equal(done.headers.host, BACKEND_HOST);
+test("the Locket login is never sent to the backend", () => {
+  const { posted } = sel({ imageUrl: PHOTO, filterId: "golden_hour" }, undefined,
+    { Authorization: "Bearer eyJsecret", Cookie: "s=1", "Content-Length": "123" });
+  assert.equal(JSON.stringify(posted.headers), JSON.stringify({ "Content-Type": "application/json" }));
+});
+
+test("a backend error envelope passes the original request through", () => {
+  let doneValue = null; const kv = {};
+  const sandbox = {
+    $request: { url: AI_URL, method: "POST", body: JSON.stringify({ imageUrl: PHOTO, filterId: "golden_hour" }), headers: {} },
+    $persistentStore: { read: (k) => kv[k] || "", write: (v, k) => { kv[k] = v; return true; } },
+    $httpClient: { post(o, cb) { cb(null, { status: 200 }, JSON.stringify({ result: { status: 400, errors: ["x"] } })); } },
+    $done: (v) => { doneValue = v; }, setTimeout: () => 0, clearTimeout: () => {}, console,
+  };
+  vm.createContext(sandbox); vm.runInContext(SRC, sandbox);
+  assert.ok(doneValue && !doneValue.response && Object.keys(doneValue).length === 0);
+  assert.equal(JSON.parse(kv.LOCKET_AI_STATUS).code, "backend_error");
 });
 
 test("a VIP-locked frame for a non-allowed account is blocked (no rewrite)", () => {

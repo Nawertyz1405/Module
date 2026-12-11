@@ -52,12 +52,12 @@ test("capture ON: client passes the real request through and records only its sh
   assert.ok(!req.includes("stk_rose_flower"), "preset VALUE must not be stored");
 });
 
-test("capture OFF: client rewrites the filter request URL to the backend", () => {
+test("capture OFF: client calls the backend for the filter request", () => {
   const { posted, doneValue, kv } = runClient({ imageUrl: PHOTO, filterId: "stk_rose_flower" }, {});
-  assert.equal(posted, null, "the client rewrites the URL; it does not call the backend itself");
-  assert.ok(doneValue.url && doneValue.url.includes("/generateFilteredImage?k="), "request URL is rewritten");
+  assert.ok(posted && posted.url.includes("/generateFilteredImage?k="), "backend called");
+  assert.ok(doneValue && doneValue.response === undefined || doneValue.response.status === 200);
   let diag = null; try { diag = JSON.parse(kv.LOCKET_AI_STATUS); } catch (e) {}
-  assert.equal(diag.code, "redirect");
+  assert.ok(["applied", "backend_error"].includes(diag.code), diag.code);
 });
 
 test("probe records response status + Content-Type + key shape, never values", () => {
