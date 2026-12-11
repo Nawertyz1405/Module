@@ -51,6 +51,8 @@
             success: "Backend đã trả ảnh AI mới. Kiểm tra ảnh trong Locket.",
             filter_success: "Đã áp dụng bộ lọc miễn phí (xử lý thuật toán, không phải AI tạo sinh).",
             passthrough: "Chế độ bắt tín hiệu đang BẬT: yêu cầu đã cho đi thẳng tới Locket để ghi lại định dạng thật.",
+            calling: "Đang gọi backend NawStore để xử lý bộ lọc và chờ ảnh trả về…",
+            applied: "Backend NawStore đã xử lý xong và trả ảnh về Locket (áp dụng trực tiếp).",
             redirect: "Đã chuyển tiếp yêu cầu bộ lọc sang backend NawStore (ghi đè URL trong Shadowrocket) để xử lý và trả ảnh về Locket áp dụng trực tiếp.",
             locked_frame: "Khung này dành riêng cho tài khoản được cấp quyền.",
             runtime_error: "Script gặp lỗi khi xử lý yêu cầu ảnh."
