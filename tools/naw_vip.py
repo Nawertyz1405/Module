@@ -25,14 +25,14 @@ def crown(d, cx, cy, s, fill):
 
 
 def vip_ngoaile():
-    W, H = 1000, 1250
+    W, H = 1200, 1200
     img = velvet((W, H), (34, 30, 26), (6, 6, 6), 777, (0.35, 0.25))
     rng = random.Random(9)
     d = ImageDraw.Draw(img)
-    for _ in range(70):  # gold dust
+    for _ in range(84):  # gold dust
         x, y, r = rng.uniform(0, W), rng.uniform(0, H), rng.uniform(1, 3)
         d.ellipse((x - r, y - r, x + r, y + r), fill=(230, 190, 110, rng.randrange(90, 220)))
-    sl = [[110, 220, 780, 770]]
+    sl = [[210, 300, 780, 640]]
     x, y, w, h = sl[0]
     # gold double frame around the photo
     m = Image.new("L", img.size, 0)
@@ -56,12 +56,12 @@ def vip_ngoaile():
     lay = Image.new("L", img.size, 0)
     spaced(ImageDraw.Draw(lay), (W / 2, 150), "LOCKET GOLD BY NAW", F(PLAYFAIR, 26), 255, 10)
     img.alpha_composite(gold_fill(lay))
-    gold_text(img, (W / 2, 1098), "Ngoại lệ", F(VIBES, 150))
+    gold_text(img, (W / 2, 1030), "Ngoại lệ", F(VIBES, 128))
     d = ImageDraw.Draw(img)
-    for sx in (250, 750):
-        d.line((sx - 90, 1185, sx + 90, 1185), fill=(200, 156, 80, 255), width=2)
-    spaced(d, (W / 2, 1186), "EXCLUSIVE", F(PLAYFAIR, 22), (226, 190, 120, 255), 8)
-    sign(img, (W / 2, 1228), (200, 160, 96, 230), 16)
+    for sx in (350, 850):
+        d.line((sx - 90, 1115, sx + 90, 1115), fill=(200, 156, 80, 255), width=2)
+    spaced(d, (W / 2, 1116), "EXCLUSIVE", F(PLAYFAIR, 22), (226, 190, 120, 255), 8)
+    sign(img, (W / 2, 1165), (200, 160, 96, 230), 16)
     window(img, [[(x, y), (x + w, y), (x + w, y + h), (x, y + h)]])
     return "frame", (W, H), sl, img
 
@@ -131,36 +131,36 @@ def vip_duo():
 
 
 def vip_trio():
-    W, H = 600, 1600
+    W, H = 1200, 1200
     img = black_bg((W, H), 702)
-    header(img, 56, 30)
-    sl = [[80, 190, 440, 350], [80, 590, 440, 350], [80, 990, 440, 350]]
+    header(img, 70)
+    sl = [[210, 300, 780, 210], [210, 550, 780, 210], [210, 800, 780, 210]]
     for x, y, w, h in sl:
-        gold_border(img, (x, y, x + w, y + h), 14, 5, 3)
-    footer(img, 1450, 96)
+        gold_border(img, (x, y, x + w, y + h), 12, 4, 3)
+    footer(img, 1075, 96)
     window(img, rects(sl))
     return "photobooth", (W, H), sl, img
 
 
 def vip_quad():
-    W, H = 1000, 1250
+    W, H = 1200, 1200
     img = black_bg((W, H), 703)
     header(img, 70)
-    sl = [[110, 200, 380, 380], [510, 200, 380, 380], [110, 610, 380, 380], [510, 610, 380, 380]]
-    gold_border(img, (90, 180, 910, 1010), 18, 5, 4)
+    sl = [[170, 300, 420, 330], [610, 300, 420, 330], [170, 700, 420, 330], [610, 700, 420, 330]]
+    gold_border(img, (150, 280, 1050, 1050), 18, 5, 4)
     d = ImageDraw.Draw(img)
     for x, y, w, h in sl:
         d.rectangle((x - 3, y - 3, x + w + 3, y + h + 3), outline=(214, 166, 80, 255), width=3)
-    footer(img, 1105, 100)
+    footer(img, 1088, 78)
     window(img, rects(sl))
     return "photobooth", (W, H), sl, img
 
 
 def vip_pearl():
     """Ivory satin with an arched window and gold lettering."""
-    W, H = 1000, 1250
+    W, H = 1200, 1200
     img = velvet((W, H), (250, 244, 232), (214, 200, 176), 704, (0.4, 0.3))
-    sl = [[170, 230, 660, 770]]
+    sl = [[270, 290, 660, 610]]
     x, y, w, h = sl[0]
     arch = [(x, y + w / 2)] + [(x + w / 2 - w / 2 * math.cos(t), y + w / 2 - w / 2 * math.sin(t))
                                for t in [i * math.pi / 60 for i in range(61)]] + [(x + w, y + h), (x, y + h)]
@@ -172,18 +172,18 @@ def vip_pearl():
     drop_shadow(img, m, (0, 10), 14, 0.35)
     img.alpha_composite(gold_fill(m, (255, 236, 170), (214, 166, 80), (150, 100, 40)))
     header(img, 62, 38)
-    gold_text(img, (W / 2, 1120), "Ngoại lệ", F(VIBES, 120), glow=False)
-    sign(img, (W / 2, 1210), (150, 110, 50, 255), 15)
+    gold_text(img, (W / 2, 1010), "Ngoại lệ", F(VIBES, 116), glow=False)
+    sign(img, (W / 2, 1110), (150, 110, 50, 255), 15)
     window(img, [arch])
     return "frame", (W, H), sl, img
 
 
 def vip_heart():
     """Black satin with a heart-shaped window."""
-    W, H = 1000, 1100
+    W, H = 1200, 1200
     img = black_bg((W, H), 705)
     header(img, 70)
-    sl = [[150, 190, 700, 640]]
+    sl = [[250, 290, 700, 610]]
     x, y, w, h = sl[0]
     cx, top = x + w / 2, y + h * 0.28
     def heart(scale):
@@ -199,7 +199,7 @@ def vip_heart():
     ImageDraw.Draw(m).polygon(heart(0.97), fill=0)
     drop_shadow(img, m, (0, 8), 10, 0.6)
     img.alpha_composite(gold_fill(m))
-    footer(img, 930, 110)
+    footer(img, 1010, 100)
     window(img, [heart(0.97)])
     return "frame", (W, H), sl, img
 

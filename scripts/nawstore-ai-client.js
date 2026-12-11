@@ -13,7 +13,7 @@
     var BACKEND_ORIGIN = "https://naw-locket-photobooth.onrender.com";
     var BOOTH_CARDS = "https://raw.githubusercontent.com/nguyenngan1405/Locket-Gold/main/assets/booth/";
     // <nawstore-locked>
-    var NAW_LOCKED = {"nws_c_vip_ngoaile": "6bb84f0ce555eff0cfd5edb9d964685b93aee8abbe0f7293b3c50ad6c4a70b92", "nws_c_vip_duo": "5dcafccd917f165cdd2ff785eb158b376063ee5fe40e4a3992b84a3789325ffc", "nws_c_vip_trio": "c9ec907862a2504c1705ac04a234b98a95d7e0f60fdbbae1701dbe562522e238", "nws_c_vip_quad": "07b3036f69ded4ad8831452733354074cfbd53a218c214eff47e542895d3a0a6", "nws_c_vip_pearl": "66ad14ecbb3c82d40c1e19238feee57b7601a52758b208a0cc90c590c4278f11", "nws_c_vip_heart": "0fc359e907dcdaf593fa436e30d163b46d3271f077e94765e1831f053fbeba64"};
+    var NAW_LOCKED = {"nws_c_vip_ngoaile": "cf510bed67e9b6fc95847419f49c02c0970e762da1b41191ba1206a44b590ca1", "nws_c_vip_duo": "5dcafccd917f165cdd2ff785eb158b376063ee5fe40e4a3992b84a3789325ffc", "nws_c_vip_trio": "b448acf6433180f12062c14063bdeaa1317b0109cddc1b483a4ad4001a6890b6", "nws_c_vip_quad": "d080db555baedebe9b8f9e12d86860d7bc93d85d8a635d98f2b9fd1841e92f08", "nws_c_vip_pearl": "c53759aef51e959e20e1a73c5a8fc1d19472bd803d5f0330023bc745739c7834", "nws_c_vip_heart": "283960640b85b6b787b01a5f24ea4e0e29cb1575ea9a07634ebff4fe30a5ecb7"};
     var NAW_ALLOWED = ["nawertyz", "hiimi"];
     // </nawstore-locked>
     var APP_TOKEN = "17S2MZRblQU9OKoCNmNQebBdNwKxEozV";

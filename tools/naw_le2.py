@@ -23,6 +23,33 @@ def rects(slots):
     return [[(x, y), (x + w, y), (x + w, y + h), (x, y + h)] for x, y, w, h in slots]
 
 
+def to_square(build, S=1200):
+    """Render a portrait frame then fit it, undistorted, onto an S×S square so
+    Locket's 1:1 crop never cuts it. Side/top margins are filled by stretching the
+    frame's own edge pixels, so there are no empty bars — the background runs to the
+    edge. Photo slots are remapped by the same scale/offset."""
+    def wrapped():
+        kind, (W, H), slots, img = build()
+        if W == H:
+            return kind, (W, H), slots, img
+        scale = S / max(W, H)
+        nw, nh = round(W * scale), round(H * scale)
+        img = img.resize((nw, nh), Image.LANCZOS)
+        canvas = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+        ox, oy = (S - nw) // 2, (S - nh) // 2
+        if ox > 0:  # extend left/right edge columns into the side margins
+            canvas.alpha_composite(img.crop((0, 0, 1, nh)).resize((ox, nh)), (0, oy))
+            canvas.alpha_composite(img.crop((nw - 1, 0, nw, nh)).resize((S - nw - ox, nh)), (ox + nw, oy))
+        if oy > 0:  # extend top/bottom edge rows into the vertical margins
+            canvas.alpha_composite(img.crop((0, 0, nw, 1)).resize((nw, oy)), (ox, 0))
+            canvas.alpha_composite(img.crop((0, nh - 1, nw, nh)).resize((nw, S - nh - oy)), (ox, oy + nh))
+        canvas.alpha_composite(img, (ox, oy))
+        nslots = [[round(x * scale) + ox, round(y * scale) + oy, round(w * scale), round(h * scale)]
+                  for x, y, w, h in slots]
+        return kind, (S, S), nslots, canvas
+    return wrapped
+
+
 def T(img, xy, text, fnt, fill, anchor="mm", stroke=0, sfill=None):
     ImageDraw.Draw(img).text(xy, text, font=fnt, fill=fill, anchor=anchor, stroke_width=stroke,
                              stroke_fill=sfill)
@@ -939,7 +966,7 @@ def le_ny11():
     return "frame", (W, H), sl, img
 
 
-LE2 = [
+_LE2 = [
     ("bday4", "Happy Birthday", ["#5C6672", "#F2F2F0"], le_bday4),
     ("nhagiao", "Nhà giáo Việt Nam", ["#CE7A2A", "#FFFFFF"], le_nhagiao),
     ("mensred", "Quốc tế Nam giới", ["#E83A30", "#EEECEA"], le_mensred),
@@ -958,3 +985,6 @@ LE2 = [
     ("gs2412", "Đêm Giáng Sinh 24/12", ["#784828", "#FFF6E2"], le_gs2412),
     ("ny11", "Năm Mới 1/1", ["#080A1E", "#FFD66E"], le_ny11),
 ]
+
+# every Lễ lạt frame is squared 1:1 so Locket's 1:1 crop never clips it
+LE2 = [(n, l, c, to_square(b)) for n, l, c, b in _LE2]

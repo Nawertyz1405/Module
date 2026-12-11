@@ -210,40 +210,40 @@ def noel_navy():
 
 
 def noel_candy():
-    W, H = 1000, 1300
-    slots = [[120, 260, 760, 880]]
+    W, H = 1200, 1200
+    slots = [[170, 330, 860, 620]]
     img = Image.new("RGBA", (W, H), (250, 246, 240, 255))
     d = ImageDraw.Draw(img)
     for i in range(-H, W + H, 70):
         d.polygon([(i, 0), (i + 35, 0), (i + 35 - H * 0.35, H), (i - H * 0.35, H)], fill=(200, 26, 40, 255))
-    d.rounded_rectangle((90, 230, 910, 1170), 30, fill=(255, 255, 255, 255))
+    d.rounded_rectangle((130, 300, 1070, 990), 30, fill=(255, 255, 255, 255))
     # garland of ornaments
-    d.arc((40, -120, 960, 240), 20, 160, fill=(30, 110, 60, 255), width=14)
+    d.arc((40, -140, 1160, 260), 20, 160, fill=(30, 110, 60, 255), width=14)
     for k, col in enumerate([(214, 30, 40, 255), (240, 190, 60, 255), (30, 120, 70, 255), (60, 110, 200, 255),
                              (214, 30, 40, 255), (240, 190, 60, 255), (30, 120, 70, 255)]):
         a = math.radians(30 + k * 20)
-        ornament(d, 500 - 460 * math.cos(a), 60 + 180 * math.sin(a) + 20, 26, col)
-    d.rounded_rectangle((250, 1180, 750, 1290), 24, fill=(255, 255, 255, 255))
-    d.text((W / 2, 1222), "Merry Christmas", font=F(SCRIPT, 58), fill=(200, 26, 40, 255), anchor="mm")
-    sign(img, (W / 2, 1268), (150, 40, 50, 255), 18)
+        ornament(d, 600 - 540 * math.cos(a), 70 + 190 * math.sin(a) + 20, 26, col)
+    d.rounded_rectangle((350, 1000, 850, 1120), 24, fill=(255, 255, 255, 255))
+    d.text((W / 2, 1052), "Merry Christmas", font=F(SCRIPT, 54), fill=(200, 26, 40, 255), anchor="mm")
+    sign(img, (W / 2, 1160), (150, 40, 50, 255), 18)
     punch(img, slots, 18)
     return "frame", (W, H), slots, img
 
 
 def noel_snow():
-    W, H = 600, 1600
-    slots = [[70, 160, 460, 400], [70, 600, 460, 400], [70, 1040, 460, 400]]
+    W, H = 1200, 1200
+    slots = [[190, 300, 820, 220], [190, 555, 820, 220], [190, 810, 820, 220]]
     img = grad((W, H), (14, 26, 70), (40, 70, 130))
     d = ImageDraw.Draw(img)
     rng = random.Random(7)
-    for _ in range(40):
+    for _ in range(60):
         snowflake(d, rng.uniform(0, W), rng.uniform(0, H), rng.uniform(6, 14), (230, 240, 255, 200), 2)
-    d.ellipse((-200, 1470, 800, 1800), fill=(240, 246, 255, 255))
-    d.text((W / 2, 85), "Đêm Tuyết", font=F(SCRIPT, 66), fill=(255, 255, 255, 255), anchor="mm")
+    d.ellipse((-300, 1070, 1500, 1500), fill=(240, 246, 255, 255))
+    d.text((W / 2, 150), "Đêm Tuyết", font=F(SCRIPT, 72), fill=(255, 255, 255, 255), anchor="mm")
     for s in slots:
         x, y, w, h = s
         d.rounded_rectangle((x - 10, y - 10, x + w + 10, y + h + 10), 14, fill=(255, 255, 255, 255))
-    sign(img, (W / 2, 1540), (60, 90, 150, 255), 20)
+    sign(img, (W / 2, H - 55), (60, 90, 150, 255), 20)
     punch(img, slots, 8)
     return "photobooth", (W, H), slots, img
 
@@ -269,12 +269,12 @@ def noel_card():
 
 
 def noel_kraft():
-    W, H = 1000, 1400
-    slots = [[110, 200, 780, 500], [110, 760, 780, 500]]
+    W, H = 1200, 1200
+    slots = [[160, 310, 880, 350], [160, 740, 880, 350]]
     img = grad((W, H), (196, 150, 104), (176, 128, 84))
     d = ImageDraw.Draw(img)
     rng = random.Random(11)
-    for _ in range(3000):
+    for _ in range(3200):
         x, y = rng.randrange(W), rng.randrange(H)
         d.point((x, y), fill=(150, 104, 66, 120))
     for s in slots:
@@ -283,10 +283,10 @@ def noel_kraft():
         for k in range(0, w + 40, 26):  # icing dots
             for yy in (y - 11, y + h + 11):
                 d.ellipse((x - 10 + k - 5, yy - 5, x - 10 + k + 5, yy + 5), fill=(255, 255, 255, 255))
-    d.text((W / 2, 110), "Ginger Christmas", font=F(SCRIPT, 72), fill=(255, 255, 255, 255), anchor="mm")
-    for cx in (80, 920):
-        star(d, cx, 110, 26, (255, 255, 255, 255), 5)
-    sign(img, (W / 2, 1345), (255, 255, 255, 230), 22)
+    d.text((W / 2, 150), "Ginger Christmas", font=F(SCRIPT, 68), fill=(255, 255, 255, 255), anchor="mm")
+    for cx in (90, 1110):
+        star(d, cx, 150, 26, (255, 255, 255, 255), 5)
+    sign(img, (W / 2, H - 50), (255, 255, 255, 230), 22)
     punch(img, slots, 20)
     return "photobooth", (W, H), slots, img
 
@@ -314,31 +314,31 @@ def tet_roof():
 
 
 def tet_lantern():
-    W, H = 1000, 1250
-    slots = [[70, 330, 420, 740], [510, 330, 420, 740]]
+    W, H = 1200, 1200
+    slots = [[150, 340, 440, 640], [620, 340, 440, 640]]
     img = grad((W, H), (196, 20, 30), (140, 10, 20))
     d = ImageDraw.Draw(img)
-    for cx, top, s in ((90, 40, 70), (250, 10, 56), (750, 10, 56), (910, 40, 70)):
+    for cx, top, s in ((95, 40, 70), (300, 10, 56), (900, 10, 56), (1105, 40, 70)):
         lantern(d, cx, top, s)
-    d.text((W / 2, 90), "Chúc Mừng Năm Mới", font=F(SERIF, 40), fill=(255, 226, 150, 255), anchor="mm")
-    d.text((W / 2, 200), "Tết Đinh Mùi", font=F(SCRIPT, 96), fill=(255, 214, 110, 255), anchor="mm")
+    d.text((W / 2, 110), "Chúc Mừng Năm Mới", font=F(SERIF, 40), fill=(255, 226, 150, 255), anchor="mm")
+    d.text((W / 2, 230), "Tết Đinh Mùi", font=F(SCRIPT, 96), fill=(255, 214, 110, 255), anchor="mm")
     for s in slots:
         x, y, w, h = s
         d.rectangle((x - 10, y - 10, x + w + 10, y + h + 10), outline=(250, 200, 90, 255), width=6)
-    d.text((W / 2, 1140), "vạn sự như ý  ·  2027", font=F(ITALIC, 36), fill=(255, 226, 170, 255), anchor="mm")
-    sign(img, (W / 2, 1200), (255, 214, 110, 255), 22)
+    d.text((W / 2, 1050), "vạn sự như ý  ·  2027", font=F(ITALIC, 36), fill=(255, 226, 170, 255), anchor="mm")
+    sign(img, (W / 2, 1150), (255, 214, 110, 255), 22)
     punch(img, slots)
     return "photobooth", (W, H), slots, img
 
 
 def tet_2027():
-    W, H = 1000, 1500
-    slots = [[90, 230, 820, 370], [90, 640, 820, 370], [90, 1050, 820, 370]]
+    W, H = 1200, 1200
+    slots = [[190, 300, 820, 220], [190, 555, 820, 220], [190, 810, 820, 220]]
     img = Image.new("RGBA", (W, H), (250, 240, 222, 255))
     d = ImageDraw.Draw(img)
-    d.text((60, 120), "2027", font=F(SERIF, 130), fill=(200, 30, 36, 255), anchor="lm")
-    d.text((W - 60, 95), "HAPPY", font=F(SANS, 30), fill=(200, 30, 36, 255), anchor="rm")
-    d.text((W - 60, 135), "NEW YEAR", font=F(SANS, 30), fill=(200, 30, 36, 255), anchor="rm")
+    d.text((70, 150), "2027", font=F(SERIF, 120), fill=(200, 30, 36, 255), anchor="lm")
+    d.text((W - 70, 125), "HAPPY", font=F(SANS, 30), fill=(200, 30, 36, 255), anchor="rm")
+    d.text((W - 70, 165), "NEW YEAR", font=F(SANS, 30), fill=(200, 30, 36, 255), anchor="rm")
     for cx, cy, sx, sy in ((0, H, 1, -1), (W, H, -1, -1)):  # stepped corner motifs
         for k in range(4):
             d.rectangle(sorted((cx, cx + sx * (40 + k * 28)))[:1] + sorted((cy, cy + sy * (140 - k * 28)))[:1] +
@@ -347,189 +347,189 @@ def tet_2027():
     for s in slots:
         x, y, w, h = s
         d.rectangle((x - 8, y - 8, x + w + 8, y + h + 8), outline=(200, 30, 36, 255), width=5)
-    sign(img, (W / 2, 1460), (200, 30, 36, 255), 22)
+    sign(img, (W / 2, H - 50), (200, 30, 36, 255), 22)
     punch(img, slots)
     return "photobooth", (W, H), slots, img
 
 
 def tet_blossom():
-    W, H = 1000, 1400
-    slots = [[60, 230, 425, 520], [515, 230, 425, 520], [60, 790, 425, 520], [515, 790, 425, 520]]
+    W, H = 1200, 1200
+    slots = [[150, 310, 440, 360], [620, 310, 440, 360], [150, 710, 440, 360], [620, 710, 440, 360]]
     img = grad((W, H), (255, 240, 236), (252, 222, 222))
     d = ImageDraw.Draw(img)
-    for path in (((0, 120), (180, 80), (330, 140), (460, 60)), ((W, 110), (820, 70), (680, 140), (560, 50))):
+    for path in (((0, 120), (180, 80), (330, 140), (470, 60)), ((W, 120), (1020, 80), (870, 140), (730, 60))):
         d.line(path, fill=(110, 60, 40, 255), width=10, joint="curve")
     rng = random.Random(5)
-    for x, y in [(60, 115), (150, 70), (240, 110), (330, 130), (420, 70), (940, 100), (850, 60), (760, 120),
-                 (660, 120), (590, 60), (500, 40), (120, 160), (880, 160)]:
+    for x, y in [(60, 115), (160, 70), (260, 110), (360, 130), (460, 70), (1140, 100), (1040, 60), (940, 120),
+                 (840, 120), (740, 60), (120, 170), (1080, 170)]:
         blossom(d, x + rng.uniform(-8, 8), y + rng.uniform(-8, 8), rng.uniform(20, 30), (246, 140, 170, 255), (220, 60, 90, 255))
-    d.text((W / 2, 185), "Xuân Sum Vầy", font=F(SCRIPT, 62), fill=(200, 40, 70, 255), anchor="mm")
+    d.text((W / 2, 225), "Xuân Sum Vầy", font=F(SCRIPT, 62), fill=(200, 40, 70, 255), anchor="mm")
     for s in slots:
         x, y, w, h = s
         d.rounded_rectangle((x - 10, y - 10, x + w + 10, y + h + 10), 16, fill=(255, 255, 255, 255))
-    sign(img, (W / 2, 1360), (200, 40, 70, 255), 22)
+    sign(img, (W / 2, H - 50), (200, 40, 70, 255), 22)
     punch(img, slots, 10)
     return "photobooth", (W, H), slots, img
 
 
 def tet_lixi():
-    W, H = 1000, 1300
-    slots = [[140, 330, 720, 760]]
+    W, H = 1200, 1200
+    slots = [[190, 340, 820, 610]]
     img = Image.new("RGBA", (W, H), (210, 24, 34, 255))
     d = ImageDraw.Draw(img)
     d.polygon([(0, 0), (W, 0), (W / 2, 260)], fill=(186, 16, 26, 255))
-    d.ellipse((W / 2 - 90, 170, W / 2 + 90, 350), fill=(250, 200, 90, 255))
-    d.text((W / 2, 262), "LỘC", font=F(SERIF, 54), fill=(190, 20, 30, 255), anchor="mm")
+    d.ellipse((W / 2 - 90, 100, W / 2 + 90, 280), fill=(250, 200, 90, 255))
+    d.text((W / 2, 192), "LỘC", font=F(SERIF, 54), fill=(190, 20, 30, 255), anchor="mm")
     for s in slots:
         x, y, w, h = s
         d.rectangle((x - 14, y - 14, x + w + 14, y + h + 14), outline=(250, 200, 90, 255), width=6)
-    d.text((W / 2, 1170), "Lì Xì May Mắn", font=F(SCRIPT, 64), fill=(255, 220, 140, 255), anchor="mm")
-    sign(img, (W / 2, 1245), (255, 220, 140, 255), 22)
+    d.text((W / 2, 1030), "Lì Xì May Mắn", font=F(SCRIPT, 64), fill=(255, 220, 140, 255), anchor="mm")
+    sign(img, (W / 2, 1130), (255, 220, 140, 255), 22)
     punch(img, slots)
     return "frame", (W, H), slots, img
 
 
 def tet_firecracker():
-    W, H = 1000, 1400
-    slots = [[170, 215, 660, 520], [170, 775, 660, 520]]
+    W, H = 1200, 1200
+    slots = [[200, 310, 800, 350], [200, 740, 800, 350]]
     img = grad((W, H), (250, 232, 200), (246, 214, 170))
     d = ImageDraw.Draw(img)
-    for cx in (75, W - 75):
-        d.line((cx, 0, cx, H - 120), fill=(120, 60, 30, 255), width=4)
-        for k in range(12):
-            y = 60 + k * 100
+    for cx in (80, W - 80):
+        d.line((cx, 0, cx, H - 90), fill=(120, 60, 30, 255), width=4)
+        for k in range(11):
+            y = 70 + k * 100
             d.rounded_rectangle((cx - 26 + (12 if k % 2 else -12), y, cx + 26 + (12 if k % 2 else -12), y + 80), 8, fill=(210, 30, 36, 255))
             d.rectangle((cx - 26 + (12 if k % 2 else -12), y + 34, cx + 26 + (12 if k % 2 else -12), y + 46), fill=(250, 200, 90, 255))
-    d.text((W / 2, 110), "Pháo Hồng Đón Tết", font=F(SERIF, 56), fill=(190, 24, 30, 255), anchor="mm")
+    d.text((W / 2, 150), "Pháo Hồng Đón Tết", font=F(SERIF, 54), fill=(190, 24, 30, 255), anchor="mm")
     for s in slots:
         x, y, w, h = s
         d.rectangle((x - 10, y - 10, x + w + 10, y + h + 10), fill=(255, 255, 255, 255))
-    sign(img, (W / 2, 1350), (190, 24, 30, 255), 22)
+    sign(img, (W / 2, H - 50), (190, 24, 30, 255), 22)
     punch(img, slots)
     return "photobooth", (W, H), slots, img
 
 
 # ------------------------------------------------------------------ Lễ lạt
 def le_teacher():
-    W, H = 1000, 1300
-    slots = [[110, 300, 780, 760]]
+    W, H = 1200, 1200
+    slots = [[180, 330, 840, 600]]
     img = Image.new("RGBA", (W, H), (34, 72, 54, 255))
     d = ImageDraw.Draw(img)
     rng = random.Random(9)
-    for _ in range(1600):
+    for _ in range(1800):
         x, y = rng.randrange(W), rng.randrange(H)
         d.point((x, y), fill=(70, 110, 90, 160))
     d.rectangle((20, 20, W - 21, H - 21), outline=(150, 100, 60, 255), width=22)
-    d.text((W / 2, 130), "Tri Ân Thầy Cô", font=F(SCRIPT, 86), fill=(255, 255, 255, 255), anchor="mm")
-    d.text((W / 2, 225), "20 · 11", font=F(SANS, 54), fill=(250, 230, 140, 255), anchor="mm")
-    d.rectangle((102, 292, 898, 1068), outline=(255, 255, 255, 255), width=4)
-    d.text((W / 2, 1140), "một chữ cũng là thầy, nửa chữ cũng là thầy", font=F(ITALIC, 32), fill=(220, 236, 220, 255), anchor="mm")
-    sign(img, (W / 2, 1215), (250, 230, 140, 255), 22)
+    d.text((W / 2, 150), "Tri Ân Thầy Cô", font=F(SCRIPT, 86), fill=(255, 255, 255, 255), anchor="mm")
+    d.text((W / 2, 245), "20 · 11", font=F(SANS, 54), fill=(250, 230, 140, 255), anchor="mm")
+    d.rectangle((170, 320, 1030, 940), outline=(255, 255, 255, 255), width=4)
+    d.text((W / 2, 1020), "một chữ cũng là thầy, nửa chữ cũng là thầy", font=F(ITALIC, 30), fill=(220, 236, 220, 255), anchor="mm")
+    sign(img, (W / 2, 1130), (250, 230, 140, 255), 22)
     punch(img, slots)
     return "frame", (W, H), slots, img
 
 
 def le_women():
-    W, H = 1000, 1400
-    slots = [[90, 215, 820, 520], [90, 775, 820, 520]]
+    W, H = 1200, 1200
+    slots = [[150, 310, 900, 350], [150, 740, 900, 350]]
     img = grad((W, H), (255, 232, 240), (250, 206, 222))
     d = ImageDraw.Draw(img)
     rng = random.Random(4)
-    for _ in range(26):
-        x, y = rng.uniform(0, W), rng.choice([rng.uniform(0, 200), rng.uniform(1300, H), rng.uniform(0, H)])
-        if 80 < x < 920 and 200 < y < 1310:
+    for _ in range(28):
+        x, y = rng.uniform(0, W), rng.choice([rng.uniform(0, 240), rng.uniform(1120, H), rng.uniform(0, H)])
+        if any(sx - 20 < x < sx + sw + 20 and sy - 20 < y < sy + sh + 20 for sx, sy, sw, sh in slots):
             continue
         blossom(d, x, y, rng.uniform(16, 30), (255, 170, 200, 255), (250, 210, 90, 255))
-    d.text((W / 2, 110), "Happy Women's Day", font=F(SCRIPT, 72), fill=(210, 60, 110, 255), anchor="mm")
-    d.text((W / 2, 175), "8 · 3  &  20 · 10", font=F(SANS, 30), fill=(210, 60, 110, 255), anchor="mm")
+    d.text((W / 2, 140), "Happy Women's Day", font=F(SCRIPT, 72), fill=(210, 60, 110, 255), anchor="mm")
+    d.text((W / 2, 210), "8 · 3  &  20 · 10", font=F(SANS, 30), fill=(210, 60, 110, 255), anchor="mm")
     for s in slots:
         x, y, w, h = s
         d.rounded_rectangle((x - 10, y - 10, x + w + 10, y + h + 10), 20, fill=(255, 255, 255, 255))
-    sign(img, (W / 2, 1355), (210, 60, 110, 255), 22)
+    sign(img, (W / 2, H - 50), (210, 60, 110, 255), 22)
     punch(img, slots, 12)
     return "photobooth", (W, H), slots, img
 
 
 def le_birthday():
-    W, H = 1000, 1400
-    slots = [[60, 230, 425, 520], [515, 230, 425, 520], [60, 790, 425, 520], [515, 790, 425, 520]]
+    W, H = 1200, 1200
+    slots = [[150, 310, 440, 360], [620, 310, 440, 360], [150, 710, 440, 360], [620, 710, 440, 360]]
     img = Image.new("RGBA", (W, H), (255, 250, 240, 255))
     d = ImageDraw.Draw(img)
     rng = random.Random(8)
     cols = [(255, 120, 140, 255), (120, 190, 255, 255), (255, 210, 90, 255), (150, 220, 150, 255), (200, 150, 255, 255)]
-    for x in (60, 150, 850, 940):
+    for x in (70, 170, 1030, 1130):
         c = rng.choice(cols)
-        d.line((x, 210, x + rng.uniform(-20, 20), 130), fill=(160, 160, 160, 255), width=2)
-        d.ellipse((x - 34, 40, x + 34, 130), fill=c)
+        d.line((x, 240, x + rng.uniform(-20, 20), 150), fill=(160, 160, 160, 255), width=2)
+        d.ellipse((x - 34, 60, x + 34, 150), fill=c)
     for _ in range(80):
         x, y = rng.uniform(0, W), rng.uniform(0, H)
         if any(sx - 15 < x < sx + sw + 15 and sy - 15 < y < sy + sh + 15 for sx, sy, sw, sh in slots):
             continue
         d.rectangle((x, y, x + 10, y + 5), fill=rng.choice(cols))
-    d.text((W / 2, 95), "HAPPY", font=F(SANS, 64), fill=(40, 40, 40, 255), anchor="mm")
-    d.text((W / 2, 170), "Birthday", font=F(SCRIPT, 70), fill=(230, 80, 110, 255), anchor="mm")
+    d.text((W / 2, 140), "HAPPY", font=F(SANS, 60), fill=(40, 40, 40, 255), anchor="mm")
+    d.text((W / 2, 215), "Birthday", font=F(SCRIPT, 66), fill=(230, 80, 110, 255), anchor="mm")
     for s in slots:
         x, y, w, h = s
         d.rectangle((x - 8, y - 8, x + w + 8, y + h + 8), fill=(40, 40, 40, 255))
-    sign(img, (W / 2, 1360), (40, 40, 40, 255), 22)
+    sign(img, (W / 2, H - 50), (40, 40, 40, 255), 22)
     punch(img, slots)
     return "photobooth", (W, H), slots, img
 
 
 def le_valentine():
-    W, H = 1000, 1250
-    slots = [[60, 260, 425, 800], [515, 260, 425, 800]]
+    W, H = 1200, 1200
+    slots = [[150, 330, 440, 640], [620, 330, 440, 640]]
     img = grad((W, H), (190, 20, 50), (130, 10, 36))
     d = ImageDraw.Draw(img)
     rng = random.Random(14)
-    for _ in range(30):
+    for _ in range(34):
         x, y = rng.uniform(0, W), rng.uniform(0, H)
         if any(sx - 20 < x < sx + sw + 20 and sy - 20 < y < sy + sh + 20 for sx, sy, sw, sh in slots):
             continue
         heart(d, x, y, rng.uniform(1.2, 2.6), (255, 180, 200, 200))
-    d.text((W / 2, 120), "Be My Valentine", font=F(SCRIPT, 84), fill=(255, 236, 240, 255), anchor="mm")
-    d.text((W / 2, 205), "14 · 02", font=F(SANS, 34), fill=(255, 200, 214, 255), anchor="mm")
+    d.text((W / 2, 140), "Be My Valentine", font=F(SCRIPT, 84), fill=(255, 236, 240, 255), anchor="mm")
+    d.text((W / 2, 225), "14 · 02", font=F(SANS, 34), fill=(255, 200, 214, 255), anchor="mm")
     for s in slots:
         x, y, w, h = s
         d.rectangle((x - 10, y - 10, x + w + 10, y + h + 10), fill=(255, 255, 255, 255))
-    sign(img, (W / 2, 1150), (255, 220, 230, 255), 24)
+    sign(img, (W / 2, H - 50), (255, 220, 230, 255), 24)
     punch(img, slots)
     return "photobooth", (W, H), slots, img
 
 
 def le_midautumn():
-    W, H = 1000, 1300
-    slots = [[110, 360, 780, 760]]
+    W, H = 1200, 1200
+    slots = [[180, 340, 840, 600]]
     img = grad((W, H), (14, 24, 64), (30, 40, 100))
     d = ImageDraw.Draw(img)
     glow = Image.new("L", (W, H), 0)
-    ImageDraw.Draw(glow).ellipse((620, 30, 940, 350), fill=200)
+    ImageDraw.Draw(glow).ellipse((820, 20, 1140, 340), fill=200)
     img.paste(Image.new("RGBA", (W, H), (255, 220, 120, 255)), (0, 0), glow.filter(ImageFilter.GaussianBlur(40)))
     d = ImageDraw.Draw(img)
-    d.ellipse((660, 70, 900, 310), fill=(255, 226, 140, 255))
-    star(d, 160, 170, 60, (230, 40, 40, 255), 5, 0.45)  # star lantern
-    d.line((160, 0, 160, 110), fill=(250, 200, 90, 255), width=3)
-    lantern(d, 330, 30, 46, (250, 140, 40, 255))
-    d.text((W / 2 - 80, 300), "Trung Thu Đoàn Viên", font=F(SCRIPT, 58), fill=(255, 226, 150, 255), anchor="mm")
-    d.rectangle((102, 352, 898, 1128), outline=(255, 226, 150, 255), width=4)
-    sign(img, (W / 2, 1220), (255, 226, 150, 255), 22)
+    d.ellipse((860, 60, 1100, 300), fill=(255, 226, 140, 255))
+    star(d, 170, 180, 60, (230, 40, 40, 255), 5, 0.45)  # star lantern
+    d.line((170, 0, 170, 120), fill=(250, 200, 90, 255), width=3)
+    lantern(d, 350, 30, 46, (250, 140, 40, 255))
+    d.text((W / 2 - 40, 290), "Trung Thu Đoàn Viên", font=F(SCRIPT, 56), fill=(255, 226, 150, 255), anchor="mm")
+    d.rectangle((170, 330, 1030, 950), outline=(255, 226, 150, 255), width=4)
+    sign(img, (W / 2, 1130), (255, 226, 150, 255), 22)
     punch(img, slots)
     return "frame", (W, H), slots, img
 
 
 def le_graduation():
-    W, H = 1000, 1500
-    slots = [[90, 210, 820, 370], [90, 620, 820, 370], [90, 1030, 820, 370]]
+    W, H = 1200, 1200
+    slots = [[190, 300, 820, 220], [190, 555, 820, 220], [190, 810, 820, 220]]
     img = Image.new("RGBA", (W, H), (20, 30, 60, 255))
     d = ImageDraw.Draw(img)
-    d.polygon([(500, 40), (640, 90), (500, 140), (360, 90)], fill=(250, 210, 90, 255))
-    d.rectangle((440, 110, 560, 150), fill=(250, 210, 90, 255))
-    d.line((640, 90, 660, 170), fill=(250, 210, 90, 255), width=4)
-    d.text((W / 2, 180), "Graduation Day", font=F(SCRIPT, 50), fill=(255, 255, 255, 255), anchor="mm")
+    d.polygon([(600, 60), (740, 110), (600, 160), (460, 110)], fill=(250, 210, 90, 255))
+    d.rectangle((540, 130, 660, 170), fill=(250, 210, 90, 255))
+    d.line((740, 110, 760, 190), fill=(250, 210, 90, 255), width=4)
+    d.text((W / 2, 235), "Graduation Day", font=F(SCRIPT, 50), fill=(255, 255, 255, 255), anchor="mm")
     for s in slots:
         x, y, w, h = s
         d.rectangle((x - 8, y - 8, x + w + 8, y + h + 8), outline=(250, 210, 90, 255), width=5)
-    sign(img, (W / 2, 1450), (250, 210, 90, 255), 22)
+    sign(img, (W / 2, H - 50), (250, 210, 90, 255), 22)
     punch(img, slots)
     return "photobooth", (W, H), slots, img
 
@@ -553,17 +553,17 @@ def quote(i):
     text, tone = QUOTES[i]
 
     def build():
-        W, H = 1000, 1250
-        slots = [[60, 260, 880, 880]]
+        W, H = 1200, 1200
+        slots = [[120, 320, 960, 700]]
         bg, fg, sub = ((250, 248, 244), (24, 24, 24), (120, 120, 120)) if tone == "light" else ((14, 14, 14), (245, 245, 245), (150, 150, 150))
         img = Image.new("RGBA", (W, H), bg + (255,))
         d = ImageDraw.Draw(img)
-        fnt = F(SERIF_REG, 58)
-        lines = wrap(d, text, fnt, 820)
-        y0 = 140 - (len(lines) - 1) * 32
+        fnt = F(SERIF_REG, 56)
+        lines = wrap(d, text, fnt, 980)
+        y0 = 175 - (len(lines) - 1) * 32
         for k, line in enumerate(lines):
-            d.text((W / 2, y0 + k * 64), line, font=fnt, fill=fg + (255,), anchor="mm")
-        d.text((W / 2, 1195), "Đọc To Lên  ·  " + SIGN, font=F(INTER % "SemiBold", 22), fill=sub + (255,), anchor="mm")
+            d.text((W / 2, y0 + k * 62), line, font=fnt, fill=fg + (255,), anchor="mm")
+        d.text((W / 2, 1150), "Đọc To Lên  ·  " + SIGN, font=F(INTER % "SemiBold", 22), fill=sub + (255,), anchor="mm")
         punch(img, slots)
         return "frame", (W, H), slots, img
     return build
