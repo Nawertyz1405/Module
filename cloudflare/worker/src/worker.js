@@ -185,6 +185,20 @@ export default {
         });
       }
 
+      // Phục vụ overlay/thumbnail từ R2 qua /assets/... (CDN có thương hiệu).
+      if (path.startsWith("/assets/") && env && env.ASSETS) {
+        const key = path.slice(1); // bỏ "/" đầu → "assets/filters/<hash>.png"
+        const obj = await env.ASSETS.get(key);
+        if (!obj) return json({ ok: false, error: "asset_not_found", key }, 404);
+        const headers = new Headers();
+        obj.writeHttpMetadata(headers);
+        headers.set("etag", obj.httpEtag);
+        headers.set("cache-control", "public, max-age=31536000, immutable");
+        headers.set("access-control-allow-origin", "*");
+        if (!headers.get("content-type")) headers.set("content-type", "image/png");
+        return new Response(request.method === "HEAD" ? null : obj.body, { headers });
+      }
+
       // Không tìm thấy.
       return json({ ok: false, error: "not_found", path }, 404);
     } catch (e) {

@@ -19,6 +19,11 @@ BRAND_DESC = "LOCKET GOLD BY NAW"
 MAINTENANCE = "0"   # đặt "1" để tạm ngừng phát hành (trả 503)
 EDGE_TTL = "300"    # cache ở biên, giây
 
+# R2: phục vụ overlay/thumbnail qua /assets/... (không phải bí mật).
+[[r2_buckets]]
+binding = "ASSETS"
+bucket_name = "nawstore-assets"
+
 # account_id KHÔNG đặt ở đây. Khi chạy `wrangler deploy`, nếu tài khoản có nhiều
 # account, wrangler sẽ hỏi chọn; hoặc đặt biến môi trường CLOUDFLARE_ACCOUNT_ID
 # ngay trên máy bạn trước khi deploy. Không commit account_id/token vào repo.
