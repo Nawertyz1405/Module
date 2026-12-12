@@ -1,0 +1,15 @@
+# NawStore — Worker AI "looks" (FLUX.2 edit trên Cloudflare Workers AI)
+# Deploy: cd cloudflare/ai-worker -> npx wrangler deploy
+# KHÔNG đặt token/bí mật ở đây. AI binding không cần token.
+name = "ai"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[ai]
+binding = "AI"
+
+# Lưu ảnh kết quả vào R2 (tái dùng bucket nawstore-assets).
+[[r2_buckets]]
+binding = "OUT"
+bucket_name = "nawstore-assets"
