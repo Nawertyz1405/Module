@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const catalog = JSON.parse(readFileSync(root + "assets/filters/catalog.json", "utf8"));
 const presets = JSON.parse(readFileSync(root + "assets/filters/render-presets.json", "utf8"));
-const BASE = "https://raw.githubusercontent.com/Nawertyz1405/Module/main/assets/filters/";
+const BASE = "https://m.locketgoldbynaw.workers.dev/assets/filters/";
 
 const statusPath = root + "tools/filter_status.json";
 const status = existsSync(statusPath) ? JSON.parse(readFileSync(statusPath, "utf8")) : {};
