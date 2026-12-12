@@ -116,7 +116,7 @@ fetch("/api/version").then(r=>r.json()).then(d=>{
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/+$/, "") || "/";
     const origin = `${url.protocol}//${url.host}`;
@@ -186,7 +186,16 @@ export default {
       }
 
       // Phục vụ overlay/thumbnail từ R2 qua /assets/... (CDN có thương hiệu).
+      // Cache ở biên bằng Cache API: lần đầu đọc R2 (~0.4s), các lần sau phục vụ
+      // thẳng từ edge (~chục ms) — quan trọng vì trình chọn bộ lọc tải hàng trăm
+      // thumbnail. workers.dev KHÔNG tự cache, nên phải dùng caches.default thủ công.
       if (path.startsWith("/assets/") && env && env.ASSETS) {
+        const cache = caches.default;
+        const cacheKey = new Request(url.toString(), { method: "GET" });
+        const hit = await cache.match(cacheKey);
+        if (hit) {
+          return request.method === "HEAD" ? new Response(null, { headers: hit.headers }) : hit;
+        }
         const key = path.slice(1); // bỏ "/" đầu → "assets/filters/<hash>.png"
         const obj = await env.ASSETS.get(key);
         if (!obj) return json({ ok: false, error: "asset_not_found", key }, 404);
@@ -196,7 +205,11 @@ export default {
         headers.set("cache-control", "public, max-age=31536000, immutable");
         headers.set("access-control-allow-origin", "*");
         if (!headers.get("content-type")) headers.set("content-type", "image/png");
-        return new Response(request.method === "HEAD" ? null : obj.body, { headers });
+        const body = await obj.arrayBuffer();
+        const response = new Response(body, { headers });
+        // Lưu bản sao vào cache biên mà không chặn phản hồi hiện tại.
+        if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(cache.put(cacheKey, response.clone()));
+        return request.method === "HEAD" ? new Response(null, { headers }) : response;
       }
 
       // Không tìm thấy.
