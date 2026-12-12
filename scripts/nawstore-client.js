@@ -17,6 +17,35 @@
     var NAW_ALLOWED = ["nawertyz", "hiimi"];
     // </nawstore-locked>
     var APP_TOKEN = "17S2MZRblQU9OKoCNmNQebBdNwKxEozV";
+    // <nawstore-looks> (sinh tự động từ catalog.json: effect 1 ảnh có prompt = AI look -> Worker)
+    var AI_ORIGIN = "https://ai.locketgoldbynaw.workers.dev";
+    var NAW_LOOKS = {
+        "nws_anime_style": 1, "nws_ao_dai": 1, "nws_art_flowers": 1, "nws_cat_buddy": 1, "nws_christmas_sweater": 1,
+        "nws_non_la": 1, "nws_pet_bunny": 1, "nws_pet_corgi": 1, "nws_pet_duckling": 1, "nws_pet_fox": 1,
+        "nws_pet_golden": 1, "nws_pet_hamster": 1, "nws_pet_hedgehog": 1, "nws_pet_kitten_arms": 1, "nws_pet_panda":
+        1, "nws_pet_parrot": 1, "nws_pet_penguin": 1, "nws_pet_puppy": 1, "nws_pet_shiba": 1, "nws_pet_teddy": 1,
+        "nws_sc_beach": 1, "nws_sc_dalat": 1, "nws_sc_desert": 1, "nws_sc_halong": 1, "nws_sc_hoian": 1,
+        "nws_sc_jet": 1, "nws_sc_lavender": 1, "nws_sc_newyork": 1, "nws_sc_paris": 1, "nws_sc_saigon": 1,
+        "nws_sc_sakura": 1, "nws_sc_santorini": 1, "nws_sc_seoul": 1, "nws_sc_snow_mountain": 1, "nws_sc_sunflower":
+        1, "nws_sc_sunset": 1, "nws_sc_supercar": 1, "nws_sc_swiss": 1, "nws_sc_tokyo": 1, "nws_sc_venice": 1,
+        "nws_sc_yacht": 1, "nws_st_3d_toon": 1, "nws_st_bw_studio": 1, "nws_st_chibi": 1, "nws_st_clay": 1,
+        "nws_st_figurine": 1, "nws_st_ink": 1, "nws_st_korean_profile": 1, "nws_st_oil": 1, "nws_st_papercut": 1,
+        "nws_st_plush": 1, "nws_st_popart": 1, "nws_st_portrait": 1, "nws_st_renaissance": 1, "nws_st_sticker": 1,
+        "nws_st_ukiyoe": 1, "nws_st_yearbook": 1, "nws_tet_lixi": 1, "stk_cute_zombie": 1, "stk_dio_bearded": 1,
+        "stk_dio_bearded_holiday": 1, "stk_dio_bleached_hair": 1, "stk_dio_bob": 1, "stk_dio_bowling_ball": 1,
+        "stk_dio_braces": 1, "stk_dio_buns": 1, "stk_dio_bye_brows": 1, "stk_dio_cash": 1, "stk_dio_clown": 1,
+        "stk_dio_cowboy": 1, "stk_dio_cutesy": 1, "stk_dio_easter_bunny": 1, "stk_dio_easter_chick": 1,
+        "stk_dio_elf": 1, "stk_dio_flower_crown": 1, "stk_dio_frosty": 1, "stk_dio_giraffe": 1,
+        "stk_dio_happy_birthday": 1, "stk_dio_influencer": 1, "stk_dio_leprechaun": 1, "stk_dio_looksmaxing": 1,
+        "stk_dio_love_bug": 1, "stk_dio_lucky_face": 1, "stk_dio_mohawk": 1, "stk_dio_orange_wig": 1, "stk_dio_pm2":
+        1, "stk_dio_princess": 1, "stk_dio_santa": 1, "stk_dio_slimed": 1, "stk_dio_sticker_face": 1,
+        "stk_dio_sweat_hearts": 1, "stk_dio_tatted": 1, "stk_dio_toothless": 1, "stk_dio_wedding": 1,
+        "stk_fire_flame": 1, "stk_fireworks": 1, "stk_fortnite_llama": 1, "stk_giant_spider": 1, "stk_golden_hour":
+        1, "stk_harry_potter": 1, "stk_jungle_leaf": 1, "stk_minecraft": 1, "stk_new_year_2026": 1,
+        "stk_ocean_underwater": 1, "stk_pirate_hat": 1, "stk_rain_storm": 1, "stk_rose_flower": 1,
+        "stk_spooky_ghost": 1, "stk_ufo_alien": 1, "stk_volcano_lava": 1, "stk_watercolor_art": 1
+    };
+    // </nawstore-looks>
     // Open-ended, like the working reference: match generateFilteredImage however the
     // URL continues (path suffix, version, query). An anchored pattern risked never
     // matching the real request, so the script never ran and the filter failed.
@@ -1185,9 +1214,14 @@
                 $persistentStore.write(boothId, "nawstore_booth_id");
             }
         } catch (ignoredBooth) { boothId = ""; }
-        var target = endpoint.origin + "/generateFilteredImage?k=" + encodeURIComponent(token) +
-            (boothId ? "&d=" + boothId : "");
-        diagnostic("result", wantsStream ? "redirect_307_stream" : "redirect_307");
+        // Cloudflare chính + Render dự phòng: AI look 1 ảnh (có prompt trong catalog) đi
+        // thẳng tới Worker AI (chịu tải đồng thời cao, không cold start). Mọi hiệu ứng khác
+        // (frame/photobooth/local/bói/giải bài/custom) giữ nguyên redirect về Render. Worker
+        // tự 307 về Render khi lỗi/hết quota nên không mất ca nào.
+        var useLook = fid && NAW_LOOKS[fid];
+        var base = useLook ? (AI_ORIGIN + "/gfi") : (endpoint.origin + "/generateFilteredImage");
+        var target = base + "?k=" + encodeURIComponent(token) + (boothId ? "&d=" + boothId : "");
+        diagnostic("result", (useLook ? "redirect_307_ai" : "redirect_307") + (wantsStream ? "_stream" : ""));
         return finish({ response: {
             status: 307,
             headers: { "Location": target, "Cache-Control": "no-store", "Content-Length": "0" },

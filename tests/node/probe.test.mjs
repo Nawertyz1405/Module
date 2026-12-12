@@ -52,12 +52,12 @@ test("capture ON: client passes the real request through and records only its sh
   assert.ok(!req.includes("stk_rose_flower"), "preset VALUE must not be stored");
 });
 
-test("capture OFF: client calls the backend for the filter request", () => {
+test("capture OFF: client redirects the filter request (AI-look -> Worker AI)", () => {
   const { posted, doneValue, kv } = runClient({ imageUrl: PHOTO, filterId: "stk_rose_flower" }, {});
   assert.equal(doneValue.response.status, 307);
-  assert.ok(doneValue.response.headers.Location.includes("/generateFilteredImage?k="), "redirected to the backend");
+  assert.ok(doneValue.response.headers.Location.includes("ai.locketgoldbynaw.workers.dev/gfi?k="), "AI look redirected to the Worker");
   let diag = null; try { diag = JSON.parse(kv.LOCKET_AI_STATUS); } catch (e) {}
-  assert.equal(diag.code, "redirect_307");
+  assert.equal(diag.code, "redirect_307_ai");
 });
 
 test("probe records response status + Content-Type + key shape, never values", () => {

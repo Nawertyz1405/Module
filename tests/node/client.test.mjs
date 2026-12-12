@@ -16,6 +16,10 @@ const PHOTO = "https://firebasestorage.googleapis.com/v0/b/x/o/p.jpg?alt=media";
 const BACKEND_HOST = "naw-locket-photobooth.onrender.com";
 const TOKEN = "17S2MZRblQU9OKoCNmNQebBdNwKxEozV";
 const TARGET = "https://" + BACKEND_HOST + "/generateFilteredImage?k=" + TOKEN;
+// AI looks (hiệu ứng 1 ảnh có prompt trong catalog) đi thẳng tới Worker AI;
+// frame/photobooth/local/bói giữ nguyên về Render. Worker tự 307 về Render khi lỗi/hết quota.
+const AI_HOST = "ai.locketgoldbynaw.workers.dev";
+const AI_TARGET = "https://" + AI_HOST + "/gfi?k=" + TOKEN;
 const OUT = "https://" + BACKEND_HOST + "/v1/files/out.png";
 const ENVELOPE = { result: { status: 200, outputUrl: OUT, url: OUT, data: { outputUrl: OUT } } };
 
@@ -42,26 +46,28 @@ function sel(requestBody, store, headers) {
   return { posted, done: doneValue, diag, kv };
 }
 
-function assertRewritten(done) {
+function assertRewrittenTo(done, base) {
   assert.ok(done && done.response, "a response is returned");
   assert.equal(done.response.status, 307, "bare 307, like the reference");
   const loc = done.response.headers.Location;
-  assert.ok(loc.startsWith(TARGET + "&d="), "Location is the backend + token gate + booth id");
-  assert.match(loc.slice((TARGET + "&d=").length), /^[a-f0-9]{32}$/);
+  assert.ok(loc.startsWith(base + "&d="), "Location is " + base + " + token gate + booth id, got " + loc);
+  assert.match(loc.slice((base + "&d=").length), /^[a-f0-9]{32}$/);
   assert.equal(done.response.headers["Content-Length"], "0");
   assert.equal(done.response.body, "");
 }
+function assertRewritten(done) { assertRewrittenTo(done, TARGET); }       // -> Render
+function assertRewrittenAI(done) { assertRewrittenTo(done, AI_TARGET); }  // -> Worker AI
 
-test("a filter selection answers 307 to the backend (no backend call from the phone script)", () => {
+test("an AI-look selection answers 307 to the Worker AI (no backend call from the phone script)", () => {
   const { posted, done, diag } = sel({ imageUrl: PHOTO, filterId: "stk_rose_flower" });
   assert.equal(posted, null);
-  assertRewritten(done);
-  assert.equal(diag.code, "redirect_307");
+  assertRewrittenAI(done);
+  assert.equal(diag.code, "redirect_307_ai");
 });
 
-test("snake_case and data-wrapped bodies also redirect", () => {
-  assertRewritten(sel({ image_url: PHOTO, filterId: "stk_minecraft" }).done);
-  assertRewritten(sel({ data: { image_url: PHOTO, filter_id: "golden_hour" } }).done);
+test("snake_case and data-wrapped bodies also redirect (AI-look -> Worker, local -> Render)", () => {
+  assertRewrittenAI(sel({ image_url: PHOTO, filterId: "stk_minecraft" }).done);     // AI look
+  assertRewritten(sel({ data: { image_url: PHOTO, filter_id: "golden_hour" } }).done); // local filter -> Render
 });
 
 test("a Photobooth frame (image_urls array) redirects the same way", () => {
@@ -69,8 +75,9 @@ test("a Photobooth frame (image_urls array) redirects the same way", () => {
   assertRewritten(sel({ image_urls: urls, filterId: "nws_pb4_quad" }).done);
 });
 
-test("a body with no recognizable image field is still redirected (backend extracts it)", () => {
-  assertRewritten(sel({ filterId: "stk_rose_flower", some_other_field: "x" }).done);
+test("a body with no recognizable image field is still redirected (worker/backend extracts it)", () => {
+  // AI-look effect -> Worker (which 307s to Render if it cannot resolve an image).
+  assertRewrittenAI(sel({ filterId: "stk_rose_flower", some_other_field: "x" }).done);
 });
 
 test("a streaming callable is redirected too and the status page records it", () => {
