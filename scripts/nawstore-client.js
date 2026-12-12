@@ -19,6 +19,12 @@
     var APP_TOKEN = "17S2MZRblQU9OKoCNmNQebBdNwKxEozV";
     // <nawstore-looks> (sinh tự động từ catalog.json: effect 1 ảnh có prompt = AI look -> Worker)
     var AI_ORIGIN = "https://ai.locketgoldbynaw.workers.dev";
+    // Chọn backend cho LOOK AI qua $argument module truyền vào:
+    //   "backend=render"     -> look AI đi thẳng Render (bản so sánh thuần Render).
+    //   mặc định / cloudflare -> look AI đi Cloudflare Worker (Render tự dự phòng).
+    // Frame/photobooth/local/bói/custom LUÔN qua Render ở cả hai bản.
+    var NAW_BACKEND = "cloudflare";
+    try { if (typeof $argument === "string" && /\brender\b/i.test($argument)) NAW_BACKEND = "render"; } catch (ignoredArg) {}
     var NAW_LOOKS = {
         "nws_anime_style": 1, "nws_ao_dai": 1, "nws_art_flowers": 1, "nws_cat_buddy": 1, "nws_christmas_sweater": 1,
         "nws_non_la": 1, "nws_pet_bunny": 1, "nws_pet_corgi": 1, "nws_pet_duckling": 1, "nws_pet_fox": 1,
@@ -1218,7 +1224,7 @@
         // thẳng tới Worker AI (chịu tải đồng thời cao, không cold start). Mọi hiệu ứng khác
         // (frame/photobooth/local/bói/giải bài/custom) giữ nguyên redirect về Render. Worker
         // tự 307 về Render khi lỗi/hết quota nên không mất ca nào.
-        var useLook = fid && NAW_LOOKS[fid];
+        var useLook = fid && NAW_LOOKS[fid] && NAW_BACKEND !== "render";
         var base = useLook ? (AI_ORIGIN + "/gfi") : (endpoint.origin + "/generateFilteredImage");
         var target = base + "?k=" + encodeURIComponent(token) + (boothId ? "&d=" + boothId : "");
         diagnostic("result", (useLook ? "redirect_307_ai" : "redirect_307") + (wantsStream ? "_stream" : ""));

@@ -23,12 +23,13 @@ const AI_TARGET = "https://" + AI_HOST + "/gfi?k=" + TOKEN;
 const OUT = "https://" + BACKEND_HOST + "/v1/files/out.png";
 const ENVELOPE = { result: { status: 200, outputUrl: OUT, url: OUT, data: { outputUrl: OUT } } };
 
-function run(requestBody, { store, url, headers } = {}) {
+function run(requestBody, { store, url, headers, argument } = {}) {
   let posted = null;
   const kv = store || {};
   let doneValue = null;
   const sandbox = {
     $request: { url: url || AI_URL, method: "POST", body: JSON.stringify(requestBody), headers: headers || {} },
+    $argument: argument,
     $persistentStore: { read: (k) => kv[k] || "", write: (v, k) => { kv[k] = v; return true; } },
     $httpClient: { post(opts) { posted = opts; throw new Error("the client must not call the backend; it answers 307"); } },
     $done: (v) => { doneValue = v; },
@@ -68,6 +69,20 @@ test("an AI-look selection answers 307 to the Worker AI (no backend call from th
 test("snake_case and data-wrapped bodies also redirect (AI-look -> Worker, local -> Render)", () => {
   assertRewrittenAI(sel({ image_url: PHOTO, filterId: "stk_minecraft" }).done);     // AI look
   assertRewritten(sel({ data: { image_url: PHOTO, filter_id: "golden_hour" } }).done); // local filter -> Render
+});
+
+test("module argument backend=render sends AI looks to Render, not the Worker", () => {
+  const done = run({ imageUrl: PHOTO, filterId: "nws_anime_style" }, { argument: "backend=render" }).doneValue;
+  assertRewritten(done);  // -> Render
+  const done2 = run({ imageUrl: PHOTO, filterId: "nws_anime_style" }, { argument: "backend=cloudflare" }).doneValue;
+  assertRewrittenAI(done2);  // -> Worker
+  const done3 = run({ imageUrl: PHOTO, filterId: "nws_anime_style" }, {}).doneValue;
+  assertRewrittenAI(done3);  // default = Worker
+});
+
+test("backend=render still keeps frames/photobooth on Render (unchanged)", () => {
+  const done = run({ image_urls: [PHOTO, PHOTO], filterId: "nws_pb4_quad" }, { argument: "backend=render" }).doneValue;
+  assertRewritten(done);
 });
 
 test("a Photobooth frame (image_urls array) redirects the same way", () => {
